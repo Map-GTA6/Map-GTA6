@@ -419,3 +419,4 @@ h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
 @keyframes medalha{from{transform:translateY(-90px) scale(.9);opacity:0}}
 .confete i{position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:2px;background:var(--h);opacity:0;animation:confete 1.3s .25s ease-out}@keyframes confete{0%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--g))}}
 @media (max-width:359px){.cq{padding:12px}.cq strong{font-size:15px}.prog-topo{padding:0 2px}}
+.copia{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.copia-msg:not(:empty){margin-top:10px;padding:10px 14px;border-radius:var(--r);background:var(--surface-2);font-size:14px}.copia-msg .link{padding:0}

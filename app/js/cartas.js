@@ -272,6 +272,10 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
       desenha, foco, naTela: id => !!acha(id), hCarta, hGrupo, eh: id => POR.has(id),
       inicio() { if (E.album) { ultimo = E.album; abre(null); } else raiz.scrollTop = 0; },
       topo: () => { const n = quantas(C); return `<span aria-hidden="true">✓ ${n}/${C.length}</span><span class="so-leitor">${n} de ${C.length} cartas</span>`; },
+      tidas: () => C.filter(tem).map(k => chave(k.id)),
+      // da cópia do progresso: põe só as que faltam e diz quais foram; tira: desfaz
+      junta(ids) { const l = [...new Set(ids)].filter(i => POR.has(PRE + i)); let novas = []; salva(s => { novas = l.filter(i => !s.has(i)); novas.forEach(i => s.add(i)); }); depois(); return novas; },
+      tira(ids) { salva(s => ids.forEach(i => s.delete(i))); depois(); },
       numeros: () => ({ n: quantas(C), t: C.length, albuns: ALB.length, cheios: ALB.filter(a => a.l.length && quantas(a.l) === a.l.length).length }),
       artes: () => artes, fotos: () => todas,
       refoto(id) { const k = POR.get(id); for (const u of [k.foto, k.arte && k.arte.u, k.arte && k.arte.g]) if (u) FOTOS.esquece(u.href); desenha(); o.pinos(); if (o.folhaAberta()) o.desenhaFolha(); },

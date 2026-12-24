@@ -544,11 +544,40 @@ ${hMinhaFoto(v)}
 ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.precos_obs ? `<p class="nota">${esc(v.precos_obs)}</p>` : ''}${(v.precos_fontes || []).length ? '<h4>Fontes dos preços</h4>' + fontes(v.precos_fontes, 'Sem fonte') : ''}
 <h3>Fontes</h3>${fontes(v.fontes, 'Sem fonte')}`;
   }
+  /* ---- cópia do progresso: um arquivo com o que está marcado, para outro aparelho ou depois de apagar o app ---- */
+  let msgCopia = '', desfazCopia = null;
+  const hCopia = () => `<p>Salve um arquivo com os veículos e as cartas marcados e recupere depois, neste ou em outro aparelho. As suas fotos não vão no arquivo.</p><div class="copia"><button type="button" class="bt" data-acao="copia">Salvar cópia</button><button type="button" class="bt" data-acao="recupera">Recuperar cópia</button></div><div class="copia-msg" role="status">${msgCopia ? `<p>${msgCopia}</p>${desfazCopia ? '<button type="button" class="link" data-acao="descopia">Desfazer</button>' : ''}` : ''}</div>`;
+  function avisaCopia(m, desfaz) { msgCopia = m; desfazCopia = desfaz || null; if (folha.open) { desenhaFolha(); const e = document.querySelector('.copia-msg'); if (e) e.scrollIntoView({ block: 'nearest' }); } }
+  function salvaCopia() {
+    const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [];
+    if (!v.length && !c.length) { avisaCopia('Ainda não há nada marcado para salvar.'); return; }
+    const d = new Date(), dia = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+    const a = new File([JSON.stringify({ app: 'map-gta6', versao: 1, data: dia, veiculos: v, cartas: c })], `map-gta6-progresso-${dia}.json`, { type: 'application/json' });
+    const feito = () => avisaCopia(IDIOMA.pronto(`${T(plural(v.length, 'veículo', 'veículos'))} ${T('e')} ${T(plural(c.length, 'carta', 'cartas'))} ${T('no arquivo.')}`));
+    const baixa = () => { const u = URL.createObjectURL(a), l = document.createElement('a'); l.href = u; l.download = a.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); feito(); };
+    // no celular abre o menu de compartilhar, onde dá para guardar em Arquivos ou mandar para si
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) navigator.share({ files: [a] }).then(feito, e => { if (e.name !== 'AbortError') baixa(); });
+    else baixa();
+  }
+  async function leCopia(arq) {
+    let d = null;
+    try { if (arq.size < 1e6) d = JSON.parse(await arq.text()); } catch { /* não é uma cópia */ }
+    if (!d || d.app !== 'map-gta6' || !Array.isArray(d.veiculos) || !Array.isArray(d.cartas)) { avisaCopia('Este arquivo não é uma cópia do progresso deste app.'); return; }
+    const antes = ganhas(), l = [...new Set(d.veiculos.map(String))].filter(i => POR.has(i)); let nv = [];
+    salva(p => { nv = l.filter(i => !p.has(i)); nv.forEach(i => p.add(i)); }); // só soma: nada do que já está marcado sai
+    const nc = cartas ? cartas.junta(d.cartas.map(String)) : [];
+    tudo(); ganhasCartas = ganhas();
+    if (!nv.length && !nc.length) { avisaCopia('Tudo o que está na cópia já estava marcado aqui.'); return; }
+    avisaCopia(IDIOMA.pronto(`${T('Recuperado:')} ${T(plural(nv.length, 'veículo', 'veículos'))} ${T('e')} ${T(plural(nc.length, 'carta', 'cartas'))}. ${semDisco ? T('O progresso não será salvo neste navegador.') : T('O que já estava marcado continua.')}`), () => { salva(p => nv.forEach(i => p.delete(i))); if (cartas) cartas.tira(nc); tudo(); ganhasCartas = ganhas(); escondeMedalha(); avisaCopia('Recuperação desfeita.'); });
+    premia(antes);
+  }
+  $('arq-copia').onchange = e => { const a = e.target.files[0]; e.target.value = ''; if (a) leCopia(a); };
   function hSobre() {
     const n = f => V.filter(f).length, d = /^(\d{4})-(\d\d)-(\d\d)/.exec(D.atualizado_em || '');
     return `<h2 id="folha-t" tabindex="-1">Sobre os dados</h2>
 <p class="alerta neutro">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.</p>
 <h3>Apoie o projeto</h3><p>O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.</p><p><a class="bt grande forte apoio" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><span>Apoiar no Ko-fi</span><span class="so-leitor"> (abre em outra aba)</span></a></p>
+<h3>Seu progresso</h3><p>Fica só neste aparelho e neste navegador. Limpar os dados do navegador apaga tudo, inclusive as suas fotos.</p>${hCopia()}
 <h3>De onde vêm</h3><p>${esc(D.aviso || 'De resumos de busca de guias publicados na internet.')}</p><p>Nem tudo foi conferido nas páginas originais e nada foi conferido dentro do jogo. Pode haver erro.</p>
 <p>A lista pode estar incompleta: aqui há ${V.length} veículos, e os guias divergem sobre o total.</p>
 <h3>O que falta</h3><ul class="pontos"><li>${n(v => !tem(v))} sem posição no mapa e ${n(v => v.reg === SEM)} sem região conhecida.</li><li>${n(v => v.registro == null)} sem preço de registro e ${n(v => v.venda == null)} sem preço de venda.</li><li>${n(v => (v.missao_status || 'desconhecido') === 'desconhecido')} sem informação sobre missão.</li><li>${n(semFoto)} sem foto; no lugar aparece uma ilustração da categoria.</li></ul><p>Quando não sabemos, aparece “não informado” ou “local desconhecido”.</p>
@@ -556,7 +585,6 @@ ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.preco
 <h3>Mapa</h3><p>O mapa oficial é da Rockstar Games e é baixado do <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">site dela</a>. ${window.MAPA_OFF ? 'O app guarda uma cópia só neste aparelho, para abrir sem internet; dá para remover em Camadas.' : 'Só fica guardado neste aparelho se você baixar a alta resolução ou escolher um arquivo seu, em Camadas.'} Quando o mapa não abre, aparece o esquema, um desenho nosso que não segue a costa nem as ruas do jogo.</p><p>A maior parte dos pinos foi medida em capturas do mapa do jogo publicadas pelo PowerPyx. Nos demais, o pino fica no nome do lugar ou no quadrado da grade, e a ficha avisa. A região de cada lugar foi deduzida por nós.</p>
 ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é o valor lido no painel de escaneamento, no lugar onde o veículo aparece. Não é o valor em estado perfeito, e guias às vezes dão outro bem maior; quando há, ele aparece como “guia”. “Venda (perfeito)” só aparece quando a fonte diz que o valor é do veículo sem danos. Nos outros casos fica “Venda”, com o aviso de que o estado não foi informado. Danos reduzem o valor.</p>
 <h3>Fotos</h3><p>As fotos vêm dos sites citados embaixo de cada uma e ${window.FOTOS_OFF ? 'ficam guardadas só neste aparelho depois de vistas ou baixadas; antes disso precisam de internet' : 'precisam de internet'}. As que você adiciona ficam só neste aparelho, funcionam sem internet e aparecem no lugar das do site.</p><div data-fotos-off></div>
-<h3>Seu progresso</h3><p>Fica só neste aparelho e neste navegador. Limpar os dados do navegador apaga tudo, inclusive as suas fotos.</p>
 <label class="op"><input type="checkbox" data-spoiler ${E.spoiler ? 'checked' : ''}> <span>Mostrar sempre os nomes de missão</span></label>
 <h3>Atualizado em</h3><p>${d ? IDIOMA.id === 'en' ? new Date(d[0]).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : `${d[3]}/${d[2]}/${d[1]}` : 'não informado'}</p><h3>Fontes gerais</h3>${fontes(D.fontes_gerais, 'Sem fonte')}`;
   }
@@ -564,7 +592,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     const t = topoFolha(); if (!t) return;
     const c = $('folha-c'), st = c.scrollTop, at = c.contains(document.activeElement) ? document.activeElement : null;
     const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : '';
-    c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'conquistas' ? conq.folha() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids)
+    c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'conquistas' ? conq.folha() + '<h3>Cópia do progresso</h3>' + hCopia() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids)
       : `<h2 id="folha-t" tabindex="-1">${plural(t.ids.length, 'veículo', 'veículos')} nesta área</h2><p class="nota">Estes veículos ficam no mesmo lugar ou muito perto uns dos outros.</p><ul class="itens">${t.ids.map(i => POR.get(i)).sort(porNome).map(linha).join('')}</ul>`;
     FOTOS.observa(c); if (window.FOTOS_OFF) FOTOS_OFF.desenha();
     $('folha-volta').hidden = pilha.length < 2;
@@ -606,7 +634,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   const abreFicha = id => { if (POR.has(id)) abreFolha({ tipo: 'ficha', id }); };
   $('folha-x').onclick = () => fechaFolha();
   $('folha-volta').onclick = () => { pilha.pop(); revelado = null; desenhaFolha(true); hash(''); cartao(); };
-  $('b-sobre').onclick = () => abreFolha({ tipo: 'sobre' });
+  $('b-sobre').onclick = () => { msgCopia = ''; abreFolha({ tipo: 'sobre' }); };
   folha.addEventListener('cancel', e => { e.preventDefault(); fechaFolha(); });
   folha.addEventListener('click', e => { if (e.target === folha && !larga.matches && e.clientY < folha.getBoundingClientRect().top) fechaFolha(); });
   folha.addEventListener('keydown', e => { // foco preso só quando modal
@@ -676,7 +704,8 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
       semfoto: () => { F.foto = F.foto === 'sem' ? 'todas' : 'sem'; mudou(); const x = document.querySelector('[data-acao=semfoto]'); if (x) x.focus({ preventScroll: true }); },
       revela: () => { revelado = id; desenhaFolha(); }, dessel: () => { seleciona(null); $('tela').focus({ preventScroll: true }); },
       limpar: () => { const r = F.regs.length > 0; Object.assign(F, PADRAO, { cats: [], regs: [], ordem: F.ordem }); fechaPainel(true); mudou(r); },
-      sobre: () => abreFolha({ tipo: 'sobre' }), conquistas: () => { escondeMedalha(); abreFolha({ tipo: 'conquistas' }); },
+      copia: salvaCopia, recupera: () => $('arq-copia').click(), descopia: () => desfazCopia(),
+      sobre: () => { msgCopia = ''; abreFolha({ tipo: 'sobre' }); }, conquistas: () => { escondeMedalha(); msgCopia = ''; abreFolha({ tipo: 'conquistas' }); },
       zerar: () => confirma(`Você vai desmarcar ${plural(V.filter(x => peguei.has(x.id)).length, 'veículo', 'veículos')}.`, zera)
     })[b.dataset.acao]();
   });
