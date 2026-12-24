@@ -103,7 +103,9 @@ if (!soPwa) {
   const icones = readdirSync(join(src, 'icones')).filter(f => f.endsWith('.png')).sort();
   const troca = (t, de, por) => { if (!t.includes(de)) throw new Error('marcador ausente: ' + de); return t.replace(de, () => por); };
   let pag = troca(html, '</head>', `${txt('cabeca.html')}<style>\n${txt('pwa.css')}</style>\n</head>`);
-  pag = troca(pag, '</body>', `<script>\n${txt('mapa-offline.js')}</script>\n<script>\n${txt('fotos-offline.js')}</script>\n<script>\n${txt('pwa.js')}</script>\n</body>`);
+  pag = troca(pag, '</body>', `<script>\n${txt('mapa-offline.js')}</script>\n<script>\n${txt('fotos-offline.js')}</script>\n<script>\n${txt('pwa.js')}</script>\n${txt('visitas.html')}</body>`);
+  // o contador só aceita visitas com a origem; fotos, mapa e links pedem no-referrer um a um
+  pag = troca(pag, '<meta name="referrer" content="no-referrer">', '<meta name="referrer" content="strict-origin">');
   const manifesto = txt('manifest.webmanifest'), sw = troca(txt('sw.js'), '__MAPA__', /const BASE = '([^']+)'/.exec(readFileSync(join(app, 'js/oficial.js'), 'utf8'))[1]);
   // versão = conteúdo: qualquer mudança em dados, app ou ícones gera uma nova
   const h = createHash('sha256').update(pag).update(manifesto).update(sw);

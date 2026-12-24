@@ -25,7 +25,7 @@
     const antes = estado; estado = 'baixando'; msg = ''; desenha();
     try {
       await pede('MAPA_BAIXAR', 185000);
-      const i = new Image(); i.src = OFICIAL.inteiro + '?garagem=conferir&t=' + Date.now();
+      const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = OFICIAL.inteiro + '?garagem=conferir&t=' + Date.now();
       await i.decode();
       if (!OFICIAL.proporcao(i) || i.naturalWidth < 2000) throw new Error('outra imagem');
       await pede('MAPA_CONFERIDO', 20000);

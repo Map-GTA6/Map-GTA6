@@ -185,6 +185,8 @@ window.TEXTOS = {
   "Só dá para fazer agora": ["Only possible now", "Seulement maintenant"],
   "Some ou fica diferente se você passar do ponto.": ["Gone or changed once you go past the cutoff.", "Perdu ou différent une fois le cap passé."],
   "Em ordem da história.": ["In story order.", "Dans l'ordre de l'histoire."],
+  "Visitas": ["Visits", "Visites"],
+  "O site conta as visitas com o Cloudflare Web Analytics, sem cookies. Ele recebe dados técnicos, como país e tipo de navegador. O que você marca e as suas fotos não são enviados.": ["This site counts visits with Cloudflare Web Analytics, without cookies. It receives technical data, such as country and browser type. What you mark and your photos are not sent.", "Ce site compte les visites avec Cloudflare Web Analytics, sans cookies. Il reçoit des données techniques, comme le pays et le type de navigateur. Ce que vous cochez et vos photos ne sont pas envoyés."],
   "Vale a pena fazer": ["Worth doing", "Ça vaut le coup"],
   "Começa neste capítulo e não some.": ["Starts in this chapter and does not go away.", "Commence dans ce chapitre et ne disparaît pas."],
   "Muita gente passa direto.": ["Many players walk right past it.", "Beaucoup passent à côté."],

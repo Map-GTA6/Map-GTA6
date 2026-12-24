@@ -195,7 +195,7 @@
     function limpaImagem() { vez++; nivel = pedido = 0; clearTimeout(tNitidez); tNitidez = 0; if (hd) hd.fecha(); hd = null; img.textContent = ''; }
     function quadros() { if (hd) hd.mostra([x - W / 2 / k, y - H / 2 / k, x + W / 2 / k, y + H / 2 / k, 1000 * k * Math.min(3, devicePixelRatio || 1)]); }
     async function carrega(w) {
-      const eu = vez, i = new Image(); pedido = w;
+      const eu = vez, i = new Image(); i.referrerPolicy = 'no-referrer'; pedido = w;
       i.alt = ''; i.draggable = false; i.decoding = 'async';
       let relogio = 0;
       try {

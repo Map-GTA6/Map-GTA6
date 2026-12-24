@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0c1a">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin">
 <meta name="description" content="Projeto de fã, não oficial: mapa e checklist dos veículos especiais de GTA 6.">
 <title>Map GTA6: mapa e checklist de veículos (fã, não oficial)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f976b0'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23210a18' stroke-width='4'/%3E%3C/svg%3E">
@@ -868,7 +868,7 @@ h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
 .copia>.link{padding-left:0;margin-left:0}
 .rodape .link{display:block;padding:0;font-size:13px}
 </style>
-<meta name="garagem-versao" content="0d2ea1eeaad1">
+<meta name="garagem-versao" content="c77b2d284d7c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1162,6 +1162,8 @@ window.TEXTOS = {
   "Só dá para fazer agora": ["Only possible now", "Seulement maintenant"],
   "Some ou fica diferente se você passar do ponto.": ["Gone or changed once you go past the cutoff.", "Perdu ou différent une fois le cap passé."],
   "Em ordem da história.": ["In story order.", "Dans l'ordre de l'histoire."],
+  "Visitas": ["Visits", "Visites"],
+  "O site conta as visitas com o Cloudflare Web Analytics, sem cookies. Ele recebe dados técnicos, como país e tipo de navegador. O que você marca e as suas fotos não são enviados.": ["This site counts visits with Cloudflare Web Analytics, without cookies. It receives technical data, such as country and browser type. What you mark and your photos are not sent.", "Ce site compte les visites avec Cloudflare Web Analytics, sans cookies. Il reçoit des données techniques, comme le pays et le type de navigateur. Ce que vous cochez et vos photos ne sont pas envoyés."],
   "Vale a pena fazer": ["Worth doing", "Ça vaut le coup"],
   "Começa neste capítulo e não some.": ["Starts in this chapter and does not go away.", "Commence dans ce chapitre et ne disparaît pas."],
   "Muita gente passa direto.": ["Many players walk right past it.", "Beaucoup passent à côté."],
@@ -2092,7 +2094,7 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
     function limpaImagem() { vez++; nivel = pedido = 0; clearTimeout(tNitidez); tNitidez = 0; if (hd) hd.fecha(); hd = null; img.textContent = ''; }
     function quadros() { if (hd) hd.mostra([x - W / 2 / k, y - H / 2 / k, x + W / 2 / k, y + H / 2 / k, 1000 * k * Math.min(3, devicePixelRatio || 1)]); }
     async function carrega(w) {
-      const eu = vez, i = new Image(); pedido = w;
+      const eu = vez, i = new Image(); i.referrerPolicy = 'no-referrer'; pedido = w;
       i.alt = ''; i.draggable = false; i.decoding = 'async';
       let relogio = 0;
       try {
@@ -3393,6 +3395,7 @@ ${dob('Selos', `<dl class="selos"><dt>${selo('confirmado')}</dt><dd>Mais de uma 
 ${dob('Mapa', `<p>O mapa oficial é da Rockstar Games e é baixado do <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">site dela</a>. ${window.MAPA_OFF ? 'O app guarda uma cópia só neste aparelho, para abrir sem internet; dá para remover em Camadas.' : 'Só fica guardado neste aparelho se você baixar a alta resolução ou escolher um arquivo seu, em Camadas.'} Quando o mapa não abre, aparece o esquema, um desenho nosso que não segue a costa nem as ruas do jogo.</p><p>A maior parte dos pinos foi medida em capturas do mapa do jogo publicadas pelo PowerPyx. Nos demais, o pino fica no nome do lugar ou no quadrado da grade, e a ficha avisa. A região de cada lugar foi deduzida por nós.</p>`)}
 ${cartas ? dob('Cartas colecionáveis', cartas.hSobre()) : ''}
 ${dob('Preços', `<p>“Venda (tela do jogo)” é o valor lido no painel de escaneamento, no lugar onde o veículo aparece. Não é o valor em estado perfeito, e guias às vezes dão outro bem maior; quando há, ele aparece como “guia”. “Venda (perfeito)” só aparece quando a fonte diz que o valor é do veículo sem danos. Nos outros casos fica “Venda”, com o aviso de que o estado não foi informado. Danos reduzem o valor.</p>`)}
+${window.MAPA_OFF ? dob('Visitas', '<p>O site conta as visitas com o Cloudflare Web Analytics, sem cookies. Ele recebe dados técnicos, como país e tipo de navegador. O que você marca e as suas fotos não são enviados.</p>') : ''}
 ${dob('Fotos', `<p>As fotos vêm dos sites citados embaixo de cada uma e ${window.FOTOS_OFF ? 'ficam guardadas só neste aparelho depois de vistas ou baixadas; antes disso precisam de internet' : 'precisam de internet'}. As que você adiciona ficam só neste aparelho, funcionam sem internet e aparecem no lugar das do site.</p><div data-fotos-off></div>`)}
 ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   }
@@ -3657,7 +3660,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
     const antes = estado; estado = 'baixando'; msg = ''; desenha();
     try {
       await pede('MAPA_BAIXAR', 185000);
-      const i = new Image(); i.src = OFICIAL.inteiro + '?garagem=conferir&t=' + Date.now();
+      const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = OFICIAL.inteiro + '?garagem=conferir&t=' + Date.now();
       await i.decode();
       if (!OFICIAL.proporcao(i) || i.naturalWidth < 2000) throw new Error('outra imagem');
       await pede('MAPA_CONFERIDO', 20000);
@@ -3877,5 +3880,6 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   });
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a5d1e7112e34089b0426b828f0d96d9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
