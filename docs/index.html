@@ -229,8 +229,14 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
 .sem-filtros .filtros{visibility:hidden}.com-legenda #faixa{display:none}
 .foco-of{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}.modo-oficial>.foco-of{display:block}
 .foco-of .fora{fill:#101418;fill-opacity:.62}.foco-of .borda{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+/* "Ver no mapa" no celular: some tudo menos o mapa, o cartão e o botão de fechar */
+.solo :is(.topo,.aviso,.busca,.filtros,.abas,.ctrl,.faixa,.legenda){display:none!important}
+.solo .cartao .xis{display:none}.solo .cartao{grid-template-columns:auto minmax(0,1fr)}
+.solo .base{bottom:calc(10px + env(safe-area-inset-bottom))}
+.solo-x{position:absolute;top:12px;right:12px;z-index:10;width:48px;height:48px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 14px #0008}.solo-x[hidden]{display:none}
+.solo~.toast{top:calc(72px + env(safe-area-inset-top))}
 </style>
-<meta name="garagem-versao" content="2452aa7884a9">
+<meta name="garagem-versao" content="1925c63ea0e7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -296,6 +302,7 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
       <div id="rotulos" class="camada" aria-hidden="true"></div>
       <div id="pinos" class="camada"></div>
     </div>
+    <button type="button" id="solo-x" class="solo-x" aria-label="Fechar e mostrar todos os botões" title="Fechar" hidden>×</button>
     <div id="vazio" class="vazio" hidden><p id="vazio-txt"></p><button type="button" class="bt forte" data-acao="limpar">Limpar filtros</button></div>
     <p id="carregando" class="carregando" role="status" hidden>Carregando o mapa oficial…</p>
     <div class="base">
@@ -865,8 +872,8 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
   const RAIO = 48;                 // distância mínima entre pinos, em px
   // lim = área útil em unidades do mundo; zoom = aproximação máxima em relação à visão geral
   const MUNDOS = {
-    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 5 },
-    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, zoom: 8, zoomHd: 12 }
+    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 7 },
+    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, zoom: 12, zoomHd: 18 }
   };
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = i => document.getElementById(i);
@@ -1192,7 +1199,11 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
       },
       marca(p) { marca = p; },
       modoMarca(b) { modoMarca = b; tela.classList.toggle('mira', b); },
-      vaiPara(p) { medir(); voa(centra(p.x, p.y, p.q ? Math.max(kMin * 3, Math.min(k, 125 / (p.q.x1 - p.q.x0))) : Math.max(k, kMin * 3.6))); },
+      vaiPara(p, perto) {
+        medir();
+        if (perto) voa(centra(p.x, p.y, p.q ? Math.max(kMin * 4, Math.min(W, H) * .6 / (p.q.x1 - p.q.x0)) : kMin * 7));
+        else voa(centra(p.x, p.y, p.q ? Math.max(kMin * 3, Math.min(k, 125 / (p.q.x1 - p.q.x0))) : Math.max(k, kMin * 3.6)));
+      },
       regioes(ns, vai) {
         regs = ns.length > 0; ultima = '';
         // no mapa oficial: escurece tudo menos os quadrados da região
@@ -1523,6 +1534,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
   function iniciaMapa() {
     mapa = Mapa({
       margens() {
+        if (solo()) return { t: 64, r: 14, b: $('cartao').offsetHeight + 50, l: 14 };
         if (!larga.matches) return { t: $('filtros').offsetHeight + 6, r: 14, b: E.modo === 'oficial' ? 130 : 104, l: 14 };
         return { t: 14, r: folha.open ? folha.offsetWidth : 14, b: E.modo === 'oficial' ? 92 : 66, l: 14 };
       },
@@ -1603,7 +1615,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
   };
   let versao = 0;
   function desenhaPinos() {
-    const l = filtrados(), com = l.filter(tem), sem = l.length - com.length, sel = E.sel && POR.get(E.sel);
+    const l = filtrados(), sel = E.sel && POR.get(E.sel), so = solo() && sel && tem(sel), com = so ? [sel] : l.filter(tem), sem = so ? 0 : l.length - com.length;
     mapa.seleciona(sel && tem(sel) ? ponto(sel) : null);
     mapa.dados(com.map(ponto), String(++versao));
     const f = $('faixa'); f.hidden = !sem;
@@ -1625,11 +1637,21 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
     FOTOS.observa(c);
     if (fa) { const e = c.querySelector(`.cb [data-acao="${fa}"]`); if (e) e.focus({ preventScroll: true }); }
   }
+  // "Ver no mapa" no celular: só o mapa, o veículo e um botão de fechar
+  function solo() { return $('app').classList.contains('solo'); }
+  function poeSolo(b) {
+    if (solo() === b) return;
+    $('app').classList.toggle('solo', b); $('solo-x').hidden = !b;
+    if (b) { fechaPainel(); sugere(false); legenda(false); if ($('z-marca').getAttribute('aria-pressed') === 'true') $('z-marca').click(); }
+    desenhaPinos(); mapa.medir();
+  }
+  function saiSolo() { poeSolo(false); soltaSel(); desenhaPinos(); $('tela').focus({ preventScroll: true }); }
   function vaiAoMapa(v) {
     if (!tem(v)) return;
     if (!larga.matches) fechaFolha(true);
-    trocaAba('mapa'); seleciona(v); mapa.vaiPara(ponto(v));
-    if (!folha.open) $('tela').focus({ preventScroll: true });
+    trocaAba('mapa'); seleciona(v); if (!larga.matches) poeSolo(true);
+    mapa.vaiPara(ponto(v), solo());
+    if (solo()) $('solo-x').focus({ preventScroll: true }); else if (!folha.open) $('tela').focus({ preventScroll: true });
   }
   function legenda(b) { $('legenda').hidden = !b; $('z-legenda').setAttribute('aria-expanded', b); cabeLegenda(); }
   // Camadas fica entre os filtros e os controles; se não couber direito, os filtros saem enquanto ela está aberta
@@ -1659,6 +1681,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
     const b = !$('app').classList.contains('cheia'); cheia(b);
     try { if (b) await document.documentElement.requestFullscreen(); else if (document.fullscreenElement) await document.exitFullscreen(); } catch { /* sem API: fica só o modo do app */ }
   }
+  $('solo-x').onclick = saiSolo;
   $('z-cheia').onclick = alternaCheia;
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) cheia(false); });
   $('faixa').onclick = () => { F.pos = 'sem'; trocaAba('lista'); mudou(); $('n-lista').focus(); };
@@ -1789,7 +1812,7 @@ ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.preco
     const f = () => { if (y0 == null) return; y0 = null; if (d > 90) fechaFolha(); else folha.style.transform = ''; };
     t.addEventListener('pointerup', f); t.addEventListener('pointercancel', f);
   }
-  larga.addEventListener('change', () => { if (folha.open) { folha.close(); mostraFolha(); } sugere(false); mapa.medir(); cartao(); });
+  larga.addEventListener('change', () => { if (larga.matches) poeSolo(false); if (folha.open) { folha.close(); mostraFolha(); } sugere(false); mapa.medir(); cartao(); });
   function leHash() {
     const m = /^#v=(.+)$/.exec(location.hash), t = topoFolha(); let id = null;
     try { id = m && decodeURIComponent(m[1]); } catch { /* endereço inválido */ }
@@ -1882,13 +1905,13 @@ ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.preco
     if (e.key !== 'Escape' || $('confirma').open) return;
     if ($('z-marca').getAttribute('aria-pressed') === 'true') { $('z-marca').click(); return; }
     if (painel) fechaPainel(true); else if (!$('legenda').hidden) { legenda(false); $('z-legenda').focus(); }
-    else if (folha.open && larga.matches) fechaFolha(); else if ($('app').classList.contains('cheia')) cheia(false);
+    else if (folha.open && larga.matches) fechaFolha(); else if (solo() && !folha.open) saiSolo(); else if ($('app').classList.contains('cheia')) cheia(false);
   });
 
   /* ---- abas e laço geral ---- */
   function trocaAba(a) {
     const volta = a === 'mapa' && E.aba !== 'mapa' && F.pos === 'sem';
-    E.aba = a; fechaPainel(); sugere(false); legenda(false);
+    poeSolo(false); E.aba = a; fechaPainel(); sugere(false); legenda(false);
     if (volta) F.pos = 'todas'; // esse filtro esvaziaria o mapa
     if (a === 'lista' && $('app').classList.contains('cheia')) alternaCheia();
     $('app').classList.toggle('aba-mapa', a === 'mapa'); $('app').classList.toggle('aba-lista', a === 'lista');

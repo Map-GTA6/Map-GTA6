@@ -4,8 +4,8 @@
   const RAIO = 48;                 // distância mínima entre pinos, em px
   // lim = área útil em unidades do mundo; zoom = aproximação máxima em relação à visão geral
   const MUNDOS = {
-    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 5 },
-    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, zoom: 8, zoomHd: 12 }
+    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 7 },
+    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, zoom: 12, zoomHd: 18 }
   };
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = i => document.getElementById(i);
@@ -331,7 +331,11 @@
       },
       marca(p) { marca = p; },
       modoMarca(b) { modoMarca = b; tela.classList.toggle('mira', b); },
-      vaiPara(p) { medir(); voa(centra(p.x, p.y, p.q ? Math.max(kMin * 3, Math.min(k, 125 / (p.q.x1 - p.q.x0))) : Math.max(k, kMin * 3.6))); },
+      vaiPara(p, perto) {
+        medir();
+        if (perto) voa(centra(p.x, p.y, p.q ? Math.max(kMin * 4, Math.min(W, H) * .6 / (p.q.x1 - p.q.x0)) : kMin * 7));
+        else voa(centra(p.x, p.y, p.q ? Math.max(kMin * 3, Math.min(k, 125 / (p.q.x1 - p.q.x0))) : Math.max(k, kMin * 3.6)));
+      },
       regioes(ns, vai) {
         regs = ns.length > 0; ultima = '';
         // no mapa oficial: escurece tudo menos os quadrados da região

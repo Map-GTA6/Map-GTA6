@@ -296,6 +296,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
   function iniciaMapa() {
     mapa = Mapa({
       margens() {
+        if (solo()) return { t: 64, r: 14, b: $('cartao').offsetHeight + 50, l: 14 };
         if (!larga.matches) return { t: $('filtros').offsetHeight + 6, r: 14, b: E.modo === 'oficial' ? 130 : 104, l: 14 };
         return { t: 14, r: folha.open ? folha.offsetWidth : 14, b: E.modo === 'oficial' ? 92 : 66, l: 14 };
       },
@@ -376,7 +377,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
   };
   let versao = 0;
   function desenhaPinos() {
-    const l = filtrados(), com = l.filter(tem), sem = l.length - com.length, sel = E.sel && POR.get(E.sel);
+    const l = filtrados(), sel = E.sel && POR.get(E.sel), so = solo() && sel && tem(sel), com = so ? [sel] : l.filter(tem), sem = so ? 0 : l.length - com.length;
     mapa.seleciona(sel && tem(sel) ? ponto(sel) : null);
     mapa.dados(com.map(ponto), String(++versao));
     const f = $('faixa'); f.hidden = !sem;
@@ -398,11 +399,21 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
     FOTOS.observa(c);
     if (fa) { const e = c.querySelector(`.cb [data-acao="${fa}"]`); if (e) e.focus({ preventScroll: true }); }
   }
+  // "Ver no mapa" no celular: só o mapa, o veículo e um botão de fechar
+  function solo() { return $('app').classList.contains('solo'); }
+  function poeSolo(b) {
+    if (solo() === b) return;
+    $('app').classList.toggle('solo', b); $('solo-x').hidden = !b;
+    if (b) { fechaPainel(); sugere(false); legenda(false); if ($('z-marca').getAttribute('aria-pressed') === 'true') $('z-marca').click(); }
+    desenhaPinos(); mapa.medir();
+  }
+  function saiSolo() { poeSolo(false); soltaSel(); desenhaPinos(); $('tela').focus({ preventScroll: true }); }
   function vaiAoMapa(v) {
     if (!tem(v)) return;
     if (!larga.matches) fechaFolha(true);
-    trocaAba('mapa'); seleciona(v); mapa.vaiPara(ponto(v));
-    if (!folha.open) $('tela').focus({ preventScroll: true });
+    trocaAba('mapa'); seleciona(v); if (!larga.matches) poeSolo(true);
+    mapa.vaiPara(ponto(v), solo());
+    if (solo()) $('solo-x').focus({ preventScroll: true }); else if (!folha.open) $('tela').focus({ preventScroll: true });
   }
   function legenda(b) { $('legenda').hidden = !b; $('z-legenda').setAttribute('aria-expanded', b); cabeLegenda(); }
   // Camadas fica entre os filtros e os controles; se não couber direito, os filtros saem enquanto ela está aberta
@@ -432,6 +443,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
     const b = !$('app').classList.contains('cheia'); cheia(b);
     try { if (b) await document.documentElement.requestFullscreen(); else if (document.fullscreenElement) await document.exitFullscreen(); } catch { /* sem API: fica só o modo do app */ }
   }
+  $('solo-x').onclick = saiSolo;
   $('z-cheia').onclick = alternaCheia;
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) cheia(false); });
   $('faixa').onclick = () => { F.pos = 'sem'; trocaAba('lista'); mudou(); $('n-lista').focus(); };
@@ -562,7 +574,7 @@ ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.preco
     const f = () => { if (y0 == null) return; y0 = null; if (d > 90) fechaFolha(); else folha.style.transform = ''; };
     t.addEventListener('pointerup', f); t.addEventListener('pointercancel', f);
   }
-  larga.addEventListener('change', () => { if (folha.open) { folha.close(); mostraFolha(); } sugere(false); mapa.medir(); cartao(); });
+  larga.addEventListener('change', () => { if (larga.matches) poeSolo(false); if (folha.open) { folha.close(); mostraFolha(); } sugere(false); mapa.medir(); cartao(); });
   function leHash() {
     const m = /^#v=(.+)$/.exec(location.hash), t = topoFolha(); let id = null;
     try { id = m && decodeURIComponent(m[1]); } catch { /* endereço inválido */ }
@@ -655,13 +667,13 @@ ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.preco
     if (e.key !== 'Escape' || $('confirma').open) return;
     if ($('z-marca').getAttribute('aria-pressed') === 'true') { $('z-marca').click(); return; }
     if (painel) fechaPainel(true); else if (!$('legenda').hidden) { legenda(false); $('z-legenda').focus(); }
-    else if (folha.open && larga.matches) fechaFolha(); else if ($('app').classList.contains('cheia')) cheia(false);
+    else if (folha.open && larga.matches) fechaFolha(); else if (solo() && !folha.open) saiSolo(); else if ($('app').classList.contains('cheia')) cheia(false);
   });
 
   /* ---- abas e laço geral ---- */
   function trocaAba(a) {
     const volta = a === 'mapa' && E.aba !== 'mapa' && F.pos === 'sem';
-    E.aba = a; fechaPainel(); sugere(false); legenda(false);
+    poeSolo(false); E.aba = a; fechaPainel(); sugere(false); legenda(false);
     if (volta) F.pos = 'todas'; // esse filtro esvaziaria o mapa
     if (a === 'lista' && $('app').classList.contains('cheia')) alternaCheia();
     $('app').classList.toggle('aba-mapa', a === 'mapa'); $('app').classList.toggle('aba-lista', a === 'lista');
