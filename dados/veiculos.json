@@ -51,10 +51,11 @@
    "local_divergencia": null,
    "grade": "J5",
    "ponto_oficial": {
-    "x": 54.8,
-    "y": 69.7
+    "x": 52.852,
+    "y": 70.299
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "bret-s-rebel",
@@ -149,12 +150,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "F4",
+   "grade": "E4",
    "ponto_oficial": {
-    "x": 35.1,
-    "y": 44.7
+    "x": 38.093,
+    "y": 36.081
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cultivator-sandking",
@@ -231,9 +233,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": null,
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "grade": "C5",
+   "ponto_oficial": {
+    "x": 48.556,
+    "y": 20.182
+   },
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "flipside-enduro",
@@ -281,9 +287,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": null,
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "grade": "C4",
+   "ponto_oficial": {
+    "x": 43.779,
+    "y": 21.12
+   },
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "black-moth-kamacho",
@@ -321,12 +331,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "J4",
+   "grade": "I4",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 43.226,
+    "y": 67.956
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "gunrunner-kamacho",
@@ -366,10 +377,11 @@
    "local_divergencia": null,
    "grade": "G6",
    "ponto_oficial": {
-    "x": 58.5,
-    "y": 49.9
+    "x": 58.307,
+    "y": 50.534
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "mountain-yosemite",
@@ -406,12 +418,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "J4",
+   "grade": "I5",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 47.932,
+    "y": 68.216
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "muckspreader-bandito",
@@ -457,12 +470,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "I6",
+   "grade": "J5",
    "ponto_oficial": {
-    "x": 56.0,
-    "y": 68.5
+    "x": 54.349,
+    "y": 70.612
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "nancy-s-crawler",
@@ -549,12 +563,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "H4",
+   "grade": "H5",
    "ponto_oficial": {
-    "x": 43.3,
-    "y": 58.2
+    "x": 47.255,
+    "y": 60.534
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "sludge-wraith-injection",
@@ -591,12 +606,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E5",
+   "grade": "D5",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 31.4
+    "x": 49.073,
+    "y": 29.466
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "smuggler-caracara-vapid",
@@ -636,10 +652,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 30.749,
+    "y": 33.372
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "tactical-caddy",
@@ -677,10 +694,11 @@
    "local_divergencia": null,
    "grade": "C5",
    "ponto_oficial": {
-    "x": 51.5,
-    "y": 16.6
+    "x": 45.936,
+    "y": 18.789
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "thicc-esskey",
@@ -719,10 +737,11 @@
    "local_divergencia": null,
    "grade": "I6",
    "ponto_oficial": {
-    "x": 62.3,
-    "y": 64.9
+    "x": 62.228,
+    "y": 62.148
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "survivor-riata",
@@ -805,12 +824,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E7",
+   "grade": "F7",
    "ponto_oficial": {
-    "x": 73.9,
-    "y": 32.3
+    "x": 75.882,
+    "y": 38.789
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "big-shot-baller-std",
@@ -847,12 +867,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F9",
+   "grade": "F8",
    "ponto_oficial": {
-    "x": 86.4,
-    "y": 44.4
+    "x": 84.082,
+    "y": 43.268
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "booty-fcr-1000-ubermacht",
@@ -891,10 +912,11 @@
    "local_divergencia": null,
    "grade": "H6",
    "ponto_oficial": {
-    "x": 56.5,
-    "y": 57.0
+    "x": 61.373,
+    "y": 58.659
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "freddie-s-dubsta",
@@ -939,9 +961,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "E6",
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/benefactor-freddies-dubsta"
+   "grade": "D6",
+   "ponto_oficial": {
+    "x": 57.059,
+    "y": 27.799
+   },
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/benefactor-freddies-dubsta",
+   "ponto_precisao": "captura"
   },
   {
    "id": "buttermilk-comet-retro",
@@ -988,10 +1014,11 @@
    "local_divergencia": null,
    "grade": "G3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 24.938,
+    "y": 52.096
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/pfister-buttermilk-comet-retro"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/pfister-buttermilk-comet-retro",
+   "ponto_precisao": "captura"
   },
   {
    "id": "gilded-dubsta-benefactor",
@@ -1030,10 +1057,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 78.5,
-    "y": 51.3
+    "x": 77.38,
+    "y": 51.602
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "glamor-caddy-maibatsu",
@@ -1071,10 +1099,11 @@
    "local_divergencia": null,
    "grade": "D7",
    "ponto_oficial": {
-    "x": 66.3,
-    "y": 27.3
+    "x": 69.679,
+    "y": 30.352
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "gold-rope-infernus-pegassi",
@@ -1113,10 +1142,11 @@
    "local_divergencia": null,
    "grade": "E6",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 55.633,
+    "y": 32.122
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "gold-rush-tempesta-pegassi",
@@ -1153,12 +1183,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G8",
+   "grade": "G9",
    "ponto_oficial": {
-    "x": 86.1,
-    "y": 52.2
+    "x": 86.578,
+    "y": 49.935
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "gold-scarab-windsor",
@@ -1197,10 +1228,11 @@
    "local_divergencia": null,
    "grade": "E8",
    "ponto_oficial": {
-    "x": 78.9,
-    "y": 33.5
+    "x": 78.164,
+    "y": 36.185
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "lustrous-toros-pegassi",
@@ -1239,10 +1271,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 79.5,
-    "y": 47.3
+    "x": 79.234,
+    "y": 47.643
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "nugget-boomazoom",
@@ -1280,10 +1313,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 74.7,
-    "y": 48.1
+    "x": 74.706,
+    "y": 47.773
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "pink-sunset-baller",
@@ -1322,10 +1356,11 @@
    "local_divergencia": null,
    "grade": "F7",
    "ponto_oficial": {
-    "x": 65.7,
-    "y": 39.5
+    "x": 65.686,
+    "y": 41.237
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "queen-bee-paragon",
@@ -1364,10 +1399,11 @@
    "local_divergencia": null,
    "grade": "E8",
    "ponto_oficial": {
-    "x": 78.9,
-    "y": 33.5
+    "x": 78.52,
+    "y": 36.862
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "red-queen-dubsta-benefactor",
@@ -1406,10 +1442,11 @@
    "local_divergencia": null,
    "grade": "F8",
    "ponto_oficial": {
-    "x": 77.4,
-    "y": 41.7
+    "x": 76.168,
+    "y": 43.164
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "monarch-avarus",
@@ -1447,12 +1484,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": "GTA Playbook indica Ambrosia.",
-   "grade": "F7",
+   "grade": "E6",
    "ponto_oficial": {
-    "x": 65.7,
-    "y": 39.5
+    "x": 60.267,
+    "y": 35.091
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cultist-nightblade",
@@ -1491,10 +1529,11 @@
    "local_divergencia": null,
    "grade": "G6",
    "ponto_oficial": {
-    "x": 58.5,
-    "y": 49.9
+    "x": 60.339,
+    "y": 52.227
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "emerald-zombie-bobber",
@@ -1533,10 +1572,11 @@
    "local_divergencia": null,
    "grade": "C4",
    "ponto_oficial": {
-    "x": 38.0,
-    "y": 21.7
+    "x": 36.524,
+    "y": 21.602
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "final-chapter-avarus",
@@ -1575,10 +1615,11 @@
    "local_divergencia": null,
    "grade": "E6",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 56.043,
+    "y": 33.307
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "hellraiser-avarus",
@@ -1617,10 +1658,11 @@
    "local_divergencia": null,
    "grade": "C7",
    "ponto_oficial": {
-    "x": 65.8,
-    "y": 22.9
+    "x": 66.257,
+    "y": 22.904
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "midnight-sun-avarus",
@@ -1657,12 +1699,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "I6",
+   "grade": "J5",
    "ponto_oficial": {
-    "x": 56.0,
-    "y": 68.5
+    "x": 55.169,
+    "y": 69.648
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "searing-zombie-bobber",
@@ -1700,12 +1743,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F7",
+   "grade": "E7",
    "ponto_oficial": {
-    "x": 65.7,
-    "y": 39.5
+    "x": 65.758,
+    "y": 35.977
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-chopper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "booty-bang-cavalcade",
@@ -1744,10 +1788,11 @@
    "local_divergencia": null,
    "grade": "I7",
    "ponto_oficial": {
-    "x": 66.4,
-    "y": 63.9
+    "x": 66.863,
+    "y": 66.471
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "booty-bang-nimbus",
@@ -1785,10 +1830,11 @@
    "local_divergencia": null,
    "grade": "H6",
    "ponto_oficial": {
-    "x": 56.5,
-    "y": 57.0
+    "x": 56.524,
+    "y": 54.023
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "copperheads-gauntlet",
@@ -1827,10 +1873,11 @@
    "local_divergencia": null,
    "grade": "E6",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 56.702,
+    "y": 33.633
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "dwnply-s-schutzen",
@@ -1869,10 +1916,11 @@
    "local_divergencia": null,
    "grade": "F7",
    "ponto_oficial": {
-    "x": 72.3,
-    "y": 44.9
+    "x": 70.392,
+    "y": 45.508
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "jackals-caracara",
@@ -1909,12 +1957,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G3",
+   "grade": "H3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 31.533,
+    "y": 54.753
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "jackals-sanchez",
@@ -1951,12 +2000,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E7",
+   "grade": "D7",
    "ponto_oficial": {
-    "x": 73.9,
-    "y": 32.3
+    "x": 70.749,
+    "y": 29.883
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "narcos-cavalcade",
@@ -1995,10 +2045,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 70.1,
-    "y": 53.4
+    "x": 72.353,
+    "y": 51.523
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "rainbow-ripple-l20s",
@@ -2033,12 +2084,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "K6",
+   "grade": "K5",
    "ponto_oficial": {
-    "x": 56.1,
-    "y": 78.6
+    "x": 47.647,
+    "y": 79.779
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-clout-chaser-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "apocalypse-stallion",
@@ -2075,12 +2127,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "C5",
+   "grade": "C6",
    "ponto_oficial": {
-    "x": 51.5,
-    "y": 16.6
+    "x": 56.275,
+    "y": 17.904
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cheshire-rebel",
@@ -2117,12 +2170,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E3",
+   "grade": "E4",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 36.738,
+    "y": 32.383
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "getaway-grouse",
@@ -2161,10 +2215,11 @@
    "local_divergencia": null,
    "grade": "E6",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 55.775,
+    "y": 32.956
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "gravekeeper-walton",
@@ -2203,10 +2258,11 @@
    "local_divergencia": null,
    "grade": "C4",
    "ponto_oficial": {
-    "x": 38.0,
-    "y": 21.7
+    "x": 37.166,
+    "y": 21.602
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "thirsty-grouse",
@@ -2245,10 +2301,11 @@
    "local_divergencia": null,
    "grade": "C5",
    "ponto_oficial": {
-    "x": 51.5,
-    "y": 16.6
+    "x": 51.497,
+    "y": 16.081
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "trash-rebel",
@@ -2285,12 +2342,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E6",
+   "grade": "E5",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 53.494,
+    "y": 34.57
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-demolition-derby-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "blue-silk-walton",
@@ -2329,10 +2387,11 @@
    "local_divergencia": null,
    "grade": "G6",
    "ponto_oficial": {
-    "x": 65.3,
-    "y": 49.7
+    "x": 63.405,
+    "y": 47.904
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "bourbon-windsor",
@@ -2371,10 +2430,11 @@
    "local_divergencia": null,
    "grade": "F7",
    "ponto_oficial": {
-    "x": 72.3,
-    "y": 44.9
+    "x": 70.749,
+    "y": 44.674
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "charred-toros",
@@ -2412,12 +2472,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G7",
+   "grade": "F7",
    "ponto_oficial": {
-    "x": 67.9,
-    "y": 46.4
+    "x": 68.467,
+    "y": 45.664
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "peppermint-stanier",
@@ -2456,10 +2517,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 67.9,
-    "y": 46.4
+    "x": 66.471,
+    "y": 47.852
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "pink-gin-tulip",
@@ -2497,12 +2559,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G7",
+   "grade": "G6",
    "ponto_oficial": {
-    "x": 67.9,
-    "y": 46.4
+    "x": 65.223,
+    "y": 48.086
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "driveshaft-journey",
@@ -2538,12 +2601,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "J4",
+   "grade": "I4",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 44.082,
+    "y": 68.737
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "driveshaft-marshall",
@@ -2581,10 +2645,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 32.103,
+    "y": 33.06
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "driveshaft-devanity",
@@ -2621,12 +2686,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E6",
+   "grade": "D6",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 57.415,
+    "y": 25.82
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "driveshaft-banshee",
@@ -2663,12 +2729,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "I6",
+   "grade": "J5",
    "ponto_oficial": {
-    "x": 56.0,
-    "y": 68.5
+    "x": 54.278,
+    "y": 70.612
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "driveshaft-sovereign-hunter-bradley",
@@ -2707,10 +2774,11 @@
    "local_divergencia": null,
    "grade": "G3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 29.287,
+    "y": 49.753
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "driveshaft-youga",
@@ -2747,12 +2815,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "C7",
+   "grade": "D7",
    "ponto_oficial": {
-    "x": 65.8,
-    "y": 22.9
+    "x": 66.756,
+    "y": 23.424
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "driveshaft-gauntlet",
@@ -2791,10 +2860,11 @@
    "local_divergencia": null,
    "grade": "C4",
    "ponto_oficial": {
-    "x": 38.0,
-    "y": 21.7
+    "x": 38.378,
+    "y": 20.56
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "driveshaft-hustler",
@@ -2833,10 +2903,11 @@
    "local_divergencia": null,
    "grade": "K6",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 60.481,
+    "y": 80.612
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "ahol-blista",
@@ -2872,10 +2943,11 @@
    "local_divergencia": null,
    "grade": "H6",
    "ponto_oficial": {
-    "x": 62.1,
-    "y": 54.0
+    "x": 64.545,
+    "y": 55.612
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/dinka-ahol-blista"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/dinka-ahol-blista",
+   "ponto_precisao": "captura"
   },
   {
    "id": "circles-of-hell-youga",
@@ -2953,10 +3025,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 77.4,
-    "y": 48.6
+    "x": 76.31,
+    "y": 46.706
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "elven-queen-youga",
@@ -2993,12 +3066,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F3",
+   "grade": "G3",
    "ponto_oficial": {
-    "x": 29.9,
-    "y": 43.5
+    "x": 29.287,
+    "y": 49.753
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "acid-youga",
@@ -3035,12 +3109,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F3",
+   "grade": "G3",
    "ponto_oficial": {
-    "x": 29.9,
-    "y": 43.5
+    "x": 29.287,
+    "y": 49.831
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "flower-child-woodland",
@@ -3077,12 +3152,13 @@
     "https://www.gtabase.com/gta-6/map/?feature=standout-vehicle",
     "https://www.gtaboss.gg/gta-6/vehicles/schyster-flower-child-woodland"
    ],
-   "grade": "K6",
+   "grade": "L5",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 54.207,
+    "y": 84.909
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "flower-powered-rancher",
@@ -3119,9 +3195,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": null,
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "grade": "C6",
+   "ponto_oficial": {
+    "x": 57.647,
+    "y": 22.917
+   },
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "hung-carbon-rs",
@@ -3199,9 +3279,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": null,
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "grade": "D4",
+   "ponto_oficial": {
+    "x": 42.674,
+    "y": 25.625
+   },
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "king-of-swing-youga",
@@ -3238,12 +3322,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "J4",
+   "grade": "I5",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 47.219,
+    "y": 68.737
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "pop-art-cypher",
@@ -3282,10 +3367,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 71.8,
-    "y": 47.1
+    "x": 71.569,
+    "y": 50.43
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "splattered-vitello",
@@ -3324,10 +3410,11 @@
    "local_divergencia": null,
    "grade": "G3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 26.578,
+    "y": 50.951
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "street-art-squalo",
@@ -3365,10 +3452,11 @@
    "local_divergencia": null,
    "grade": "K6",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 56.275,
+    "y": 81.862
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "tap-tap-walton",
@@ -3407,10 +3495,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 67.9,
-    "y": 46.4
+    "x": 67.148,
+    "y": 46.263
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "third-eye-youga",
@@ -3449,10 +3538,11 @@
    "local_divergencia": null,
    "grade": "C4",
    "ponto_oficial": {
-    "x": 38.0,
-    "y": 21.7
+    "x": 37.308,
+    "y": 21.289
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "trippin-picador",
@@ -3491,10 +3581,11 @@
    "local_divergencia": null,
    "grade": "E4",
    "ponto_oficial": {
-    "x": 44.2,
-    "y": 34.3
+    "x": 39.875,
+    "y": 34.258
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "tropic-dawn-youga",
@@ -3533,10 +3624,11 @@
    "local_divergencia": null,
    "grade": "K6",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 59.911,
+    "y": 80.82
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "azalea-street-blazer",
@@ -3573,12 +3665,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "J4",
+   "grade": "I5",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 44.795,
+    "y": 68.424
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "beach-candy-bobcat",
@@ -3615,12 +3708,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "I3",
+   "grade": "H3",
    "ponto_oficial": {
-    "x": 32.7,
-    "y": 64.1
+    "x": 30.784,
+    "y": 59.596
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "bubblegum-growler",
@@ -3659,10 +3753,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 77.4,
-    "y": 48.6
+    "x": 76.809,
+    "y": 48.268
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cotton-candy-devanity",
@@ -3701,10 +3796,11 @@
    "local_divergencia": null,
    "grade": "E8",
    "ponto_oficial": {
-    "x": 78.9,
-    "y": 33.5
+    "x": 78.699,
+    "y": 37.044
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "gilf-windsor-buckingham",
@@ -3743,10 +3839,11 @@
    "local_divergencia": null,
    "grade": "G3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 25.187,
+    "y": 51.133
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "glitterbomb-apoc",
@@ -3783,12 +3880,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F7",
+   "grade": "F6",
    "ponto_oficial": {
-    "x": 65.7,
-    "y": 39.5
+    "x": 63.725,
+    "y": 40.846
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "lipgloss-vitello",
@@ -3827,10 +3925,11 @@
    ],
    "grade": "G7",
    "ponto_oficial": {
-    "x": 69.7,
-    "y": 49.6
+    "x": 68.253,
+    "y": 49.674
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "ocean-pearl-cb69",
@@ -3868,10 +3967,11 @@
    "local_divergencia": null,
    "grade": "H7",
    "ponto_oficial": {
-    "x": 67.3,
-    "y": 59.4
+    "x": 69.679,
+    "y": 59.258
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "party-girl-penumbra",
@@ -3910,10 +4010,11 @@
    "local_divergencia": null,
    "grade": "G3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 30.143,
+    "y": 52.721
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "pink-champagne-caddy",
@@ -3951,10 +4052,11 @@
    "local_divergencia": null,
    "grade": "E7",
    "ponto_oficial": {
-    "x": 73.9,
-    "y": 32.3
+    "x": 74.171,
+    "y": 35.924
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "pink-licorice-astron",
@@ -3993,10 +4095,11 @@
    ],
    "grade": "G8",
    "ponto_oficial": {
-    "x": 77.4,
-    "y": 48.6
+    "x": 76.952,
+    "y": 48.216
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "princess-jubilee",
@@ -4035,10 +4138,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 74.7,
-    "y": 48.1
+    "x": 75.383,
+    "y": 47.747
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "pussycat-mammatus-lapwing",
@@ -4110,12 +4214,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G8",
+   "grade": "G7",
    "ponto_oficial": {
-    "x": 77.1,
-    "y": 53.2
+    "x": 75.526,
+    "y": 51.966
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "she-s-all-that-blista",
@@ -4154,10 +4259,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 31.925,
+    "y": 37.435
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "vanessa-s-growler",
@@ -4196,10 +4302,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 67.9,
-    "y": 46.4
+    "x": 67.112,
+    "y": 47.227
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-girlypop-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "blazing-mallard",
@@ -4235,12 +4342,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "I3",
+   "grade": "I4",
    "ponto_oficial": {
-    "x": 32.7,
-    "y": 64.1
+    "x": 34.955,
+    "y": 65.352
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "blood-fever-sovereign",
@@ -4277,12 +4385,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G7",
+   "grade": "F7",
    "ponto_oficial": {
-    "x": 67.9,
-    "y": 46.4
+    "x": 68.503,
+    "y": 45.534
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "brimstone-golfer",
@@ -4320,10 +4429,11 @@
    "local_divergencia": null,
    "grade": "F8",
    "ponto_oficial": {
-    "x": 77.4,
-    "y": 41.7
+    "x": 79.234,
+    "y": 42.383
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "broken-oak-bobcat-declasse",
@@ -4360,12 +4470,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "C7",
+   "grade": "D6",
    "ponto_oficial": {
-    "x": 65.8,
-    "y": 22.9
+    "x": 62.478,
+    "y": 25.664
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "caliente-picador",
@@ -4453,12 +4564,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F9",
+   "grade": "F8",
    "ponto_oficial": {
-    "x": 86.4,
-    "y": 44.4
+    "x": 83.619,
+    "y": 45.065
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "rampant-stallion",
@@ -4497,10 +4609,11 @@
    "local_divergencia": null,
    "grade": "E7",
    "ponto_oficial": {
-    "x": 73.9,
-    "y": 32.3
+    "x": 70.677,
+    "y": 33.633
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "red-hot-hustler",
@@ -4537,12 +4650,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G3",
+   "grade": "H3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 26.934,
+    "y": 53.919
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "rocket-slamvan",
@@ -4590,10 +4704,11 @@
    "local_divergencia": null,
    "grade": "J4",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 43.654,
+    "y": 69.049
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "turbo-ruiner",
@@ -4632,10 +4747,11 @@
    "local_divergencia": null,
    "grade": "K6",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 58.984,
+    "y": 81.549
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-hot-rods-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "alpha-bison-bravado",
@@ -4671,12 +4787,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "C5",
+   "grade": "C6",
    "ponto_oficial": {
-    "x": 51.5,
-    "y": 16.6
+    "x": 57.13,
+    "y": 15.977
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cold-case-l35p-lure-predator",
@@ -4714,10 +4831,11 @@
    "local_divergencia": null,
    "grade": "J4",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 43.369,
+    "y": 72.383
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "enforcer-coquette-invetero",
@@ -4755,10 +4873,11 @@
    "local_divergencia": null,
    "grade": "G3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 27.611,
+    "y": 52.852
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "lacewing-maverick-buckingham",
@@ -4795,10 +4914,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 69.7,
-    "y": 49.6
+    "x": 68.324,
+    "y": 50.143
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "valiant-tempesta-pegassi",
@@ -4832,12 +4952,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F9",
+   "grade": "G8",
    "ponto_oficial": {
-    "x": 86.4,
-    "y": 44.4
+    "x": 85.365,
+    "y": 46.758
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-law-order-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "beer-nuts-yosemite",
@@ -4876,10 +4997,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 32.496,
+    "y": 32.331
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "berserker-sanchez",
@@ -4915,10 +5037,11 @@
    "local_divergencia": null,
    "grade": "E7",
    "ponto_oficial": {
-    "x": 73.9,
-    "y": 32.3
+    "x": 68.182,
+    "y": 32.799
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/maibatsu-berserker-sanchez"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/maibatsu-berserker-sanchez",
+   "ponto_precisao": "captura"
   },
   {
    "id": "big-cat-furia",
@@ -4958,10 +5081,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 78.5,
-    "y": 51.3
+    "x": 79.376,
+    "y": 50.664
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "black-dragon-mallard",
@@ -4997,10 +5121,11 @@
    "local_divergencia": null,
    "grade": "E7",
    "ponto_oficial": {
-    "x": 73.9,
-    "y": 32.3
+    "x": 68.253,
+    "y": 32.904
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/lapwing-black-dragon-mallard"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/lapwing-black-dragon-mallard",
+   "ponto_precisao": "captura"
   },
   {
    "id": "black-dragon-maverick",
@@ -5036,10 +5161,11 @@
    "local_divergencia": null,
    "grade": "E7",
    "ponto_oficial": {
-    "x": 73.9,
-    "y": 32.3
+    "x": 68.182,
+    "y": 32.852
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/buckingham-black-dragon-maverick"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/buckingham-black-dragon-maverick",
+   "ponto_precisao": "captura"
   },
   {
    "id": "busted-cheater-rebel",
@@ -5077,10 +5203,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 28.182,
+    "y": 36.185
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/karin-busted-cheater-rebel"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/karin-busted-cheater-rebel",
+   "ponto_precisao": "captura"
   },
   {
    "id": "celebration-caddy",
@@ -5118,10 +5245,11 @@
    "local_divergencia": null,
    "grade": "D7",
    "ponto_oficial": {
-    "x": 66.3,
-    "y": 27.3
+    "x": 67.041,
+    "y": 27.852
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cellerica-caddy",
@@ -5164,12 +5292,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "E6",
+   "grade": "F6",
    "ponto_oficial": {
-    "x": 63.3,
-    "y": 38.0
+    "x": 64.973,
+    "y": 40.56
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "donk-boomazoom",
@@ -5207,10 +5336,11 @@
    "local_divergencia": null,
    "grade": "E8",
    "ponto_oficial": {
-    "x": 78.9,
-    "y": 33.5
+    "x": 77.451,
+    "y": 35.456
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "donk-caddy",
@@ -5248,10 +5378,11 @@
    "local_divergencia": null,
    "grade": "E8",
    "ponto_oficial": {
-    "x": 78.9,
-    "y": 33.5
+    "x": 77.166,
+    "y": 35.195
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "donk-versus",
@@ -5301,10 +5432,11 @@
    "local_divergencia": null,
    "grade": "G6",
    "ponto_oficial": {
-    "x": 65.3,
-    "y": 49.7
+    "x": 63.797,
+    "y": 50.794
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "diy-chavos",
@@ -5343,10 +5475,11 @@
    ],
    "grade": "G7",
    "ponto_oficial": {
-    "x": 67.9,
-    "y": 46.4
+    "x": 68.111,
+    "y": 46.862
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "erotic-journey",
@@ -5381,12 +5514,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "J4",
+   "grade": "I5",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 46.72,
+    "y": 68.268
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "flamingo-bobcat",
@@ -5425,10 +5559,11 @@
    "local_divergencia": null,
    "grade": "H2",
    "ponto_oficial": {
-    "x": 17.4,
-    "y": 54.8
+    "x": 21.622,
+    "y": 56.393
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "finns-reclaimer",
@@ -5465,12 +5600,13 @@
     "https://www.gtabase.com/gta-6/map/?feature=standout-vehicle",
     "https://www.gtaboss.gg/gta-6/vehicles/vapid-finns-reclaimer"
    ],
-   "grade": "C7",
+   "grade": "C6",
    "ponto_oficial": {
-    "x": 65.8,
-    "y": 22.9
+    "x": 65.544,
+    "y": 20.352
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "declasse-ghosts-exposed-parkland-homenagem-ecto-1",
@@ -5509,10 +5645,11 @@
    "local_divergencia": null,
    "grade": "G3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 30.036,
+    "y": 53.581
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "lowrider-boomazoom",
@@ -5550,10 +5687,11 @@
    "local_divergencia": null,
    "grade": "E8",
    "ponto_oficial": {
-    "x": 78.9,
-    "y": 33.5
+    "x": 77.023,
+    "y": 34.987
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "lowrider-caddy",
@@ -5591,10 +5729,11 @@
    ],
    "grade": "E8",
    "ponto_oficial": {
-    "x": 78.9,
-    "y": 33.5
+    "x": 77.451,
+    "y": 35.456
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "monster-futo",
@@ -5644,10 +5783,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 31.711,
+    "y": 38.32
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "myways-manchez",
@@ -5686,10 +5826,11 @@
    ],
    "grade": "C4",
    "ponto_oficial": {
-    "x": 38.0,
-    "y": 21.7
+    "x": 44.225,
+    "y": 18.477
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "audacity-sanchez",
@@ -5816,10 +5957,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 30.802,
+    "y": 36.693
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "preacher-s-moocher",
@@ -5855,12 +5997,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "C5",
+   "grade": "B5",
    "ponto_oficial": {
-    "x": 51.5,
-    "y": 16.6
+    "x": 48.057,
+    "y": 15.026
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "punk-putter-caddy",
@@ -5898,10 +6041,11 @@
    "local_divergencia": null,
    "grade": "D7",
    "ponto_oficial": {
-    "x": 66.3,
-    "y": 27.3
+    "x": 65.971,
+    "y": 28.268
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "rudolph-tao-nagasaki",
@@ -5939,10 +6083,11 @@
    "local_divergencia": null,
    "grade": "K6",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 55.455,
+    "y": 83.086
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "speedy-boomazoom",
@@ -5978,12 +6123,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G7",
+   "grade": "H7",
    "ponto_oficial": {
-    "x": 66.0,
-    "y": 53.2
+    "x": 66.328,
+    "y": 53.997
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "truther-burrito",
@@ -6020,12 +6166,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "C7",
+   "grade": "D7",
    "ponto_oficial": {
-    "x": 65.8,
-    "y": 22.9
+    "x": 67.255,
+    "y": 24.154
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "westbound-azure",
@@ -6063,10 +6210,11 @@
    "local_divergencia": null,
    "grade": "J5",
    "ponto_oficial": {
-    "x": 49.9,
-    "y": 71.2
+    "x": 47.718,
+    "y": 72.435
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/seashark-westbound-azure"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/seashark-westbound-azure",
+   "ponto_precisao": "captura"
   },
   {
    "id": "yesteryear-boomazoom",
@@ -6102,12 +6250,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E3",
+   "grade": "F3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 31.925,
+    "y": 40.612
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cereza-manana",
@@ -6143,12 +6292,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F9",
+   "grade": "G8",
    "ponto_oficial": {
-    "x": 86.4,
-    "y": 44.4
+    "x": 85.971,
+    "y": 51.706
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/albany-cereza-manana"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/albany-cereza-manana",
+   "ponto_precisao": "captura"
   },
   {
    "id": "seafoam-picador",
@@ -6187,10 +6337,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 86.1,
-    "y": 52.2
+    "x": 85.152,
+    "y": 48.008
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-lowriders-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-lowriders-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "sunrise-emperor",
@@ -6229,10 +6380,11 @@
    "local_divergencia": null,
    "grade": "F7",
    "ponto_oficial": {
-    "x": 72.3,
-    "y": 44.9
+    "x": 71.604,
+    "y": 45.352
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-lowriders-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-lowriders-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "teniente-manana",
@@ -6312,12 +6464,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "C7",
+   "grade": "C6",
    "ponto_oficial": {
-    "x": 65.8,
-    "y": 22.9
+    "x": 64.474,
+    "y": 19.883
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-lowriders-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-lowriders-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "love-buggy-outlaw",
@@ -6365,10 +6518,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 32.478,
+    "y": 32.37
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "mud-crasher-rancher",
@@ -6407,10 +6561,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 31.818,
+    "y": 32.695
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "sunset-sanchez-maibatsu",
@@ -6449,10 +6604,11 @@
    "local_divergencia": null,
    "grade": "C4",
    "ponto_oficial": {
-    "x": 38.0,
-    "y": 21.7
+    "x": 39.376,
+    "y": 19.779
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "tormentor-street-blazer",
@@ -6491,10 +6647,11 @@
    "local_divergencia": null,
    "grade": "B5",
    "ponto_oficial": {
-    "x": 48.1,
-    "y": 14.1
+    "x": 47.487,
+    "y": 13.411
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "venomous-marshall",
@@ -6532,10 +6689,11 @@
    "local_divergencia": "GTABase indica Moreau; GTA Boss indica Mount Kalaga National Park.",
    "grade": "J5",
    "ponto_oficial": {
-    "x": 54.8,
-    "y": 69.7
+    "x": 52.923,
+    "y": 70.404
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "wyman-s-67-dominator-buggy-vapid",
@@ -6580,12 +6738,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": "GTABase indica Bluegrass.",
-   "grade": "J4",
+   "grade": "I5",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 47.219,
+    "y": 67.799
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-mudder-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "1776-phantom-jobuilt",
@@ -6621,12 +6780,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E5",
+   "grade": "E6",
    "ponto_oficial": {
-    "x": 54.5,
-    "y": 37.3
+    "x": 57.344,
+    "y": 35.091
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "allegiance-dorado",
@@ -6665,10 +6825,11 @@
    "local_divergencia": null,
    "grade": "E6",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 55.847,
+    "y": 34.362
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "beer-buggy-bandito",
@@ -6705,12 +6866,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F3",
+   "grade": "E2",
    "ponto_oficial": {
-    "x": 24.6,
-    "y": 38.9
+    "x": 23.904,
+    "y": 37.435
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "beer-monster-marshall",
@@ -6746,12 +6908,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E5",
+   "grade": "D5",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 31.4
+    "x": 48.36,
+    "y": 30.091
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "henshaw-rhode",
@@ -6788,8 +6951,12 @@
    "missao_status": "desconhecido",
    "local_divergencia": null,
    "grade": "E6",
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "ponto_oficial": {
+    "x": 59.251,
+    "y": 32.891
+   },
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "independence-boomazoom",
@@ -6825,8 +6992,12 @@
    "missao_status": "desconhecido",
    "local_divergencia": null,
    "grade": "E6",
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "ponto_oficial": {
+    "x": 57.611,
+    "y": 33.932
+   },
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "old-glory-caracara",
@@ -6863,12 +7034,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E5",
+   "grade": "E6",
    "ponto_oficial": {
-    "x": 54.5,
-    "y": 37.3
+    "x": 55.49,
+    "y": 34.727
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "revolutionary-azure-jet-ski",
@@ -6904,12 +7076,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "K6",
+   "grade": "K5",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 54.884,
+    "y": 83.607
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "sweet-land-caddy",
@@ -6946,8 +7119,12 @@
    "missao_status": "desconhecido",
    "local_divergencia": null,
    "grade": "E6",
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "ponto_oficial": {
+    "x": 58.485,
+    "y": 35.612
+   },
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "shining-sea-squalo",
@@ -6985,10 +7162,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 30.107,
+    "y": 33.112
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "truth-justice-caracara",
@@ -7028,10 +7206,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 31.283,
+    "y": 36.81
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-patriot-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "born-free-deviant",
@@ -7118,10 +7297,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 30.891,
+    "y": 36.654
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "walter-ghost-cruiser",
@@ -7157,12 +7337,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E3",
+   "grade": "F3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 32.424,
+    "y": 38.945
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "del-perro-glacier-erode",
@@ -7200,10 +7381,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 31.658,
+    "y": 35.182
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "immortal-bmx",
@@ -7241,10 +7423,11 @@
    "local_divergencia": null,
    "grade": "I6",
    "ponto_oficial": {
-    "x": 56.0,
-    "y": 68.5
+    "x": 56.631,
+    "y": 68.633
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "midsummer-erode",
@@ -7282,10 +7465,11 @@
    "local_divergencia": null,
    "grade": "B5",
    "ponto_oficial": {
-    "x": 48.1,
-    "y": 14.1
+    "x": 46.613,
+    "y": 15.013
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/del-perro-midsummer-erode"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/del-perro-midsummer-erode",
+   "ponto_precisao": "captura"
   },
   {
    "id": "millionaire-bmx",
@@ -7329,12 +7513,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "G7",
+   "grade": "G6",
    "ponto_oficial": {
-    "x": 66.0,
-    "y": 53.2
+    "x": 65.009,
+    "y": 51.68
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-pedal-power-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "burnished-alvino-principe",
@@ -7373,10 +7558,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 78.5,
-    "y": 51.3
+    "x": 78.877,
+    "y": 51.706
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "crushed-velvet-double-t",
@@ -7454,12 +7640,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G6",
+   "grade": "G7",
    "ponto_oficial": {
-    "x": 65.3,
-    "y": 49.7
+    "x": 66.257,
+    "y": 50.352
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "highwayman-sanchez",
@@ -7625,12 +7812,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G5",
+   "grade": "G4",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 47.2
+    "x": 39.34,
+    "y": 48.398
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "pharaoh-sanchez",
@@ -7667,12 +7855,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F3",
+   "grade": "F2",
    "ponto_oficial": {
-    "x": 24.6,
-    "y": 38.9
+    "x": 23.815,
+    "y": 39.401
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "royal-sanchez",
@@ -7770,10 +7959,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 33.369,
+    "y": 34.87
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "tropical-manchez",
@@ -7813,10 +8003,11 @@
    "local_divergencia": null,
    "grade": "I6",
    "ponto_oficial": {
-    "x": 62.3,
-    "y": 64.9
+    "x": 62.299,
+    "y": 62.513
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "applesauce-bobcat",
@@ -7855,10 +8046,11 @@
    "local_divergencia": null,
    "grade": "D4",
    "ponto_oficial": {
-    "x": 38.9,
-    "y": 29.4
+    "x": 35.169,
+    "y": 28.893
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "beast-chino",
@@ -7937,10 +8129,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 78.5,
-    "y": 51.3
+    "x": 77.451,
+    "y": 52.174
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "dogfight-fcr",
@@ -7977,10 +8170,11 @@
    "local_divergencia": null,
    "grade": "H6",
    "ponto_oficial": {
-    "x": 56.5,
-    "y": 57.0
+    "x": 63.44,
+    "y": 59.128
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "grady-s-slamvan",
@@ -8017,12 +8211,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "C5",
+   "grade": "B5",
    "ponto_oficial": {
-    "x": 51.5,
-    "y": 16.6
+    "x": 49.929,
+    "y": 15.508
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "holdout-sungrazer",
@@ -8059,12 +8254,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E6",
+   "grade": "E5",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 52.781,
+    "y": 35.924
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "kyle-s-mallard-lapwing",
@@ -8108,12 +8304,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "E4",
+   "grade": "E5",
    "ponto_oficial": {
-    "x": 44.2,
-    "y": 34.3
+    "x": 48.217,
+    "y": 34.674
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "magma-cliffhanger",
@@ -8150,12 +8347,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "J4",
+   "grade": "I4",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 40.731,
+    "y": 67.799
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "meteor-duster-bottcher",
@@ -8191,12 +8389,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E6",
+   "grade": "D4",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 44.706,
+    "y": 27.057
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "obsidian-sovereign",
@@ -8246,10 +8445,11 @@
    "local_divergencia": null,
    "grade": "D3",
    "ponto_oficial": {
-    "x": 24.5,
-    "y": 29.9
+    "x": 25.9,
+    "y": 29.049
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "oubliette-coquette",
@@ -8300,10 +8500,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 67.9,
-    "y": 46.4
+    "x": 66.97,
+    "y": 47.643
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "peacock-sovereign",
@@ -8339,9 +8540,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": null,
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "grade": "H3",
+   "ponto_oficial": {
+    "x": 32.995,
+    "y": 57.331
+   },
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "raul-s-coquette-classic",
@@ -8387,12 +8592,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": "GTA Boss indica Stockyard.",
-   "grade": "G8",
+   "grade": "F7",
    "ponto_oficial": {
-    "x": 86.1,
-    "y": 52.2
+    "x": 71.212,
+    "y": 45.846
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "sal-s-chino",
@@ -8479,10 +8685,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 26.5,
-    "y": 37.6
+    "x": 26.471,
+    "y": 37.227
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "spiderweb-coquette",
@@ -8521,10 +8728,11 @@
    "local_divergencia": null,
    "grade": "K6",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 61.301,
+    "y": 79.232
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "springtime-sungrazer",
@@ -8563,10 +8771,11 @@
    "local_divergencia": null,
    "grade": "G3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 28.788,
+    "y": 53.086
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "stolen-valor-300-h-lapwing",
@@ -8602,12 +8811,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "I3",
+   "grade": "I4",
    "ponto_oficial": {
-    "x": 32.7,
-    "y": 64.1
+    "x": 34.742,
+    "y": 65.039
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "endurance-mamba-gt",
@@ -8740,12 +8950,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": "PowerPyx indica Crosstown; GTA Boss indica Bayside.",
-   "grade": "G6",
+   "grade": "G7",
    "ponto_oficial": {
-    "x": 58.5,
-    "y": 49.9
+    "x": 70.535,
+    "y": 46.341
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "blazin-phoenix-imponte",
@@ -8788,12 +8999,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "K6",
+   "grade": "L5",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 53.422,
+    "y": 85.404
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/imponte-blazin-phoenix"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/imponte-blazin-phoenix",
+   "ponto_precisao": "captura"
   },
   {
    "id": "bloodbath-phoenix",
@@ -8833,10 +9045,11 @@
    "local_divergencia": null,
    "grade": "H6",
    "ponto_oficial": {
-    "x": 62.1,
-    "y": 54.0
+    "x": 63.725,
+    "y": 59.961
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "bullion-gauntlet",
@@ -8886,10 +9099,11 @@
    "local_divergencia": null,
    "grade": "C7",
    "ponto_oficial": {
-    "x": 65.8,
-    "y": 22.9
+    "x": 68.039,
+    "y": 19.831
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cherry-bomb-chino",
@@ -8927,12 +9141,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G7",
+   "grade": "G6",
    "ponto_oficial": {
-    "x": 66.0,
-    "y": 53.2
+    "x": 63.725,
+    "y": 53.034
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "citrus-ganado",
@@ -8968,12 +9183,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G3",
+   "grade": "H4",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 36.524,
+    "y": 54.258
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "devil-s-rope-gauntlet",
@@ -9013,10 +9229,11 @@
    "local_divergencia": null,
    "grade": "E6",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 55.348,
+    "y": 34.362
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "emancipator-stallion",
@@ -9053,12 +9270,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E4",
+   "grade": "E5",
    "ponto_oficial": {
-    "x": 44.2,
-    "y": 34.3
+    "x": 50.071,
+    "y": 34.779
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "firebug-dominator-vapid",
@@ -9098,10 +9316,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 28.895,
+    "y": 34.883
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "martha-s-vamos",
@@ -9140,10 +9359,11 @@
    "local_divergencia": null,
    "grade": "B5",
    "ponto_oficial": {
-    "x": 48.1,
-    "y": 14.1
+    "x": 47.344,
+    "y": 14.297
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "revenant-gauntlet",
@@ -9180,12 +9400,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "E6",
+   "grade": "E5",
    "ponto_oficial": {
-    "x": 55.4,
-    "y": 35.6
+    "x": 48.788,
+    "y": 33.477
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "soaring-phoenix",
@@ -9222,12 +9443,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "J4",
+   "grade": "I4",
    "ponto_oficial": {
-    "x": 43.1,
-    "y": 70.3
+    "x": 40.766,
+    "y": 68.398
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "axanthic-transgressor",
@@ -9283,11 +9505,11 @@
    "categoria": "carro",
    "colecao": "Stock Car",
    "como_obter": "Dentro de um contêiner amarelo (SCOOP); corte o cadeado.",
-   "local_nome": "Ambrosia Raceway Park (um guia cita contêiner no porto de Vice City)",
-   "regiao": "Ambrosia",
+   "local_nome": "Contêiner amarelo no porto de Vice City",
+   "regiao": "Vice City",
    "mapa": {
-    "x": 47.0,
-    "y": 27.7
+    "x": 83.8,
+    "y": 72.2
    },
    "mapa_precisao": "quadrado",
    "requisitos": "Ferramenta de corte (Cut-Off Tool)",
@@ -9311,13 +9533,14 @@
    "precos_obs": "Valor lido na tela do jogo, no local onde o veículo aparece. Rastreador: padrão.",
    "missao": null,
    "missao_status": "desconhecido",
-   "local_divergencia": "PowerPyx indica Port Vice City.",
-   "grade": "D5",
+   "local_divergencia": "Outro guia indica o Ambrosia Raceway Park. O pino segue a captura do mapa do jogo publicada pelo PowerPyx, no porto.",
+   "grade": "H8",
    "ponto_oficial": {
-    "x": 54.1,
-    "y": 30.5
+    "x": 76.738,
+    "y": 57.331
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "battler-picador",
@@ -9354,12 +9577,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G5",
+   "grade": "G4",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 47.2
+    "x": 40.16,
+    "y": 51.497
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "blue-drake-penumbra",
@@ -9396,12 +9620,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "D5",
+   "grade": "E5",
    "ponto_oficial": {
-    "x": 54.1,
-    "y": 30.5
+    "x": 53.85,
+    "y": 31.81
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "burning-cypher",
@@ -9448,12 +9673,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "E3",
+   "grade": "F3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 31.711,
+    "y": 39.544
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "darkling-dominator",
@@ -9492,10 +9718,11 @@
    "local_divergencia": null,
    "grade": "F3",
    "ponto_oficial": {
-    "x": 29.9,
-    "y": 43.5
+    "x": 29.323,
+    "y": 42.591
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "seaspray-emerus",
@@ -9534,10 +9761,11 @@
    "local_divergencia": null,
    "grade": "G3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 25.045,
+    "y": 50.924
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "status-rsx",
@@ -9572,12 +9800,13 @@
     "https://www.gtabase.com/gta-6/map/?feature=standout-vehicle",
     "https://www.gtaboss.gg/gta-6/vehicles/grotti-status-rsx"
    ],
-   "grade": "F3",
+   "grade": "F4",
    "ponto_oficial": {
-    "x": 29.9,
-    "y": 43.5
+    "x": 37.38,
+    "y": 43.06
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "bareback-cypher",
@@ -9616,10 +9845,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 69.7,
-    "y": 49.6
+    "x": 68.36,
+    "y": 48.346
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "black-widow-emerus",
@@ -9669,10 +9899,11 @@
    "local_divergencia": null,
    "grade": "H8",
    "ponto_oficial": {
-    "x": 80.5,
-    "y": 55.5
+    "x": 81.551,
+    "y": 55.898
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "bloodless-jugular-ocelot",
@@ -9710,12 +9941,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F7",
+   "grade": "F6",
    "ponto_oficial": {
-    "x": 65.7,
-    "y": 39.5
+    "x": 64.332,
+    "y": 39.258
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "chameleon-elegy",
@@ -9754,10 +9986,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 86.1,
-    "y": 52.2
+    "x": 83.226,
+    "y": 48.372
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "drifter-elegy",
@@ -9796,10 +10029,11 @@
    "local_divergencia": null,
    "grade": "F3",
    "ponto_oficial": {
-    "x": 29.9,
-    "y": 43.5
+    "x": 29.608,
+    "y": 41.862
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "hornet-growler",
@@ -9836,12 +10070,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G8",
+   "grade": "H8",
    "ponto_oficial": {
-    "x": 86.1,
-    "y": 52.2
+    "x": 84.153,
+    "y": 54.883
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "kinetic-dominator",
@@ -9878,12 +10113,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G6",
+   "grade": "G7",
    "ponto_oficial": {
-    "x": 65.3,
-    "y": 49.7
+    "x": 65.758,
+    "y": 49.102
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "lagoon-schafter",
@@ -9931,10 +10167,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 86.1,
-    "y": 52.2
+    "x": 83.512,
+    "y": 48.685
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "mojito-tempesta",
@@ -9973,10 +10210,11 @@
    "local_divergencia": null,
    "grade": "H7",
    "ponto_oficial": {
-    "x": 72.8,
-    "y": 59.2
+    "x": 71.176,
+    "y": 59.57
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "moses-sultan",
@@ -10064,10 +10302,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 66.0,
-    "y": 53.2
+    "x": 66.185,
+    "y": 51.758
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "pixel-elegy",
@@ -10115,12 +10354,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "G3",
+   "grade": "H3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 27.932,
+    "y": 54.388
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "twinstripe-vigero",
@@ -10157,12 +10397,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "K6",
+   "grade": "L5",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 52.424,
+    "y": 84.987
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "tsunami-zorrusso",
@@ -10201,10 +10442,11 @@
    "local_divergencia": null,
    "grade": "I7",
    "ponto_oficial": {
-    "x": 66.4,
-    "y": 63.9
+    "x": 66.72,
+    "y": 66.523
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "vice-vinyl-coquette",
@@ -10244,10 +10486,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 77.4,
-    "y": 48.6
+    "x": 77.647,
+    "y": 48.464
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "yago-s-elegy",
@@ -10335,10 +10578,11 @@
    "local_divergencia": "GTA Boss indica Crosstown.",
    "grade": "G7",
    "ponto_oficial": {
-    "x": 67.9,
-    "y": 46.4
+    "x": 69.287,
+    "y": 47.826
    },
-   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/annis-venturas-blvd-elegy-90"
+   "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/annis-venturas-blvd-elegy-90",
+   "ponto_precisao": "captura"
   },
   {
    "id": "big-game-airboat",
@@ -10376,10 +10620,11 @@
    "local_divergencia": null,
    "grade": "G5",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 47.2
+    "x": 51.925,
+    "y": 46.602
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "bogskimmer-sea-sparrow-nagasaki",
@@ -10417,10 +10662,11 @@
    "local_divergencia": null,
    "grade": "G5",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 47.2
+    "x": 45.936,
+    "y": 49.31
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "camo-caddy",
@@ -10458,10 +10704,11 @@
    "local_divergencia": null,
    "grade": "G5",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 47.2
+    "x": 50.214,
+    "y": 46.81
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "dr-sheehan-s-airboat",
@@ -10499,10 +10746,11 @@
    "local_divergencia": null,
    "grade": "J5",
    "ponto_oficial": {
-    "x": 52.1,
-    "y": 73.1
+    "x": 47.718,
+    "y": 73.268
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "gator-shack-bison",
@@ -10580,12 +10828,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G5",
+   "grade": "F5",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 47.2
+    "x": 48.645,
+    "y": 45.924
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "naughty-boy-airboat",
@@ -10623,10 +10872,11 @@
    "local_divergencia": null,
    "grade": "G5",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 47.2
+    "x": 48.859,
+    "y": 47.539
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "spec-ops-boomazoom",
@@ -10663,10 +10913,11 @@
    "local_divergencia": null,
    "grade": "D4",
    "ponto_oficial": {
-    "x": 38.9,
-    "y": 29.4
+    "x": 42.567,
+    "y": 27.786
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "swampy-sal-s-caddy",
@@ -10704,10 +10955,11 @@
    "local_divergencia": null,
    "grade": "G5",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 47.2
+    "x": 51.783,
+    "y": 46.862
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "will-o-the-wisp-airboat",
@@ -10743,12 +10995,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G5",
+   "grade": "F5",
    "ponto_oficial": {
-    "x": 47.9,
-    "y": 47.2
+    "x": 48.788,
+    "y": 44.466
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "bugstars-burrito",
@@ -10785,12 +11038,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G3",
+   "grade": "H3",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 30.677,
+    "y": 53.971
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-throwback-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-throwback-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cuban-hermes-albany",
@@ -10838,12 +11092,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "D3",
+   "grade": "E2",
    "ponto_oficial": {
-    "x": 24.5,
-    "y": 29.9
+    "x": 22.299,
+    "y": 31.367
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-throwback-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-throwback-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "love-fist-shamal-buckingham",
@@ -10881,10 +11136,11 @@
    "local_divergencia": null,
    "grade": "H6",
    "ponto_oficial": {
-    "x": 56.5,
-    "y": 57.0
+    "x": 57.38,
+    "y": 54.232
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-throwback-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-throwback-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "love-fist-youga",
@@ -10922,10 +11178,11 @@
    "local_divergencia": null,
    "grade": "H6",
    "ponto_oficial": {
-    "x": 56.5,
-    "y": 57.0
+    "x": 57.308,
+    "y": 54.232
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-throwback-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-throwback-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "malibu-zombie-bobber",
@@ -11000,9 +11257,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": null,
-   "ponto_oficial": null,
-   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/"
+   "grade": "I5",
+   "ponto_oficial": {
+    "x": 47.005,
+    "y": 65.872
+   },
+   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cousin-carlo-s-akane",
@@ -11039,12 +11300,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "K6",
+   "grade": "L5",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 53.743,
+    "y": 85.013
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "fruit-outlet-walton",
@@ -11083,10 +11345,11 @@
    "local_divergencia": null,
    "grade": "E3",
    "ponto_oficial": {
-    "x": 30.4,
-    "y": 35.6
+    "x": 30.695,
+    "y": 36.615
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "red-apple-orchard-rancher",
@@ -11125,10 +11388,11 @@
    "local_divergencia": null,
    "grade": "D4",
    "ponto_oficial": {
-    "x": 38.9,
-    "y": 29.4
+    "x": 35.526,
+    "y": 28.372
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "shrimp-and-save-shifter",
@@ -11167,10 +11431,11 @@
    "local_divergencia": null,
    "grade": "K6",
    "ponto_oficial": {
-    "x": 56.7,
-    "y": 83.2
+    "x": 55.241,
+    "y": 83.919
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "smush-ganado",
@@ -11207,12 +11472,13 @@
     "https://www.gtabase.com/gta-6/map/?feature=standout-vehicle",
     "https://www.gtaboss.gg/gta-6/vehicles/vapid-smush-ganado"
    ],
-   "grade": "G3",
+   "grade": "G4",
    "ponto_oficial": {
-    "x": 28.8,
-    "y": 52.7
+    "x": 36.881,
+    "y": 49.518
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-topper-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "1010-cheetah",
@@ -11301,10 +11567,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 78.5,
-    "y": 51.3
+    "x": 78.841,
+    "y": 51.888
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "atlantic-volatus-buckingham",
@@ -11342,10 +11609,11 @@
    "local_divergencia": null,
    "grade": "H6",
    "ponto_oficial": {
-    "x": 56.5,
-    "y": 57.0
+    "x": 60.98,
+    "y": 55.404
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "avalanche-supervolito",
@@ -11382,10 +11650,11 @@
    "local_divergencia": null,
    "grade": "H7",
    "ponto_oficial": {
-    "x": 67.3,
-    "y": 59.4
+    "x": 67.968,
+    "y": 57.956
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "cellerica-shamal",
@@ -11430,12 +11699,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "F7",
+   "grade": "E6",
    "ponto_oficial": {
-    "x": 65.7,
-    "y": 39.5
+    "x": 63.476,
+    "y": 37.018
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "dante-s-vitello",
@@ -11474,10 +11744,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 78.5,
-    "y": 51.3
+    "x": 77.166,
+    "y": 52.174
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "diamond-jubilee",
@@ -11485,10 +11756,10 @@
    "categoria": "carro",
    "colecao": "Ultra-Luxe",
    "como_obter": "Entre pela porta lateral da garagem.",
-   "local_nome": "Garagem de megamansão (Leaf Links ou Capri: guias divergem)",
-   "regiao": "Vice City",
+   "local_nome": "Garagem em Capri",
+   "regiao": "Grassrivers",
    "mapa": {
-    "x": 73.0,
+    "x": 23.0,
     "y": 66.0
    },
    "mapa_precisao": "quadrado",
@@ -11514,13 +11785,14 @@
    "precos_obs": "Valor lido na tela do jogo, no local onde o veículo aparece. Rastreador: avançado.",
    "missao": null,
    "missao_status": "desconhecido",
-   "local_divergencia": "PowerPyx indica Capri; Alguns jogadores (comentários no GTABase) acharam o carro numa garagem em Capri; outros confirmam a mansão em Leaf Links.",
-   "grade": "F8",
+   "local_divergencia": "O pino segue a captura do mapa do jogo publicada pelo PowerPyx, em Capri. Alguns jogadores acharam o carro numa mansão em Leaf Links.",
+   "grade": "G3",
    "ponto_oficial": {
-    "x": 77.4,
-    "y": 41.7
+    "x": 25.223,
+    "y": 52.253
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "dolce-vita-rsx",
@@ -11559,10 +11831,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 77.4,
-    "y": 48.6
+    "x": 76.453,
+    "y": 47.227
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "dragonfly-volatus-buckingham",
@@ -11598,12 +11871,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "G7",
+   "grade": "H7",
    "ponto_oficial": {
-    "x": 70.1,
-    "y": 53.4
+    "x": 70.392,
+    "y": 54.935
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "dragon-gate-furia-pegassi",
@@ -11640,12 +11914,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F9",
+   "grade": "G9",
    "ponto_oficial": {
-    "x": 86.4,
-    "y": 44.4
+    "x": 86.542,
+    "y": 46.419
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "fatstaks-dubsta",
@@ -11684,10 +11959,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 78.5,
-    "y": 51.3
+    "x": 78.093,
+    "y": 52.227
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "gentrifier-comet-pfister-comet-s2",
@@ -11766,10 +12042,11 @@
    "local_divergencia": null,
    "grade": "G7",
    "ponto_oficial": {
-    "x": 69.7,
-    "y": 49.6
+    "x": 68.253,
+    "y": 49.622
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "mosaic-dibnah-calder",
@@ -11805,12 +12082,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "H9",
+   "grade": "I8",
    "ponto_oficial": {
-    "x": 86.4,
-    "y": 59.4
+    "x": 83.797,
+    "y": 61.706
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "purple-drank-emerus",
@@ -11859,12 +12137,13 @@
    },
    "missao_status": "necessaria",
    "local_divergencia": null,
-   "grade": "G8",
+   "grade": "G7",
    "ponto_oficial": {
-    "x": 77.1,
-    "y": 53.2
+    "x": 74.207,
+    "y": 52.096
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "raul-s-tempesta",
@@ -11949,10 +12228,11 @@
    "local_divergencia": null,
    "grade": "G8",
    "ponto_oficial": {
-    "x": 77.4,
-    "y": 48.6
+    "x": 76.845,
+    "y": 47.93
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "typhoon-squalo",
@@ -11987,12 +12267,13 @@
    "missao": null,
    "missao_status": "desconhecido",
    "local_divergencia": null,
-   "grade": "F9",
+   "grade": "G8",
    "ponto_oficial": {
-    "x": 86.4,
-    "y": 44.4
+    "x": 85.651,
+    "y": 46.185
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "preziosa-cheetah-grotti",
@@ -12039,10 +12320,11 @@
    "local_divergencia": null,
    "grade": "H7",
    "ponto_oficial": {
-    "x": 72.8,
-    "y": 59.2
+    "x": 72.995,
+    "y": 58.346
    },
-   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/"
+   "foto_pagina": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+   "ponto_precisao": "captura"
   },
   {
    "id": "tanque-rhino-hauners",

@@ -4,8 +4,8 @@
   const RAIO = 48;                 // distância mínima entre pinos, em px
   // lim = área útil em unidades do mundo; zoom = aproximação máxima em relação à visão geral
   const MUNDOS = {
-    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 7 },
-    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, zoom: 12, zoomHd: 18 }
+    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 10 },
+    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, zoom: 20, zoomHd: 32 }
   };
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = i => document.getElementById(i);
@@ -333,7 +333,7 @@
       modoMarca(b) { modoMarca = b; tela.classList.toggle('mira', b); },
       vaiPara(p, perto) {
         medir();
-        if (perto) voa(centra(p.x, p.y, p.q ? Math.max(kMin * 4, Math.min(W, H) * .6 / (p.q.x1 - p.q.x0)) : kMin * 7));
+        if (perto) voa(centra(p.x, p.y, p.q ? Math.max(kMin * 4, Math.min(W, H) * .6 / (p.q.x1 - p.q.x0)) : kMin * (p.exato ? 12 : 7)));
         else voa(centra(p.x, p.y, p.q ? Math.max(kMin * 3, Math.min(k, 125 / (p.q.x1 - p.q.x0))) : Math.max(k, kMin * 3.6)));
       },
       regioes(ns, vai) {

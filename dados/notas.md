@@ -21,7 +21,7 @@ App de fãs, não oficial. 299 veículos: 186 carros, 42 motos, 30 outros, 19 ba
 - As fotos do GTABase foram removidas porque o site bloqueia exibição em outros domínios.
 
 ## Mapa
-- `ponto_oficial`: 279. É o centro de um rótulo impresso no mapa oficial (aproximado, não é a posição exata).
+- `ponto_oficial`: 289. Com `ponto_precisao: "captura"` (252), o ponto foi medido alinhando a captura do mapa do jogo publicada pelo PowerPyx ao mapa oficial (diferença típica de 2 a 3 px em 2805x3840), e a `grade` foi recalculada a partir dele. Sem esse campo (37), é o centro de um rótulo impresso no mapa (aproximado).
 - `grade`: 283 (quadrados do índice de lugares do mgn.gg). Sem grade nem ponto: 16.
 - `mapa` (esquema de reserva): 292. Sem posição: `audacity-sandking`, `highwayman-sanchez`, `kd-s-sfb-1000`, `yago-s-elegy`, `raul-s-tempesta`, `homenagem-a-christine-modelo-nao-informado`, `shirley-s-penumbra`.
 - Pins que caíam no mar foram para a âncora da região (menos precisos que antes), inclusive os da base de Goose Key. Ficaram na água os barcos, a ponte e as ilhas nomeadas.

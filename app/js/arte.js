@@ -141,7 +141,7 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
 <path class="n2" d="${vicinais}" fill="none" stroke="#c2ccc6" stroke-opacity=".55" stroke-width="1.8" stroke-dasharray="6 3"/>
 <path d="${rodovias}" fill="none" stroke="#1d2624" stroke-width="5.5" stroke-linejoin="round"/><path d="${rodovias}" fill="none" stroke="#e3c477" stroke-width="2.8" stroke-linejoin="round"/>
 <path class="n3" d="${quadras}" fill="#dfe5ee" fill-opacity=".42"/>
-<circle id="area" r="60" fill="#d7f542" fill-opacity=".12" stroke="#d7f542" stroke-width="2" stroke-dasharray="7 6" vector-effect="non-scaling-stroke" style="display:none"/>
+<circle id="area" r="60" fill="#f976b0" fill-opacity=".12" stroke="#f976b0" stroke-width="2" stroke-dasharray="7 6" vector-effect="non-scaling-stroke" style="display:none"/>
 </g>`;
   window.ARTE = { icone, ilustra, mapa, REGIOES };
 })();

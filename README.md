@@ -10,7 +10,7 @@ Mapa interativo e checklist dos veículos especiais de GTA 6, em português. Fun
 - Marcação de "peguei", salva só no seu aparelho
 
 ## Sobre os dados
-Reunidos de guias, com valores lidos em capturas do jogo quando disponíveis. As posições são aproximadas e pode haver erros ou informações faltando. Cada ficha mostra as fontes.
+Reunidos de guias, com valores lidos em capturas do jogo quando disponíveis. A maioria das posições (252 de 299) foi medida em capturas do mapa do jogo publicadas pelo PowerPyx; as demais são aproximadas. Pode haver erros ou informações faltando. Cada ficha mostra as fontes.
 
 ## Imagens
 O mapa é da Rockstar Games e as fotos são dos sites creditados em cada uma. Elas não estão neste repositório: o app as carrega dos sites de origem.
