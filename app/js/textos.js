@@ -4,6 +4,7 @@ window.TEXTOS = {
   'Apoie o projeto': ['Support the project', 'Soutenir le projet'],
   'O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.': ['The app is free for everyone. If it helped you, you can make a donation. It is optional and does not unlock anything extra.', 'L’appli est gratuite pour tous. Si elle vous a aidé, vous pouvez faire un don. C’est facultatif et cela ne débloque rien de plus.'],
   '* estado do veículo não informado pela fonte': ['* vehicle condition not stated by the source', '* état du véhicule non précisé par la source'],
+  'Ver no mapa: {}': ['Show on map: {}', 'Voir sur la carte : {}'], 'Filtros': ['Filters', 'Filtres'], 'Aviso': ['Notice', 'Avis'],
   'Gostou do app?': ['Enjoying the app?', 'L’appli vous plaît\u00a0?'],
   'Apoiar no Ko-fi': ['Support on Ko-fi', 'Soutenir sur Ko-fi'],
   // topo, abas, busca, filtros

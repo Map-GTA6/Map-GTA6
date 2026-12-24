@@ -177,7 +177,7 @@
 <span class="precos"><span>Registro: ${pRegistro(v)}</span><span>${rVenda(v)}: ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
 <div class="pe">${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${v.missao && v.missao.perdivel === true ? '<span class="selo s-perde">Dá para perder</span>' : ''}
-<span class="acoes">${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver ${n} no mapa">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
+<span class="acoes">${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver no mapa: ${n}">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
   }
   const porNome = (a, b) => a.nn < b.nn ? -1 : a.nn > b.nn ? 1 : 0;
   function ordena(l) {
@@ -188,10 +188,17 @@
     });
   }
   const acha = (raiz, id) => [...raiz.querySelectorAll('.item')].find(e => e.dataset.id === id);
+  let listaVelha = true;
+  const poeLista = () => { if (listaVelha) desenhaLista(); };
   function desenhaLista() {
     const l = ordena(filtrados()), alvo = $('linhas');
     const foco = alvo.contains(document.activeElement) ? document.activeElement : null;
     const fid = foco && foco.closest('.item'), idx = fid ? [...alvo.querySelectorAll('.item')].indexOf(fid) : -1;
+    $('n-lista').textContent = plural(l.length, 'veículo', 'veículos');
+    $('contagem').textContent = plural(l.length, 'veículo encontrado', 'veículos encontrados');
+    // no celular, a lista só é montada quando alguém a abre: o mapa aparece bem mais rápido
+    listaVelha = !(E.aba === 'lista' || (E.aba === 'mapa' && larga.matches));
+    if (listaVelha) { alvo.innerHTML = ''; return; }
     let h = '';
     if (!l.length) {
       const nada = F.status === 'pegos' && !V.some(v => peguei.has(v.id)), cheio = F.status === 'faltando' && V.every(v => peguei.has(v.id));
@@ -204,8 +211,6 @@
       h += `<ul class="itens">${l.map(linha).join('')}</ul>`;
     }
     alvo.innerHTML = h; FOTOS.observa($('lista'));
-    $('n-lista').textContent = plural(l.length, 'veículo', 'veículos');
-    $('contagem').textContent = plural(l.length, 'veículo encontrado', 'veículos encontrados');
     if (foco) {
       const its = alvo.querySelectorAll('.item'), it = (fid && acha(alvo, fid.dataset.id)) || its[Math.min(idx, its.length - 1)];
       ((it && it.querySelector('input')) || $('n-lista')).focus({ preventScroll: true });
@@ -719,6 +724,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   /* ---- abas e laço geral ---- */
   function mostraAba(a) {
     for (const x of ['mapa', 'lista', 'cartas']) $('app').classList.toggle('aba-' + x, a === x);
+    for (const x of ['mapa', 'lista']) $(x).setAttribute('role', a === x ? 'main' : 'region');
     document.querySelectorAll('[data-aba]').forEach(b => b.dataset.aba === a ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   }
   function trocaAba(a) {
@@ -726,7 +732,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     poeSolo(false); E.aba = a; fechaPainel(); sugere(false); legenda(false);
     if (volta) F.pos = 'todas'; // esse filtro esvaziaria o mapa
     if (a !== 'mapa' && $('app').classList.contains('cheia')) alternaCheia();
-    mostraAba(a); if (a === 'mapa') mapa.medir();
+    mostraAba(a); if (a !== 'cartas') poeLista(); if (a === 'mapa') mapa.medir();
     desenhaProgresso(); if (a === 'cartas') cartas.desenha();
     if (volta) tudo();
     salva();
@@ -759,6 +765,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   HD.le().catch(() => { /* sem acesso */ });
   if (E.base === 'oficial') OFICIAL.le().then(async f => { if (f && !arquivo) { arquivo = await OFICIAL.confere(f); falhou = false; trocaMapa(); } }).catch(() => { /* sem arquivo guardado */ });
   FOTOS.le().then(n => { if (n) fotosMudaram(); }).catch(() => { /* sem acesso: só as fotos dos sites */ });
-  leHash();
+  leHash(); larga.addEventListener('change', poeLista);
+  $('app').classList.add('pronto');
   window.GARAGEM = { camadas, fotosCartas: () => cartas ? cartas.fotos() : [], artes: () => cartas ? cartas.artes() : [], fotos: () => [...new Set(V.map(v => fotoUtil(v)).filter(Boolean).map(u => u.href))], redesenha: () => { desenhaProgresso(); desenhaLista(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); }, estado: () => ({ ...mapa.estado(), filtros: { ...F }, peguei: [...peguei], aba: E.aba, sel: E.sel }) }; // leitura, para testes
 })();

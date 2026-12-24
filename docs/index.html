@@ -344,7 +344,7 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
 select{border-color:transparent;border-radius:999px;padding:0 12px;background:var(--surface)}
 .lingua,#b-sobre{width:44px;padding:0;border:0;border-radius:50%;background:var(--surface);font-size:13px}
 #b-sobre{display:grid;place-items:center;flex:none}#b-sobre svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.marca h1{background:none;color:var(--text);font-size:20px;letter-spacing:-.03em}.marca small{font-size:11.5px}
+.marca h1{background:none;color:var(--text);font-size:20px;letter-spacing:-.03em}.marca small{font-size:12px}
 .prog-topo{color:var(--text);font-size:14px;font-weight:600}
 .aviso{background:var(--surface)}
 /* navegação */
@@ -375,14 +375,14 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 .item:has(.corpo:hover){border-color:transparent;background:var(--surface-2)}.pego,.folha-c .item.pego,.ct-lin.tem{background:#261a30}.pego .nome{color:var(--text)}
 .loc{font-size:13px}.precos{display:flex;flex-wrap:wrap;gap:0 12px;font-size:12.5px;margin-top:6px}.precos b{font-weight:600}.ast{font-style:normal;margin-left:1px}
 .pe{grid-column:2;gap:0 8px;min-height:44px}.acoes .link{color:var(--text);font-size:13px}.acoes .link:last-child{color:var(--muted);margin-right:-8px}
-.item .verfoto{color:var(--muted);font-size:11px;font-weight:500;padding:4px 0 8px;text-decoration:none}
+.item .verfoto{color:var(--muted);font-size:12px;font-weight:500;padding:4px 0 8px;text-decoration:none}
 .corpo input{border-radius:50%;border-width:1.5px;width:28px;height:28px;background-color:transparent;background-size:16px}.corpo input:checked{border-color:transparent}
 .selo{border:0;padding:0;font-weight:500}.s-missao,.s-perde{padding:0 8px;font-weight:600}
 /* mapa */
 .ctrl,.faixa,.credito-mapa,.solo-x{border:0;background:#161526eb;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .ctrl{border-radius:999px;padding:0 4px;box-shadow:0 6px 20px #0006}.ctrl button{border:0;border-radius:999px}.ctrl svg{stroke-width:1.8}
 .ctrl button[aria-pressed=true],.ctrl button[aria-expanded=true]{background:var(--text);color:var(--bg)}
-.faixa{font-weight:500}.credito-mapa{font-weight:500;font-size:11px;border-radius:999px}
+.faixa{font-weight:500}.credito-mapa{font-weight:500;font-size:12px;border-radius:999px}
 .cartao,.legenda,.painel,.sugestoes,.vazio,.mapa-aviso{border-color:transparent}.cartao{padding:12px;border-radius:22px}
 /* ficha */
 .folha{border-radius:28px 28px 0 0}.alca{width:36px;height:4px;background:#5b5780}.folha-c>h2{font-size:26px;letter-spacing:-.03em;font-weight:700}.folha-c>h3{font-weight:700}
@@ -408,6 +408,12 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 @media (min-width:900px){.aba-mapa .chip{padding:0 10px;gap:6px}.aba-mapa .chips{gap:6px}}
 /* lista enxuta: lugar em uma linha; o texto inteiro, a confiança e o resto ficam na ficha (toque na foto) */
 .item .loc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .acoes .link:last-child{color:var(--text)}.item{padding-bottom:2px}.item .pe{min-height:44px}
+/* só aparece montada e no idioma certo, sem pulos; se algo falhar, aparece sozinha em 3 s */
+#app:not(.pronto){animation:surge 0s 3s both}@keyframes surge{from{visibility:hidden}to{visibility:visible}}
+/* resposta ao toque */
+html{-webkit-tap-highlight-color:transparent}:is(button,a,.corpo):active{opacity:.7}
+h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
+.item .mini~.verfoto{max-width:100%;letter-spacing:-.025em}
 </style>
 <style>
 /* Changa One, licença SIL OFL 1.1 (https://openfontlicense.org). Copyright (c) 2011, Eduardo Tunni (http://www.tipo.net.ar edu@tipo.net.ar), with Reserved Font Name "Changa" ChangaOne-Italic.ttf: Copyright (c) 2011, Eduardo Tunni (http://www.tipo.net.ar edu@tipo.net.ar), with Reserved Font Name "Changa"
@@ -418,7 +424,7 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 @media (max-width:359px){.pt strong{font-size:20px}}
 :is(.precos b,.progresso em,.chip b){line-height:1}
 </style>
-<meta name="garagem-versao" content="0a3fe28f1ee8">
+<meta name="garagem-versao" content="97e68bc4f18f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -444,7 +450,7 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
     <button type="button" data-aba="lista"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l2 2 3-4M3 13l2 2 3-4M3 20l2 2 3-4M12 6h9M12 13h9M12 20h9"/></svg>Lista</button>
     <button type="button" data-aba="cartas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5.5l8.6-2.2a1.5 1.5 0 0 1 1.8 1.1l2.3 9a1.5 1.5 0 0 1-1.1 1.8L17 16.2M4.5 7.5h9A1.5 1.5 0 0 1 15 9v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 3 20V9a1.5 1.5 0 0 1 1.5-1.5zM9 11.2l1 2.2 2.3.2-1.8 1.6.6 2.3L9 16.3l-2.1 1.2.6-2.3-1.8-1.6 2.3-.2z"/></svg>Cartas</button>
   </nav>
-  <div id="aviso" class="aviso" hidden>
+  <div id="aviso" class="aviso" role="region" aria-label="Aviso" hidden>
     <p>Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.</p>
     <button type="button" id="b-aviso" class="bt">Entendi</button>
   </div>
@@ -455,7 +461,7 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
     <button type="button" id="q-limpar" aria-label="Limpar busca" hidden>×</button>
     <div id="sugestoes" class="sugestoes" hidden></div>
   </div>
-  <div class="filtros" id="filtros">
+  <div class="filtros" id="filtros" role="region" aria-label="Filtros">
     <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
     <div class="linha2">
       <div class="seg" id="seg" role="group" aria-label="Progresso">
@@ -467,7 +473,7 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
     <div id="painel" class="painel" hidden></div>
   </div>
   <p id="contagem" class="so-leitor" role="status" aria-live="polite"></p>
-  <main id="lista" class="lista" aria-label="Lista de veículos">
+  <div id="lista" class="lista" role="region" aria-label="Lista de veículos">
     <section id="progresso" class="progresso" aria-label="Seu progresso"></section>
     <a class="doa" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9.5 1.8c0 3.4-2.5 6.9-9.5 11.9z"/></svg><span>Gostou do app?</span> <b>Apoiar no Ko-fi</b><span class="so-leitor"> (abre em outra aba)</span></a>
     <div class="lista-topo"><strong id="n-lista" tabindex="-1"></strong><label>Ordenar <select id="ordem">
@@ -477,10 +483,10 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
     </select></label></div>
     <p class="nota-ast">* estado do veículo não informado pela fonte</p>
     <div id="linhas"></div>
-    <footer class="rodape">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. Os dados vêm de guias e podem ter erros ou faltar veículos. <button type="button" class="link" data-acao="sobre">Sobre os dados</button></footer>
-  </main>
+    <div class="rodape">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. Os dados vêm de guias e podem ter erros ou faltar veículos. <button type="button" class="link" data-acao="sobre">Sobre os dados</button></div>
+  </div>
   <main id="cartas" class="cartas" aria-label="Álbum de cartas" hidden></main>
-  <section id="mapa" class="mapa" aria-label="Mapa">
+  <section id="mapa" class="mapa" role="main" aria-label="Mapa">
     <div id="tela" class="tela" tabindex="0" role="group" aria-label="Mapa interativo. Setas movem, mais e menos dão zoom, zero volta à visão geral. A aba Lista traz os mesmos veículos.">
       <div id="oficial" class="oficial" aria-hidden="true"></div>
       <svg id="svg" aria-hidden="true"></svg>
@@ -526,6 +532,7 @@ window.TEXTOS = {
   'Apoie o projeto': ['Support the project', 'Soutenir le projet'],
   'O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.': ['The app is free for everyone. If it helped you, you can make a donation. It is optional and does not unlock anything extra.', 'L’appli est gratuite pour tous. Si elle vous a aidé, vous pouvez faire un don. C’est facultatif et cela ne débloque rien de plus.'],
   '* estado do veículo não informado pela fonte': ['* vehicle condition not stated by the source', '* état du véhicule non précisé par la source'],
+  'Ver no mapa: {}': ['Show on map: {}', 'Voir sur la carte : {}'], 'Filtros': ['Filters', 'Filtres'], 'Aviso': ['Notice', 'Avis'],
   'Gostou do app?': ['Enjoying the app?', 'L’appli vous plaît\u00a0?'],
   'Apoiar no Ko-fi': ['Support on Ko-fi', 'Soutenir sur Ko-fi'],
   // topo, abas, busca, filtros
@@ -2164,7 +2171,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
 <span class="precos"><span>Registro: ${pRegistro(v)}</span><span>${rVenda(v)}: ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
 <div class="pe">${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${v.missao && v.missao.perdivel === true ? '<span class="selo s-perde">Dá para perder</span>' : ''}
-<span class="acoes">${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver ${n} no mapa">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
+<span class="acoes">${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver no mapa: ${n}">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
   }
   const porNome = (a, b) => a.nn < b.nn ? -1 : a.nn > b.nn ? 1 : 0;
   function ordena(l) {
@@ -2175,10 +2182,17 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
     });
   }
   const acha = (raiz, id) => [...raiz.querySelectorAll('.item')].find(e => e.dataset.id === id);
+  let listaVelha = true;
+  const poeLista = () => { if (listaVelha) desenhaLista(); };
   function desenhaLista() {
     const l = ordena(filtrados()), alvo = $('linhas');
     const foco = alvo.contains(document.activeElement) ? document.activeElement : null;
     const fid = foco && foco.closest('.item'), idx = fid ? [...alvo.querySelectorAll('.item')].indexOf(fid) : -1;
+    $('n-lista').textContent = plural(l.length, 'veículo', 'veículos');
+    $('contagem').textContent = plural(l.length, 'veículo encontrado', 'veículos encontrados');
+    // no celular, a lista só é montada quando alguém a abre: o mapa aparece bem mais rápido
+    listaVelha = !(E.aba === 'lista' || (E.aba === 'mapa' && larga.matches));
+    if (listaVelha) { alvo.innerHTML = ''; return; }
     let h = '';
     if (!l.length) {
       const nada = F.status === 'pegos' && !V.some(v => peguei.has(v.id)), cheio = F.status === 'faltando' && V.every(v => peguei.has(v.id));
@@ -2191,8 +2205,6 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
       h += `<ul class="itens">${l.map(linha).join('')}</ul>`;
     }
     alvo.innerHTML = h; FOTOS.observa($('lista'));
-    $('n-lista').textContent = plural(l.length, 'veículo', 'veículos');
-    $('contagem').textContent = plural(l.length, 'veículo encontrado', 'veículos encontrados');
     if (foco) {
       const its = alvo.querySelectorAll('.item'), it = (fid && acha(alvo, fid.dataset.id)) || its[Math.min(idx, its.length - 1)];
       ((it && it.querySelector('input')) || $('n-lista')).focus({ preventScroll: true });
@@ -2706,6 +2718,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   /* ---- abas e laço geral ---- */
   function mostraAba(a) {
     for (const x of ['mapa', 'lista', 'cartas']) $('app').classList.toggle('aba-' + x, a === x);
+    for (const x of ['mapa', 'lista']) $(x).setAttribute('role', a === x ? 'main' : 'region');
     document.querySelectorAll('[data-aba]').forEach(b => b.dataset.aba === a ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   }
   function trocaAba(a) {
@@ -2713,7 +2726,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     poeSolo(false); E.aba = a; fechaPainel(); sugere(false); legenda(false);
     if (volta) F.pos = 'todas'; // esse filtro esvaziaria o mapa
     if (a !== 'mapa' && $('app').classList.contains('cheia')) alternaCheia();
-    mostraAba(a); if (a === 'mapa') mapa.medir();
+    mostraAba(a); if (a !== 'cartas') poeLista(); if (a === 'mapa') mapa.medir();
     desenhaProgresso(); if (a === 'cartas') cartas.desenha();
     if (volta) tudo();
     salva();
@@ -2746,7 +2759,8 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   HD.le().catch(() => { /* sem acesso */ });
   if (E.base === 'oficial') OFICIAL.le().then(async f => { if (f && !arquivo) { arquivo = await OFICIAL.confere(f); falhou = false; trocaMapa(); } }).catch(() => { /* sem arquivo guardado */ });
   FOTOS.le().then(n => { if (n) fotosMudaram(); }).catch(() => { /* sem acesso: só as fotos dos sites */ });
-  leHash();
+  leHash(); larga.addEventListener('change', poeLista);
+  $('app').classList.add('pronto');
   window.GARAGEM = { camadas, fotosCartas: () => cartas ? cartas.fotos() : [], artes: () => cartas ? cartas.artes() : [], fotos: () => [...new Set(V.map(v => fotoUtil(v)).filter(Boolean).map(u => u.href))], redesenha: () => { desenhaProgresso(); desenhaLista(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); }, estado: () => ({ ...mapa.estado(), filtros: { ...F }, peguei: [...peguei], aba: E.aba, sel: E.sel }) }; // leitura, para testes
 })();
 </script>

@@ -333,7 +333,7 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
 select{border-color:transparent;border-radius:999px;padding:0 12px;background:var(--surface)}
 .lingua,#b-sobre{width:44px;padding:0;border:0;border-radius:50%;background:var(--surface);font-size:13px}
 #b-sobre{display:grid;place-items:center;flex:none}#b-sobre svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.marca h1{background:none;color:var(--text);font-size:20px;letter-spacing:-.03em}.marca small{font-size:11.5px}
+.marca h1{background:none;color:var(--text);font-size:20px;letter-spacing:-.03em}.marca small{font-size:12px}
 .prog-topo{color:var(--text);font-size:14px;font-weight:600}
 .aviso{background:var(--surface)}
 /* navegação */
@@ -364,14 +364,14 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 .item:has(.corpo:hover){border-color:transparent;background:var(--surface-2)}.pego,.folha-c .item.pego,.ct-lin.tem{background:#261a30}.pego .nome{color:var(--text)}
 .loc{font-size:13px}.precos{display:flex;flex-wrap:wrap;gap:0 12px;font-size:12.5px;margin-top:6px}.precos b{font-weight:600}.ast{font-style:normal;margin-left:1px}
 .pe{grid-column:2;gap:0 8px;min-height:44px}.acoes .link{color:var(--text);font-size:13px}.acoes .link:last-child{color:var(--muted);margin-right:-8px}
-.item .verfoto{color:var(--muted);font-size:11px;font-weight:500;padding:4px 0 8px;text-decoration:none}
+.item .verfoto{color:var(--muted);font-size:12px;font-weight:500;padding:4px 0 8px;text-decoration:none}
 .corpo input{border-radius:50%;border-width:1.5px;width:28px;height:28px;background-color:transparent;background-size:16px}.corpo input:checked{border-color:transparent}
 .selo{border:0;padding:0;font-weight:500}.s-missao,.s-perde{padding:0 8px;font-weight:600}
 /* mapa */
 .ctrl,.faixa,.credito-mapa,.solo-x{border:0;background:#161526eb;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .ctrl{border-radius:999px;padding:0 4px;box-shadow:0 6px 20px #0006}.ctrl button{border:0;border-radius:999px}.ctrl svg{stroke-width:1.8}
 .ctrl button[aria-pressed=true],.ctrl button[aria-expanded=true]{background:var(--text);color:var(--bg)}
-.faixa{font-weight:500}.credito-mapa{font-weight:500;font-size:11px;border-radius:999px}
+.faixa{font-weight:500}.credito-mapa{font-weight:500;font-size:12px;border-radius:999px}
 .cartao,.legenda,.painel,.sugestoes,.vazio,.mapa-aviso{border-color:transparent}.cartao{padding:12px;border-radius:22px}
 /* ficha */
 .folha{border-radius:28px 28px 0 0}.alca{width:36px;height:4px;background:#5b5780}.folha-c>h2{font-size:26px;letter-spacing:-.03em;font-weight:700}.folha-c>h3{font-weight:700}
@@ -397,3 +397,9 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 @media (min-width:900px){.aba-mapa .chip{padding:0 10px;gap:6px}.aba-mapa .chips{gap:6px}}
 /* lista enxuta: lugar em uma linha; o texto inteiro, a confiança e o resto ficam na ficha (toque na foto) */
 .item .loc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .acoes .link:last-child{color:var(--text)}.item{padding-bottom:2px}.item .pe{min-height:44px}
+/* só aparece montada e no idioma certo, sem pulos; se algo falhar, aparece sozinha em 3 s */
+#app:not(.pronto){animation:surge 0s 3s both}@keyframes surge{from{visibility:hidden}to{visibility:visible}}
+/* resposta ao toque */
+html{-webkit-tap-highlight-color:transparent}:is(button,a,.corpo):active{opacity:.7}
+h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
+.item .mini~.verfoto{max-width:100%;letter-spacing:-.025em}
