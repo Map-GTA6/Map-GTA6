@@ -862,8 +862,13 @@ h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
 @media (pointer:coarse){select,input:not([type=checkbox],[type=radio],[type=file]){font-size:16px!important}} /* menor que isso, o iPhone amplia a página ao tocar */
 .xis,.solo-x{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 @media (display-mode:standalone) and (pointer:coarse) and (orientation:portrait){.solo .solo-x{top:calc(max(59px,env(safe-area-inset-top)) - env(safe-area-inset-top) + 12px)}} /* abaixo do relógio mesmo se o aparelho não informar a faixa */
+
+/* ---- última volta ---- */
+.solo .cartao .xis{display:none}.solo .cartao{grid-template-columns:auto minmax(0,1fr)} /* na vista do mapa só o × de cima fecha */
+.copia>.link{padding-left:0;margin-left:0}
+.rodape .link{display:block;padding:0;font-size:13px}
 </style>
-<meta name="garagem-versao" content="73e503691465">
+<meta name="garagem-versao" content="0d2ea1eeaad1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3255,7 +3260,6 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     try { if (b) await document.documentElement.requestFullscreen(); else if (document.fullscreenElement) await document.exitFullscreen(); } catch { /* sem API: fica só o modo do app */ }
   }
   $('solo-x').onclick = saiSolo;
-  $('cartao').addEventListener('click', e => { if (solo() && e.target.closest('.xis')) { e.stopImmediatePropagation(); e.preventDefault(); if (!outra) E.sel = null; saiSolo(); cartao(); } }, true); // segunda saída, perto do polegar
   { // no iPhone o clique do × pode se perder: fecha quando o dedo solta, pela posição do toque
     let t0 = null;
     const botao = (x, y) => { const m = [...document.querySelectorAll('dialog[open]')].filter(d => d.matches(':modal')).pop() || document; return [...m.querySelectorAll('.xis,.solo-x')].find(b => { const r = b.getBoundingClientRect(); return r.width && x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; }); };

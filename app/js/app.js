@@ -499,7 +499,6 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     try { if (b) await document.documentElement.requestFullscreen(); else if (document.fullscreenElement) await document.exitFullscreen(); } catch { /* sem API: fica só o modo do app */ }
   }
   $('solo-x').onclick = saiSolo;
-  $('cartao').addEventListener('click', e => { if (solo() && e.target.closest('.xis')) { e.stopImmediatePropagation(); e.preventDefault(); if (!outra) E.sel = null; saiSolo(); cartao(); } }, true); // segunda saída, perto do polegar
   { // no iPhone o clique do × pode se perder: fecha quando o dedo solta, pela posição do toque
     let t0 = null;
     const botao = (x, y) => { const m = [...document.querySelectorAll('dialog[open]')].filter(d => d.matches(':modal')).pop() || document; return [...m.querySelectorAll('.xis,.solo-x')].find(b => { const r = b.getBoundingClientRect(); return r.width && x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; }); };

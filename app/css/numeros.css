@@ -427,3 +427,8 @@
 @media (pointer:coarse){select,input:not([type=checkbox],[type=radio],[type=file]){font-size:16px!important}} /* menor que isso, o iPhone amplia a página ao tocar */
 .xis,.solo-x{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 @media (display-mode:standalone) and (pointer:coarse) and (orientation:portrait){.solo .solo-x{top:calc(max(59px,env(safe-area-inset-top)) - env(safe-area-inset-top) + 12px)}} /* abaixo do relógio mesmo se o aparelho não informar a faixa */
+
+/* ---- última volta ---- */
+.solo .cartao .xis{display:none}.solo .cartao{grid-template-columns:auto minmax(0,1fr)} /* na vista do mapa só o × de cima fecha */
+.copia>.link{padding-left:0;margin-left:0}
+.rodape .link{display:block;padding:0;font-size:13px}
