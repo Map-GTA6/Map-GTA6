@@ -440,8 +440,29 @@ h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
 .pt strong{font-size:25px}.prog-topo{font-size:16px}.precos b{font-size:14.5px}.pino.junto i{font-size:17px;font-weight:400}.ct-n,.chip b{font-size:14px}.ct-pn{font-size:16px}
 @media (max-width:359px){.pt strong{font-size:20px}}
 :is(.precos b,.progresso em,.chip b){line-height:1}
+
+/* ---- ajustes apontados na avaliação visual ---- */
+.lista.filtrando :is(.progresso,.cq-bt,.doa){display:none}
+#progresso>ul{display:none}
+.progresso{background:radial-gradient(120% 110% at 100% 0,#ffab8426,#f976b01a 42%,transparent 72%),var(--surface)}
+.pt{gap:10px}.pt strong{line-height:1.15}.pt .link{white-space:nowrap}
+.ct-pn progress{background:none}.ct-pn progress::-webkit-progress-bar{background:#ffffff26}
+.legenda .seg.largo,.aba-mapa .legenda .seg.largo{background:var(--bg)}
+.fig.falta{padding:4px}.fig.mi.falta{padding:2px}.fig.gr.falta{padding:7px}
+.pino.junto.tres i{font-size:13.5px;letter-spacing:0}
+.item .mini~.verfoto{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.folha-c{position:relative}.folha-c>.bt.grande~.minhafoto{margin-top:10px}
+.ct-ok[aria-pressed=true] span{background:var(--accent);color:var(--on-accent)}
+.op input[type=checkbox]{appearance:none;border:1.5px solid var(--linef);border-radius:8px;width:24px;height:24px;background:center/15px no-repeat;cursor:pointer}
+.op input[type=checkbox]:checked{border-color:transparent;background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23210a18' stroke-width='3'/%3E%3C/svg%3E")}
+@media (max-width:430px){.pt strong{font-size:22px}}.aba-mapa .pt strong{font-size:22px}
+@media (max-width:359px){.pt strong{font-size:18px}.cb{grid-template-columns:1fr}.marca h1{font-size:16px;white-space:nowrap}.prog-topo{font-size:14px}.topo{gap:6px;padding-inline:12px 8px}.bt.grande{font-size:15px;padding:0 10px}.linha2{padding:0 12px}}
+@media (min-width:900px){.aba-lista #progresso>ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}}
+#progresso{padding-bottom:4px}#progresso>.link{margin-top:0}
+@media (max-width:430px){.pt strong{font-size:20px}}.aba-mapa .pt strong{font-size:20px}@media (max-width:359px){.pt strong{font-size:16px}}
+@media (min-width:900px){.aba-lista #progresso{padding-bottom:16px}}
 </style>
-<meta name="garagem-versao" content="33eb529e35d9">
+<meta name="garagem-versao" content="59a3a0ff935a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -614,6 +635,7 @@ window.TEXTOS = {
   'Recuperação desfeita.': ["Restore undone.", "Restauration annulée."],
   '{} carta': ["{} card", "{} carte"],
   '{} cartas': ["{} cards", "{} cartes"],
+  'Foto:': ['Photo:', 'Photo :'],
   'Gostou do app?': ['Enjoying the app?', 'L’appli vous plaît\u00a0?'],
   'Apoiar no Ko-fi': ['Support on Ko-fi', 'Soutenir sur Ko-fi'],
   // topo, abas, busca, filtros
@@ -733,7 +755,7 @@ window.TEXTOS = {
   "Zerar cartas": ["Reset cards", "Réinitialiser les cartes"],
   "{} de {} coleções completas": ["{} of {} sets complete", "{} collections complètes sur {}"],
   "Segundo os guias, os 100% do jogo pedem 15 coleções completas, e vender uma carta não tira ela da coleção.": ["Guides say 100% completion needs 15 full sets, and selling a card does not remove it from your collection.", "Selon les guides, les 100 % du jeu demandent 15 collections complètes, et vendre une carte ne la retire pas de la collection."],
-  "Buscar carta, cor ou lugar": ["Search card, colour or place", "Chercher carte, couleur ou lieu"],
+  "Buscar carta, cor ou lugar": ["Search card, colour or place", "Chercher une carte"],
   "{} carta encontrada": ["{} card found", "{} carte trouvée"],
   "{} cartas encontradas": ["{} cards found", "{} cartes trouvées"],
   "Aparecem as primeiras {}. Escreva mais para achar as outras.": ["The first {} are shown. Type more to find the others.", "Les {} premières sont affichées. Précisez pour trouver les autres."],
@@ -2292,7 +2314,7 @@ ${[...new Set(l.map(c => c.g))].map(g => `<h3>${g}</h3><ul class="cqs">${l.filte
     const p = v.foto_pagina && url(v.foto_pagina), u = fotoSite(v), nome = p ? sitio(p) : v.foto_credito;
     if (!p) return u ? `<span class="verfoto ni" data-cred>Foto: ${esc(v.foto_credito || sitio(u))}</span>` : '';
     const ver = `Ver foto no ${sitio(p)}`, t = u ? `Foto: ${ficha && v.foto_credito ? v.foto_credito : nome}` : ver;
-    return `<a class="verfoto" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer" data-ver="${esc(ver)}">${esc(t)}</a>`;
+    return `<a class="verfoto" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer" data-ver="${esc(ver)}">${u && !ficha ? `<span class="so-leitor">Foto: </span>${esc(IDIOMA.pronto(nome))}` : esc(t)}</a>`;
   }
   document.addEventListener('error', e => {
     const i = e.target;
@@ -2313,11 +2335,13 @@ ${[...new Set(l.map(c => c.g))].map(g => `<h3>${g}</h3><ul class="cqs">${l.filte
   const rVenda = v => v.venda == null ? 'Venda' : lido(v) ? 'Venda (tela do jogo)' : perfeito(v) ? 'Venda (perfeito)' : 'Venda';
   const nVenda = v => v.venda == null ? '' : lido(v) ? (guia(v) ? `guia: ${preco(guia(v))}` : '') : perfeito(v) ? '' : 'estado não informado pela fonte';
 
+  let semReg = false;
   function linha(v) {
-    const p = peguei.has(v.id), n = esc(v.nome);
+    const p = peguei.has(v.id), n = esc(v.nome), fim = ' · ' + esc(v.regiao || ''); let onde = local(v);
+    if (semReg && v.regiao && onde.endsWith(fim)) onde = onde.slice(0, -fim.length);
     return `<li class="item${p ? ' pego' : ''}" data-id="${esc(v.id)}">
 <div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}</button>${credito(v)}</div>
-<label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${local(v)}</span>
+<label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${onde}</span>
 <span class="precos"><span>Registro: ${pRegistro(v)}</span><span>${rVenda(v)}: ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
 <div class="pe">${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${v.missao && v.missao.perdivel === true ? '<span class="selo s-perde">Dá para perder</span>' : ''}
@@ -2336,6 +2360,8 @@ ${[...new Set(l.map(c => c.g))].map(g => `<h3>${g}</h3><ul class="cqs">${l.filte
   const poeLista = () => { if (listaVelha) desenhaLista(); };
   function desenhaLista() {
     const l = ordena(filtrados()), alvo = $('linhas');
+    // com busca ou filtro, os resultados vêm logo no alto; o filtro sem foto se desliga no cartão de progresso
+    $('lista').classList.toggle('filtrando', F.foto !== 'sem' && !!(F.q.trim() || F.cats.length || F.regs.length || F.status !== 'todos' || F.missao !== 'todas' || F.pos !== 'todas'));
     const foco = alvo.contains(document.activeElement) ? document.activeElement : null;
     const fid = foco && foco.closest('.item'), idx = fid ? [...alvo.querySelectorAll('.item')].indexOf(fid) : -1;
     $('n-lista').textContent = plural(l.length, 'veículo', 'veículos');
@@ -2343,6 +2369,7 @@ ${[...new Set(l.map(c => c.g))].map(g => `<h3>${g}</h3><ul class="cqs">${l.filte
     // no celular, a lista só é montada quando alguém a abre: o mapa aparece bem mais rápido
     listaVelha = !(E.aba === 'lista' || (E.aba === 'mapa' && larga.matches));
     if (listaVelha) { alvo.innerHTML = ''; return; }
+    semReg = F.ordem === 'regiao'; // a região já é o título do grupo
     let h = '';
     if (!l.length) {
       const nada = F.status === 'pegos' && !V.some(v => peguei.has(v.id)), cheio = F.status === 'faltando' && V.every(v => peguei.has(v.id));
@@ -2354,6 +2381,7 @@ ${[...new Set(l.map(c => c.g))].map(g => `<h3>${g}</h3><ul class="cqs">${l.filte
       if (m) { const s = l.filter(v => v[m[1]] == null).length; if (s) h = `<p class="nota">${s} de ${l.length} sem preço de ${m[1]} informado; ficam no fim.</p>`; }
       h += `<ul class="itens">${l.map(linha).join('')}</ul>`;
     }
+    semReg = false;
     alvo.innerHTML = h; FOTOS.observa($('lista'));
     if (foco) {
       const its = alvo.querySelectorAll('.item'), it = (fid && acha(alvo, fid.dataset.id)) || its[Math.min(idx, its.length - 1)];
@@ -2466,7 +2494,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
         const vs = ids.map(i => POR.get(i)), n = vs.filter(v => peguei.has(v.id)).length, t = vs.length, ps = [];
         let a = 0;
         for (const c of Object.keys(CATS)) { const q = vs.filter(v => v.categoria === c).length; if (q) ps.push(`var(--${c}) ${a / t * 360}deg ${(a += q) / t * 360}deg`); }
-        return { cls: 'junto' + (n === t ? ' feito' : ''), html: `<i>${t}</i>`, anel: `conic-gradient(${ps.join()})`, rot: `${t} veículos próximos, ${plural(n, 'já pego', 'já pegos')}` };
+        return { cls: 'junto' + (t > 99 ? ' tres' : '') + (n === t ? ' feito' : ''), html: `<i>${t}</i>`, anel: `conic-gradient(${ps.join()})`, rot: `${t} veículos próximos, ${plural(n, 'já pego', 'já pegos')}` };
       },
       marca: () => ({ cls: 'bandeira', html: '<i>⚑</i>', rot: 'Meu marcador. Ativar para remover', acao() { const m = E.marca; poeMarca(null); toast('Marcador removido', () => poeMarca(m)); } }),
       poeMarca(p) { poeMarca(p); $('z-marca').setAttribute('aria-pressed', 'false'); toast('Marcador salvo. Toque nele para remover.'); },
@@ -2677,9 +2705,9 @@ ${mostra ? '<h4>Fontes da missão</h4>' + fontes(m.fontes, 'Sem fonte') : ''}`;
   function hFicha(v) {
     const p = peguei.has(v.id), mostra = E.spoiler || revelado === v.id, ni = '<span class="ni">não informado</span>';
     return `<figure class="foto"><div class="quadro">${foto(v, true)}</div><figcaption class="credito">${credito(v, true)}</figcaption></figure>
-${hMinhaFoto(v)}
 <h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub">${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</p><p>${selo(v.confianca)}</p>
 <button type="button" class="bt grande${p ? '' : ' forte'}" data-acao="alterna">${p ? '✓ Peguei (toque para desmarcar)' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>
+${hMinhaFoto(v)}
 <h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
 <h3>Local</h3><p>${local(v)}</p>${v.local_divergencia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${semSpoiler(v.local_divergencia, v, mostra)}</p>` : ''}${tem(v) ? `<p class="nota">${E.modo === 'oficial' ? (v.oficial && v.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : v.oficial ? 'Posição aproximada: marcada no nome do lugar no mapa. O ponto exato não é conhecido.' : `Só se sabe o quadrado ${v.quad.g} do mapa oficial. O lugar do pino dentro dele não indica o ponto exato.`) : v.mapa_precisao === 'quadrado' ? 'Pino aproximado: os guias indicam só o quadrado do mapa.' : v.mapa_precisao === 'area' ? 'Pino bem aproximado: só se sabe a área.' : 'Pino aproximado.'}</p><button type="button" class="bt" data-acao="ver">Ver no mapa</button>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}
 <h3>Missão necessária</h3>${hMissao(v, mostra)}
@@ -2691,7 +2719,7 @@ ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.preco
   /* ---- cópia do progresso: um arquivo com o que está marcado, para outro aparelho ou depois de apagar o app ---- */
   let msgCopia = '', desfazCopia = null;
   const hCopia = () => `<p>Salve um arquivo com os veículos e as cartas marcados e recupere depois, neste ou em outro aparelho. As suas fotos não vão no arquivo.</p><div class="copia"><button type="button" class="bt" data-acao="copia">Salvar cópia</button><button type="button" class="bt" data-acao="recupera">Recuperar cópia</button></div><div class="copia-msg" role="status">${msgCopia ? `<p>${msgCopia}</p>${desfazCopia ? '<button type="button" class="link" data-acao="descopia">Desfazer</button>' : ''}` : ''}</div>`;
-  function avisaCopia(m, desfaz) { msgCopia = m; desfazCopia = desfaz || null; if (folha.open) { desenhaFolha(); const e = document.querySelector('.copia-msg'); if (e) e.scrollIntoView({ block: 'nearest' }); } }
+  function avisaCopia(m, desfaz) { msgCopia = m; desfazCopia = desfaz || null; if (folha.open) { desenhaFolha(); const e = document.querySelector('.copia-msg'); if (e) requestAnimationFrame(() => e.scrollIntoView({ block: 'nearest' })); } }
   function salvaCopia() {
     const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [];
     if (!v.length && !c.length) { avisaCopia('Ainda não há nada marcado para salvar.'); return; }

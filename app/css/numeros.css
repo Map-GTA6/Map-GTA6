@@ -5,3 +5,24 @@
 .pt strong{font-size:25px}.prog-topo{font-size:16px}.precos b{font-size:14.5px}.pino.junto i{font-size:17px;font-weight:400}.ct-n,.chip b{font-size:14px}.ct-pn{font-size:16px}
 @media (max-width:359px){.pt strong{font-size:20px}}
 :is(.precos b,.progresso em,.chip b){line-height:1}
+
+/* ---- ajustes apontados na avaliação visual ---- */
+.lista.filtrando :is(.progresso,.cq-bt,.doa){display:none}
+#progresso>ul{display:none}
+.progresso{background:radial-gradient(120% 110% at 100% 0,#ffab8426,#f976b01a 42%,transparent 72%),var(--surface)}
+.pt{gap:10px}.pt strong{line-height:1.15}.pt .link{white-space:nowrap}
+.ct-pn progress{background:none}.ct-pn progress::-webkit-progress-bar{background:#ffffff26}
+.legenda .seg.largo,.aba-mapa .legenda .seg.largo{background:var(--bg)}
+.fig.falta{padding:4px}.fig.mi.falta{padding:2px}.fig.gr.falta{padding:7px}
+.pino.junto.tres i{font-size:13.5px;letter-spacing:0}
+.item .mini~.verfoto{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.folha-c{position:relative}.folha-c>.bt.grande~.minhafoto{margin-top:10px}
+.ct-ok[aria-pressed=true] span{background:var(--accent);color:var(--on-accent)}
+.op input[type=checkbox]{appearance:none;border:1.5px solid var(--linef);border-radius:8px;width:24px;height:24px;background:center/15px no-repeat;cursor:pointer}
+.op input[type=checkbox]:checked{border-color:transparent;background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23210a18' stroke-width='3'/%3E%3C/svg%3E")}
+@media (max-width:430px){.pt strong{font-size:22px}}.aba-mapa .pt strong{font-size:22px}
+@media (max-width:359px){.pt strong{font-size:18px}.cb{grid-template-columns:1fr}.marca h1{font-size:16px;white-space:nowrap}.prog-topo{font-size:14px}.topo{gap:6px;padding-inline:12px 8px}.bt.grande{font-size:15px;padding:0 10px}.linha2{padding:0 12px}}
+@media (min-width:900px){.aba-lista #progresso>ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}}
+#progresso{padding-bottom:4px}#progresso>.link{margin-top:0}
+@media (max-width:430px){.pt strong{font-size:20px}}.aba-mapa .pt strong{font-size:20px}@media (max-width:359px){.pt strong{font-size:16px}}
+@media (min-width:900px){.aba-lista #progresso{padding-bottom:16px}}

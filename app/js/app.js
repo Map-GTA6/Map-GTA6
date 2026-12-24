@@ -148,7 +148,7 @@
     const p = v.foto_pagina && url(v.foto_pagina), u = fotoSite(v), nome = p ? sitio(p) : v.foto_credito;
     if (!p) return u ? `<span class="verfoto ni" data-cred>Foto: ${esc(v.foto_credito || sitio(u))}</span>` : '';
     const ver = `Ver foto no ${sitio(p)}`, t = u ? `Foto: ${ficha && v.foto_credito ? v.foto_credito : nome}` : ver;
-    return `<a class="verfoto" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer" data-ver="${esc(ver)}">${esc(t)}</a>`;
+    return `<a class="verfoto" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer" data-ver="${esc(ver)}">${u && !ficha ? `<span class="so-leitor">Foto: </span>${esc(IDIOMA.pronto(nome))}` : esc(t)}</a>`;
   }
   document.addEventListener('error', e => {
     const i = e.target;
@@ -169,11 +169,13 @@
   const rVenda = v => v.venda == null ? 'Venda' : lido(v) ? 'Venda (tela do jogo)' : perfeito(v) ? 'Venda (perfeito)' : 'Venda';
   const nVenda = v => v.venda == null ? '' : lido(v) ? (guia(v) ? `guia: ${preco(guia(v))}` : '') : perfeito(v) ? '' : 'estado não informado pela fonte';
 
+  let semReg = false;
   function linha(v) {
-    const p = peguei.has(v.id), n = esc(v.nome);
+    const p = peguei.has(v.id), n = esc(v.nome), fim = ' · ' + esc(v.regiao || ''); let onde = local(v);
+    if (semReg && v.regiao && onde.endsWith(fim)) onde = onde.slice(0, -fim.length);
     return `<li class="item${p ? ' pego' : ''}" data-id="${esc(v.id)}">
 <div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}</button>${credito(v)}</div>
-<label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${local(v)}</span>
+<label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${onde}</span>
 <span class="precos"><span>Registro: ${pRegistro(v)}</span><span>${rVenda(v)}: ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
 <div class="pe">${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${v.missao && v.missao.perdivel === true ? '<span class="selo s-perde">Dá para perder</span>' : ''}
@@ -192,6 +194,8 @@
   const poeLista = () => { if (listaVelha) desenhaLista(); };
   function desenhaLista() {
     const l = ordena(filtrados()), alvo = $('linhas');
+    // com busca ou filtro, os resultados vêm logo no alto; o filtro sem foto se desliga no cartão de progresso
+    $('lista').classList.toggle('filtrando', F.foto !== 'sem' && !!(F.q.trim() || F.cats.length || F.regs.length || F.status !== 'todos' || F.missao !== 'todas' || F.pos !== 'todas'));
     const foco = alvo.contains(document.activeElement) ? document.activeElement : null;
     const fid = foco && foco.closest('.item'), idx = fid ? [...alvo.querySelectorAll('.item')].indexOf(fid) : -1;
     $('n-lista').textContent = plural(l.length, 'veículo', 'veículos');
@@ -199,6 +203,7 @@
     // no celular, a lista só é montada quando alguém a abre: o mapa aparece bem mais rápido
     listaVelha = !(E.aba === 'lista' || (E.aba === 'mapa' && larga.matches));
     if (listaVelha) { alvo.innerHTML = ''; return; }
+    semReg = F.ordem === 'regiao'; // a região já é o título do grupo
     let h = '';
     if (!l.length) {
       const nada = F.status === 'pegos' && !V.some(v => peguei.has(v.id)), cheio = F.status === 'faltando' && V.every(v => peguei.has(v.id));
@@ -210,6 +215,7 @@
       if (m) { const s = l.filter(v => v[m[1]] == null).length; if (s) h = `<p class="nota">${s} de ${l.length} sem preço de ${m[1]} informado; ficam no fim.</p>`; }
       h += `<ul class="itens">${l.map(linha).join('')}</ul>`;
     }
+    semReg = false;
     alvo.innerHTML = h; FOTOS.observa($('lista'));
     if (foco) {
       const its = alvo.querySelectorAll('.item'), it = (fid && acha(alvo, fid.dataset.id)) || its[Math.min(idx, its.length - 1)];
@@ -322,7 +328,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
         const vs = ids.map(i => POR.get(i)), n = vs.filter(v => peguei.has(v.id)).length, t = vs.length, ps = [];
         let a = 0;
         for (const c of Object.keys(CATS)) { const q = vs.filter(v => v.categoria === c).length; if (q) ps.push(`var(--${c}) ${a / t * 360}deg ${(a += q) / t * 360}deg`); }
-        return { cls: 'junto' + (n === t ? ' feito' : ''), html: `<i>${t}</i>`, anel: `conic-gradient(${ps.join()})`, rot: `${t} veículos próximos, ${plural(n, 'já pego', 'já pegos')}` };
+        return { cls: 'junto' + (t > 99 ? ' tres' : '') + (n === t ? ' feito' : ''), html: `<i>${t}</i>`, anel: `conic-gradient(${ps.join()})`, rot: `${t} veículos próximos, ${plural(n, 'já pego', 'já pegos')}` };
       },
       marca: () => ({ cls: 'bandeira', html: '<i>⚑</i>', rot: 'Meu marcador. Ativar para remover', acao() { const m = E.marca; poeMarca(null); toast('Marcador removido', () => poeMarca(m)); } }),
       poeMarca(p) { poeMarca(p); $('z-marca').setAttribute('aria-pressed', 'false'); toast('Marcador salvo. Toque nele para remover.'); },
@@ -533,9 +539,9 @@ ${mostra ? '<h4>Fontes da missão</h4>' + fontes(m.fontes, 'Sem fonte') : ''}`;
   function hFicha(v) {
     const p = peguei.has(v.id), mostra = E.spoiler || revelado === v.id, ni = '<span class="ni">não informado</span>';
     return `<figure class="foto"><div class="quadro">${foto(v, true)}</div><figcaption class="credito">${credito(v, true)}</figcaption></figure>
-${hMinhaFoto(v)}
 <h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub">${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</p><p>${selo(v.confianca)}</p>
 <button type="button" class="bt grande${p ? '' : ' forte'}" data-acao="alterna">${p ? '✓ Peguei (toque para desmarcar)' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>
+${hMinhaFoto(v)}
 <h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
 <h3>Local</h3><p>${local(v)}</p>${v.local_divergencia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${semSpoiler(v.local_divergencia, v, mostra)}</p>` : ''}${tem(v) ? `<p class="nota">${E.modo === 'oficial' ? (v.oficial && v.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : v.oficial ? 'Posição aproximada: marcada no nome do lugar no mapa. O ponto exato não é conhecido.' : `Só se sabe o quadrado ${v.quad.g} do mapa oficial. O lugar do pino dentro dele não indica o ponto exato.`) : v.mapa_precisao === 'quadrado' ? 'Pino aproximado: os guias indicam só o quadrado do mapa.' : v.mapa_precisao === 'area' ? 'Pino bem aproximado: só se sabe a área.' : 'Pino aproximado.'}</p><button type="button" class="bt" data-acao="ver">Ver no mapa</button>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}
 <h3>Missão necessária</h3>${hMissao(v, mostra)}
@@ -547,7 +553,7 @@ ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.preco
   /* ---- cópia do progresso: um arquivo com o que está marcado, para outro aparelho ou depois de apagar o app ---- */
   let msgCopia = '', desfazCopia = null;
   const hCopia = () => `<p>Salve um arquivo com os veículos e as cartas marcados e recupere depois, neste ou em outro aparelho. As suas fotos não vão no arquivo.</p><div class="copia"><button type="button" class="bt" data-acao="copia">Salvar cópia</button><button type="button" class="bt" data-acao="recupera">Recuperar cópia</button></div><div class="copia-msg" role="status">${msgCopia ? `<p>${msgCopia}</p>${desfazCopia ? '<button type="button" class="link" data-acao="descopia">Desfazer</button>' : ''}` : ''}</div>`;
-  function avisaCopia(m, desfaz) { msgCopia = m; desfazCopia = desfaz || null; if (folha.open) { desenhaFolha(); const e = document.querySelector('.copia-msg'); if (e) e.scrollIntoView({ block: 'nearest' }); } }
+  function avisaCopia(m, desfaz) { msgCopia = m; desfazCopia = desfaz || null; if (folha.open) { desenhaFolha(); const e = document.querySelector('.copia-msg'); if (e) requestAnimationFrame(() => e.scrollIntoView({ block: 'nearest' })); } }
   function salvaCopia() {
     const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [];
     if (!v.length && !c.length) { avisaCopia('Ainda não há nada marcado para salvar.'); return; }

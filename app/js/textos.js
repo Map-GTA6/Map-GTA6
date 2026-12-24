@@ -66,6 +66,7 @@ window.TEXTOS = {
   'Recuperação desfeita.': ["Restore undone.", "Restauration annulée."],
   '{} carta': ["{} card", "{} carte"],
   '{} cartas': ["{} cards", "{} cartes"],
+  'Foto:': ['Photo:', 'Photo :'],
   'Gostou do app?': ['Enjoying the app?', 'L’appli vous plaît\u00a0?'],
   'Apoiar no Ko-fi': ['Support on Ko-fi', 'Soutenir sur Ko-fi'],
   // topo, abas, busca, filtros
@@ -185,7 +186,7 @@ window.TEXTOS = {
   "Zerar cartas": ["Reset cards", "Réinitialiser les cartes"],
   "{} de {} coleções completas": ["{} of {} sets complete", "{} collections complètes sur {}"],
   "Segundo os guias, os 100% do jogo pedem 15 coleções completas, e vender uma carta não tira ela da coleção.": ["Guides say 100% completion needs 15 full sets, and selling a card does not remove it from your collection.", "Selon les guides, les 100 % du jeu demandent 15 collections complètes, et vendre une carte ne la retire pas de la collection."],
-  "Buscar carta, cor ou lugar": ["Search card, colour or place", "Chercher carte, couleur ou lieu"],
+  "Buscar carta, cor ou lugar": ["Search card, colour or place", "Chercher une carte"],
   "{} carta encontrada": ["{} card found", "{} carte trouvée"],
   "{} cartas encontradas": ["{} cards found", "{} cartes trouvées"],
   "Aparecem as primeiras {}. Escreva mais para achar as outras.": ["The first {} are shown. Type more to find the others.", "Les {} premières sont affichées. Précisez pour trouver les autres."],
