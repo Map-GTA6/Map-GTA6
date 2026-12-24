@@ -11,11 +11,11 @@
 <style>
 :root{
  /* tons do site oficial do jogo: noite roxa, rosa, amarelo e turquesa */
- --bg:#0d0c1a;--surface:#18182d;--surface-2:#252644;--line:#433f6a;--linef:#8d88c0;
- --text:#f8f4fc;--muted:#bab5d8;--accent:#f976b0;--on-accent:#210a18;--focus:#89f5e3;--sol:linear-gradient(100deg,#f976b0,#ffab84);
- --water:#151732;--ok:#7ff0b4;--maybe:#ffdf80;--unknown:#bdb1ff;--perigo:#ff9a9f;
+ --bg:#0d0c1a;--surface:#161526;--surface-2:#211f35;--line:#312e4a;--linef:#8d88c0;
+ --text:#f8f4fc;--muted:#aca8c6;--accent:#f976b0;--on-accent:#210a18;--focus:#89f5e3;--sol:linear-gradient(100deg,#f976b0,#ffab84);
+ --water:#0d0c1a;--ok:#7ff0b4;--maybe:#ffdf80;--unknown:#bdb1ff;--perigo:#ff9a9f;
  --carro:#ff8f66;--moto:#ffd23f;--barco:#4cc9f0;--aviao:#c3b5ff;--helicoptero:#a8ee7c;--outro:#c2c4da;
- --r:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+ --r:18px;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);color-scheme:dark}
@@ -332,8 +332,82 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
 .apoio{display:flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none}
 .doa{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;margin:0 0 8px;border:1.5px solid var(--accent);border-radius:var(--r);background:#2b1733;color:var(--text);text-decoration:none;font-size:14px}.doa svg{width:20px;height:20px;fill:var(--accent);flex:none}.doa b{margin-left:auto;color:var(--accent);text-decoration:underline;text-align:right}.cartas>.doa{margin-block:0 10px}
 .doa b{white-space:nowrap}@media (max-width:359px){.doa{font-size:12.5px;padding:0 10px;gap:6px}.progresso{padding-inline:10px}.progresso ul{gap:10px;font-size:11.5px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.progresso li>span{gap:4px}}
+
+/* ==== visual minimalista: sem bordas, um só estilo de seleção, degradê só na ação principal e no progresso ==== */
+.bt{border-color:transparent;border-radius:999px;padding:0 16px}
+.chip{border-color:transparent;padding:0 14px}.chip b{font-weight:500;font-size:13px}.chip:disabled{border-color:var(--line)}
+.bt.on,.chip[aria-pressed=true]{background:var(--text);border-color:transparent;color:var(--bg)}.chip[aria-pressed=true] :is(span,b){color:var(--bg)}.linha2>.bt.on{background:var(--text)}
+.bt.forte{background:var(--sol);border-color:transparent;color:var(--on-accent)}
+.seg{border:0;border-radius:999px;padding:3px}.seg button{min-height:44px;margin:-3px 0;padding:0 11px;border-radius:999px;position:relative;z-index:0}
+.seg button[aria-pressed=true]{background:none;color:var(--text)}.seg button[aria-pressed=true]::before{content:"";position:absolute;inset:4px 1px;border-radius:999px;background:#3b3858;z-index:-1}
+.busca input{border-color:transparent;background:var(--surface)}.busca input:focus{border-color:var(--line)}
+select{border-color:transparent;border-radius:999px;padding:0 12px;background:var(--surface)}
+.lingua,#b-sobre{width:44px;padding:0;border:0;border-radius:50%;background:var(--surface);font-size:13px}
+#b-sobre{display:grid;place-items:center;flex:none}#b-sobre svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.marca h1{background:none;color:var(--text);font-size:20px;letter-spacing:-.03em}.marca small{font-size:11.5px}
+.prog-topo{color:var(--text);font-size:14px;font-weight:600}
+.aviso{background:var(--surface)}
+/* navegação */
+.abas{background:var(--bg);border-top-color:#ffffff0f}
+.abas button{font-size:12px;letter-spacing:.01em}.abas svg{stroke-width:1.8}.abas [aria-current]{color:var(--text);box-shadow:none}
+@media (max-width:899px){
+ .abas button{flex-direction:column;gap:3px;min-height:60px}.abas svg{box-sizing:content-box;padding:3px 17px;border-radius:999px;transition:background .2s}
+ .abas [aria-current] svg{background:#f976b02e;stroke:var(--accent)}
+ .aba-mapa :is(.chip,.seg,.linha2>.bt){box-shadow:none;background:#161526e8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .aba-mapa .chip[aria-pressed=true],.aba-mapa .linha2>.bt.on{background:var(--text)}
+ :is(.aba-lista,.aba-cartas)~.toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+/* progresso */
+.progresso{padding:8px 16px 16px}.pt strong{font-size:22px;font-weight:700;letter-spacing:-.02em}.pt .link{color:var(--muted);font-weight:500}
+progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--accent)}
+:is(#progresso,.cartas .progresso)>progress::-webkit-progress-value{background:var(--sol)}
+.progresso ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-top:12px;font-size:12.5px}
+.progresso li{grid-template-columns:auto minmax(0,1fr);gap:3px 6px;align-items:center}.progresso li>span:first-child{display:contents}.progresso li>span:first-child em{grid-row:2;grid-column:1/-1;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.progresso li>span+span{grid-row:1;grid-column:2;justify-content:flex-end}.progresso li>span+span em{color:var(--text)}.progresso li progress{height:3px}
+.progresso>.link{color:var(--muted);font-weight:500;font-size:13px}
+/* apoio */
+.doa,.cartas>.doa{border:0;min-height:56px;padding:0 8px 0 16px;background:linear-gradient(100deg,#f976b026,#ffab8426);font-weight:600}
+.doa b{color:var(--on-accent);background:var(--sol);border-radius:999px;padding:9px 14px;font-size:13px;line-height:20px;text-decoration:none}
+/* lista */
+.lista-topo{margin-top:12px}.nota-ast{font-size:12px;color:var(--muted);padding:0 2px}
+.grupo{font-size:18px;font-weight:700;letter-spacing:-.02em}.grupo span{font-size:14px;font-weight:500}
+.itens{gap:10px}.item,.folha-c .item{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;padding:12px 12px 4px;border-color:transparent}.item .col{grid-row:1/3}.item .mini{width:96px;height:84px;border-radius:12px}
+.item:has(.corpo:hover){border-color:transparent;background:var(--surface-2)}.pego,.folha-c .item.pego,.ct-lin.tem{background:#261a30}.pego .nome{color:var(--text)}
+.loc{font-size:13px}.precos{display:flex;flex-wrap:wrap;gap:0 12px;font-size:12.5px;margin-top:6px}.precos b{font-weight:600}.ast{font-style:normal;margin-left:1px}
+.pe{grid-column:2;gap:0 8px;min-height:44px}.acoes .link{color:var(--text);font-size:13px}.acoes .link:last-child{color:var(--muted);margin-right:-8px}
+.item .verfoto{color:var(--muted);font-size:11px;font-weight:500;padding:4px 0 8px;text-decoration:none}
+.corpo input{border-radius:50%;border-width:1.5px;width:28px;height:28px;background-color:transparent;background-size:16px}.corpo input:checked{border-color:transparent}
+.selo{border:0;padding:0;font-weight:500}.s-missao,.s-perde{padding:0 8px;font-weight:600}
+/* mapa */
+.ctrl,.faixa,.credito-mapa,.solo-x{border:0;background:#161526eb;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ctrl{border-radius:999px;padding:0 4px;box-shadow:0 6px 20px #0006}.ctrl button{border:0;border-radius:999px}.ctrl svg{stroke-width:1.8}
+.ctrl button[aria-pressed=true],.ctrl button[aria-expanded=true]{background:var(--text);color:var(--bg)}
+.faixa{font-weight:500}.credito-mapa{font-weight:500;font-size:11px;border-radius:999px}
+.cartao,.legenda,.painel,.sugestoes,.vazio,.mapa-aviso{border-color:transparent}.cartao{padding:12px;border-radius:22px}
+/* ficha */
+.folha{border-radius:28px 28px 0 0}.alca{width:36px;height:4px;background:#5b5780}.folha-c>h2{font-size:26px;letter-spacing:-.03em;font-weight:700}.folha-c>h3{font-weight:700}
+.confirma{border-color:transparent;border-radius:24px}
+/* álbuns: cor suave da coleção no lugar de listras, lombada e folhas */
+.ct-h{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.ct-capa{border-radius:20px;background:radial-gradient(130% 95% at 50% 0,color-mix(in srgb,var(--a) 48%,var(--surface)),var(--surface) 78%);box-shadow:none}.ct-capa::before{display:none}
+.ct-arte{background:none;padding:14px 0 0;height:104px}.ct-arte .ct-ico{width:58px;height:58px;filter:none}
+.ct-tit{background:none;padding:10px 14px 14px}.ct-tit strong{font-weight:600}.ct-n{font-weight:500;color:var(--muted)}.ct-tit progress{height:4px}
+.ct-capa.completo{box-shadow:inset 0 0 0 1.5px #ffdf80}.ct-selo{top:10px;right:10px;border-radius:999px;box-shadow:none}
+.ct-cab{background:linear-gradient(180deg,color-mix(in srgb,var(--a) 42%,var(--bg)),var(--bg));padding-bottom:10px}.ct-cab::before{display:none}.ct-cab>.bt{background:#0d0c1a8c;border-color:transparent}.ct-cab>.ct-ico{filter:none;width:44px;height:44px}.ct-cab h2{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-top:6px}
+.ct-pag{background:none;box-shadow:none;padding:6px 0 16px}.ct-grade{gap:18px 10px}
+.fig{border-radius:12px;padding:4px}.fig-q{border-radius:9px}.fig.mi{border-radius:7px}.fig.mi .fig-q{border-radius:5px}
+.fig.falta{outline:0;padding:0}.fig.falta .fig-q{background:var(--surface);border-radius:12px}.ct-palco .fig.falta{background:none}
+.ct-ok span{width:26px;height:26px;border-width:1.5px;border-color:#ffffffb3;background:#0d0c1a99;box-shadow:none;font-size:14px}.ct-ok[aria-pressed=true] span{border-color:transparent}
+.ct-palco{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--a) 55%,var(--surface)),var(--surface) 74%)}
+.ct-tampa{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 50%,#100c22),color-mix(in srgb,var(--b) 55%,#0d0c1a) 75%)}
+@media (max-width:359px){.seg button{padding:0 7px}.linha2>.bt{padding:0 9px}.doa b{padding:8px 10px;font-size:12px}.progresso ul{font-size:11.5px;gap:14px 10px;grid-template-columns:repeat(3,minmax(0,1fr))}.item,.folha-c .item{column-gap:10px;grid-template-columns:84px minmax(0,1fr)}.item .mini{width:84px;height:74px}}
+@media (min-width:900px){.topo{border-bottom-color:#ffffff0f}.abas{background:none}.abas button{font-size:14px;border-radius:999px}.abas [aria-current]{background:var(--surface-2);box-shadow:none}.folha{border-radius:0;border-left-color:transparent}.ct-cab{border-radius:24px;padding:16px 20px}}
+.chip b{line-height:1;align-self:center;padding-top:1px}.ct-tit progress,.ct-tit progress::-webkit-progress-bar{background:#ffffff1f}
+.ast::before{content:"*"}.precos b{white-space:nowrap}.lista-topo label{display:flex;align-items:center;white-space:nowrap}
+@media (max-width:359px){.seg button{padding:0 5.5px;font-size:12.5px}.linha2>.bt{padding:0 8px;font-size:12.5px}.pt strong{font-size:18px}.lista-topo{gap:8px}select{padding:0 6px;font-size:14px;max-width:170px}}
+@media (min-width:900px){.aba-mapa .chip{padding:0 10px;gap:6px}.aba-mapa .chips{gap:6px}}
 </style>
-<meta name="garagem-versao" content="f62968066c4c">
+<meta name="garagem-versao" content="3a6062770964">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -352,7 +426,7 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
     <div class="marca"><h1>Map GTA6</h1><small>Projeto de fã, não oficial</small></div>
     <span id="prog-topo" class="prog-topo"></span>
     <label class="lingua"><span class="so-leitor">Idioma</span><span id="lingua-t" aria-hidden="true"></span><select id="lingua"></select></label>
-    <button type="button" id="b-sobre" class="bt">Sobre</button>
+    <button type="button" id="b-sobre" class="bt" title="Sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg><span class="so-leitor">Sobre</span></button>
   </header>
   <nav class="abas" aria-label="Seções">
     <button type="button" data-aba="mapa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Mapa</button>
@@ -390,6 +464,7 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
       <option value="venda-">maior venda</option><option value="venda+">menor venda</option>
       <option value="registro-">maior registro</option><option value="registro+">menor registro</option>
     </select></label></div>
+    <p class="nota-ast">* estado do veículo não informado pela fonte</p>
     <div id="linhas"></div>
     <footer class="rodape">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. Os dados vêm de guias e podem ter erros ou faltar veículos. <button type="button" class="link" data-acao="sobre">Sobre os dados</button></footer>
   </main>
@@ -439,6 +514,7 @@ window.DADOS={"atualizado_em":"2026-12-23","aviso":"App de fãs, não oficial. D
 window.TEXTOS = {
   'Apoie o projeto': ['Support the project', 'Soutenir le projet'],
   'O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.': ['The app is free for everyone. If it helped you, you can make a donation. It is optional and does not unlock anything extra.', 'L’appli est gratuite pour tous. Si elle vous a aidé, vous pouvez faire un don. C’est facultatif et cela ne débloque rien de plus.'],
+  '* estado do veículo não informado pela fonte': ['* vehicle condition not stated by the source', '* état du véhicule non précisé par la source'],
   'Gostou do app?': ['Enjoying the app?', 'L’appli vous plaît\u00a0?'],
   'Apoiar no Ko-fi': ['Support on Ko-fi', 'Soutenir sur Ko-fi'],
   // topo, abas, busca, filtros
@@ -2073,7 +2149,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
     return `<li class="item${p ? ' pego' : ''}" data-id="${esc(v.id)}">
 <div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}</button>${credito(v)}</div>
 <label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc">${CATS[v.categoria][1]} · ${local(v)}</span>
-<span class="precos"><span>Registro: ${pRegistro(v)}</span><span>${rVenda(v)}: ${pVenda(v)}${nVenda(v) ? ` <small>${nVenda(v)}</small>` : ''}</span></span></span>
+<span class="precos"><span>Registro: ${pRegistro(v)}</span><span>${rVenda(v)}: ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
 <div class="pe">${selo(v.confianca)}${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${v.missao && v.missao.perdivel === true ? '<span class="selo s-perde">Dá para perder</span>' : ''}
 <span class="acoes">${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver ${n} no mapa">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}<button type="button" class="link" data-acao="ficha" aria-label="Ficha de ${n}">Ficha</button></span></div></li>`;
