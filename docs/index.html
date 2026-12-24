@@ -240,7 +240,7 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
 .bt.on,.bt.forte,.chip[aria-pressed=true]{background:var(--sol)}
 .marca h1{background:linear-gradient(95deg,#f976b0,#ffdf80);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
-<meta name="garagem-versao" content="881a8c48d7ec">
+<meta name="garagem-versao" content="976abb7cb620">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -876,8 +876,8 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
   const RAIO = 48;                 // distância mínima entre pinos, em px
   // lim = área útil em unidades do mundo; zoom = aproximação máxima em relação à visão geral
   const MUNDOS = {
-    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 10 },
-    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, zoom: 20, zoomHd: 32 }
+    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 16 },
+    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, zoom: 40, zoomHd: 60 }
   };
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = i => document.getElementById(i);
@@ -1205,7 +1205,7 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
       modoMarca(b) { modoMarca = b; tela.classList.toggle('mira', b); },
       vaiPara(p, perto) {
         medir();
-        if (perto) voa(centra(p.x, p.y, p.q ? Math.max(kMin * 4, Math.min(W, H) * .6 / (p.q.x1 - p.q.x0)) : kMin * (p.exato ? 12 : 7)));
+        if (perto) voa(centra(p.x, p.y, p.q ? Math.max(kMin * 4, Math.min(W, H) * .6 / (p.q.x1 - p.q.x0)) : kMin * (p.exato ? 16 : 7)));
         else voa(centra(p.x, p.y, p.q ? Math.max(kMin * 3, Math.min(k, 125 / (p.q.x1 - p.q.x0))) : Math.max(k, kMin * 3.6)));
       },
       regioes(ns, vai) {
