@@ -1,4 +1,4 @@
-# Garagem Leonida
+# Map GTA6
 
 Mapa interativo e checklist dos veículos especiais de GTA 6, com um álbum das cartas colecionáveis. Em português, inglês e francês. Funciona no navegador e pode ser instalado no celular.
 

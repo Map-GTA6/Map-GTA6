@@ -3,9 +3,10 @@
 window.TEXTOS = {
   'Apoie o projeto': ['Support the project', 'Soutenir le projet'],
   'O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.': ['The app is free for everyone. If it helped you, you can make a donation. It is optional and does not unlock anything extra.', 'L’appli est gratuite pour tous. Si elle vous a aidé, vous pouvez faire un don. C’est facultatif et cela ne débloque rien de plus.'],
+  'Gostou do app?': ['Enjoying the app?', 'L’appli vous plaît\u00a0?'],
   'Apoiar no Ko-fi': ['Support on Ko-fi', 'Soutenir sur Ko-fi'],
   // topo, abas, busca, filtros
-  'Garagem Leonida: mapa e checklist de veículos (fã, não oficial)': ['Garagem Leonida: vehicle map and checklist (unofficial, fan-made)', 'Garagem Leonida : carte et checklist des véhicules (fan, non officiel)'],
+  'Map GTA6: mapa e checklist de veículos (fã, não oficial)': ['Map GTA6: vehicle map and checklist (unofficial, fan-made)', 'Map GTA6 : carte et checklist des véhicules (fan, non officiel)'],
   'Projeto de fã, não oficial': ['Unofficial fan project', 'Projet de fan non officiel'],
   'Sobre': ['About', 'Infos'], 'Seções': ['Sections', 'Sections'], 'Mapa': ['Map', 'Carte'], 'Lista': ['List', 'Liste'], 'Idioma': ['Language', 'Langue'],
   'Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.': ['Unofficial fan project, not affiliated with Rockstar Games or Take-Two. Map positions were measured or estimated by us and may contain errors.', 'Projet de fan non officiel, sans lien avec Rockstar Games ou Take-Two. Les positions sur la carte ont été mesurées ou estimées par nos soins et peuvent contenir des erreurs.'],
