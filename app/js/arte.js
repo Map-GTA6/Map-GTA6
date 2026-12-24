@@ -2,15 +2,16 @@
    O contorno é inventado; só serve de fundo para as posições aproximadas. */
 (function () {
   'use strict';
+  // desenhos nossos, em silhueta cheia numa grade de 48 x 48: precisam ser lidos com 16 px
   const ICONES = {
-    carro: '<path fill-rule="evenodd" d="M3 28c0-6 2-8 10-9l8-8c2-2 4-3 7-3h10c4 0 6 1 9 4l6 6c6 1 8 3 8 8v4h-6a7.5 7.5 0 0 0-15 0H25a7.5 7.5 0 0 0-15 0H3zM22 18h9v-6h-3c-2 0-3 .4-4 1.5zM35 18h13l-4-4c-1.5-1.5-3-2-5-2h-4z"/><circle cx="17.5" cy="31" r="5"/><circle cx="47.5" cy="31" r="5"/>',
-    moto: '<path d="M22 19l14-1 4-5h-5V9h10l2 5-3 3 3 6-3.5 1.5-3-5-6 9H24l-6-6-7-1-2-4h9z"/><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="14" cy="29" r="7"/><circle cx="50" cy="29" r="7"/></g>',
-    barco: '<path d="M4 23h33l5-9h4l-3 9h18c-2 6-6 10-12 10H13C8 33 5 29 4 23zM18 21l4-8h13l-4 8z"/><path d="M4 38c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2" fill="none" stroke="currentColor" stroke-width="2.5"/>',
-    aviao: '<path d="M32 1c2.5 0 3.5 3 3.5 7v6L59 26v5l-23.5-6v7l6.5 4v3.5L32 37l-10 2.5V36l6.5-4v-7L5 31v-5l23.5-12V8c0-4 1-7 3.5-7z"/>',
-    helicoptero: '<path d="M8 4h42v3.5H31V11c10 0 17 6 17 13 0 4-3 6-8 6H28c-5 0-8-3-10-8L6 18V9h4l2 5 10 1c1-2 3-3.5 5.5-4V7.5H8zM34 15v7h9c-1-4-4-7-9-7z" fill-rule="evenodd"/><path d="M20 36h28M28 30v6M40 30v6" fill="none" stroke="currentColor" stroke-width="3"/>',
-    outro: '<path d="M14 4h34v4h-4l4 12h8c3 0 4 2 4 5v6h-6a6.5 6.5 0 0 0-13 0H25a6.5 6.5 0 0 0-13 0H5V20h11V8h-2zM20 8v10h12v5h11L39 8z" fill-rule="evenodd"/><circle cx="18.5" cy="32" r="4.5"/><circle cx="47.5" cy="32" r="4.5"/>'
+    carro: '<path fill-rule="evenodd" d="M14 6h20c2.600 0 4.300 1.200 5.200 3.600L42.500 19c2.400 1.200 3.500 3.200 3.500 6v11h-3v4.500c0 1.400-1.100 2.500-2.500 2.500h-4c-1.400 0-2.500-1.100-2.500-2.500V36H14v4.500c0 1.400-1.100 2.500-2.500 2.500h-4C6.100 43 5 41.900 5 40.500V36H2V25c0-2.800 1.100-4.800 3.500-6l3.300-9.400C9.700 7.200 11.400 6 14 6zM14.500 10.500L11.500 19h25l-3-8.500zM10.500 24a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400zM37.500 24a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400zM18 26v4h12v-4z"/>',
+    moto: '<path d="M2 17l12 1.500L20 14h10l5.500 6.500L30 32H18.500L14 25 4 22.500z"/><g fill="none" stroke="currentColor"><path d="M24 8.500h7.500l7 24" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><g stroke-width="5"><circle cx="9.500" cy="34" r="6.800"/><circle cx="38.500" cy="34" r="6.800"/></g></g>',
+    barco: '<path fill-rule="evenodd" d="M2 23h44c-1 7-4 11.500-9 14H12C6.500 35 3 30 2 23zM12 20l5-11h13l7 11zM18.500 16.500h11L27.500 12.500h-7z"/><path d="M2 43c3.700 0 3.700-2.500 7.300-2.500S13 43 16.700 43s3.700-2.500 7.300-2.500S27.700 43 31.300 43s3.700-2.500 7.400-2.500S42.300 43 46 43" fill="none" stroke="currentColor" stroke-width="3.500"/>',
+    aviao: '<path d="M24 1.500c2.800 0 4.300 3 4.300 7V17L46 28v5.500L28.300 28.500V37l6.200 4.500v4L24 43l-10.500 2.500v-4l6.200-4.500v-8.500L2 33.500V28l17.700-11V8.500c0-4 1.500-7 4.300-7z"/>',
+    helicoptero: '<path fill-rule="evenodd" d="M6 5h38v4.500H28.500V14C39 14 46 20 46 27.500c0 4-2.800 6.500-7 6.500H24c-5 0-8-2.800-9.500-8L2 22.500V12h4.500L9 18l9 1c1.300-2.700 3.300-4.300 6-4.800V9.500H6zM30 18.500V27h11c-.8-5-5-8.300-11-8.500z"/><path d="M14 42h28M22.500 33v9M34.500 33v9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+    outro: '<path fill-rule="evenodd" d="M4 9h22c1.700 0 3 1.300 3 3v3h8c1.500 0 2.600.600 3.400 1.900L45.200 25c.5.800.8 1.700.8 2.700V36h-4.200a6.500 6.500 0 0 0-12.600 0H18.800a6.500 6.500 0 0 0-12.600 0H1V12c0-1.700 1.300-3 3-3zM32.500 19v7.500h9L37 19z"/><circle cx="12.500" cy="37.500" r="4.700"/><circle cx="35.500" cy="37.500" r="4.700"/>'
   };
-  const icone = c => `<svg class="ic" viewBox="0 0 64 42" fill="currentColor" aria-hidden="true">${ICONES[c] || ICONES.outro}</svg>`;
+  const icone = c => `<svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ICONES[c] || ICONES.outro}</svg>`;
   const ilustra = c => {
     const agua = c === 'barco', ceu = c === 'aviao' || c === 'helicoptero';
     return `<svg class="ilustra cor-${c}" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -18,7 +19,7 @@
 ${ceu ? '<path d="M8 74c6-8 16-6 20 0 8-4 14 0 16 5H4zM112 22c5-6 13-5 16 0 6-3 11 0 13 4h-33z" fill="#3a4654"/>'
   : '<path d="M0 66l18-10 14 6 20-16 22 16 16-8 20 12 24-14 26 14v34H0z" fill="#2b3641"/>'}
 <path d="M0 ${agua ? 60 : 68}h160v40H0z" fill="${agua ? '#17394a' : ceu ? 'none' : '#1a2129'}"/>
-<svg x="36" y="${ceu ? 18 : 24}" width="88" height="58" viewBox="0 0 64 42" fill="currentColor">${ICONES[c] || ICONES.outro}</svg></svg>`;
+<svg x="51" y="${ceu ? 16 : agua ? 20 : 22}" width="58" height="58" viewBox="0 0 48 48" fill="currentColor">${ICONES[c] || ICONES.outro}</svg></svg>`;
   };
 
   /* ---------- mapa ---------- */
