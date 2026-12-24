@@ -228,3 +228,6 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
 /* degradê de pôr do sol nos destaques */
 .bt.on,.bt.forte,.chip[aria-pressed=true]{background:var(--sol)}
 .marca h1{background:linear-gradient(95deg,#f976b0,#ffdf80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lingua{position:relative;display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:14px;font-weight:700}
+.lingua select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.lingua:focus-within{outline:2px solid var(--focus);outline-offset:2px}.lingua option{color:#111;background:#fff}
+@media (max-width:430px){.topo{gap:8px}.marca h1{font-size:17px}}

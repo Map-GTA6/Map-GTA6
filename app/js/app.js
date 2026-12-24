@@ -22,13 +22,15 @@
     return;
   }
   const num = n => typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : null;
-  const V = D.veiculos.map(v => {
+  const T = IDIOMA.t;
+  const V = D.veiculos.map(original => {
+    const v = IDIOMA.veiculo(original);
     const m = v.mapa && [v.mapa.x, v.mapa.y].every(n => Number.isFinite(n) && n >= 0 && n <= 100) ? v.mapa : null;
     return {
       ...v, id: String(v.id), categoria: Object.hasOwn(CATS, v.categoria) ? v.categoria : 'outro', confianca: Object.hasOwn(CONF, v.confianca) ? v.confianca : 'nao_verificado',
       reg: v.regiao || SEM, mapa: m, quad: OFICIAL.quadrado(v.grade),
       oficial: v.ponto_oficial && [v.ponto_oficial.x, v.ponto_oficial.y].every(n => Number.isFinite(n) && n >= 0 && n <= 100) ? v.ponto_oficial : null, exato: v.ponto_precisao === 'captura', registro: num(v.preco_registro), venda: num(v.preco_venda_perfeito), compra: num(v.preco_compra),
-      busca: norm([v.nome, v.local_nome, v.regiao, v.como_obter, v.colecao, ...(CATS[v.categoria] || CATS.outro)].join(' \n ')), nn: norm(v.nome)
+      busca: norm([v.nome, v.local_nome, v.regiao, v.como_obter, v.colecao, ...(CATS[v.categoria] || CATS.outro), ...(v === original ? [] : [original.nome, original.local_nome, ...(CATS[v.categoria] || CATS.outro).map(T)])].join(' \n ')), nn: norm(v.nome)
     };
   });
   // posição no mapa que está na tela: no oficial, o ponto ou o quadrado da grade; no esquema, x/y
@@ -36,7 +38,7 @@
   const POR = new Map(V.map(v => [v.id, v]));
   const REGS = [...new Set(V.map(v => v.reg))].filter(r => r !== SEM).sort((a, b) => (ORDEM_REG.indexOf(a) + 1 || 99) - (ORDEM_REG.indexOf(b) + 1 || 99) || a.localeCompare(b, 'pt'));
   if (V.some(v => v.reg === SEM)) REGS.push(SEM);
-  const nomeReg = r => r === SEM ? 'Região desconhecida' : r;
+  const nomeReg = r => r === SEM ? T('Região desconhecida') : r;
 
   /* ---- estado salvo ---- */
   const CHAVE = 'garagem.v1', PADRAO = { cats: [], regs: [], status: 'todos', missao: 'todas', pos: 'todas', foto: 'todas', ordem: 'regiao', q: '' };
@@ -116,7 +118,7 @@
       && ps.every(p => v.busca.includes(p)));
   }
   const larga = matchMedia('(min-width: 900px)');
-  const preco = n => n == null ? '<span class="ni">não informado</span>' : `<b>$ ${n.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</b>`;
+  const preco = n => n == null ? '<span class="ni">não informado</span>' : `<b>$ ${n.toLocaleString(IDIOMA.loc, { maximumFractionDigits: 0 })}</b>`;
   // "não se aplica" só quando a própria observação diz isso
   const pRegistro = v => v.registro == null && /não pode ser registrad/i.test(v.precos_obs || '') ? '<span class="ni">não se registra, segundo guias</span>' : preco(v.registro);
   const pVenda = v => v.venda == null && /nem vendid|não pode ser vendid/i.test(v.precos_obs || '') ? '<span class="ni">não se vende, segundo guias</span>' : preco(v.venda);
@@ -286,7 +288,7 @@ ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para sabe
   const pontoOf = v => v.oficial ? { id: v.id, x: v.oficial.x * 10, y: v.oficial.y / 100 * OFICIAL.ALTURA, r: 20, exato: v.exato } : { id: v.id, x: (v.quad.x0 + v.quad.x1) / 2, y: (v.quad.y0 + v.quad.y1) / 2, q: v.quad };
   const RAIO = { quadrado: 62, area: 95 };
   const ponto = v => E.modo === 'oficial' ? pontoOf(v) : ({ id: v.id, x: v.mapa.x * 10, y: v.mapa.y * 10, r: RAIO[v.mapa_precisao] || 80 });
-  const rotulo = v => `${v.nome}, ${CATS[v.categoria][1]}, ${oculta(v.local_nome, v, E.spoiler) || 'local desconhecido'}, ${CONF[v.confianca][1]}${peguei.has(v.id) ? ', já peguei' : ''}`;
+  const rotulo = v => `${v.nome}, ${T(CATS[v.categoria][1])}, ${oculta(v.local_nome, v, E.spoiler) || T('local desconhecido')}, ${T(CONF[v.confianca][1])}${peguei.has(v.id) ? ', ' + T('já peguei') : ''}`;
   const legendaH = () => `<h2>Mapa</h2><div class="seg largo" role="group" aria-label="Mapa de fundo">${[['oficial', 'Mapa oficial'], ['esquema', 'Esquema']].map(([b, n]) => `<button type="button" data-base="${b}" aria-pressed="${E.base === b}">${n}</button>`).join('')}</div>
 ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, guardado só neste aparelho.</p><button type="button" class="bt" id="arq-tira">Remover meu arquivo</button>'
     : `<p>A imagem vem do site da Rockstar Games${window.MAPA_OFF ? '.</p><div id="mapa-off"></div><p>Você também pode usar uma cópia sua:</p>' : ' e precisa de internet. Se você baixou o mapa de lá, use o seu arquivo: funciona offline.</p>'}<button type="button" class="bt" id="arq-abre">Usar meu arquivo do mapa</button>`) + '<div id="mapa-hd"></div><p id="arq-msg" class="msg" role="status"></p>' : ''}
@@ -296,6 +298,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
   function iniciaMapa() {
     mapa = Mapa({
       margens() {
+        IDIOMA.passa(); // mede já com os textos traduzidos
         if (solo()) return { t: 64, r: 14, b: $('cartao').offsetHeight + 50, l: 14 };
         if (!larga.matches) return { t: $('filtros').offsetHeight + 6, r: 14, b: E.modo === 'oficial' ? 130 : 104, l: 14 };
         return { t: 14, r: folha.open ? folha.offsetWidth : 14, b: E.modo === 'oficial' ? 92 : 66, l: 14 };
@@ -395,7 +398,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
     const p = peguei.has(v.id), fa = c.contains(document.activeElement) ? document.activeElement.dataset.acao : null;
     c.dataset.id = v.id;
     c.innerHTML = `<button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${esc(v.nome)}">${foto(v)}</button><div class="tx"><strong>${esc(v.nome)}</strong><span>${local(v)}</span><small>${E.modo === 'oficial' && !v.oficial && v.quad ? `Só se sabe o quadrado ${v.quad.g}` : tem(v) ? (E.modo === 'oficial' && v.exato ? 'Local medido no mapa do jogo' : 'Posição aproximada') : 'Sem posição neste mapa'}</small></div><button type="button" class="xis" data-acao="dessel" aria-label="Fechar cartão">×</button>
-<div class="cb"><button type="button" class="bt${p ? '' : ' forte'}" data-acao="alterna">${p ? '✓ Peguei' : 'Já peguei'}</button><button type="button" class="bt" data-acao="ficha">Abrir ficha</button></div>`;
+<div class="cb"><button type="button" class="bt${p ? '' : ' forte'}" data-acao="alterna">${p ? '✓ Peguei' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button><button type="button" class="bt" data-acao="ficha">Abrir ficha</button></div>`;
     FOTOS.observa(c);
     if (fa) { const e = c.querySelector(`.cb [data-acao="${fa}"]`); if (e) e.focus({ preventScroll: true }); }
   }
@@ -462,7 +465,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
     if (mostra || !v.missao || !t) return t ?? '';
     let s = String(t);
     for (const p of String(v.missao.nome || '').split(/[()]/).map(x => x.trim()).filter(x => x.length > 5 && /[A-Z]/.test(x)))
-      s = s.replace(new RegExp('#?' + p.split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*') + '\\w*', 'gi'), '[missão oculta]');
+      s = s.replace(new RegExp('#?' + p.split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*') + '\\w*', 'gi'), T('[missão oculta]'));
     return s;
   }
   function hMissao(v, mostra) {
@@ -501,7 +504,7 @@ ${mostra ? '<h4>Fontes da missão</h4>' + fontes(m.fontes, 'Sem fonte') : ''}`;
     return `<figure class="foto"><div class="quadro">${foto(v, true)}</div><figcaption class="credito">${credito(v, true)}</figcaption></figure>
 ${hMinhaFoto(v)}
 <h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub">${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</p><p>${selo(v.confianca)}</p>
-<button type="button" class="bt grande${p ? '' : ' forte'}" data-acao="alterna">${p ? '✓ Peguei (toque para desmarcar)' : 'Já peguei'}</button>
+<button type="button" class="bt grande${p ? '' : ' forte'}" data-acao="alterna">${p ? '✓ Peguei (toque para desmarcar)' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>
 <h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
 <h3>Local</h3><p>${local(v)}</p>${v.local_divergencia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${semSpoiler(v.local_divergencia, v, mostra)}</p>` : ''}${tem(v) ? `<p class="nota">${E.modo === 'oficial' ? (v.oficial && v.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : v.oficial ? 'Posição aproximada: marcada no nome do lugar no mapa. O ponto exato não é conhecido.' : `Só se sabe o quadrado ${v.quad.g} do mapa oficial. O lugar do pino dentro dele não indica o ponto exato.`) : v.mapa_precisao === 'quadrado' ? 'Pino aproximado: os guias indicam só o quadrado do mapa.' : v.mapa_precisao === 'area' ? 'Pino bem aproximado: só se sabe a área.' : 'Pino aproximado.'}</p><button type="button" class="bt" data-acao="ver">Ver no mapa</button>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}
 <h3>Missão necessária</h3>${hMissao(v, mostra)}
@@ -523,14 +526,14 @@ ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.preco
 <h3>Fotos</h3><p>As fotos vêm dos sites citados embaixo de cada uma e ${window.FOTOS_OFF ? 'ficam guardadas só neste aparelho depois de vistas ou baixadas; antes disso precisam de internet' : 'precisam de internet'}. As que você adiciona ficam só neste aparelho, funcionam sem internet e aparecem no lugar das do site.</p><div data-fotos-off></div>
 <h3>Seu progresso</h3><p>Fica só neste aparelho e neste navegador. Limpar os dados do navegador apaga tudo, inclusive as suas fotos.</p>
 <label class="op"><input type="checkbox" data-spoiler ${E.spoiler ? 'checked' : ''}> <span>Mostrar sempre os nomes de missão</span></label>
-<h3>Atualizado em</h3><p>${d ? `${d[3]}/${d[2]}/${d[1]}` : 'não informado'}</p><h3>Fontes gerais</h3>${fontes(D.fontes_gerais, 'Sem fonte')}`;
+<h3>Atualizado em</h3><p>${d ? IDIOMA.id === 'en' ? new Date(d[0]).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : `${d[3]}/${d[2]}/${d[1]}` : 'não informado'}</p><h3>Fontes gerais</h3>${fontes(D.fontes_gerais, 'Sem fonte')}`;
   }
   function desenhaFolha(topo) {
     const t = topoFolha(); if (!t) return;
     const c = $('folha-c'), st = c.scrollTop, at = c.contains(document.activeElement) ? document.activeElement : null;
     const item = at && at.closest('.item'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : '';
     c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'ficha' ? hFicha(POR.get(t.id))
-      : `<h2 id="folha-t" tabindex="-1">${plural(t.ids.length, 'veículo', 'veículos')} nesta área</h2><p class="nota">Os guias não dão o ponto exato, então estes veículos dividem o mesmo lugar no mapa.</p><ul class="itens">${t.ids.map(i => POR.get(i)).sort(porNome).map(linha).join('')}</ul>`;
+      : `<h2 id="folha-t" tabindex="-1">${plural(t.ids.length, 'veículo', 'veículos')} nesta área</h2><p class="nota">Estes veículos ficam no mesmo lugar ou muito perto uns dos outros.</p><ul class="itens">${t.ids.map(i => POR.get(i)).sort(porNome).map(linha).join('')}</ul>`;
     FOTOS.observa(c); if (window.FOTOS_OFF) FOTOS_OFF.desenha();
     $('folha-volta').hidden = pilha.length < 2;
     c.scrollTop = topo ? t.st || 0 : st;

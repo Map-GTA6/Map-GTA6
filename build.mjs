@@ -13,6 +13,10 @@ const raiz = dirname(fileURLToPath(import.meta.url));
 const app = join(raiz, 'app');
 const dados = JSON.parse(readFileSync(join(raiz, 'dados/veiculos.json'), 'utf8'));
 
+// textos dos veículos em inglês e francês: português -> [en, fr]
+dados.traducoes = JSON.parse(readFileSync(join(raiz, 'dados/traducoes.json'), 'utf8'));
+for (const [k, v] of Object.entries(dados.traducoes)) if (!Array.isArray(v) || v.length !== 2 || !v.every(x => typeof x === 'string' && x)) throw new Error('tradução incompleta: ' + k);
+
 const erros = [], avisos = [], ids = new Set();
 const cats = ['carro', 'moto', 'barco', 'aviao', 'helicoptero', 'outro'];
 if (!Array.isArray(dados.veiculos) || !dados.veiculos.length) erros.push('"veiculos" vazio ou ausente');

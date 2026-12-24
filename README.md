@@ -17,3 +17,11 @@ O mapa é da Rockstar Games e as fotos são dos sites creditados em cada uma. El
 
 ## Como atualizar
 Edite `dados/veiculos.json`, rode `node build.mjs` e copie o conteúdo de `app/pwa/` para `docs/`, que é a pasta publicada no GitHub Pages.
+
+## Idiomas
+
+O app abre em português, inglês ou francês, conforme o idioma do aparelho; o botão PT/EN/FR no topo troca.
+
+- Textos da tela: `app/js/textos.js` (português → inglês, francês).
+- Textos dos veículos: `dados/traducoes.json`. Ao mudar um texto em `dados/veiculos.json`, atualize a tradução correspondente; sem ela, o texto aparece em português.
+- As traduções foram feitas pelo projeto e podem ter erros. Nomes de veículos, lugares e missões ficam como no jogo.
