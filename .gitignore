@@ -1,0 +1,4 @@
+app/dist/
+app/pwa/
+node_modules/
+.DS_Store

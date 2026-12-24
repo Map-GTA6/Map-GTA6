@@ -1,0 +1,3 @@
+.pwa-barra{padding-left:14px}.pwa-barra .bt{flex:none}.pwa-barra .xis{margin-left:-8px}
+#aviso:not([hidden])~#pwa-instala,#pwa-nova:not([hidden])~#pwa-instala,#app:has(#pwa-nova:not([hidden])) #aviso{display:none}
+@media (min-width:900px){.folha{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 0}}
