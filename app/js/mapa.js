@@ -361,6 +361,14 @@
         ultima = '';
       },
       vista: () => pend || (geral ? null : { x, y, z: k / kMin }),
+      // enquadra estes pontos, sem aproximar demais quando são poucos ou vizinhos
+      mostra(ps) {
+        medir(); if (!ps.length) return volta();
+        const xs = ps.map(p => p.x), ys = ps.map(p => p.y), f = enquadre([Math.min(...xs) - 12, Math.min(...ys) - 12, Math.max(...xs) + 12, Math.max(...ys) + 12]);
+        voa(f.k > kMin * 10 ? centra((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, kMin * 10) : f);
+      },
+      // volta sem animação a uma vista guardada; sem ela, à visão geral
+      repoe(v) { para(); pend = null; if (v) this.poeVista(v); else { geral = true; medir(); } },
       poeVista(v) { if (v && [v.x, v.y, v.z].every(Number.isFinite)) { pend = { x: v.x, y: v.y, z: v.z }; medir(); } },
       estado: () => ({ x, y, k, z: k / kMin, geral, W, H, zMax: ZOOM, modo, nivel: hd ? hd.nivel() : nivel, hd: !!hd, kMin })
     };

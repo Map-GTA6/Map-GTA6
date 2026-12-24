@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Uso: node build.mjs         gera tudo
 //      node build.mjs --pwa   gera só app/pwa, sem tocar em app/js/dados.js nem em app/dist
-// Lê dados/veiculos.json e gera app/js/dados.js, app/dist/index.html (arquivo único)
+// Lê dados/veiculos.json e dados/cartas.json e gera app/js/dados.js, app/dist/index.html (arquivo único)
 // e app/pwa/ (versão instalável: publicar a pasta inteira em qualquer endereço HTTPS).
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -32,6 +32,30 @@ for (const v of dados.veiculos ?? []) {
   for (const u of [v.foto_url, v.foto_pagina, ...(v.fontes ?? []), ...(v.precos_fontes ?? []), ...(v.missao?.fontes ?? [])])
     if (u && !/^https?:\/\//i.test(u)) avisos.push(`${q}: endereço ignorado (não é http/https): ${u}`);
   if (v.foto_url && !v.foto_credito) avisos.push(`${q}: foto sem crédito`);
+}
+// cartas colecionáveis: arquivo à parte, mostradas na aba Cartas
+dados.cartas = JSON.parse(readFileSync(join(raiz, 'dados/cartas.json'), 'utf8'));
+{
+  const { colecoes: cs = [], cartas: l = [] } = dados.cartas, http = u => typeof u === 'string' && /^https?:\/\//i.test(u), vistos = new Set(), cols = new Set();
+  const tres = t => Array.isArray(t) && t.length === 3 && t.every(x => typeof x === 'string' && x.trim());
+  for (const c of cs) { if (!c.id || !c.nome || cols.has(c.id)) erros.push(`coleção ${c.id ?? '?'}: sem id ou nome, ou id repetido`); cols.add(c.id); if (!http(c.pagina)) erros.push(`coleção ${c.id}: página inválida`); }
+  for (const k of l) {
+    const q = 'carta ' + (k.id ?? '?');
+    if (!k.id || !k.nome) erros.push(`${q}: sem id ou nome`);
+    if (vistos.has(k.id)) erros.push(`${q}: id repetido`);
+    vistos.add(k.id);
+    if (!Number.isInteger(k.c) || !cs[k.c]) erros.push(`${q}: coleção inexistente`);
+    if (!tres(k.onde)) erros.push(`${q}: "onde" precisa de 3 textos`);
+    if (k.outro !== undefined && !tres(k.outro)) erros.push(`${q}: "outro" precisa de 3 textos`);
+    for (const u of [k.foto, k.arte?.mini, k.arte?.url, k.arte?.pagina, k.semarte, k.ver]) if (u !== undefined && !http(u)) erros.push(`${q}: endereço inválido: ${u}`);
+    if (k.arte && !(k.arte.mini && k.arte.url && k.arte.pagina)) erros.push(`${q}: arte sem miniatura, imagem ou página`);
+    if (k.arte?.m !== undefined && !(Array.isArray(k.arte.m) && k.arte.m.length === 4 && k.arte.m.every(n => n >= 0 && n < .45))) erros.push(`${q}: margens inválidas`);
+    if (k.n !== undefined && !(Number.isInteger(k.n) && k.n > 0)) avisos.push(`${q}: número inválido`);
+    else if (k.n && l.some(z => z !== k && z.c === k.c && z.n === k.n)) avisos.push(`${q}: número ${k.n} repetido na coleção`);
+    if (![k.x, k.y].every(n => Number.isFinite(n) && n >= 0 && n <= 100)) avisos.push(`${q}: sem posição no mapa`);
+    else if (!['captura', 'guia'].includes(k.prec)) avisos.push(`${q}: precisão "${k.prec}" desconhecida`);
+  }
+  console.log(`cartas: ${l.length} em ${cs.length} coleções, ${l.filter(k => k.foto).length} com foto do lugar, ${l.filter(k => k.arte).length} com imagem da carta`);
 }
 avisos.forEach(a => console.warn('aviso:', a));
 const BLOQUEIA = /^https?:\/\/([^/]+\.)?gtabase\.com\//i; // esse site impede que outros exibam as imagens

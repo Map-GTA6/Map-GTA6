@@ -51,6 +51,8 @@
   async function remove(id) { await faz('readwrite', s => s.delete(id)); solta(id); }
 
   /* ---- fila das fotos de sites ---- */
+  // este site aceita pedidos de outras páginas (CORS): a cópia salva ocupa só o tamanho real
+  const cors = u => /^https:\/\/gta\.wiki\//.test(typeof u === 'string' ? u : u.href);
   const prontas = new Set(), ruins = new Set(), fila = new Set(), ativas = new Map();
   let relogio = 0;
   function anda() {
@@ -78,7 +80,7 @@
     if (navigator.onLine === false || f.n >= ESPERAS.length) return; // segue para quem mostra "foto indisponível"
     e.stopImmediatePropagation();
     if (Date.now() >= f.ate) { f.ate = Date.now() + ESPERAS[f.n++]; falhas.set(u, f); } // a mesma foto na lista e na ficha conta uma vez
-    ativas.delete(i); i.removeAttribute('src'); fila.add(i); anda();
+    ativas.delete(i); i.removeAttribute('src'); i.removeAttribute('crossorigin'); fila.add(i); anda();
   }, true);
   function fim(i, bem) {
     const u = i.dataset.src; if (!u) return;
@@ -97,5 +99,5 @@
   }
   // sites que impedem que outros exibam suas imagens: o app nem pede
   const bloqueia = u => /(^|\.)gtabase\.com$/i.test(u.hostname);
-  window.FOTOS = { bloqueia, minhas, le, adiciona, remove, observa, fim, ruim: u => ruins.has(u), esquece: u => { if (u) { ruins.delete(u); falhas.delete(u); } else { ruins.clear(); falhas.clear(); } } };
+  window.FOTOS = { bloqueia, cors, minhas, le, adiciona, remove, observa, fim, ruim: u => ruins.has(u), esquece: u => { if (u) { ruins.delete(u); falhas.delete(u); } else { ruins.clear(); falhas.clear(); } } };
 })();

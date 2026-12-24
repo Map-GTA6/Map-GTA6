@@ -11,7 +11,7 @@
   const col = id === 'fr' ? 1 : 0, faltas = new Set(), prontos = new Set();
   const troca = i => { try { localStorage.setItem(CHAVE, i); } catch { return false; } location.reload(); return true; };
 
-  let t = s => s, passa = () => { };
+  let t = s => s, passa = () => { }, pronto = s => s;
   if (id !== 'pt') {
     const exatos = new Map(), modelos = [];
     for (const [k, v] of [...Object.entries((window.DADOS && DADOS.traducoes) || {}), ...Object.entries(window.TEXTOS)]) {
@@ -39,6 +39,8 @@
       if (!cache.has(m)) { if (cache.size > 6000) cache.clear(); const a = acha(m); if (a == null) faltas.add(m); else prontos.add(a); cache.set(m, a); }
       const r = cache.get(m); return r == null ? s : s.replace(m, () => r);
     };
+    // nomes próprios e textos já escritos no idioma: não procurar tradução
+    pronto = s => { prontos.add(String(s).trim()); return s; };
     const ATR = ['aria-label', 'title', 'placeholder', 'alt'];
     const texto = n => { if (n.parentNode && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentNode.nodeName)) return; const r = t(n.data); if (r !== n.data) n.data = r; };
     const atributo = (e, a) => { const v = e.getAttribute(a); if (v) { const r = t(v); if (r !== v) e.setAttribute(a, r); } };
@@ -59,7 +61,7 @@
     ...v, nome: t(v.nome), local_nome: v.local_nome && t(v.local_nome), como_obter: v.como_obter && t(v.como_obter), requisitos: v.requisitos && t(v.requisitos), colecao: v.colecao && t(v.colecao), local_divergencia: v.local_divergencia && t(v.local_divergencia),
     missao: v.missao && { ...v.missao, nome: v.missao.nome && t(v.missao.nome), obs: v.missao.obs && t(v.missao.obs) }
   };
-  window.IDIOMA = { id, loc: LOC[id], t, veiculo, passa, troca, faltas };
+  window.IDIOMA = { id, loc: LOC[id], t, pronto, veiculo, passa, troca, faltas };
   const s = document.getElementById('lingua');
   if (s) {
     s.innerHTML = Object.entries(NOMES).map(([k, n]) => `<option value="${k}" lang="${k}">${n}</option>`).join('');

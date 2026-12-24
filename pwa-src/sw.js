@@ -9,7 +9,7 @@ const CACHE = PREFIXO + VERSAO;
 const MAPA = '__MAPA__';
 const CACHE_MAPA = 'garagem-leonida-mapa|' + new URL(ESCOPO).pathname;
 const SALVO = MAPA + '?garagem=salvo', PROVA = MAPA + '?garagem=conferir';
-// fotos dos veículos: outro cache próprio, também fora do PREFIXO
+// fotos dos veículos e das cartas: outro cache próprio, também fora do PREFIXO
 const CACHE_FOTOS = 'garagem-leonida-fotos|' + new URL(ESCOPO).pathname;
 const RESERVA = 60e6; // espaço que as fotos nunca ocupam: fica para o mapa, o progresso e as fotos da pessoa
 const PAGINA = ESCOPO;
@@ -66,12 +66,12 @@ const ACOES = {
   MAPA_DESCARTAR: async () => { if (await noMapa(PROVA)) await (await caches.open(CACHE_MAPA)).delete(PROVA); if (!(await noMapa(SALVO))) await caches.delete(CACHE_MAPA); },
   MAPA_REMOVER: async () => { await caches.delete(CACHE_MAPA); },
   // a página avisa que a foto abriu; só então ela é guardada
-  FOTO_ABRIU: async ({ url }) => {
+  FOTO_ABRIU: async ({ url, cors }) => {
     let r = esperando.get(url); esperando.delete(url);
     if (await naFoto(url)) return { salva: true };
     const { quota = Infinity, usage = 0 } = await navigator.storage.estimate();
     if (quota - usage < RESERVA) return { cota: true };
-    if (!r) r = await fetch(url, { mode: 'no-cors', credentials: 'omit', cache: 'force-cache', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(30000) });
+    if (!r) r = await fetch(url, { mode: cors ? 'cors' : 'no-cors', credentials: 'omit', cache: 'force-cache', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(30000) });
     try { await (await caches.open(CACHE_FOTOS)).put(url, r); } catch (x) { if (x.name === 'QuotaExceededError') return { cota: true }; throw x; }
     return { salva: true };
   },
@@ -82,7 +82,13 @@ const ACOES = {
     for (const q of await c.keys()) s.has(q.url) ? urls.push(q.url) : await c.delete(q);
     return { urls };
   },
-  FOTOS_REMOVER: async () => { esperando.clear(); await caches.delete(CACHE_FOTOS); }
+  // apaga só estas; sem lista, todas
+  FOTOS_REMOVER: async ({ quais }) => {
+    if (!quais) { esperando.clear(); await caches.delete(CACHE_FOTOS); return; }
+    if (!(await caches.has(CACHE_FOTOS))) return;
+    const c = await caches.open(CACHE_FOTOS); for (const u of quais) { esperando.delete(u); await c.delete(u); }
+    if (!(await c.keys()).length) await caches.delete(CACHE_FOTOS);
+  }
 };
 
 self.addEventListener('fetch', e => {
@@ -93,7 +99,7 @@ self.addEventListener('fetch', e => {
     e.respondWith((async () => u.searchParams.get('garagem') === 'conferir' ? (await noMapa(PROVA)) || Response.error() : (await noMapa(SALVO)) || fetch(e.request))());
     return;
   }
-  if (e.request.destination === 'image' && u.origin !== self.location.origin) { e.respondWith(foto(e.request)); return; } // só as fotos dos veículos vêm de fora
+  if (e.request.destination === 'image' && u.origin !== self.location.origin) { e.respondWith(foto(e.request)); return; } // só as fotos dos veículos e das cartas vêm de fora
   u.search = u.hash = '';
   const chave = e.request.mode === 'navigate' && (u.href === PAGINA || u.href === PAGINA + 'index.html') ? PAGINA : EXTRAS.includes(u.href) ? u.href : null;
   if (!chave) return; // o resto vai direto para a rede

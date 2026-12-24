@@ -1,12 +1,13 @@
 # Garagem Leonida
 
-Mapa interativo e checklist dos veículos especiais de GTA 6, em português. Funciona no navegador e pode ser instalado no celular.
+Mapa interativo e checklist dos veículos especiais de GTA 6, com um álbum das cartas colecionáveis. Em português, inglês e francês. Funciona no navegador e pode ser instalado no celular.
 
 **Projeto de fã, gratuito e não oficial.** Sem ligação com a Rockstar Games ou a Take-Two Interactive.
 
 ## O que tem
 - Mapa com zoom e filtros por categoria e região
 - Lista de veículos com foto, preços, missão, fontes e nível de confiança
+- Álbum das 480 cartas colecionáveis, em 18 coleções: marque as que já tem e veja cada uma no mapa
 - Marcação de "peguei", salva só no seu aparelho
 
 ## Sobre os dados
@@ -25,3 +26,9 @@ O app abre em português, inglês ou francês, conforme o idioma do aparelho; o 
 - Textos da tela: `app/js/textos.js` (português → inglês, francês).
 - Textos dos veículos: `dados/traducoes.json`. Ao mudar um texto em `dados/veiculos.json`, atualize a tradução correspondente; sem ela, o texto aparece em português.
 - As traduções foram feitas pelo projeto e podem ter erros. Nomes de veículos, lugares e missões ficam como no jogo.
+
+## Cartas colecionáveis
+
+- Dados em `dados/cartas.json`. Lista e posições: [GTA Playbook](https://gtaplaybook.com/gta6/answers/collectible-cards/) e [PowerPyx](https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations/), com 383 posições medidas em capturas do mapa do jogo. Os textos foram resumidos e traduzidos pelo projeto.
+- As imagens não ficam no projeto: são carregadas da [GTA Wiki](https://gta.wiki/w/Collectible_Card_Sets), com link para a página de cada uma. A arte é da Rockstar Games.
+- As cartas com nudez aparecem cobertas (`semarte`), com link para a página original.
