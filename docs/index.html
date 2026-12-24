@@ -406,6 +406,8 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 .ast::before{content:"*"}.precos b{white-space:nowrap}.lista-topo label{display:flex;align-items:center;white-space:nowrap}
 @media (max-width:359px){.seg button{padding:0 5.5px;font-size:12.5px}.linha2>.bt{padding:0 8px;font-size:12.5px}.pt strong{font-size:18px}.lista-topo{gap:8px}select{padding:0 6px;font-size:14px;max-width:170px}}
 @media (min-width:900px){.aba-mapa .chip{padding:0 10px;gap:6px}.aba-mapa .chips{gap:6px}}
+/* lista enxuta: lugar em uma linha; o texto inteiro, a confiança e o resto ficam na ficha (toque na foto) */
+.item .loc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .acoes .link:last-child{color:var(--text)}.item{padding-bottom:2px}.item .pe{min-height:44px}
 </style>
 <style>
 /* Changa One, licença SIL OFL 1.1 (https://openfontlicense.org). Copyright (c) 2011, Eduardo Tunni (http://www.tipo.net.ar edu@tipo.net.ar), with Reserved Font Name "Changa" ChangaOne-Italic.ttf: Copyright (c) 2011, Eduardo Tunni (http://www.tipo.net.ar edu@tipo.net.ar), with Reserved Font Name "Changa"
@@ -416,7 +418,7 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 @media (max-width:359px){.pt strong{font-size:20px}}
 :is(.precos b,.progresso em,.chip b){line-height:1}
 </style>
-<meta name="garagem-versao" content="38b1700c1458">
+<meta name="garagem-versao" content="0a3fe28f1ee8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2158,11 +2160,11 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
     const p = peguei.has(v.id), n = esc(v.nome);
     return `<li class="item${p ? ' pego' : ''}" data-id="${esc(v.id)}">
 <div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}</button>${credito(v)}</div>
-<label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc">${CATS[v.categoria][1]} · ${local(v)}</span>
+<label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${local(v)}</span>
 <span class="precos"><span>Registro: ${pRegistro(v)}</span><span>${rVenda(v)}: ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
-<div class="pe">${selo(v.confianca)}${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${v.missao && v.missao.perdivel === true ? '<span class="selo s-perde">Dá para perder</span>' : ''}
-<span class="acoes">${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver ${n} no mapa">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}<button type="button" class="link" data-acao="ficha" aria-label="Ficha de ${n}">Ficha</button></span></div></li>`;
+<div class="pe">${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${v.missao && v.missao.perdivel === true ? '<span class="selo s-perde">Dá para perder</span>' : ''}
+<span class="acoes">${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver ${n} no mapa">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
   }
   const porNome = (a, b) => a.nn < b.nn ? -1 : a.nn > b.nn ? 1 : 0;
   function ordena(l) {

@@ -395,3 +395,5 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 .ast::before{content:"*"}.precos b{white-space:nowrap}.lista-topo label{display:flex;align-items:center;white-space:nowrap}
 @media (max-width:359px){.seg button{padding:0 5.5px;font-size:12.5px}.linha2>.bt{padding:0 8px;font-size:12.5px}.pt strong{font-size:18px}.lista-topo{gap:8px}select{padding:0 6px;font-size:14px;max-width:170px}}
 @media (min-width:900px){.aba-mapa .chip{padding:0 10px;gap:6px}.aba-mapa .chips{gap:6px}}
+/* lista enxuta: lugar em uma linha; o texto inteiro, a confiança e o resto ficam na ficha (toque na foto) */
+.item .loc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .acoes .link:last-child{color:var(--text)}.item{padding-bottom:2px}.item .pe{min-height:44px}
