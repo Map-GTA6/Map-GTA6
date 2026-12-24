@@ -403,3 +403,19 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 html{-webkit-tap-highlight-color:transparent}:is(button,a,.corpo):active{opacity:.7}
 h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
 .item .mini~.verfoto{max-width:100%;letter-spacing:-.025em}
+
+/* ---- conquistas ---- */
+.prog-topo{min-height:44px;padding:0 6px;border-radius:999px}
+.cq-m{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface-2);color:var(--muted)}.cq-m .ic{width:24px;height:24px}
+.cq-bt{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0 0 8px;padding:10px 16px 10px 12px;border-radius:var(--r);background:var(--surface);text-align:left}.cartas>.cq-bt{margin-block:0 8px}
+.cq-bt .cq-m,.cq.ok .cq-m,.medalha .cq-m{background:var(--sol);color:var(--on-accent)}
+.cq-tx{flex:1;min-width:0;display:grid;line-height:1.3}.cq-tx small{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cq-n{font-size:18px}
+.cq-topo{display:grid;gap:8px;margin-top:10px}.cq-topo strong{font-size:22px}.cq-topo progress::-webkit-progress-value{background:var(--sol)}
+.cqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.cq{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:var(--r);background:var(--bg)}.cq .cq-m{margin-bottom:6px}.cq strong{line-height:1.25}.cq small{font-size:13px;line-height:1.35;color:var(--muted)}
+.cq em{margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}.cq progress{height:4px}.cq.ok{background:linear-gradient(150deg,#f976b029,#ffab8414),var(--bg)}.cq.ok em{color:var(--accent);font-weight:600}.cq:not(.ok) strong{color:var(--muted)}
+.medalha{position:fixed;z-index:70;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 24px));pointer-events:none}.solo~.medalha{top:calc(72px + env(safe-area-inset-top))}
+.medalha button{position:relative;z-index:1;pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px 12px 12px;border-radius:24px;text-align:left;background:#211f35;box-shadow:0 0 0 1.5px #f976b080,0 14px 40px #000c;animation:medalha .5s cubic-bezier(.2,1.3,.4,1)}.medalha b{font-size:17px}
+@keyframes medalha{from{transform:translateY(-90px) scale(.9);opacity:0}}
+.confete i{position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:2px;background:var(--h);opacity:0;animation:confete 1.3s .25s ease-out}@keyframes confete{0%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--g))}}
+@media (max-width:359px){.cq{padding:12px}.cq strong{font-size:15px}.prog-topo{padding:0 2px}}

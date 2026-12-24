@@ -414,17 +414,33 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 html{-webkit-tap-highlight-color:transparent}:is(button,a,.corpo):active{opacity:.7}
 h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
 .item .mini~.verfoto{max-width:100%;letter-spacing:-.025em}
+
+/* ---- conquistas ---- */
+.prog-topo{min-height:44px;padding:0 6px;border-radius:999px}
+.cq-m{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface-2);color:var(--muted)}.cq-m .ic{width:24px;height:24px}
+.cq-bt{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0 0 8px;padding:10px 16px 10px 12px;border-radius:var(--r);background:var(--surface);text-align:left}.cartas>.cq-bt{margin-block:0 8px}
+.cq-bt .cq-m,.cq.ok .cq-m,.medalha .cq-m{background:var(--sol);color:var(--on-accent)}
+.cq-tx{flex:1;min-width:0;display:grid;line-height:1.3}.cq-tx small{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cq-n{font-size:18px}
+.cq-topo{display:grid;gap:8px;margin-top:10px}.cq-topo strong{font-size:22px}.cq-topo progress::-webkit-progress-value{background:var(--sol)}
+.cqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.cq{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:var(--r);background:var(--bg)}.cq .cq-m{margin-bottom:6px}.cq strong{line-height:1.25}.cq small{font-size:13px;line-height:1.35;color:var(--muted)}
+.cq em{margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}.cq progress{height:4px}.cq.ok{background:linear-gradient(150deg,#f976b029,#ffab8414),var(--bg)}.cq.ok em{color:var(--accent);font-weight:600}.cq:not(.ok) strong{color:var(--muted)}
+.medalha{position:fixed;z-index:70;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 24px));pointer-events:none}.solo~.medalha{top:calc(72px + env(safe-area-inset-top))}
+.medalha button{position:relative;z-index:1;pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px 12px 12px;border-radius:24px;text-align:left;background:#211f35;box-shadow:0 0 0 1.5px #f976b080,0 14px 40px #000c;animation:medalha .5s cubic-bezier(.2,1.3,.4,1)}.medalha b{font-size:17px}
+@keyframes medalha{from{transform:translateY(-90px) scale(.9);opacity:0}}
+.confete i{position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:2px;background:var(--h);opacity:0;animation:confete 1.3s .25s ease-out}@keyframes confete{0%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--g))}}
+@media (max-width:359px){.cq{padding:12px}.cq strong{font-size:15px}.prog-topo{padding:0 2px}}
 </style>
 <style>
 /* Changa One, licença SIL OFL 1.1 (https://openfontlicense.org). Copyright (c) 2011, Eduardo Tunni (http://www.tipo.net.ar edu@tipo.net.ar), with Reserved Font Name "Changa" ChangaOne-Italic.ttf: Copyright (c) 2011, Eduardo Tunni (http://www.tipo.net.ar edu@tipo.net.ar), with Reserved Font Name "Changa"
    Só para algarismos e cifrão: as letras continuam na fonte do aparelho. */
 @font-face{font-family:Numeros;font-weight:100 900;font-display:block;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+24,U+2C,U+2E-39}
-:is(.prog-topo,.pt strong,.progresso em,.precos b,.precos small b,.tab dd,.chip b,.grupo span,.op b,.ct-n,.ct-pn,.ct-num,.ct-comp,.lista-topo strong,.pino.junto i){font-family:Numeros,var(--font);letter-spacing:.015em}
+:is(.prog-topo,.cq-n,.cq-topo strong,.cq em,.pt strong,.progresso em,.precos b,.precos small b,.tab dd,.chip b,.grupo span,.op b,.ct-n,.ct-pn,.ct-num,.ct-comp,.lista-topo strong,.pino.junto i){font-family:Numeros,var(--font);letter-spacing:.015em}
 .pt strong{font-size:25px}.prog-topo{font-size:16px}.precos b{font-size:14.5px}.pino.junto i{font-size:17px;font-weight:400}.ct-n,.chip b{font-size:14px}.ct-pn{font-size:16px}
 @media (max-width:359px){.pt strong{font-size:20px}}
 :is(.precos b,.progresso em,.chip b){line-height:1}
 </style>
-<meta name="garagem-versao" content="97e68bc4f18f">
+<meta name="garagem-versao" content="fc0f85333368">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -441,7 +457,7 @@ h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
 <div id="app" class="aba-mapa">
   <header class="topo">
     <div class="marca"><h1>Map GTA6</h1><small>Projeto de fã, não oficial</small></div>
-    <span id="prog-topo" class="prog-topo"></span>
+    <button type="button" id="prog-topo" class="prog-topo" data-acao="conquistas" title="Conquistas"></button>
     <label class="lingua"><span class="so-leitor">Idioma</span><span id="lingua-t" aria-hidden="true"></span><select id="lingua"></select></label>
     <button type="button" id="b-sobre" class="bt" title="Sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg><span class="so-leitor">Sobre</span></button>
   </header>
@@ -475,6 +491,7 @@ h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
   <p id="contagem" class="so-leitor" role="status" aria-live="polite"></p>
   <div id="lista" class="lista" role="region" aria-label="Lista de veículos">
     <section id="progresso" class="progresso" aria-label="Seu progresso"></section>
+    <button type="button" class="cq-bt" data-acao="conquistas"></button>
     <a class="doa" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9.5 1.8c0 3.4-2.5 6.9-9.5 11.9z"/></svg><span>Gostou do app?</span> <b>Apoiar no Ko-fi</b><span class="so-leitor"> (abre em outra aba)</span></a>
     <div class="lista-topo"><strong id="n-lista" tabindex="-1"></strong><label>Ordenar <select id="ordem">
       <option value="regiao">por região</option><option value="nome">por nome (A–Z)</option>
@@ -516,6 +533,7 @@ h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
   </section>
 </div>
 <div id="toast" class="toast" hidden><span id="toast-txt" role="status"></span><button type="button" id="toast-bt">Desfazer</button></div>
+<div id="medalha" class="medalha" role="status"></div>
 <dialog id="folha" class="folha" aria-labelledby="folha-t"><div class="folha-topo" id="folha-topo"><span class="alca" aria-hidden="true"></span><button type="button" id="folha-volta" class="bt" hidden>‹ Voltar</button><button type="button" id="folha-x" class="xis" aria-label="Fechar">×</button></div><div id="folha-c" class="folha-c"></div></dialog>
 <dialog id="confirma" class="confirma" aria-labelledby="conf-t"><h2 id="conf-t">Zerar o progresso?</h2><p id="conf-p"></p><div><button type="button" class="bt" id="conf-nao">Cancelar</button><button type="button" class="bt perigo" id="conf-sim">Zerar tudo</button></div></dialog>
 <input type="file" id="arq-foto" accept="image/*" hidden><input type="file" id="arq-camera" accept="image/*" capture="environment" hidden>
@@ -533,6 +551,53 @@ window.TEXTOS = {
   'O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.': ['The app is free for everyone. If it helped you, you can make a donation. It is optional and does not unlock anything extra.', 'L’appli est gratuite pour tous. Si elle vous a aidé, vous pouvez faire un don. C’est facultatif et cela ne débloque rien de plus.'],
   '* estado do veículo não informado pela fonte': ['* vehicle condition not stated by the source', '* état du véhicule non précisé par la source'],
   'Ver no mapa: {}': ['Show on map: {}', 'Voir sur la carte : {}'], 'Filtros': ['Filters', 'Filtres'], 'Aviso': ['Notice', 'Avis'],
+  'Conquistas': ["Achievements", "Succès"],
+  'Próxima:': ["Next:", "Prochain :"],
+  'Você ganhou todas!': ["You got them all!", "Vous les avez tous !"],
+  'Conquistada': ["Unlocked", "Obtenu"],
+  'Progresso das conquistas': ["Achievement progress", "Progression des succès"],
+  'São conquistas deste app, não os troféus do jogo.': ["These are achievements in this app, not the game’s trophies.", "Ce sont les succès de cette appli, pas les trophées du jeu."],
+  'Conquista desbloqueada': ["Achievement unlocked", "Succès débloqué"],
+  'e mais {}': ["and {} more", "et {} de plus"],
+  'Garagem': ["Garage", "Garage"],
+  'Tipos': ["Types", "Types"],
+  'Primeira chave': ["First key", "Première clé"],
+  'Novo na cidade': ["New in town", "Nouveau en ville"],
+  'Garagem cheia': ["Full garage", "Garage plein"],
+  'Três dígitos': ["Triple digits", "Trois chiffres"],
+  'Febre de garagem': ["Garage fever", "Fièvre du garage"],
+  'De tudo um pouco': ["A bit of everything", "Un peu de tout"],
+  'Meio milhão': ["Half a million", "Un demi-million"],
+  'Lenda de Leonida': ["Legend of Leonida", "Légende de Leonida"],
+  'Pegue 1 veículo': ["Collect 1 vehicle", "Récupérez 1 véhicule"],
+  'Pegue {} veículos': ["Collect {} vehicles", "Récupérez {} véhicules"],
+  'Pegue um veículo de cada tipo': ["Collect one vehicle of each type", "Récupérez un véhicule de chaque type"],
+  'Junte $ 500.000 em veículos, pelo preço de venda': ["Collect $500,000 worth of vehicles, by sale price", "Réunissez 500 000 $ de véhicules, au prix de vente"],
+  'Pegue todos os veículos': ["Collect every vehicle", "Récupérez tous les véhicules"],
+  'Rei do asfalto': ["King of the road", "Roi du bitume"],
+  'Duas rodas': ["Two wheels", "Deux roues"],
+  'Capitão': ["Captain", "Capitaine"],
+  'Nas nuvens': ["Head in the clouds", "Dans les nuages"],
+  'Hélice a mil': ["Full spin", "Rotor à fond"],
+  'Faz de tudo': ["Jack of all trades", "Touche-à-tout"],
+  'Pegue todos os carros': ["Collect every car", "Récupérez toutes les voitures"],
+  'Pegue todas as motos': ["Collect every motorcycle", "Récupérez toutes les motos"],
+  'Pegue todos os barcos': ["Collect every boat", "Récupérez tous les bateaux"],
+  'Pegue todos os aviões': ["Collect every plane", "Récupérez tous les avions"],
+  'Pegue todos os helicópteros': ["Collect every helicopter", "Récupérez tous les hélicoptères"],
+  'Pegue todos os outros veículos': ["Collect all other vehicles", "Récupérez tous les autres véhicules"],
+  'Pegue todos os veículos da região': ["Collect every vehicle in the region", "Récupérez tous les véhicules de la région"],
+  'Primeira figurinha': ["First sticker", "Première vignette"],
+  'Álbum fechado': ["Album done", "Album bouclé"],
+  'Estante cheia': ["Full shelf", "Étagère pleine"],
+  'Meio caminho': ["Halfway there", "À mi-chemin"],
+  'Rumo aos 100%': ["Road to 100%", "En route vers les 100 %"],
+  'Colecionador lendário': ["Legendary collector", "Collectionneur légendaire"],
+  'Cole 1 carta': ["Collect 1 card", "Collez 1 carte"],
+  'Complete 1 coleção': ["Complete 1 set", "Complétez 1 collection"],
+  'Complete {} coleções': ["Complete {} sets", "Complétez {} collections"],
+  'Cole metade das cartas': ["Collect half of the cards", "Collez la moitié des cartes"],
+  'Cole todas as cartas': ["Collect every card", "Collez toutes les cartes"],
   'Gostou do app?': ['Enjoying the app?', 'L’appli vous plaît\u00a0?'],
   'Apoiar no Ko-fi': ['Support on Ko-fi', 'Soutenir sur Ko-fi'],
   // topo, abas, busca, filtros
@@ -1830,7 +1895,7 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
       const l = achadas();
       return l.length ? `<h2 class="ct-h" role="status">${plural(l.length, 'carta encontrada', 'cartas encontradas')}</h2><ul class="ct-lins">${l.slice(0, LIMITE).map(linha).join('')}</ul>${l.length > LIMITE ? `<p class="nota">Aparecem as primeiras ${LIMITE}. Escreva mais para achar as outras.</p>` : ''}` : '<p class="nada" role="status">Nenhuma carta com esse nome, cor ou lugar.</p>';
     }
-    const inicioH = () => `<section class="progresso" aria-label="Progresso das cartas"><div id="ct-res">${resumo()}</div></section><a class="doa" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9.5 1.8c0 3.4-2.5 6.9-9.5 11.9z"/></svg><span>Gostou do app?</span> <b>Apoiar no Ko-fi</b><span class="so-leitor"> (abre em outra aba)</span></a>
+    const inicioH = () => `<section class="progresso" aria-label="Progresso das cartas"><div id="ct-res">${resumo()}</div></section><button type="button" class="cq-bt" data-acao="conquistas">${o.conquistas()}</button><a class="doa" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9.5 1.8c0 3.4-2.5 6.9-9.5 11.9z"/></svg><span>Gostou do app?</span> <b>Apoiar no Ko-fi</b><span class="so-leitor"> (abre em outra aba)</span></a>
 <div class="busca ct-busca" role="search"><label class="so-leitor" for="ct-q">Buscar carta, cor ou lugar</label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="ct-q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar carta, cor ou lugar" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(E.q)}"><button type="button" class="ct-limpa" data-c="limpa" aria-label="Limpar busca" ${E.q ? '' : 'hidden'}>×</button></div>
 <div id="ct-miolo">${miolo()}</div><div data-cartas-off></div><footer class="rodape">Os lugares vêm de guias e podem ter erros. <button type="button" class="link" data-acao="sobre">Sobre os dados</button></footer>`;
     const doFiltro = a => a.l.filter(k => E.filtro === 'todas' || (E.filtro === 'tenho') === tem(k));
@@ -1983,10 +2048,75 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
       desenha, foco, naTela: id => !!acha(id), hCarta, hGrupo, eh: id => POR.has(id),
       inicio() { if (E.album) { ultimo = E.album; abre(null); } else raiz.scrollTop = 0; },
       topo: () => { const n = quantas(C); return `<span aria-hidden="true">✓ ${n}/${C.length}</span><span class="so-leitor">${n} de ${C.length} cartas</span>`; },
+      numeros: () => ({ n: quantas(C), t: C.length, albuns: ALB.length, cheios: ALB.filter(a => a.l.length && quantas(a.l) === a.l.length).length }),
       artes: () => artes, fotos: () => todas,
       refoto(id) { const k = POR.get(id); for (const u of [k.foto, k.arte && k.arte.u, k.arte && k.arte.g]) if (u) FOTOS.esquece(u.href); desenha(); o.pinos(); if (o.folhaAberta()) o.desenhaFolha(); },
       hSobre: () => `<h3>Cartas colecionáveis</h3><p>São ${C.length} cartas em ${ALB.length} coleções. A lista vem do GTA Playbook e os lugares, dos guias do PowerPyx; os textos foram resumidos e traduzidos por nós.</p><p>${C.filter(k => k.exato).length} pinos foram medidos em capturas do mapa do jogo; os outros seguem o mapa do guia. As fotos dos lugares são do PowerPyx.</p>${artes.length ? '<p>As imagens das cartas vêm da GTA Wiki, com link para a página de cada uma na ficha. A arte é da Rockstar Games. As que têm nudez ficam cobertas, com um botão que abre a página original.</p>' : ''}${o.fontes(fontesGerais, 'Sem fonte')}`,
       estado: () => ({ tenho: [...tenho], album: E.album, filtro: E.filtro })
+    };
+  };
+})();
+</script>
+<script>
+/* Conquistas do app (não são os troféus do jogo). Nada é gravado: tudo sai do que já está marcado,
+   então quem já tinha progresso recebe as medalhas, e desmarcar um veículo tira a dele. */
+(function () {
+  'use strict';
+  const D = {
+    chave: '<path fill-rule="evenodd" d="M15 9a11 11 0 0 1 10.4 7.500H46V25h-5v6h-8v-6h-7.600A11 11 0 1 1 15 9zm-1 7.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',
+    garagem: '<path fill-rule="evenodd" d="M24 4l21 12v28h-7V22H10v22H3V16zM14 26h20v4H14zM14 33h20v4H14zM14 40h20v4H14z"/>',
+    trofeu: '<path fill-rule="evenodd" d="M13 4h22v4h9v7c0 6-4 10-10 11-1.6 3-4 5-7 5.700V38h7v6H14v-6h7v-6.300c-3-.700-5.4-2.7-7-5.700C8 25 4 21 4 15V8h9zM9 12.500V15c0 2.5 1.2 4.5 3.6 5.5-.300-2.5-.400-5-.400-8zM39 12.500h-3.200c0 3-.100 5.5-.400 8C37.8 19.5 39 17.5 39 15z"/>',
+    coroa: '<path d="M4 13l10.5 8L24 6l9.5 15L44 13l-4 22H8zM8 38h32v5H8z"/>',
+    moeda: '<path fill-rule="evenodd" d="M24 3a21 21 0 1 1 0 42 21 21 0 0 1 0-42zm-2.3 7v3.200c-4.2.700-7 3.2-7 6.9 0 4.5 3.6 6 7.8 7 3.8.900 5.2 1.5 5.2 3 0 1.4-1.5 2.2-3.7 2.2-2.6 0-4.4-1-5-3.100H14c.500 3.9 3.2 6.6 7.7 7.300V38h4.600v-2.500c4.5-.700 7.3-3.2 7.3-7 0-4.7-3.7-6.2-8.2-7.3-3.5-.800-4.8-1.3-4.8-2.7 0-1.3 1.3-2 3.3-2 2.2 0 3.6.900 4.1 2.700h5c-.500-3.5-2.9-5.5-6.7-6.100V10z"/>',
+    mistura: '<path d="M4 4h18v18H4zM35 3l10 19H25zM13.5 26a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM26 27h18v17H26z"/>',
+    pino: '<path fill-rule="evenodd" d="M24 2c9 0 16 7 16 16 0 8-6 16-16 28C14 34 8 26 8 18 8 9 15 2 24 2zm0 9.500a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z"/>',
+    carta: '<path fill-rule="evenodd" d="M12 3h24a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm12 10l3.3 7 7.7 1-5.6 5.3 1.4 7.600L24 30.200l-6.8 3.7 1.4-7.600L13 21l7.7-1z"/>',
+    album: '<path d="M4 8h12v32H4zM18 5h12v35H18zM32.5 9.500l10-2.5 6 31-10 2.500zM2 42h44v3H2z"/>'
+  };
+  const desenho = i => `<svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${D[i]}</svg>`;
+
+  window.Conquistas = function (o) {
+    const { V, CATS, REGS, SEM, esc, tenho, cartas } = o, total = V.length;
+    const soma = l => l.reduce((a, v) => a + (v.venda || 0), 0);
+    function lista() {
+      const p = V.filter(v => tenho(v.id)), n = p.length, r = [];
+      const poe = (g, id, nome, desc, feito, meta, ic) => { if (meta > 0) r.push({ g, id, nome, desc, n: Math.min(feito, meta), t: meta, ok: feito >= meta, ic }); };
+      const G = 'Garagem', plural = q => q === 1 ? 'Pegue 1 veículo' : `Pegue ${q} veículos`;
+      [[1, 'Primeira chave', 'chave'], [10, 'Novo na cidade', 'garagem'], [50, 'Garagem cheia', 'garagem'], [100, 'Três dígitos', 'trofeu'], [200, 'Febre de garagem', 'trofeu']]
+        .forEach(([q, nome, ic]) => { if (q < total) poe(G, 'v' + q, nome, plural(q), n, q, desenho(ic)); });
+      const cs = Object.keys(CATS).filter(c => V.some(v => v.categoria === c));
+      poe(G, 'mistura', 'De tudo um pouco', 'Pegue um veículo de cada tipo', cs.filter(c => p.some(v => v.categoria === c)).length, cs.length, desenho('mistura'));
+      if (soma(V) > 500000) { poe(G, 'dinheiro', 'Meio milhão', 'Junte $ 500.000 em veículos, pelo preço de venda', soma(p), 500000, desenho('moeda')); r[r.length - 1].pct = true; }
+      poe(G, 'tudo', 'Lenda de Leonida', 'Pegue todos os veículos', n, total, desenho('coroa'));
+      const NOME = { carro: 'Rei do asfalto', moto: 'Duas rodas', barco: 'Capitão', aviao: 'Nas nuvens', helicoptero: 'Hélice a mil', outro: 'Faz de tudo' };
+      const DESC = { carro: 'Pegue todos os carros', moto: 'Pegue todas as motos', barco: 'Pegue todos os barcos', aviao: 'Pegue todos os aviões', helicoptero: 'Pegue todos os helicópteros', outro: 'Pegue todos os outros veículos' };
+      cs.forEach(c => { const l = V.filter(v => v.categoria === c); poe('Tipos', 'c-' + c, NOME[c], DESC[c], l.filter(v => tenho(v.id)).length, l.length, ARTE.icone(c)); });
+      REGS.filter(x => x !== SEM).forEach(x => { const l = V.filter(v => v.reg === x); poe('Regiões', 'r-' + x, x, 'Pegue todos os veículos da região', l.filter(v => tenho(v.id)).length, l.length, desenho('pino')); });
+      const k = cartas();
+      if (k) {
+        const C = 'Cartas';
+        poe(C, 'k1', 'Primeira figurinha', 'Cole 1 carta', k.n, 1, desenho('carta'));
+        poe(C, 'a1', 'Álbum fechado', 'Complete 1 coleção', k.cheios, 1, desenho('album'));
+        if (k.albuns > 5) poe(C, 'a5', 'Estante cheia', 'Complete 5 coleções', k.cheios, 5, desenho('album'));
+        poe(C, 'metade', 'Meio caminho', 'Cole metade das cartas', k.n, Math.ceil(k.t / 2), desenho('carta'));
+        if (k.albuns > 15) poe(C, 'a15', 'Rumo aos 100%', 'Complete 15 coleções', k.cheios, 15, desenho('trofeu'));
+        poe(C, 'ktudo', 'Colecionador lendário', 'Cole todas as cartas', k.n, k.t, desenho('coroa'));
+      }
+      return r;
+    }
+    const conta = c => c.pct ? `${Math.floor(c.n / c.t * 100)}%` : `${c.n} de ${c.t}`;
+    const item = c => `<li class="cq${c.ok ? ' ok' : ''}"><span class="cq-m">${c.ic}</span><strong>${esc(c.nome)}</strong><small>${esc(c.desc)}</small>${c.ok ? '<em>Conquistada</em>' : `<em>${conta(c)}</em><progress max="${c.t}" value="${c.n}" aria-hidden="true"></progress>`}</li>`;
+    return {
+      lista, trofeu: () => desenho('trofeu'),
+      botao() {
+        const l = lista(), f = l.filter(c => c.ok).length, prox = l.filter(c => !c.ok).sort((a, b) => b.n / b.t - a.n / a.t || a.t - b.t)[0];
+        return `<span class="cq-m">${desenho('trofeu')}</span><span class="cq-tx"><b>Conquistas</b><small>${prox ? `<span>Próxima:</span> <span>${esc(prox.nome)}</span>` : 'Você ganhou todas!'}</small></span><span class="cq-n">${f}/${l.length}</span>`;
+      },
+      folha() {
+        const l = lista(), f = l.filter(c => c.ok).length;
+        return `<h2 id="folha-t" tabindex="-1">Conquistas</h2><div class="cq-topo"><strong>${f} de ${l.length}</strong><progress max="${l.length}" value="${f}" aria-label="Progresso das conquistas"></progress></div>
+${[...new Set(l.map(c => c.g))].map(g => `<h3>${g}</h3><ul class="cqs">${l.filter(c => c.g === g).map(item).join('')}</ul>`).join('')}<p class="nota">São conquistas deste app, não os troféus do jogo.</p>`;
+      }
     };
   };
 })();
@@ -2218,6 +2348,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
 ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data-acao="semfoto" aria-pressed="${F.foto === 'sem'}">${F.foto === 'sem' ? 'Mostrar todos de novo' : `${plural(V.filter(semFoto).length, 'veículo', 'veículos')} sem foto: ver quais`}</button>` : ''}<div data-fotos-off></div>
 <ul>${Object.keys(CATS).map(c => { const t = V.filter(v => v.categoria === c), k = t.filter(v => peguei.has(v.id)).length; return t.length ? `<li class="cor-${c}"><span>${ARTE.icone(c)}<em>${CATS[c][0]}</em></span><span><em>${k} de ${t.length}</em></span><progress max="${t.length}" value="${k}" aria-label="${CATS[c][0]}"></progress></li>` : ''; }).join('')}</ul>`;
     if (window.FOTOS_OFF) FOTOS_OFF.desenha();
+    if (conq) document.querySelectorAll('.cq-bt').forEach(b => { b.innerHTML = conq.botao(); });
   }
   function desenhaFiltros() {
     const b = filtrados('cats'), foco = document.activeElement && document.activeElement.dataset.cat;
@@ -2557,7 +2688,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     const t = topoFolha(); if (!t) return;
     const c = $('folha-c'), st = c.scrollTop, at = c.contains(document.activeElement) ? document.activeElement : null;
     const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : '';
-    c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids)
+    c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'conquistas' ? conq.folha() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids)
       : `<h2 id="folha-t" tabindex="-1">${plural(t.ids.length, 'veículo', 'veículos')} nesta área</h2><p class="nota">Estes veículos ficam no mesmo lugar ou muito perto uns dos outros.</p><ul class="itens">${t.ids.map(i => POR.get(i)).sort(porNome).map(linha).join('')}</ul>`;
     FOTOS.observa(c); if (window.FOTOS_OFF) FOTOS_OFF.desenha();
     $('folha-volta').hidden = pilha.length < 2;
@@ -2626,11 +2757,26 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
 
   /* ---- marcar ---- */
   function marca(id, on, quieto) {
+    const antes = ganhas();
     salva(p => on ? p.add(id) : p.delete(id)); desenhaProgresso(); desenhaFiltros();
     const it = F.status === 'todos' && acha($('linhas'), id);
     if (it) { it.classList.toggle('pego', on); it.querySelector('[data-pego]').checked = on; } else if (F.status !== 'todos') desenhaLista();
     desenhaPinos(); if (folha.open && topoFolha().tipo !== 'sobre') desenhaFolha();
     if (!quieto && !(folha.open && !larga.matches)) toast(semDisco ? `${on ? 'Marcado' : 'Desmarcado'}, mas não será salvo neste navegador` : on ? 'Guardado na garagem' : 'Desmarcado', () => marca(id, !on, true));
+    premia(antes);
+  }
+
+  /* ---- conquistas ---- */
+  let conq = null, tMedalha; const avisadas = new Set(); // cada uma é anunciada uma vez por visita
+  const ganhas = () => new Set(conq ? conq.lista().filter(c => c.ok).map(c => c.id) : []);
+  function escondeMedalha() { clearTimeout(tMedalha); $('medalha').innerHTML = ''; }
+  function premia(antes) {
+    const l = conq.lista().filter(c => c.ok && !antes.has(c.id) && !avisadas.has(c.id)); if (!l.length) return;
+    l.forEach(c => avisadas.add(c.id));
+    const c = l[l.length - 1], m = $('medalha'), modal = folha.open && !larga.matches;
+    (modal ? folha : document.body).insertBefore(m, modal ? null : folha); // a ficha aberta no celular cobre todo o resto
+    m.innerHTML = `<button type="button" data-acao="conquistas"><span class="cq-m">${c.ic}</span><span class="cq-tx"><small>Conquista desbloqueada</small><b>${esc(c.nome)}</b>${l.length > 1 ? `<small>e mais ${l.length - 1}</small>` : ''}</span></button><span class="confete" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--x:${(i * 73 % 100 - 50) * 3.2}px;--y:${70 + i * 37 % 90}px;--g:${i * 97 % 540}deg;--h:${['#f976b0', '#ffab84', '#ffdf80', '#89f5e3', '#bdb1ff'][i % 5]}"></i>`).join('')}</span>`;
+    clearTimeout(tMedalha); tMedalha = setTimeout(escondeMedalha, 4500);
   }
   let tToast;
   function toast(t, desfaz) {
@@ -2654,7 +2800,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
       semfoto: () => { F.foto = F.foto === 'sem' ? 'todas' : 'sem'; mudou(); const x = document.querySelector('[data-acao=semfoto]'); if (x) x.focus({ preventScroll: true }); },
       revela: () => { revelado = id; desenhaFolha(); }, dessel: () => { seleciona(null); $('tela').focus({ preventScroll: true }); },
       limpar: () => { const r = F.regs.length > 0; Object.assign(F, PADRAO, { cats: [], regs: [], ordem: F.ordem }); fechaPainel(true); mudou(r); },
-      sobre: () => abreFolha({ tipo: 'sobre' }),
+      sobre: () => abreFolha({ tipo: 'sobre' }), conquistas: () => { escondeMedalha(); abreFolha({ tipo: 'conquistas' }); },
       zerar: () => confirma(`Você vai desmarcar ${plural(V.filter(x => peguei.has(x.id)).length, 'veículo', 'veículos')}.`, zera)
     })[b.dataset.acao]();
   });
@@ -2748,11 +2894,13 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     if (regiao) mapa.regioes(F.regs, true);
     salva();
   }
+  let ganhasCartas = null; // como estavam na última mudança do álbum
   const cartas = temCartas ? Cartas({
     dados: D.cartas, raiz: $('cartas'), esc, norm, url, sitio, plural, fontes, T, naoBaixada, hMinhaFoto, abreFolha, fechaFolha, desenhaFolha, topoFolha, trocaEndereco: () => hash(endereco(topoFolha())), poeOutra, confirma, toast,
-    larga: () => larga.matches, folhaAberta: () => folha.open, noMapa: () => !!outra, mudou() { desenhaProgresso(); if (outra) desenhaPinos(); }, pinos: () => { if (outra) desenhaPinos(); }
+    larga: () => larga.matches, folhaAberta: () => folha.open, noMapa: () => !!outra, mudou() { const a = ganhasCartas; ganhasCartas = ganhas(); desenhaProgresso(); if (outra) desenhaPinos(); if (a) premia(a); }, conquistas: () => conq ? conq.botao() : '', pinos: () => { if (outra) desenhaPinos(); }
   }) : null;
   if (cartas) $('cartas').hidden = false; else document.querySelector('[data-aba=cartas]').hidden = true;
+  conq = Conquistas({ V, CATS, REGS, SEM, esc, tenho: id => peguei.has(id), cartas: () => cartas && cartas.numeros() }); ganhasCartas = ganhas();
   $('aviso').hidden = E.avisoVisto;
   $('b-aviso').onclick = () => { E.avisoVisto = true; $('aviso').hidden = true; salva(); mapa.medir(); if (E.aba === 'mapa') $('tela').focus({ preventScroll: true }); };
   iniciaMapa(); trocaAba(E.aba); pronto = true; trocaMapa();

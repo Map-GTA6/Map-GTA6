@@ -224,6 +224,7 @@
 ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data-acao="semfoto" aria-pressed="${F.foto === 'sem'}">${F.foto === 'sem' ? 'Mostrar todos de novo' : `${plural(V.filter(semFoto).length, 'veículo', 'veículos')} sem foto: ver quais`}</button>` : ''}<div data-fotos-off></div>
 <ul>${Object.keys(CATS).map(c => { const t = V.filter(v => v.categoria === c), k = t.filter(v => peguei.has(v.id)).length; return t.length ? `<li class="cor-${c}"><span>${ARTE.icone(c)}<em>${CATS[c][0]}</em></span><span><em>${k} de ${t.length}</em></span><progress max="${t.length}" value="${k}" aria-label="${CATS[c][0]}"></progress></li>` : ''; }).join('')}</ul>`;
     if (window.FOTOS_OFF) FOTOS_OFF.desenha();
+    if (conq) document.querySelectorAll('.cq-bt').forEach(b => { b.innerHTML = conq.botao(); });
   }
   function desenhaFiltros() {
     const b = filtrados('cats'), foco = document.activeElement && document.activeElement.dataset.cat;
@@ -563,7 +564,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     const t = topoFolha(); if (!t) return;
     const c = $('folha-c'), st = c.scrollTop, at = c.contains(document.activeElement) ? document.activeElement : null;
     const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : '';
-    c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids)
+    c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'conquistas' ? conq.folha() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids)
       : `<h2 id="folha-t" tabindex="-1">${plural(t.ids.length, 'veículo', 'veículos')} nesta área</h2><p class="nota">Estes veículos ficam no mesmo lugar ou muito perto uns dos outros.</p><ul class="itens">${t.ids.map(i => POR.get(i)).sort(porNome).map(linha).join('')}</ul>`;
     FOTOS.observa(c); if (window.FOTOS_OFF) FOTOS_OFF.desenha();
     $('folha-volta').hidden = pilha.length < 2;
@@ -632,11 +633,26 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
 
   /* ---- marcar ---- */
   function marca(id, on, quieto) {
+    const antes = ganhas();
     salva(p => on ? p.add(id) : p.delete(id)); desenhaProgresso(); desenhaFiltros();
     const it = F.status === 'todos' && acha($('linhas'), id);
     if (it) { it.classList.toggle('pego', on); it.querySelector('[data-pego]').checked = on; } else if (F.status !== 'todos') desenhaLista();
     desenhaPinos(); if (folha.open && topoFolha().tipo !== 'sobre') desenhaFolha();
     if (!quieto && !(folha.open && !larga.matches)) toast(semDisco ? `${on ? 'Marcado' : 'Desmarcado'}, mas não será salvo neste navegador` : on ? 'Guardado na garagem' : 'Desmarcado', () => marca(id, !on, true));
+    premia(antes);
+  }
+
+  /* ---- conquistas ---- */
+  let conq = null, tMedalha; const avisadas = new Set(); // cada uma é anunciada uma vez por visita
+  const ganhas = () => new Set(conq ? conq.lista().filter(c => c.ok).map(c => c.id) : []);
+  function escondeMedalha() { clearTimeout(tMedalha); $('medalha').innerHTML = ''; }
+  function premia(antes) {
+    const l = conq.lista().filter(c => c.ok && !antes.has(c.id) && !avisadas.has(c.id)); if (!l.length) return;
+    l.forEach(c => avisadas.add(c.id));
+    const c = l[l.length - 1], m = $('medalha'), modal = folha.open && !larga.matches;
+    (modal ? folha : document.body).insertBefore(m, modal ? null : folha); // a ficha aberta no celular cobre todo o resto
+    m.innerHTML = `<button type="button" data-acao="conquistas"><span class="cq-m">${c.ic}</span><span class="cq-tx"><small>Conquista desbloqueada</small><b>${esc(c.nome)}</b>${l.length > 1 ? `<small>e mais ${l.length - 1}</small>` : ''}</span></button><span class="confete" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--x:${(i * 73 % 100 - 50) * 3.2}px;--y:${70 + i * 37 % 90}px;--g:${i * 97 % 540}deg;--h:${['#f976b0', '#ffab84', '#ffdf80', '#89f5e3', '#bdb1ff'][i % 5]}"></i>`).join('')}</span>`;
+    clearTimeout(tMedalha); tMedalha = setTimeout(escondeMedalha, 4500);
   }
   let tToast;
   function toast(t, desfaz) {
@@ -660,7 +676,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
       semfoto: () => { F.foto = F.foto === 'sem' ? 'todas' : 'sem'; mudou(); const x = document.querySelector('[data-acao=semfoto]'); if (x) x.focus({ preventScroll: true }); },
       revela: () => { revelado = id; desenhaFolha(); }, dessel: () => { seleciona(null); $('tela').focus({ preventScroll: true }); },
       limpar: () => { const r = F.regs.length > 0; Object.assign(F, PADRAO, { cats: [], regs: [], ordem: F.ordem }); fechaPainel(true); mudou(r); },
-      sobre: () => abreFolha({ tipo: 'sobre' }),
+      sobre: () => abreFolha({ tipo: 'sobre' }), conquistas: () => { escondeMedalha(); abreFolha({ tipo: 'conquistas' }); },
       zerar: () => confirma(`Você vai desmarcar ${plural(V.filter(x => peguei.has(x.id)).length, 'veículo', 'veículos')}.`, zera)
     })[b.dataset.acao]();
   });
@@ -754,11 +770,13 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     if (regiao) mapa.regioes(F.regs, true);
     salva();
   }
+  let ganhasCartas = null; // como estavam na última mudança do álbum
   const cartas = temCartas ? Cartas({
     dados: D.cartas, raiz: $('cartas'), esc, norm, url, sitio, plural, fontes, T, naoBaixada, hMinhaFoto, abreFolha, fechaFolha, desenhaFolha, topoFolha, trocaEndereco: () => hash(endereco(topoFolha())), poeOutra, confirma, toast,
-    larga: () => larga.matches, folhaAberta: () => folha.open, noMapa: () => !!outra, mudou() { desenhaProgresso(); if (outra) desenhaPinos(); }, pinos: () => { if (outra) desenhaPinos(); }
+    larga: () => larga.matches, folhaAberta: () => folha.open, noMapa: () => !!outra, mudou() { const a = ganhasCartas; ganhasCartas = ganhas(); desenhaProgresso(); if (outra) desenhaPinos(); if (a) premia(a); }, conquistas: () => conq ? conq.botao() : '', pinos: () => { if (outra) desenhaPinos(); }
   }) : null;
   if (cartas) $('cartas').hidden = false; else document.querySelector('[data-aba=cartas]').hidden = true;
+  conq = Conquistas({ V, CATS, REGS, SEM, esc, tenho: id => peguei.has(id), cartas: () => cartas && cartas.numeros() }); ganhasCartas = ganhas();
   $('aviso').hidden = E.avisoVisto;
   $('b-aviso').onclick = () => { E.avisoVisto = true; $('aviso').hidden = true; salva(); mapa.medir(); if (E.aba === 'mapa') $('tela').focus({ preventScroll: true }); };
   iniciaMapa(); trocaAba(E.aba); pronto = true; trocaMapa();
