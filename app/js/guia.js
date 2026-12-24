@@ -11,11 +11,11 @@
   window.Guia = function (o) {
     const { esc, plural } = o, G = o.dados, C = G.capitulos, T = G.tarefas, IDS = new Set(T.map(t => t.id)), raiz = o.raiz;
     const le = () => { try { const d = JSON.parse(localStorage.getItem(CHAVE)); return d && typeof d === 'object' ? d : {}; } catch { return {}; } };
-    const ini = le(), E = { cap: C.some(c => c.n === ini.cap) ? ini.cap : 0, falta: !!ini.falta };
+    const ini = le(), E = { cap: C.some(c => c.n === ini.cap) ? ini.cap : 0, falta: !!ini.falta, visto: ini.visto === true };
     let feitas = new Set((Array.isArray(ini.feitas) ? ini.feitas : []).map(String)), semDisco = false;
     function salva(muda) {
       if (muda) { if (!semDisco) { const d = le(); if (Array.isArray(d.feitas)) feitas = new Set(d.feitas.map(String)); } muda(feitas); } // outra janela pode ter marcado
-      try { localStorage.setItem(CHAVE, JSON.stringify({ feitas: [...feitas], cap: E.cap, falta: E.falta })); } catch { if (!semDisco) { semDisco = true; o.toast('O progresso não será salvo neste navegador.'); } }
+      try { localStorage.setItem(CHAVE, JSON.stringify({ feitas: [...feitas], cap: E.cap, falta: E.falta, visto: E.visto })); } catch { if (!semDisco) { semDisco = true; o.toast('O progresso não será salvo neste navegador.'); } }
     }
     const x = l => { const s = l[L]; IDIOMA.pronto(s); return esc(s); }, do_ = n => T.filter(t => t.c === n), quantas = l => l.filter(t => feitas.has(t.id)).length;
     const capAtual = () => C.find(c => c.n === E.cap);
@@ -32,8 +32,12 @@ ${t.ate ? `<p class="gi-ate">${x(t.ate)}</p>` : ''}<p>${x(t.d)}</p>${t.dv ? `<p 
     const abas = () => `<div class="gcaps" role="group" aria-label="Capítulos">${C.map(c => { const l = do_(c.n), q = quantas(l); return `<button type="button" data-cap="${c.n}" aria-pressed="${E.cap === c.n}" aria-label="Capítulo ${c.n}"><b>${c.n}</b>${q === l.length ? '<i>✓</i>' : `<i style="--p:${Math.round(q / l.length * 100)}%"></i>`}</button>`; }).join('')}</div>`;
     const resumo = c => { const l = do_(c.n), q = quantas(l); return `<div class="pt"><strong>${q === l.length ? 'Capítulo completo!' : `${q} de ${l.length} feitas`}</strong></div><progress max="${l.length}" value="${q}" aria-label="${plural(q, 'tarefa feita', 'tarefas feitas')}"></progress>`; };
     function desenha(topo) {
+      if (!E.visto) { // aviso antes de qualquer nome de missão
+        raiz.innerHTML = `<section class="gaviso" aria-labelledby="guia-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 21.500 20h-19zM12 10v4.500M12 17.300v.1"/></svg><h2 id="guia-t" tabindex="-1">Aviso de spoilers</h2><p>Este guia fala das missões e da história do GTA 6.</p><p>Você escolhe o capítulo em que está, e os outros continuam escondidos.</p><button type="button" class="bt grande forte" data-gvisto>Entendi, abrir o guia</button></section>`;
+        return;
+      }
       const st = raiz.scrollTop, a = raiz.contains(document.activeElement) ? document.activeElement : null, foco = a && ['guia', 'cap', 'gf'].map(k => a.dataset[k] && `[data-${k}="${a.dataset[k]}"]`).find(Boolean), c = capAtual();
-      raiz.innerHTML = `<div class="gtopo"><h2 id="guia-t" tabindex="-1">Em que capítulo você está?</h2>${abas()}</div>` + (!c ? `<div class="gvazio"><p><b>Escolha o seu capítulo</b></p><p>Você vê o que some quando ele acaba e o que vale a pena fazer. Os outros ficam escondidos, para não dar spoiler.</p></div>` : `
+      raiz.innerHTML = `<div class="gtopo"><h2 id="guia-t" tabindex="-1">Em que capítulo você está?</h2>${abas()}<p class="nota gspoiler">Contém spoilers: fala das missões da história.</p></div>` + (!c ? `<div class="gvazio"><p><b>Escolha o seu capítulo</b></p><p>Você vê o que some quando ele acaba e o que vale a pena fazer. Os outros ficam escondidos, para não dar spoiler.</p></div>` : `
 <section class="gcap" aria-label="Capítulo ${c.n}"><p class="gcap-n">Capítulo ${c.n}</p><p class="gcap-t">${esc(IDIOMA.pronto(c.onde))}</p><p class="gcap-f"><span>Acaba na missão</span> <b>${esc(IDIOMA.pronto(c.fim))}</b></p><div id="g-res">${resumo(c)}</div>
 <dl><div><dt>Você perde</dt><dd>${x(c.perde)}</dd></div><div><dt>Fica com você</dt><dd>${x(c.fica)}</dd></div></dl></section>
 <div class="seg gseg" role="group" aria-label="Mostrar tarefas"><button type="button" data-gf="todas" aria-pressed="${!E.falta}">Todas</button><button type="button" data-gf="falta" aria-pressed="${E.falta}">Faltando</button></div>
@@ -55,7 +59,8 @@ ${C.some(z => z.n === c.n + 1) ? `<button type="button" class="bt grande gprox" 
     });
     raiz.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-      if (d.cap) { const mesmo = E.cap === +d.cap; E.cap = +d.cap; salva(); desenha(!mesmo); if (b.classList.contains('gprox')) document.getElementById('guia-t').focus({ preventScroll: true }); o.mudou(); }
+      if ('gvisto' in d) { E.visto = true; salva(); desenha(true); document.getElementById('guia-t').focus({ preventScroll: true }); o.mudou(); }
+      else if (d.cap) { const mesmo = E.cap === +d.cap; E.cap = +d.cap; salva(); desenha(!mesmo); if (b.classList.contains('gprox')) document.getElementById('guia-t').focus({ preventScroll: true }); o.mudou(); }
       else if (d.gf) { E.falta = d.gf === 'falta'; salva(); desenha(); }
       else if (d.guiaV) o.abreFolha({ tipo: 'ficha', id: d.guiaV });
       else if (d.guiaK) o.abreFolha({ tipo: 'carta', id: d.guiaK });

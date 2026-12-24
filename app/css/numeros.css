@@ -331,3 +331,7 @@
 @media (min-width:900px){.guia{padding-top:24px}.guia>*{max-width:1080px}.guia>.gseg{margin-left:max(0px,(100% - 1080px)/2)!important}.gg ul{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.gcap dl{grid-template-columns:1fr 1fr}.gcaps{max-width:480px;margin:0}.aba-guia>.guia{animation:troca-aba .2s ease-out}.abas{grid-auto-columns:104px}}
 @media (hover:hover){.gcaps button:not([aria-pressed=true]):hover{background:var(--surface-2);color:var(--text)}}
 @media (prefers-reduced-motion:reduce){.gi.agora,.gi.agora input::before,.guia{animation:none!important}}
+.gaviso{text-align:center;padding:40px 24px 28px;margin-top:24px!important;max-width:480px!important;border-radius:var(--r);background:radial-gradient(120% 90% at 50% 0,#f976b02e,transparent 70%),var(--surface);color:var(--muted);line-height:1.5}
+.gaviso svg{width:52px;height:52px;fill:none;stroke:var(--accent);stroke-width:1.700;stroke-linejoin:round;stroke-linecap:round}
+.gaviso h2{font-size:24px;margin:10px 0 8px;color:var(--text);outline:0}.gaviso p+p{margin-top:6px}.gaviso .bt{width:100%;margin-top:22px}
+.gspoiler{margin-top:10px}

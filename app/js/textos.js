@@ -164,6 +164,11 @@ window.TEXTOS = {
   // cartas
   "Guia": ["Guide", "Guide"],
   "Guia por capítulo": ["Chapter guide", "Guide par chapitre"],
+  "Aviso de spoilers": ["Spoiler warning", "Attention, spoilers"],
+  "Este guia fala das missões e da história do GTA 6.": ["This guide talks about GTA 6's missions and story.", "Ce guide parle des missions et de l'histoire de GTA 6."],
+  "Você escolhe o capítulo em que está, e os outros continuam escondidos.": ["You pick the chapter you are in, and the others stay hidden.", "Vous choisissez votre chapitre, et les autres restent cachés."],
+  "Entendi, abrir o guia": ["Got it, open the guide", "Compris, ouvrir le guide"],
+  "Contém spoilers: fala das missões da história.": ["Contains spoilers: it talks about story missions.", "Contient des spoilers : il parle des missions de l'histoire."],
   "Em que capítulo você está?": ["Which chapter are you in?", "À quel chapitre êtes-vous ?"],
   "Capítulos": ["Chapters", "Chapitres"],
   "Capítulo {}": ["Chapter {}", "Chapitre {}"],
