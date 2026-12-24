@@ -1,6 +1,9 @@
 /* Textos da tela: português -> [inglês, francês]. {} = trecho variável, na mesma ordem.
    Os textos dos veículos ficam em dados/traducoes.json. O português continua escrito direto no código. */
 window.TEXTOS = {
+  'Apoie o projeto': ['Support the project', 'Soutenir le projet'],
+  'O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.': ['The app is free for everyone. If it helped you, you can make a donation. It is optional and does not unlock anything extra.', 'L’appli est gratuite pour tous. Si elle vous a aidé, vous pouvez faire un don. C’est facultatif et cela ne débloque rien de plus.'],
+  'Apoiar no Ko-fi': ['Support on Ko-fi', 'Soutenir sur Ko-fi'],
   // topo, abas, busca, filtros
   'Garagem Leonida: mapa e checklist de veículos (fã, não oficial)': ['Garagem Leonida: vehicle map and checklist (unofficial, fan-made)', 'Garagem Leonida : carte et checklist des véhicules (fan, non officiel)'],
   'Projeto de fã, não oficial': ['Unofficial fan project', 'Projet de fan non officiel'],

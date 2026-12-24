@@ -318,3 +318,4 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
 .folha-c>.bt+.nota{margin-top:8px}.ct-cheio{color:var(--ok);font-weight:800;text-align:center;margin-top:8px}
 @media (min-width:900px){:is(.aba-cartas,.aba-lista)#app:has(~.folha[open]){padding-right:400px}.item,.ct-cel,.ct-lin{scroll-margin:56px 0 12px}}
 @media (min-width:900px) and (max-width:1249px){:is(.aba-cartas,.aba-lista):has(~.folha[open]) .topo>*{visibility:hidden}}
+a.apoio,a.apoio:visited{color:var(--text)}.apoio{display:inline-flex;align-items:center;margin-top:8px;text-decoration:none}
