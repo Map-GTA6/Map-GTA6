@@ -236,8 +236,8 @@
  .aba-lista:has(~.folha[open]) .lista>.cq-bt{grid-column:1}.aba-lista:has(~.folha[open]) .lista>.doa{grid-column:2}
 }
 @media (min-width:1024px) and (max-width:1249px){
- :is(.aba-cartas,.aba-lista,.aba-guia):has(~.folha[open]) .topo>*{visibility:visible}
- :is(.aba-cartas,.aba-lista,.aba-guia):has(~.folha[open]) .abas{grid-auto-columns:80px;translate:-24px}:is(.aba-cartas,.aba-lista,.aba-guia):has(~.folha[open]) .abas button{gap:6px}
+ :is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .topo>*{visibility:visible}
+ :is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{grid-auto-columns:80px;translate:-24px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas button{gap:6px}
 }
 @media (min-width:900px) and (max-width:1023px){
  .aba-lista:has(~.folha[open]) .busca{width:calc(100% - 24px)}.aba-lista:has(~.folha[open]) .filtros{padding-top:52px}.aba-lista:has(~.folha[open]) .painel{top:104px}
@@ -328,7 +328,7 @@
 .guia{padding-bottom:84px}
 .gprox{margin-top:24px!important;display:block;width:100%}.guia>.doa{margin-top:20px}.gfim{margin-top:12px!important}.gzera{display:block;color:var(--muted)}
 @media (max-width:359px){.gcap-t{font-size:26px}.gi{padding-inline:12px}}
-@media (min-width:900px){.guia{padding-top:24px}.guia>*{max-width:1080px}.guia>.gseg{margin-left:max(0px,(100% - 1080px)/2)!important}.gg ul{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.gcap dl{grid-template-columns:1fr 1fr}.gcaps{max-width:480px;margin:0}.aba-guia>.guia{animation:troca-aba .2s ease-out}.abas{grid-auto-columns:104px}}
+@media (min-width:900px){.guia{padding-top:24px}.guia>*{max-width:1080px}.guia>.gseg{margin-left:max(0px,(100% - 1080px)/2)!important}.gg ul{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.gcap dl{grid-template-columns:1fr 1fr}.gcaps{max-width:480px;margin:0}:is(.aba-guia,.aba-segredos,.aba-album)>.guia{animation:troca-aba .2s ease-out}.abas{grid-auto-columns:104px}}
 @media (hover:hover){.gcaps button:not([aria-pressed=true]):hover{background:var(--surface-2);color:var(--text)}}
 @media (prefers-reduced-motion:reduce){.gi.agora,.gi.agora input::before,.guia{animation:none!important}}
 .gaviso{text-align:center;padding:40px 24px 28px;margin-top:24px!important;max-width:480px!important;border-radius:var(--r);background:radial-gradient(120% 90% at 50% 0,#f976b02e,transparent 70%),var(--surface);color:var(--muted);line-height:1.5}

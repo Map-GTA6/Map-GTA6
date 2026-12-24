@@ -1,0 +1,113 @@
+/* Minhas fotos: álbum pessoal. As fotos ficam só neste aparelho (IndexedDB) e nunca são enviadas. */
+(function () {
+  'use strict';
+  const MAX = 2560, MINI = 420;
+  const db = () => new Promise((ok, no) => {
+    const r = indexedDB.open('garagem-album', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('fotos', { keyPath: 'id' });
+    r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => no(r.error);
+  });
+  const faz = async (modo, f) => { const d = await db(); try { return await new Promise((ok, no) => { const t = d.transaction('fotos', modo), r = f(t.objectStore('fotos')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { d.close(); } };
+  async function abre(arq) {
+    if (window.createImageBitmap) try { return await createImageBitmap(arq, { imageOrientation: 'from-image' }); } catch { /* tenta pelo <img> */ }
+    const i = new Image(), u = URL.createObjectURL(arq); try { i.src = u; await i.decode(); return i; } finally { setTimeout(() => URL.revokeObjectURL(u), 1000); }
+  }
+  function reduz(i, lado, quadrado) {
+    const w = i.naturalWidth || i.width, h = i.naturalHeight || i.height, c = document.createElement('canvas'), x = c.getContext('2d');
+    if (quadrado) { const m = Math.min(w, h); c.width = c.height = lado; x.imageSmoothingQuality = 'high'; x.drawImage(i, (w - m) / 2, (h - m) / 2, m, m, 0, 0, lado, lado); }
+    else { const e = Math.min(1, lado / Math.max(w, h)); c.width = Math.max(1, Math.round(w * e)); c.height = Math.max(1, Math.round(h * e)); x.fillStyle = '#0d0c1a'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); }
+    return Editor.jpeg(c, quadrado ? .8 : .92);
+  }
+  window.Album = function (o) {
+    const { raiz, plural } = o, arq = document.getElementById('arq-album'), SX = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, IC = 'M3.500 5h17v14h-17zM3.500 16l5-5 4 4 2.500-2.500 5.500 5M15.500 8.500a1.500 1.500 0 1 0 0 .100z';
+    let fotos = [], minis = new Map(), falha = false, trab = '', vis = null, atual = null, urlG = null;
+    const mini = f => { if (!minis.has(f.id)) minis.set(f.id, URL.createObjectURL(f.m)); return minis.get(f.id); };
+    const solta = id => { if (minis.has(id)) { URL.revokeObjectURL(minis.get(id)); minis.delete(id); } };
+    const dia = f => new Date(f.d).toLocaleDateString(IDIOMA.loc, { day: 'numeric', month: 'long', year: 'numeric' });
+    async function le() { try { fotos = (await faz('readonly', s => s.getAll())).filter(f => f.g instanceof Blob && f.m instanceof Blob).sort((a, b) => b.d - a.d); falha = false; } catch { falha = true; } desenha(); o.mudou(); }
+    async function guarda(f) { await faz('readwrite', s => s.put(f)); solta(f.id); fotos = [f, ...fotos.filter(x => x.id !== f.id)].sort((a, b) => b.d - a.d); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); desenha(); o.mudou(); }
+    const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+    function desenha() {
+      if (!o.naTela()) return; const st = raiz.scrollTop, foca = raiz.contains(document.activeElement) && document.activeElement, k = foca && (foca.dataset.al ? `[data-al="${foca.dataset.al}"]${foca.dataset.id ? `[data-id="${foca.dataset.id}"]` : ''}` : '#al-t');
+      raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">‹ Cartas</button><h2 id="al-t" tabindex="-1">Minhas fotos</h2><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p>
+<button type="button" class="bt grande forte" data-al="mais"${trab ? ' disabled' : ''}>Adicionar fotos</button><p class="al-msg" role="status">${trab}</p></div>
+${falha ? '<p class="alerta">Este navegador não deixou abrir o álbum. No modo privado as fotos não podem ser guardadas.</p>' : ''}
+${fotos.length ? `<ul class="al-g">${fotos.map(f => `<li><button type="button" data-al="abre" data-id="${f.id}" aria-label="Abrir foto"><img src="${mini(f)}" alt="" decoding="async">${f.r ? '<span class="al-ed">Editada</span>' : ''}</button></li>`).join('')}</ul><p class="nota">Limpar os dados do navegador ou apagar o app apaga as fotos. Salve as que quiser manter.</p>`
+          : `<div class="gvazio">${SX(IC)}<p><b>Seu álbum está vazio</b></p><p>Escolha fotos do aparelho para começar.</p></div>`}`;
+      raiz.scrollTop = st; if (k) (raiz.querySelector(k) || document.getElementById('al-t')).focus({ preventScroll: true });
+    }
+    async function recebe(l) {
+      let n = 0, erro = 0;
+      for (let i = 0; i < l.length; i++) {
+        trab = l.length > 1 ? `Guardando ${i + 1} de ${l.length}…` : 'Preparando a foto…'; desenha();
+        let im = null;
+        try { im = await abre(l[i]); } catch { erro = 1; continue; }
+        try { const g = await reduz(im, MAX), m = await reduz(im, MINI, true); await guarda({ id: id(), d: Date.now(), g, m }); n++; } catch { erro = 2; break; } finally { if (im.close) im.close(); }
+      }
+      trab = ''; desenha();
+      o.toast(erro === 2 ? 'Não deu para guardar. Pode faltar espaço no aparelho.' : erro ? 'Não foi possível abrir alguma imagem. Tente JPG ou PNG.' : n === 1 ? 'Foto guardada no álbum.' : `${n} fotos guardadas no álbum.`);
+    }
+    arq.onchange = () => { const l = [...arq.files]; arq.value = ''; if (l.length) recebe(l); };
+
+    /* ---- ver uma foto ---- */
+    const acha = i => fotos.find(f => f.id === i);
+    function mostra(i) {
+      const f = atual = acha(i); if (!f) { fechaVis(); return; }
+      if (urlG) URL.revokeObjectURL(urlG); urlG = URL.createObjectURL(f.g);
+      const n = fotos.indexOf(f);
+      vis.querySelector('img').src = urlG; vis.querySelector('.vz-d').textContent = IDIOMA.pronto(dia(f)); vis.querySelector('.vz-n').textContent = `${n + 1}/${fotos.length}`;
+      vis.querySelector('[data-al=ant]').disabled = n === 0; vis.querySelector('[data-al=prox]').disabled = n === fotos.length - 1;
+    }
+    function abreVis(i) {
+      if (!vis) {
+        vis = document.createElement('dialog'); vis.id = 'visor'; vis.className = 'editor visor'; vis.setAttribute('aria-label', 'Foto');
+        vis.innerHTML = `<div class="ed-topo"><div class="vz-tx"><b class="vz-d"></b><span class="vz-n"></span></div><button type="button" class="xis" data-al="fecha" aria-label="Fechar">×</button></div><div class="ed-palco"><button type="button" class="vz-s" data-al="ant" aria-label="Foto anterior">‹</button><img alt="Sua foto"><button type="button" class="vz-s" data-al="prox" aria-label="Próxima foto">›</button></div>
+<div class="vz-pe"><button type="button" class="bt forte" data-al="edita">Editar</button><button type="button" class="bt" data-al="baixa">Salvar no aparelho</button><button type="button" class="bt" data-al="apaga">Apagar</button></div><p class="ed-dica" role="status"></p>`;
+        document.body.appendChild(vis);
+        vis.addEventListener('close', () => { const f = atual; vis.querySelector('img').removeAttribute('src'); if (urlG) URL.revokeObjectURL(urlG); urlG = null; atual = null; const e = f && raiz.querySelector(`[data-id="${f.id}"]`) || document.getElementById('al-t'); if (e && o.naTela()) e.focus({ preventScroll: true }); });
+        let x0 = null; const pal = vis.querySelector('.ed-palco');
+        pal.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+        pal.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 60) passa(d < 0 ? 1 : -1); }, { passive: true });
+        vis.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') passa(-1); if (e.key === 'ArrowRight') passa(1); });
+      }
+      vis.querySelector('.ed-dica').textContent = ''; mostra(i); if (!vis.open) vis.showModal();
+    }
+    const fechaVis = () => { if (vis && vis.open) vis.close(); };
+    const passa = d => { const f = atual && fotos[fotos.indexOf(atual) + d]; if (f) mostra(f.id); };
+    function baixa() {
+      const f = atual, a = new File([f.g], `map-gta6-foto-${f.id}.jpg`, { type: 'image/jpeg' }), diz = t => { vis.querySelector('.ed-dica').textContent = t; };
+      const link = () => { const u = URL.createObjectURL(a), l = document.createElement('a'); l.href = u; l.download = a.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); diz('Foto salva nos downloads.'); };
+      // no celular abre o menu de compartilhar, que tem Salvar imagem
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) navigator.share({ files: [a] }).then(() => { }, e => { if (e.name !== 'AbortError') link(); }); else link();
+    }
+    async function edita() {
+      const f = atual, orig = f.r && acha(f.de), vi = vis.querySelector('.ed-dica'); let im;
+      try { im = await abre((orig || f).g); } catch { vi.textContent = 'Não deu para abrir esta foto.'; return; }
+      Editor({
+        img: im, st: orig ? f.r : null, confirma: o.confirma,
+        async salva(g, r) { // a original fica como está; editar de novo atualiza a mesma cópia
+          const j = await abre(g), m = await reduz(j, MINI, true); if (j.close) j.close();
+          const n = { id: orig ? f.id : id(), d: orig ? f.d : Date.now(), g, m, r, de: orig ? f.de : f.id };
+          await guarda(n); mostra(n.id); vi.textContent = 'Foto editada salva no álbum. A original continua lá.';
+        }
+      });
+    }
+    function apaga() {
+      const f = atual; o.confirma('A foto sai do álbum e não dá para desfazer.', async () => {
+        const n = fotos.indexOf(f);
+        try { await faz('readwrite', s => s.delete(f.id)); } catch { vis.querySelector('.ed-dica').textContent = 'Não deu para apagar. Tente de novo.'; return; }
+        fotos = fotos.filter(x => x !== f); solta(f.id); desenha(); o.mudou(); const p = fotos[Math.min(n, fotos.length - 1)]; if (p) mostra(p.id); else fechaVis();
+      }, 'Apagar esta foto?', 'Apagar');
+    }
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-al]'); if (!b) return;
+      ({ entra: () => { o.abre(); document.getElementById('al-t').focus({ preventScroll: true }); }, volta: o.volta, mais: () => arq.click(), abre: () => abreVis(b.dataset.id), fecha: fechaVis, ant: () => passa(-1), prox: () => passa(1), edita, baixa, apaga })[b.dataset.al]();
+    });
+    le();
+    return {
+      desenha,
+      botao: () => `<button type="button" class="al-bt" id="al-bt" data-al="entra"><span class="al-pilha">${fotos.length ? fotos.slice(0, 3).map(f => `<img src="${mini(f)}" alt="">`).join('') : SX(IC)}</span><span class="al-tx"><b>Minhas fotos</b><small>${fotos.length ? plural(fotos.length, 'foto', 'fotos') : 'Guarde e edite as suas capturas'}</small></span><span class="al-vai" aria-hidden="true">›</span></button>`
+    };
+  };
+})();
