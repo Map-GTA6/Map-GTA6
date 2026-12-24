@@ -327,8 +327,10 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
 .cartao .tx>.ct-sub{display:flex}[data-cartas-off] .bt{white-space:normal;line-height:1.2}[data-cartas-off]{margin-top:18px}
 .ct-orig{display:inline-flex;align-items:center;margin:8px 0 4px;color:var(--text);text-decoration:none}
 .folha-c>.bt+.nota{margin-top:8px}.ct-cheio{color:var(--ok);font-weight:800;text-align:center;margin-top:8px}
+@media (min-width:900px){:is(.aba-cartas,.aba-lista)#app:has(~.folha[open]){padding-right:400px}.item,.ct-cel,.ct-lin{scroll-margin:56px 0 12px}}
+@media (min-width:900px) and (max-width:1249px){:is(.aba-cartas,.aba-lista):has(~.folha[open]) .topo>*{visibility:hidden}}
 </style>
-<meta name="garagem-versao" content="32543ce6f122">
+<meta name="garagem-versao" content="64f26a281cf3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1662,7 +1664,10 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
     const rotulo = k => `${k.nome}, ${k.cor}`;
 
     /* ---- estado salvo ---- */
-    const E = { album: null, filtro: 'todas', q: '' }, tenho = new Set();
+    // a busca vale até fechar o app: trocar o idioma recarrega a página
+    const BUSCA = 'garagem.cartas.busca', guardada = () => { try { return (sessionStorage.getItem(BUSCA) || '').slice(0, 80); } catch { return ''; } };
+    const poeBusca = v => { E.q = v; try { if (v) sessionStorage.setItem(BUSCA, v); else sessionStorage.removeItem(BUSCA); } catch { /* sem acesso */ } };
+    const E = { album: null, filtro: 'todas', q: guardada() }, tenho = new Set();
     let semDisco = false, colando = null, tCola = 0, ultimo = null, ver = null;
     const le = () => { try { const d = JSON.parse(localStorage.getItem(CHAVE)); return d && typeof d === 'object' ? d : null; } catch { return null; } };
     const lista = d => d && Array.isArray(d.tenho) ? d.tenho.map(String) : null;
@@ -1742,12 +1747,13 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
     const titulo = () => $('ct-t') || raiz;
     function desenha() {
       if (!visivel()) return;
-      const f = raiz.contains(document.activeElement) ? document.activeElement : null, li = f && f.closest('[data-id]'), fc = f && f.dataset.c, fv = f && (f.dataset.v || f.dataset.album), a = album(), st = rol[vista()] || 0;
+      const f = raiz.contains(document.activeElement) ? document.activeElement : null, li = f && f.closest('[data-id]'), fc = f && f.dataset.c, fv = f && (f.dataset.v || f.dataset.album), a = album(), st = rol[vista()] || 0, lugar = li ? [...raiz.querySelectorAll('[data-id]')].indexOf(li) : -1;
       if (f && f.id === 'ct-q' && !a) { $('ct-res').innerHTML = resumo(); $('ct-miolo').innerHTML = miolo(); } else raiz.innerHTML = a ? albumH(a) : inicioH();
       raiz.scrollTop = st; FOTOS.observa(raiz); if (window.FOTOS_OFF) FOTOS_OFF.desenha();
       if (f && f !== raiz && f.id !== 'ct-q') {
-        const e = li ? acha(li.dataset.id) : raiz, b = e && fc && [...e.querySelectorAll(`[data-c="${fc}"]`)].find(x => !fv || (x.dataset.v || x.dataset.album) === fv);
+        const ls = [...raiz.querySelectorAll('[data-id]')], saiu = li && !acha(li.dataset.id), e = saiu ? ls[Math.min(lugar, ls.length - 1)] : li ? acha(li.dataset.id) : raiz, b = e && fc && [...e.querySelectorAll(`[data-c="${fc}"]`)].find(x => !fv || (x.dataset.v || x.dataset.album) === fv);
         (b || titulo()).focus({ preventScroll: true });
+        if (saiu && b) e.scrollIntoView({ block: 'nearest' }); // a carta saiu do filtro: segue na que ficou no lugar dela
       }
     }
     function abre(id) {
@@ -1859,13 +1865,13 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
         todas: () => marca(a.l.map(k => k.id), true), nenhuma: () => marca(a.l.map(k => k.id), false),
         mapa: () => o.noMapa() && ver && ver.ids.includes(id) ? noMapa(ver.ids, id) : noMapa([id], id), 'mapa-album': () => noMapa(a.l.map(k => k.id), null),
         ant: () => passa(-1), prox: () => passa(1),
-        limpa: () => { E.q = $('ct-q').value = ''; b.hidden = true; $('ct-q').focus(); desenha(); },
+        limpa: () => { poeBusca($('ct-q').value = ''); b.hidden = true; $('ct-q').focus(); desenha(); },
         zerar: () => o.confirma(`Você vai desmarcar ${plural(quantas(C), 'carta', 'cartas')}. Os veículos não mudam.`, () => { const antes = [...tenho]; salva(p => p.clear()); depois(); o.toast('Cartas zeradas', () => { salva(p => antes.forEach(i => p.add(i))); depois(); }); })
       })[b.dataset.c]();
     });
     raiz.addEventListener('input', e => {
       if (e.target.id !== 'ct-q') return;
-      E.q = e.target.value.slice(0, 80); raiz.querySelector('.ct-limpa').hidden = !E.q; $('ct-miolo').innerHTML = miolo(); FOTOS.observa(raiz);
+      poeBusca(e.target.value.slice(0, 80)); raiz.querySelector('.ct-limpa').hidden = !E.q; $('ct-miolo').innerHTML = miolo(); FOTOS.observa(raiz);
     });
     raiz.addEventListener('keydown', e => { if (e.target.id !== 'ct-q') return; if (e.key === 'Enter') e.target.blur(); else if (e.key === 'Escape' && E.q) { e.stopPropagation(); raiz.querySelector('.ct-limpa').click(); } });
 
@@ -2453,19 +2459,29 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   const hash = h => { try { if (h && !/^#[vc]=/.test(location.hash)) history.pushState(null, '', h); else if (h || /^#[vc]=/.test(location.hash)) history.replaceState(null, '', h || location.pathname + location.search); } catch { /* sem histórico (iframe) */ } };
   const mostraFolha = () => { larga.matches ? folha.show() : folha.showModal(); folha.setAttribute('aria-modal', String(!larga.matches)); };
   const endereco = t => t.tipo === 'ficha' ? '#v=' + encodeURIComponent(t.id) : t.tipo === 'carta' ? '#c=' + encodeURIComponent(t.id) : ''; // o voltar do aparelho fecha a ficha
+  // no computador a ficha abre ao lado e a página estreita: o item tocado continua à vista,
+  // e ao fechar a página volta para onde estava, se ninguém rolou enquanto isso
+  let rolagem = null;
+  const rolavel = () => larga.matches && !outra && E.aba !== 'mapa' ? $(E.aba) : null;
+  function mantem() {
+    const i = rolavel() && volta && volta.isConnected && volta.closest('[data-id]'); if (i) i.scrollIntoView({ block: 'nearest' });
+    const r = rolagem; if (r) requestAnimationFrame(() => requestAnimationFrame(() => { r.depois = r.e.scrollTop; })); // o navegador ainda ajusta a rolagem ao estreitar
+  }
+  function devolve(parada) { const r = rolagem; rolagem = null; if (parada && r.e === rolavel()) { r.e.scrollTop = r.antes; r.e.dispatchEvent(new Event('scroll')); } } // avisa já: o álbum anota a posição antes de o mapa cobrir a página
   function abreFolha(t) {
-    if (!folha.open) { pilha = []; volta = document.activeElement; mostraFolha(); }
+    if (!folha.open) { pilha = []; volta = document.activeElement; const e = rolavel(); rolagem = e && { e, antes: e.scrollTop }; mostraFolha(); }
     const a = topoFolha();
     if (a && ((a.tipo === 'grupo' && t.tipo === 'ficha') || (a.tipo === 'cartas' && t.tipo === 'carta'))) a.st = $('folha-c').scrollTop; else pilha = [];
     pilha.push(t); revelado = null; $('toast').hidden = true;
     if (t.tipo === 'ficha' && E.aba === 'mapa' && E.sel !== t.id) seleciona(POR.get(t.id)); // destaca o lugar
-    desenhaFolha(true); mapa.medir(); cartao();
+    desenhaFolha(true); mapa.medir(); cartao(); mantem();
     hash(endereco(t));
   }
   function fechaFolha(semFoco) {
     if (!folha.open) return;
     const era = topoFolha();
-    pilha = []; folha.close(); folha.style.transform = ''; hash('');
+    const r = rolagem, parada = !!r && (r.depois == null || Math.abs(r.e.scrollTop - r.depois) < 2); // medido antes de a página alargar
+    pilha = []; folha.close(); folha.style.transform = ''; hash(''); devolve(parada);
     mapa.medir(); cartao();
     if (!semFoco && era && era.passou && !outra && E.aba === 'cartas' && cartas.naTela(era.id)) cartas.foco(era.id).focus(); // depois das setas, para na última carta vista
     else if (!semFoco) { const e = volta && volta.isConnected && volta !== document.body && volta.offsetParent ? volta : E.aba === 'mapa' || outra ? $('tela') : E.aba === 'cartas' ? cartas.foco(era && era.id) : $('n-lista'); e.focus({ preventScroll: true }); }

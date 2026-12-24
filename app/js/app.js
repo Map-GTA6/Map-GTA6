@@ -568,19 +568,29 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   const hash = h => { try { if (h && !/^#[vc]=/.test(location.hash)) history.pushState(null, '', h); else if (h || /^#[vc]=/.test(location.hash)) history.replaceState(null, '', h || location.pathname + location.search); } catch { /* sem histórico (iframe) */ } };
   const mostraFolha = () => { larga.matches ? folha.show() : folha.showModal(); folha.setAttribute('aria-modal', String(!larga.matches)); };
   const endereco = t => t.tipo === 'ficha' ? '#v=' + encodeURIComponent(t.id) : t.tipo === 'carta' ? '#c=' + encodeURIComponent(t.id) : ''; // o voltar do aparelho fecha a ficha
+  // no computador a ficha abre ao lado e a página estreita: o item tocado continua à vista,
+  // e ao fechar a página volta para onde estava, se ninguém rolou enquanto isso
+  let rolagem = null;
+  const rolavel = () => larga.matches && !outra && E.aba !== 'mapa' ? $(E.aba) : null;
+  function mantem() {
+    const i = rolavel() && volta && volta.isConnected && volta.closest('[data-id]'); if (i) i.scrollIntoView({ block: 'nearest' });
+    const r = rolagem; if (r) requestAnimationFrame(() => requestAnimationFrame(() => { r.depois = r.e.scrollTop; })); // o navegador ainda ajusta a rolagem ao estreitar
+  }
+  function devolve(parada) { const r = rolagem; rolagem = null; if (parada && r.e === rolavel()) { r.e.scrollTop = r.antes; r.e.dispatchEvent(new Event('scroll')); } } // avisa já: o álbum anota a posição antes de o mapa cobrir a página
   function abreFolha(t) {
-    if (!folha.open) { pilha = []; volta = document.activeElement; mostraFolha(); }
+    if (!folha.open) { pilha = []; volta = document.activeElement; const e = rolavel(); rolagem = e && { e, antes: e.scrollTop }; mostraFolha(); }
     const a = topoFolha();
     if (a && ((a.tipo === 'grupo' && t.tipo === 'ficha') || (a.tipo === 'cartas' && t.tipo === 'carta'))) a.st = $('folha-c').scrollTop; else pilha = [];
     pilha.push(t); revelado = null; $('toast').hidden = true;
     if (t.tipo === 'ficha' && E.aba === 'mapa' && E.sel !== t.id) seleciona(POR.get(t.id)); // destaca o lugar
-    desenhaFolha(true); mapa.medir(); cartao();
+    desenhaFolha(true); mapa.medir(); cartao(); mantem();
     hash(endereco(t));
   }
   function fechaFolha(semFoco) {
     if (!folha.open) return;
     const era = topoFolha();
-    pilha = []; folha.close(); folha.style.transform = ''; hash('');
+    const r = rolagem, parada = !!r && (r.depois == null || Math.abs(r.e.scrollTop - r.depois) < 2); // medido antes de a página alargar
+    pilha = []; folha.close(); folha.style.transform = ''; hash(''); devolve(parada);
     mapa.medir(); cartao();
     if (!semFoco && era && era.passou && !outra && E.aba === 'cartas' && cartas.naTela(era.id)) cartas.foco(era.id).focus(); // depois das setas, para na última carta vista
     else if (!semFoco) { const e = volta && volta.isConnected && volta !== document.body && volta.offsetParent ? volta : E.aba === 'mapa' || outra ? $('tela') : E.aba === 'cartas' ? cartas.foco(era && era.id) : $('n-lista'); e.focus({ preventScroll: true }); }

@@ -56,7 +56,10 @@
     const rotulo = k => `${k.nome}, ${k.cor}`;
 
     /* ---- estado salvo ---- */
-    const E = { album: null, filtro: 'todas', q: '' }, tenho = new Set();
+    // a busca vale até fechar o app: trocar o idioma recarrega a página
+    const BUSCA = 'garagem.cartas.busca', guardada = () => { try { return (sessionStorage.getItem(BUSCA) || '').slice(0, 80); } catch { return ''; } };
+    const poeBusca = v => { E.q = v; try { if (v) sessionStorage.setItem(BUSCA, v); else sessionStorage.removeItem(BUSCA); } catch { /* sem acesso */ } };
+    const E = { album: null, filtro: 'todas', q: guardada() }, tenho = new Set();
     let semDisco = false, colando = null, tCola = 0, ultimo = null, ver = null;
     const le = () => { try { const d = JSON.parse(localStorage.getItem(CHAVE)); return d && typeof d === 'object' ? d : null; } catch { return null; } };
     const lista = d => d && Array.isArray(d.tenho) ? d.tenho.map(String) : null;
@@ -136,12 +139,13 @@
     const titulo = () => $('ct-t') || raiz;
     function desenha() {
       if (!visivel()) return;
-      const f = raiz.contains(document.activeElement) ? document.activeElement : null, li = f && f.closest('[data-id]'), fc = f && f.dataset.c, fv = f && (f.dataset.v || f.dataset.album), a = album(), st = rol[vista()] || 0;
+      const f = raiz.contains(document.activeElement) ? document.activeElement : null, li = f && f.closest('[data-id]'), fc = f && f.dataset.c, fv = f && (f.dataset.v || f.dataset.album), a = album(), st = rol[vista()] || 0, lugar = li ? [...raiz.querySelectorAll('[data-id]')].indexOf(li) : -1;
       if (f && f.id === 'ct-q' && !a) { $('ct-res').innerHTML = resumo(); $('ct-miolo').innerHTML = miolo(); } else raiz.innerHTML = a ? albumH(a) : inicioH();
       raiz.scrollTop = st; FOTOS.observa(raiz); if (window.FOTOS_OFF) FOTOS_OFF.desenha();
       if (f && f !== raiz && f.id !== 'ct-q') {
-        const e = li ? acha(li.dataset.id) : raiz, b = e && fc && [...e.querySelectorAll(`[data-c="${fc}"]`)].find(x => !fv || (x.dataset.v || x.dataset.album) === fv);
+        const ls = [...raiz.querySelectorAll('[data-id]')], saiu = li && !acha(li.dataset.id), e = saiu ? ls[Math.min(lugar, ls.length - 1)] : li ? acha(li.dataset.id) : raiz, b = e && fc && [...e.querySelectorAll(`[data-c="${fc}"]`)].find(x => !fv || (x.dataset.v || x.dataset.album) === fv);
         (b || titulo()).focus({ preventScroll: true });
+        if (saiu && b) e.scrollIntoView({ block: 'nearest' }); // a carta saiu do filtro: segue na que ficou no lugar dela
       }
     }
     function abre(id) {
@@ -253,13 +257,13 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
         todas: () => marca(a.l.map(k => k.id), true), nenhuma: () => marca(a.l.map(k => k.id), false),
         mapa: () => o.noMapa() && ver && ver.ids.includes(id) ? noMapa(ver.ids, id) : noMapa([id], id), 'mapa-album': () => noMapa(a.l.map(k => k.id), null),
         ant: () => passa(-1), prox: () => passa(1),
-        limpa: () => { E.q = $('ct-q').value = ''; b.hidden = true; $('ct-q').focus(); desenha(); },
+        limpa: () => { poeBusca($('ct-q').value = ''); b.hidden = true; $('ct-q').focus(); desenha(); },
         zerar: () => o.confirma(`Você vai desmarcar ${plural(quantas(C), 'carta', 'cartas')}. Os veículos não mudam.`, () => { const antes = [...tenho]; salva(p => p.clear()); depois(); o.toast('Cartas zeradas', () => { salva(p => antes.forEach(i => p.add(i))); depois(); }); })
       })[b.dataset.c]();
     });
     raiz.addEventListener('input', e => {
       if (e.target.id !== 'ct-q') return;
-      E.q = e.target.value.slice(0, 80); raiz.querySelector('.ct-limpa').hidden = !E.q; $('ct-miolo').innerHTML = miolo(); FOTOS.observa(raiz);
+      poeBusca(e.target.value.slice(0, 80)); raiz.querySelector('.ct-limpa').hidden = !E.q; $('ct-miolo').innerHTML = miolo(); FOTOS.observa(raiz);
     });
     raiz.addEventListener('keydown', e => { if (e.target.id !== 'ct-q') return; if (e.key === 'Enter') e.target.blur(); else if (e.key === 'Escape' && E.q) { e.stopPropagation(); raiz.querySelector('.ct-limpa').click(); } });
 
