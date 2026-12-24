@@ -335,3 +335,81 @@
 .gaviso svg{width:52px;height:52px;fill:none;stroke:var(--accent);stroke-width:1.700;stroke-linejoin:round;stroke-linecap:round}
 .gaviso h2{font-size:24px;margin:10px 0 8px;color:var(--text);outline:0}.gaviso p+p{margin-top:6px}.gaviso .bt{width:100%;margin-top:22px}
 .gspoiler{margin-top:10px}
+
+/* ---- guia: acabamento visual ---- */
+/* escolha do capítulo */
+.gcaps b,.gg-n{font-family:Numeros,var(--font)}
+.gcaps b{font-size:21px;font-weight:700}
+.gcaps button{color:var(--text)}
+.gcaps i{width:28px}
+.gcaps i:not([style]){width:16px;height:12px;margin:-4px 0;border-radius:0;background:var(--accent)!important;-webkit-mask:var(--g-ok) center/16px no-repeat;mask:var(--g-ok) center/16px no-repeat}
+.gcaps [aria-pressed=true] i:not([style]){background:var(--on-accent)!important}
+.guia{--g-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+--g-hora:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 2.500h10M5 17.500h10M6 2.500c0 4 1.500 5.500 4 7.500-2.500 2-4 3.500-4 7.500M14 2.500c0 4-1.500 5.500-4 7.500 2.500 2 4 3.500 4 7.500' fill='none' stroke='%23000' stroke-width='1.900' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+--g-olho:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10c2.300 3 5.300 4.500 9 4.500s6.700-1.500 9-4.500M5.500 12.600L3.800 15M9.700 14.300L9 17.200M14.300 14.300l.700 2.900M18.500 12.600l1.700 2.400' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+--g-alerta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.500L21.500 20h-19zM12 10v4.500M12 17.300v.1' fill='none' stroke='%23000' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+--g-menos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' fill='none' stroke='%23000' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* avisos de spoiler */
+.gaviso{margin-top:12px!important;padding:32px 22px 22px;background:radial-gradient(110% 90% at 50% 0,#ffdf8026,transparent 70%),var(--surface);text-wrap:balance}
+.gaviso svg{stroke:var(--maybe);stroke-width:1.8}
+.gaviso p:first-of-type{color:var(--text);font-weight:600}
+.gaviso .bt{background:var(--sol);border-color:transparent}
+.gspoiler{display:flex;gap:7px;color:var(--text);font-size:13.5px;line-height:18px}
+.gspoiler::before{content:"";flex:none;width:18px;height:18px;background:var(--maybe);-webkit-mask:var(--g-alerta) center/18px no-repeat;mask:var(--g-alerta) center/18px no-repeat}
+.gseg button{min-width:48px}
+/* sem capítulo e capítulo completo */
+.gvazio{margin-top:12px!important;padding:26px 22px 28px;border-radius:var(--r);background:radial-gradient(110% 120% at 50% 0,#f976b02e,transparent 70%),var(--surface);font-size:15px;line-height:1.5}
+.gvazio::before{content:"";display:block;width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:var(--sol)}
+.gvazio{position:relative}.gvazio::after{content:"";position:absolute;top:26px;left:50%;width:28px;height:52px;margin-left:-14px;background:var(--on-accent);-webkit-mask:var(--g-olho) center/28px no-repeat;mask:var(--g-olho) center/28px no-repeat}
+.gcap~.gvazio::after{-webkit-mask:var(--g-ok) center/24px no-repeat;mask:var(--g-ok) center/24px no-repeat}
+.gvazio p{max-width:44ch;margin-inline:auto;text-wrap:balance}
+.gtopo:has(+.gvazio) .gcaps button{min-height:72px;background:var(--surface-2)}.gtopo:has(+.gvazio) .gcaps b{font-size:25px}
+/* cartão do capítulo */
+.gcap{padding:16px 16px 14px}
+.gcap-t{font-size:27px;margin:0 0 4px}.gcap-f{margin-bottom:12px}
+.gcap .pt{margin-bottom:6px}
+.gcap dl{gap:8px;margin-top:14px;line-height:1.4}
+.gcap dl>div{position:relative;padding-left:28px}
+.gcap dl>div::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;background:var(--perigo);-webkit-mask:var(--g-menos) center/18px no-repeat;mask:var(--g-menos) center/18px no-repeat}
+.gcap dl>div+div::before{background:var(--ok);-webkit-mask-image:var(--g-ok);mask-image:var(--g-ok)}
+.gcap dt{color:var(--perigo)}.gcap dl>div+div dt{color:var(--ok)}.gcap dd{margin:0}
+/* título do grupo acompanha a rolagem */
+.guia{scroll-padding:60px 0 20px}
+.gg h3{position:sticky;top:-12px;z-index:2;padding:8px 0;margin:0 -2px;padding-inline:2px;background:var(--bg);line-height:1.25}
+.gg{margin-top:16px!important}.gg>.nota{margin:-4px 0 10px}
+/* tarefa */
+.gi{padding:6px 14px 0;line-height:1.42}
+.gi label{padding:4px 0}
+.gi>p{margin-left:32px}.gi label{gap:8px}
+.gi strong{text-wrap:pretty}
+.gi .gi-ate{display:flex;align-items:flex-start;gap:6px;width:auto;max-width:none;margin:-2px 0 5px 32px;padding:0;border-radius:0;background:none;color:#ffb794;font-size:13.5px;line-height:18px}
+.gi-ate::before{content:"";flex:none;width:14px;height:18px;background:currentColor;-webkit-mask:var(--g-hora) center/14px no-repeat;mask:var(--g-hora) center/14px no-repeat}
+.gi .gi-ate.no-fim{color:var(--muted);font-weight:500}
+.gi .gi-dv{margin:8px 0 2px 32px;padding:8px 10px;border-radius:10px;background:#f2d06b14;color:var(--text);line-height:1.4}.gi-dv b{color:#f2d06b}
+.gi-pe{margin-left:32px;line-height:18px}.gi-pe a{padding:13px 0}.gi-pe .link{margin-right:-8px}
+/* feita: recua, para o olho cair no que falta */
+.gi.feita{background:#121120;box-shadow:inset 0 0 0 1px #ffffff0d}
+.gi.feita .gi-ic{stroke:var(--muted)}.gi.feita strong{font-weight:600;text-decoration-color:#f976b0a0}
+.gi.feita .gi-ate{color:var(--muted)}
+@media (max-width:899px){.gi.feita>p:not(.gi-dv){display:none}.gi.feita .gi-pe{margin-top:-8px}}
+/* próximo capítulo ganha destaque quando este acaba */
+.guia:has(.pt.cheio) .gprox{background:var(--sol);border-color:transparent;color:var(--on-accent)}
+.pt.cheio strong::before{content:"";display:inline-block;width:18px;height:16px;margin-right:7px;vertical-align:-2px;background:var(--accent);-webkit-mask:var(--g-ok) center/18px no-repeat;mask:var(--g-ok) center/18px no-repeat}
+@media (max-width:359px){.gaviso{padding:24px 16px 16px}.gvazio{padding:16px 16px 18px}.gvazio::before{margin-bottom:8px}.gvazio::after{top:16px}.gcap-t{font-size:24px}.gi>p,.gi .gi-ate,.gi .gi-dv,.gi-pe{margin-left:0}.gi>p{font-size:14.5px}.gi{padding-inline:12px}}
+@media (min-width:900px){
+ .gtopo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:24px;row-gap:4px}.gtopo h2{margin:0;font-size:24px;line-height:1.25;align-self:end}.gcaps{grid-column:2;grid-row:1/3;max-width:none}.gspoiler{grid-column:1;margin:0}
+ .gaviso{margin-top:48px!important;padding:40px 36px 32px}
+ .gcap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:40px;padding:24px;align-items:start}
+ .gcap>*{grid-column:1}.gcap dl{grid-column:2;grid-row:1/5;grid-template-columns:1fr;gap:16px;margin:0;align-self:center;font-size:15px}
+ .gcap-t{font-size:34px}
+ .gg h3{top:-24px}.gg ul{align-items:stretch;gap:10px}
+ .gi{display:flex;flex-direction:column}.gi-pe{margin-top:auto}
+ .gprox{max-width:360px!important}
+ .gvazio{padding-block:44px 48px}.gvazio::after{top:44px}
+}
+@media (hover:hover){.gi label:hover input:not(:checked)::before{box-shadow:inset 0 0 0 2px var(--accent)}.gi-pe a:hover{color:var(--text)}}
+
+/* ---- × sempre ao alcance no celular ---- */
+@media (pointer:coarse){select,input:not([type=checkbox],[type=radio],[type=file]){font-size:16px!important}} /* menor que isso, o iPhone amplia a página ao tocar */
+.xis,.solo-x{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+@media (display-mode:standalone) and (pointer:coarse) and (orientation:portrait){.solo .solo-x{top:calc(max(59px,env(safe-area-inset-top)) - env(safe-area-inset-top) + 12px)}} /* abaixo do relógio mesmo se o aparelho não informar a faixa */

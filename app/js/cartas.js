@@ -277,7 +277,8 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
 
     const boas = l => [...new Set(l.filter(u => u && !FOTOS.bloqueia(u)).map(u => u.href))], artes = boas(C.map(k => k.arte && k.arte.u)), todas = boas(C.flatMap(k => [k.foto, k.arte && k.arte.u, k.arte && k.arte.g]));
     return {
-      desenha, foco, naTela: id => !!acha(id), hCarta, hGrupo, eh: id => POR.has(id),
+      desenha, foco, naTela: id => !!acha(id), hCarta, hGrupo, eh: id => POR.has(id), idDe: i => PRE + i, // id do arquivo de dados -> id usado no app
+     
       inicio() { if (E.album) { ultimo = E.album; abre(null); } else raiz.scrollTop = 0; },
       topo: () => { const n = quantas(C); return `<span aria-hidden="true">✓ ${n}/${C.length}</span><span class="so-leitor">${n} de ${C.length} cartas</span>`; },
       tidas: () => C.filter(tem).map(k => chave(k.id)),

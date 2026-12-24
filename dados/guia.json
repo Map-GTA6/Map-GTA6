@@ -79,140 +79,125 @@
 ],
 "tarefas": [
 {
-"id": "c1-poupanca",
+"id": "c1-enduro",
+"c": 1,
+"g": "so",
+"tipo": "carro",
+"t": [
+"Usar a Dinka Enduro e o caiaque",
+"Use the Dinka Enduro and the kayak",
+"Utiliser la Dinka Enduro et le kayak"
+],
+"d": [
+"Só na Edição Ultimate. Ficam na casa do Jason e somem com ela.",
+"Ultimate Edition only. They wait at Jason's house and go when it does.",
+"Édition Ultimate seulement. Ils sont chez Jason et disparaissent avec la maison."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/checklist/"
+],
+"ate": [
+"Antes de Tourist Trap",
+"Before Tourist Trap",
+"Avant Tourist Trap"
+],
+"v": "dinka-enduro-jason"
+},
+{
+"id": "c1-trailer",
 "c": 1,
 "g": "so",
 "tipo": "dinheiro",
 "t": [
-"Guardar $ 5.000 na poupança",
-"Put $5,000 in Family Savings",
-"Mettre 5 000 $ sur l'épargne"
+"Pegar o dinheiro do trailer dos Kingfishers",
+"Grab the cash in the Kingfishers' trailer",
+"Prendre l'argent de la caravane des Kingfishers"
 ],
 "d": [
-"Deposite num caixa eletrônico e passe para Family Savings no app BuckMe. O resto do dinheiro some; gaste antes em armas ou tatuagens.",
-"Pay it in at an ATM, then move it to Family Savings in the BuckMe app. Any other cash is wiped, so spend it on guns or tattoos first.",
-"Déposez à un distributeur, puis passez sur Family Savings dans l'appli BuckMe. Le reste disparaît : dépensez-le avant en armes ou tatouages."
+"Depois de soltar o Donnie, um objetivo opcional mostra o trailer. Vá antes de voltar ao hidroavião.",
+"After you free Donnie, an optional objective points to the trailer. Go before you return to the seaplane.",
+"Après avoir libéré Donnie, un objectif facultatif indique la caravane. Allez-y avant de revenir à l'hydravion."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/answers/tourist-trap/"
+"https://gtaplaybook.com/gta6/missables/"
 ],
 "ate": [
-"Antes de Tourist Trap",
-"Before Tourist Trap",
-"Avant Tourist Trap"
+"Durante Gone Fishing",
+"During Gone Fishing",
+"Pendant Gone Fishing"
 ]
 },
 {
-"id": "c1-shirley-rum",
+"id": "c1-charutos",
 "c": 1,
 "g": "so",
-"tipo": "missao",
+"tipo": "item",
 "t": [
-"Buscar o rum da Shirley",
-"Get Shirley's Rum",
-"Chercher le rhum de Shirley"
+"Caixa de charutos da Mandy",
+"Mandy's box of cigars",
+"La boîte de cigares de Mandy"
 ],
 "d": [
-"Favor da vizinha do Jason em Key Lento. O rum também dá um pouco mais de Foco.",
-"A favour for Jason's neighbour in Key Lento. The rum also gives a little extra Focus.",
-"Un service pour la voisine de Jason à Key Lento. Le rhum donne aussi un peu plus de Concentration."
+"Ao sair da casa dela, pegue a caixa que ela joga do lado de fora. Se for embora sem ela, já era.",
+"On your way out of her house, pick up the box she throws outside. Leave without it and it is gone.",
+"En sortant de chez elle, ramassez la boîte qu'elle jette dehors. Si vous partez sans, elle est perdue."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://www.gtabase.com/gta-6/missions/"
+"https://gtaplaybook.com/gta6/answers/mandy/"
 ],
 "ate": [
-"Antes de Tourist Trap",
-"Before Tourist Trap",
-"Avant Tourist Trap"
+"Durante Pipework",
+"During Pipework",
+"Pendant Pipework"
 ]
 },
 {
-"id": "c1-shirley-scooter",
+"id": "c1-mandy",
 "c": 1,
 "g": "so",
-"tipo": "missao",
+"tipo": "segredo",
 "t": [
-"Roubar a scooter para a Shirley",
-"Steal the Scooter for Shirley",
-"Voler le scooter pour Shirley"
+"Voltar à casa da Mandy",
+"Go back to Mandy's house",
+"Retourner chez Mandy"
 ],
 "d": [
-"O segundo favor da Shirley. Rende só uma conversa, mas não volta depois.",
-"Shirley's second favour. You only get a chat out of it, but it never comes back.",
-"Le second service de Shirley. Vous n'y gagnez qu'une conversation, mais il ne revient pas."
+"Vá só com o Jason depois de Pipework. Você pode pegar uma briga dela com o vizinho: acalme os dois e ela chama para entrar.",
+"Go as Jason alone after Pipework. You may catch her fighting with her neighbour: calm it down and she invites you in.",
+"Allez-y avec Jason seul après Pipework. Vous pouvez la trouver en dispute avec son voisin : calmez le jeu et elle vous invite."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://www.gtabase.com/gta-6/missions/"
+"https://gtaplaybook.com/gta6/answers/mandy/"
 ],
 "ate": [
-"Antes de Tourist Trap",
-"Before Tourist Trap",
-"Avant Tourist Trap"
+"Antes do fim do Capítulo 1",
+"Before Chapter 1 ends",
+"Avant la fin du chapitre 1"
 ]
 },
 {
-"id": "c1-meditar",
+"id": "c1-arnold",
 "c": 1,
 "g": "so",
-"tipo": "casal",
+"tipo": "dinheiro",
 "t": [
-"Meditar com a Lucia na varanda",
-"Meditate with Lucia on the balcony",
-"Méditer avec Lucia sur le balcon"
+"Deixar o Arnold ir embora",
+"Let Arnold go",
+"Laisser partir Arnold"
 ],
 "d": [
-"Na manhã depois de Down to Earth, fale com a Lucia na cozinha do Jason e siga para a varanda. Dá um pouco de Foco.",
-"The morning after Down to Earth, talk to Lucia in Jason's kitchen and follow her to the balcony. It gives some Focus.",
-"Le lendemain de Down to Earth, parlez à Lucia dans la cuisine de Jason et suivez-la au balcon. Un peu de Concentration à la clé."
+"No fim do píer, poupe a vida dele. Bem mais tarde, ele te paga $ 10.000.",
+"At the end of the dock, spare him. Much later he pays you $10,000.",
+"Au bout du quai, épargnez-le. Bien plus tard, il vous paie 10 000 $."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://www.gtabase.com/gta-6/missions/",
-"https://www.gtabase.com/gta-6/missions/meditate-with-lucia"
+"https://gtaplaybook.com/gta6/missables/"
 ],
 "ate": [
-"Antes de Tourist Trap",
-"Before Tourist Trap",
-"Avant Tourist Trap"
-],
-"dv": [
-"O GTABase diz que soma nas 18 meditações do troféu; o GTA Playbook diz que não conta.",
-"GTABase says it adds to the trophy's 18 meditations; GTA Playbook says it does not count.",
-"GTABase dit qu'elle s'ajoute aux 18 méditations du trophée ; GTA Playbook dit qu'elle ne compte pas."
-]
-},
-{
-"id": "c1-sino",
-"c": 1,
-"g": "so",
-"tipo": "missao",
-"t": [
-"Ring the Bell!: beber com o Cal",
-"Ring the Bell!: drinks with Cal",
-"Ring the Bell! : boire avec Cal"
-],
-"d": [
-"Cal chama depois de Day Release. Leve-o até em casa: sem isso, não tem prêmio. Depois ele avisa quando buscar a camiseta branca no bar.",
-"Cal texts after Day Release. Drive him all the way home, or there is no reward. Later he tells you to get the white T-shirt at the bar.",
-"Cal vous écrit après Day Release. Ramenez-le chez lui, sinon pas de récompense. Il vous dira ensuite de prendre le t-shirt blanc au bar."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://www.gtabase.com/gta-6/missions/",
-"https://www.gtabase.com/gta-6/missions/ring-the-bell"
-],
-"ate": [
-"Antes de começar Swamped",
-"Before you start Swamped",
-"Avant de commencer Swamped"
-],
-"dv": [
-"O GTA Playbook diz até Tourist Trap e camiseta grátis; o GTABase diz antes de Swamped e que ela é comprada.",
-"GTA Playbook says until Tourist Trap and a free shirt; GTABase says before Swamped and that you buy it.",
-"GTA Playbook dit jusqu'à Tourist Trap et t-shirt gratuit ; GTABase dit avant Swamped et t-shirt à acheter."
+"Durante Hey Arnold!",
+"During Hey Arnold!",
+"Pendant Hey Arnold!"
 ]
 },
 {
@@ -266,28 +251,27 @@
 ]
 },
 {
-"id": "c1-carona",
+"id": "c1-dancar",
 "c": 1,
 "g": "so",
 "tipo": "casal",
 "t": [
-"Clock Out: buscar a Lucia no trabalho",
-"Clock Out: pick Lucia up from work",
-"Clock Out : chercher Lucia au travail"
+"Dançar com a Lucia no Rusty Anchor",
+"Dance with Lucia at the Rusty Anchor",
+"Danser avec Lucia au Rusty Anchor"
 ],
 "d": [
-"Chegue ao centro comunitário de Key Lento antes das 16h do jogo e leve a Lucia para casa.",
-"Reach the Key Lento Community Center before 4 PM in-game and drive her home.",
-"Arrivez au centre communautaire de Key Lento avant 16 h, heure du jeu, et ramenez-la."
+"É a escolha da missão que melhora a relação. Continue dançando até a música mudar.",
+"It is the choice in this mission that helps the relationship. Keep dancing until the song moves on.",
+"C'est le choix de la mission qui améliore la relation. Dansez jusqu'au changement de chanson."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://www.gtabase.com/gta-6/missions/"
+"https://gtaplaybook.com/gta6/answers/coming-home/"
 ],
 "ate": [
-"Antes de Swamped",
-"Before Swamped",
-"Avant Swamped"
+"Durante Coming Home",
+"During Coming Home",
+"Pendant Coming Home"
 ]
 },
 {
@@ -316,76 +300,84 @@
 ]
 },
 {
-"id": "c1-barco",
+"id": "c1-vender-donnie",
 "c": 1,
 "g": "so",
 "tipo": "dinheiro",
 "t": [
-"Mergulhar no barco afundado do Donnie",
-"Dive to Donnie's sunken boat",
-"Plonger vers le bateau coulé de Donnie"
+"Vender drogas para o Donnie",
+"Sell your drugs to Donnie",
+"Vendre la drogue à Donnie"
 ],
 "d": [
-"Aparece depois de Swamped. Venda a bolsa para o Brian por $ 1.200.",
-"Appears after Swamped. Sell the bag to Brian for $1,200.",
-"Apparaît après Swamped. Vendez le sac à Brian pour 1 200 $."
+"Ele paga mais que o Brian, mas só compra até Swamped. Depois, venda o resto ao Brian, que só compra no Capítulo 1.",
+"He pays more than Brian, but only buys until Swamped. After that, sell the rest to Brian, who only buys in Chapter 1.",
+"Il paie mieux que Brian, mais n'achète que jusqu'à Swamped. Ensuite, vendez le reste à Brian, qui n'achète qu'au chapitre 1."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/answers/donnie/"
+],
+"ate": [
+"Antes de Swamped",
+"Before Swamped",
+"Avant Swamped"
+]
+},
+{
+"id": "c1-meditar",
+"c": 1,
+"g": "so",
+"tipo": "casal",
+"t": [
+"Meditar com a Lucia na varanda",
+"Meditate with Lucia on the balcony",
+"Méditer avec Lucia sur le balcon"
+],
+"d": [
+"Na manhã depois de Down to Earth, fale com a Lucia na cozinha do Jason e siga para a varanda. Dá um pouco de Foco.",
+"The morning after Down to Earth, talk to Lucia in Jason's kitchen and follow her to the balcony. It gives some Focus.",
+"Le lendemain de Down to Earth, parlez à Lucia dans la cuisine de Jason et suivez-la au balcon. Un peu de Concentration à la clé."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/",
+"https://www.gtabase.com/gta-6/missions/meditate-with-lucia"
+],
+"ate": [
+"Antes de Tourist Trap",
+"Before Tourist Trap",
+"Avant Tourist Trap"
+],
+"dv": [
+"O GTABase diz que soma nas 18 meditações do troféu; o GTA Playbook diz que não conta.",
+"GTABase says it adds to the trophy's 18 meditations; GTA Playbook says it does not count.",
+"GTABase dit qu'elle s'ajoute aux 18 méditations du trophée ; GTA Playbook dit qu'elle ne compte pas."
+]
+},
+{
+"id": "c1-carona",
+"c": 1,
+"g": "so",
+"tipo": "casal",
+"t": [
+"Clock Out: buscar a Lucia no trabalho",
+"Clock Out: pick Lucia up from work",
+"Clock Out : chercher Lucia au travail"
+],
+"d": [
+"Chegue ao centro comunitário de Key Lento antes das 16h do jogo e leve a Lucia para casa.",
+"Reach the Key Lento Community Center before 4 PM in-game and drive her home.",
+"Arrivez au centre communautaire de Key Lento avant 16 h, heure du jeu, et ramenez-la."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/missables/",
 "https://www.gtabase.com/gta-6/missions/"
 ],
 "ate": [
-"Antes de Tourist Trap",
-"Before Tourist Trap",
-"Avant Tourist Trap"
-]
-},
-{
-"id": "c1-trailer",
-"c": 1,
-"g": "so",
-"tipo": "dinheiro",
-"t": [
-"Pegar o dinheiro do trailer dos Kingfishers",
-"Grab the cash in the Kingfishers' trailer",
-"Prendre l'argent de la caravane des Kingfishers"
-],
-"d": [
-"Depois de soltar o Donnie, um objetivo opcional mostra o trailer. Vá antes de voltar ao hidroavião.",
-"After you free Donnie, an optional objective points to the trailer. Go before you return to the seaplane.",
-"Après avoir libéré Donnie, un objectif facultatif indique la caravane. Allez-y avant de revenir à l'hydravion."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/"
-],
-"ate": [
-"Durante Gone Fishing",
-"During Gone Fishing",
-"Pendant Gone Fishing"
-]
-},
-{
-"id": "c1-arnold",
-"c": 1,
-"g": "so",
-"tipo": "dinheiro",
-"t": [
-"Deixar o Arnold ir embora",
-"Let Arnold go",
-"Laisser partir Arnold"
-],
-"d": [
-"No fim do píer, poupe a vida dele. Bem mais tarde, ele te paga $ 10.000.",
-"At the end of the dock, spare him. Much later he pays you $10,000.",
-"Au bout du quai, épargnez-le. Bien plus tard, il vous paie 10 000 $."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/"
-],
-"ate": [
-"Durante Hey Arnold!",
-"During Hey Arnold!",
-"Pendant Hey Arnold!"
+"Antes de Swamped",
+"Before Swamped",
+"Avant Swamped"
 ]
 },
 {
@@ -410,6 +402,86 @@
 "Durante Day Release",
 "During Day Release",
 "Pendant Day Release"
+]
+},
+{
+"id": "c1-jetski",
+"c": 1,
+"g": "so",
+"tipo": "casal",
+"t": [
+"Andar de jet ski com o Jason",
+"Ride the jet ski with Jason",
+"Faire du jet-ski avec Jason"
+],
+"d": [
+"Escolha ir com ele, não sozinha, e segure a mão dele sempre que o jogo oferecer. Tudo isso melhora a relação.",
+"Pick riding with him, not solo, and hold his hand whenever the game offers it. It all helps the relationship.",
+"Choisissez de monter avec lui, pas seule, et tenez-lui la main dès que le jeu le propose. La relation y gagne."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/day-release/"
+],
+"ate": [
+"Durante Day Release",
+"During Day Release",
+"Pendant Day Release"
+]
+},
+{
+"id": "c1-sino",
+"c": 1,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Ring the Bell!: beber com o Cal",
+"Ring the Bell!: drinks with Cal",
+"Ring the Bell! : boire avec Cal"
+],
+"d": [
+"Cal chama depois de Day Release. Leve-o até em casa: sem isso, não tem prêmio. Depois ele avisa quando buscar a camiseta branca no bar.",
+"Cal texts after Day Release. Drive him all the way home, or there is no reward. Later he tells you to get the white T-shirt at the bar.",
+"Cal vous écrit après Day Release. Ramenez-le chez lui, sinon pas de récompense. Il vous dira ensuite de prendre le t-shirt blanc au bar."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/",
+"https://www.gtabase.com/gta-6/missions/ring-the-bell"
+],
+"ate": [
+"Antes de começar Swamped",
+"Before you start Swamped",
+"Avant de commencer Swamped"
+],
+"dv": [
+"O GTA Playbook diz até Tourist Trap e camiseta grátis; o GTABase diz antes de Swamped e que ela é comprada.",
+"GTA Playbook says until Tourist Trap and a free shirt; GTABase says before Swamped and that you buy it.",
+"GTA Playbook dit jusqu'à Tourist Trap et t-shirt gratuit ; GTABase dit avant Swamped et t-shirt à acheter."
+]
+},
+{
+"id": "c1-barco",
+"c": 1,
+"g": "so",
+"tipo": "dinheiro",
+"t": [
+"Mergulhar no barco afundado do Donnie",
+"Dive to Donnie's sunken boat",
+"Plonger vers le bateau coulé de Donnie"
+],
+"d": [
+"Aparece depois de Swamped. Venda a bolsa para o Brian por $ 1.200.",
+"Appears after Swamped. Sell the bag to Brian for $1,200.",
+"Apparaît après Swamped. Vendez le sac à Brian pour 1 200 $."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/"
+],
+"ate": [
+"Antes de Tourist Trap",
+"Before Tourist Trap",
+"Avant Tourist Trap"
 ]
 },
 {
@@ -461,6 +533,81 @@
 ]
 },
 {
+"id": "c1-shirley-rum",
+"c": 1,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Buscar o rum da Shirley",
+"Get Shirley's Rum",
+"Chercher le rhum de Shirley"
+],
+"d": [
+"Favor da vizinha do Jason em Key Lento. O rum também dá um pouco mais de Foco.",
+"A favour for Jason's neighbour in Key Lento. The rum also gives a little extra Focus.",
+"Un service pour la voisine de Jason à Key Lento. Le rhum donne aussi un peu plus de Concentration."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/"
+],
+"ate": [
+"Antes de Tourist Trap",
+"Before Tourist Trap",
+"Avant Tourist Trap"
+]
+},
+{
+"id": "c1-shirley-scooter",
+"c": 1,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Roubar a scooter para a Shirley",
+"Steal the Scooter for Shirley",
+"Voler le scooter pour Shirley"
+],
+"d": [
+"O segundo favor da Shirley. Rende só uma conversa, mas não volta depois.",
+"Shirley's second favour. You only get a chat out of it, but it never comes back.",
+"Le second service de Shirley. Vous n'y gagnez qu'une conversation, mais il ne revient pas."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/"
+],
+"ate": [
+"Antes de Tourist Trap",
+"Before Tourist Trap",
+"Avant Tourist Trap"
+]
+},
+{
+"id": "c1-poupanca",
+"c": 1,
+"g": "so",
+"tipo": "dinheiro",
+"t": [
+"Guardar $ 5.000 na poupança",
+"Put $5,000 in Family Savings",
+"Mettre 5 000 $ sur l'épargne"
+],
+"d": [
+"Deposite num caixa eletrônico e passe para Family Savings no app BuckMe. O resto do dinheiro some; gaste antes em armas ou tatuagens.",
+"Pay it in at an ATM, then move it to Family Savings in the BuckMe app. Any other cash is wiped, so spend it on guns or tattoos first.",
+"Déposez à un distributeur, puis passez sur Family Savings dans l'appli BuckMe. Le reste disparaît : dépensez-le avant en armes ou tatouages."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/answers/tourist-trap/"
+],
+"ate": [
+"Antes de Tourist Trap",
+"Before Tourist Trap",
+"Avant Tourist Trap"
+]
+},
+{
 "id": "c1-jaqueta",
 "c": 1,
 "g": "so",
@@ -486,171 +633,42 @@
 ]
 },
 {
-"id": "c1-enduro",
-"c": 1,
-"g": "so",
-"tipo": "carro",
-"t": [
-"Usar a Dinka Enduro e o caiaque",
-"Use the Dinka Enduro and the kayak",
-"Utiliser la Dinka Enduro et le kayak"
-],
-"d": [
-"Só na Edição Ultimate. Ficam na casa do Jason e somem com ela.",
-"Ultimate Edition only. They wait at Jason's house and go when it does.",
-"Édition Ultimate seulement. Ils sont chez Jason et disparaissent avec la maison."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/checklist/"
-],
-"ate": [
-"Antes de Tourist Trap",
-"Before Tourist Trap",
-"Avant Tourist Trap"
-],
-"v": "dinka-enduro-jason"
-},
-{
-"id": "c1-vender-donnie",
-"c": 1,
-"g": "so",
-"tipo": "dinheiro",
-"t": [
-"Vender drogas para o Donnie",
-"Sell your drugs to Donnie",
-"Vendre la drogue à Donnie"
-],
-"d": [
-"Ele paga mais que o Brian, mas só compra até Swamped. Depois, venda o resto ao Brian, que só compra no Capítulo 1.",
-"He pays more than Brian, but only buys until Swamped. After that, sell the rest to Brian, who only buys in Chapter 1.",
-"Il paie mieux que Brian, mais n'achète que jusqu'à Swamped. Ensuite, vendez le reste à Brian, qui n'achète qu'au chapitre 1."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/answers/donnie/"
-],
-"ate": [
-"Antes de Swamped",
-"Before Swamped",
-"Avant Swamped"
-]
-},
-{
-"id": "c1-charutos",
-"c": 1,
-"g": "so",
-"tipo": "item",
-"t": [
-"Caixa de charutos da Mandy",
-"Mandy's box of cigars",
-"La boîte de cigares de Mandy"
-],
-"d": [
-"Ao sair da casa dela, pegue a caixa que ela joga do lado de fora. Se for embora sem ela, já era.",
-"On your way out of her house, pick up the box she throws outside. Leave without it and it is gone.",
-"En sortant de chez elle, ramassez la boîte qu'elle jette dehors. Si vous partez sans, elle est perdue."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/mandy/"
-],
-"ate": [
-"Durante Pipework",
-"During Pipework",
-"Pendant Pipework"
-]
-},
-{
-"id": "c1-mandy",
-"c": 1,
-"g": "so",
-"tipo": "segredo",
-"t": [
-"Voltar à casa da Mandy",
-"Go back to Mandy's house",
-"Retourner chez Mandy"
-],
-"d": [
-"Vá só com o Jason depois de Pipework. Você pode pegar uma briga dela com o vizinho: acalme os dois e ela chama para entrar.",
-"Go as Jason alone after Pipework. You may catch her fighting with her neighbour: calm it down and she invites you in.",
-"Allez-y avec Jason seul après Pipework. Vous pouvez la trouver en dispute avec son voisin : calmez le jeu et elle vous invite."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/mandy/"
-],
-"ate": [
-"Antes do fim do Capítulo 1",
-"Before Chapter 1 ends",
-"Avant la fin du chapitre 1"
-]
-},
-{
-"id": "c1-dancar",
-"c": 1,
-"g": "so",
-"tipo": "casal",
-"t": [
-"Dançar com a Lucia no Rusty Anchor",
-"Dance with Lucia at the Rusty Anchor",
-"Danser avec Lucia au Rusty Anchor"
-],
-"d": [
-"É a escolha da missão que melhora a relação. Continue dançando até a música mudar.",
-"It is the choice in this mission that helps the relationship. Keep dancing until the song moves on.",
-"C'est le choix de la mission qui améliore la relation. Dansez jusqu'au changement de chanson."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/coming-home/"
-],
-"ate": [
-"Durante Coming Home",
-"During Coming Home",
-"Pendant Coming Home"
-]
-},
-{
-"id": "c1-jetski",
-"c": 1,
-"g": "so",
-"tipo": "casal",
-"t": [
-"Andar de jet ski com o Jason",
-"Ride the jet ski with Jason",
-"Faire du jet-ski avec Jason"
-],
-"d": [
-"Escolha ir com ele, não sozinha, e segure a mão dele sempre que o jogo oferecer. Tudo isso melhora a relação.",
-"Pick riding with him, not solo, and hold his hand whenever the game offers it. It all helps the relationship.",
-"Choisissez de monter avec lui, pas seule, et tenez-lui la main dès que le jeu le propose. La relation y gagne."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/day-release/"
-],
-"ate": [
-"Durante Day Release",
-"During Day Release",
-"Pendant Day Release"
-]
-},
-{
-"id": "c1-kirk",
+"id": "c1-peixe",
 "c": 1,
 "g": "ini",
-"tipo": "segredo",
+"tipo": "missao",
 "t": [
-"Caçar o Skunk Ape com o Kirk",
-"Hunt the Skunk Ape with Kirk",
-"Chasser le Skunk Ape avec Kirk"
+"Vencer a aposta de pesca do Cal",
+"Win Cal's fishing bet",
+"Gagner le pari de pêche de Cal"
 ],
 "d": [
-"Leia o cartaz do Kirk e ligue. A caçada é só à noite, no pântano, e termina com uma escolha que muda o pagamento.",
-"Read Kirk's poster and call him. The hunt is at night only, in the swamp, and ends with a choice that changes the payout.",
-"Lisez l'affiche de Kirk et appelez-le. La chasse se fait de nuit, dans le marais, et finit par un choix qui change la récompense."
+"Pegue um stoplight parrotfish de mais de 2 libras (cerca de 1 kg). Rende troféu.",
+"Catch a stoplight parrotfish heavier than 2 lbs. It gives a trophy.",
+"Attrapez un stoplight parrotfish de plus de 2 livres (environ 1 kg). Un trophée à la clé."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
-"https://www.gtabase.com/gta-6/side-missions/",
-"https://gtaplaybook.com/gta6/answers/creepy-side-quests/"
+"https://www.gtabase.com/gta-6/missions/"
+]
+},
+{
+"id": "c1-larry",
+"c": 1,
+"g": "ini",
+"tipo": "dinheiro",
+"t": [
+"Livrar o Larry Fry da guarda costeira",
+"Get Larry Fry past the coast guard",
+"Tirer Larry Fry d'affaire"
+],
+"d": [
+"Na segunda pescaria do Cal. Fale você mesmo e suborne os guardas com um relógio: Larry manda $ 7.500 no Capítulo 2.",
+"On Cal's second fishing job. Do the talking yourself and bribe the officers with a watch: Larry sends $7,500 in Chapter 2.",
+"Lors de la deuxième pêche de Cal. Parlez vous-même et soudoyez les gardes avec une montre : Larry envoie 7 500 $ au chapitre 2."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/random-encounters/"
 ]
 },
 {
@@ -674,90 +692,24 @@
 ]
 },
 {
-"id": "c1-peixe",
+"id": "c1-kirk",
 "c": 1,
 "g": "ini",
-"tipo": "missao",
+"tipo": "segredo",
 "t": [
-"Vencer a aposta de pesca do Cal",
-"Win Cal's fishing bet",
-"Gagner le pari de pêche de Cal"
+"Caçar o Skunk Ape com o Kirk",
+"Hunt the Skunk Ape with Kirk",
+"Chasser le Skunk Ape avec Kirk"
 ],
 "d": [
-"Pegue um stoplight parrotfish de mais de 2 libras (cerca de 1 kg). Rende troféu.",
-"Catch a stoplight parrotfish heavier than 2 lbs. It gives a trophy.",
-"Attrapez un stoplight parrotfish de plus de 2 livres (environ 1 kg). Un trophée à la clé."
+"Leia o cartaz do Kirk e ligue. A caçada é só à noite, no pântano, e termina com uma escolha que muda o pagamento.",
+"Read Kirk's poster and call him. The hunt is at night only, in the swamp, and ends with a choice that changes the payout.",
+"Lisez l'affiche de Kirk et appelez-le. La chasse se fait de nuit, dans le marais, et finit par un choix qui change la récompense."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
-"https://www.gtabase.com/gta-6/missions/"
-]
-},
-{
-"id": "c1-freddie",
-"c": 1,
-"g": "ini",
-"tipo": "segredo",
-"t": [
-"Invadir o bunker do Freddie",
-"Break into Freddie's bunker",
-"Entrer dans le bunker de Freddie"
-],
-"d": [
-"Não tem marca no mapa. Volte uma segunda vez e saia com $ 7.500 e a Dubsta dele.",
-"There is no map marker. Go back a second time and leave with $7,500 and his Dubsta.",
-"Aucun repère sur la carte. Revenez une seconde fois et repartez avec 7 500 $ et sa Dubsta."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/best-side-missions/",
-"https://www.gtabase.com/gta-6/side-missions/"
-],
-"v": "freddie-s-dubsta"
-},
-{
-"id": "c1-privada",
-"c": 1,
-"g": "ini",
-"tipo": "segredo",
-"t": [
-"The Final Flush: a privada gigante",
-"The Final Flush: the giant toilet",
-"The Final Flush : les toilettes géantes"
-],
-"d": [
-"Escaneie um cartaz No Flusher, responda TRUTH e ajude o Dr. Merle. Aumenta o fôlego para sempre.",
-"Scan a No Flusher poster, answer TRUTH and help Dr. Merle. It raises max stamina for good.",
-"Scannez une affiche No Flusher, répondez TRUTH et aidez Dr. Merle. L'endurance augmente pour toujours."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/best-side-missions/",
-"https://gtaplaybook.com/gta6/answers/permanent-stat-boosts/",
-"https://www.gtabase.com/gta-6/side-missions/"
-]
-},
-{
-"id": "c1-ilha",
-"c": 1,
-"g": "ini",
-"tipo": "segredo",
-"t": [
-"Sobreviver à Hyde Island",
-"Survive Hyde Island",
-"Survivre à Hyde Island"
-],
-"d": [
-"Vá de barco, sem parceiro, e ande pela ilha. É tensa, e paga $ 25.000 e um rifle único. Se preferir, volte mais forte.",
-"Go by boat, without your partner, and walk around. It is tense, and pays $25,000 and a unique sniper. Come back stronger if you like.",
-"Allez-y en bateau, sans partenaire, et explorez. C'est tendu, mais ça paie 25 000 $ et un fusil unique. Revenez plus fort si besoin."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/best-side-missions/",
+"https://www.gtabase.com/gta-6/side-missions/",
 "https://gtaplaybook.com/gta6/answers/creepy-side-quests/"
-],
-"dv": [
-"Um guia diz que dá para fazer em qualquer capítulo; outro lista a partir do 2.",
-"One guide says any chapter; another lists it from Chapter 2.",
-"Un guide dit n'importe quel chapitre ; un autre l'indique à partir du 2."
 ]
 },
 {
@@ -839,78 +791,91 @@
 ]
 },
 {
-"id": "c1-larry",
+"id": "c1-privada",
 "c": 1,
 "g": "ini",
-"tipo": "dinheiro",
-"t": [
-"Livrar o Larry Fry da guarda costeira",
-"Get Larry Fry past the coast guard",
-"Tirer Larry Fry d'affaire"
-],
-"d": [
-"Na segunda pescaria do Cal. Fale você mesmo e suborne os guardas com um relógio: Larry manda $ 7.500 no Capítulo 2.",
-"On Cal's second fishing job. Do the talking yourself and bribe the officers with a watch: Larry sends $7,500 in Chapter 2.",
-"Lors de la deuxième pêche de Cal. Parlez vous-même et soudoyez les gardes avec une montre : Larry envoie 7 500 $ au chapitre 2."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/random-encounters/"
-]
-},
-{
-"id": "c2-danca",
-"c": 2,
-"g": "so",
 "tipo": "segredo",
 "t": [
-"Voltar ao Delights e falar com a Vicki",
-"Go back to Delights and see Vicki",
-"Retourner au Delights voir Vicki"
+"The Final Flush: a privada gigante",
+"The Final Flush: the giant toilet",
+"The Final Flush : les toilettes géantes"
 ],
 "d": [
-"Vá direto depois da missão: ela tem uma cena especial para você.",
-"Go straight after the mission: she has a special scene for you.",
-"Allez-y juste après la mission : elle a une scène spéciale pour vous."
+"Escaneie um cartaz No Flusher, responda TRUTH e ajude o Dr. Merle. Aumenta o fôlego para sempre.",
+"Scan a No Flusher poster, answer TRUTH and help Dr. Merle. It raises max stamina for good.",
+"Scannez une affiche No Flusher, répondez TRUTH et aidez Dr. Merle. L'endurance augmente pour toujours."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/chapters/chapter-2/"
-],
-"ate": [
-"Logo depois de Girls’ Trip",
-"Right after Girls’ Trip",
-"Juste après Girls’ Trip"
+"https://gtaplaybook.com/gta6/answers/best-side-missions/",
+"https://gtaplaybook.com/gta6/answers/permanent-stat-boosts/",
+"https://www.gtabase.com/gta-6/side-missions/"
 ]
 },
 {
-"id": "c2-pilulas",
-"c": 2,
-"g": "so",
-"tipo": "missao",
+"id": "c1-freddie",
+"c": 1,
+"g": "ini",
+"tipo": "segredo",
 "t": [
-"Got Pills?: esperar a ligação do Dunk",
-"Got Pills?: wait for Dunk's call",
-"Got Pills? : attendre l'appel de Dunk"
+"Invadir o bunker do Freddie",
+"Break into Freddie's bunker",
+"Entrer dans le bunker de Freddie"
 ],
 "d": [
-"Não tem marcador: ela se completa sozinha. Para adiantar, faça outras missões ou ligue para o Dunk.",
-"It has no marker and completes on its own. To speed it up, play other missions or call Dunk yourself.",
-"Pas de marqueur : elle se termine seule. Pour accélérer, faites d'autres missions ou appelez Dunk."
+"Não tem marca no mapa. Volte uma segunda vez e saia com $ 7.500 e a Dubsta dele.",
+"There is no map marker. Go back a second time and leave with $7,500 and his Dubsta.",
+"Aucun repère sur la carte. Revenez une seconde fois et repartez avec 7 500 $ et sa Dubsta."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/best-side-missions/",
+"https://www.gtabase.com/gta-6/side-missions/"
+],
+"v": "freddie-s-dubsta"
+},
+{
+"id": "c1-ilha",
+"c": 1,
+"g": "ini",
+"tipo": "segredo",
+"t": [
+"Sobreviver à Hyde Island",
+"Survive Hyde Island",
+"Survivre à Hyde Island"
+],
+"d": [
+"Vá de barco, sem parceiro, e ande pela ilha. É tensa, e paga $ 25.000 e um rifle único. Se preferir, volte mais forte.",
+"Go by boat, without your partner, and walk around. It is tense, and pays $25,000 and a unique sniper. Come back stronger if you like.",
+"Allez-y en bateau, sans partenaire, et explorez. C'est tendu, mais ça paie 25 000 $ et un fusil unique. Revenez plus fort si besoin."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/best-side-missions/",
+"https://gtaplaybook.com/gta6/answers/creepy-side-quests/"
+],
+"dv": [
+"Um guia diz que dá para fazer em qualquer capítulo; outro lista a partir do 2.",
+"One guide says any chapter; another lists it from Chapter 2.",
+"Un guide dit n'importe quel chapitre ; un autre l'indique à partir du 2."
+]
+},
+{
+"id": "c1-salvar",
+"c": 1,
+"g": "fim",
+"tipo": "salvar",
+"t": [
+"Salvar em um espaço novo antes de Tourist Trap",
+"Save in a new slot before Tourist Trap",
+"Sauvegarder dans un nouvel emplacement avant Tourist Trap"
+],
+"d": [
+"O jogo não deixa repetir missões. Um salvamento manual separado é a sua única volta.",
+"The game has no mission replay. A separate manual save is your only way back.",
+"Le jeu ne permet pas de rejouer les missions. Une sauvegarde manuelle à part est votre seul retour possible."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/missables/",
-"https://www.gtabase.com/gta-6/missions/",
-"https://www.gtabase.com/gta-6/missions/painkiller-supplier"
-],
-"ate": [
-"Depois de Girls’ Trip",
-"After Girls’ Trip",
-"Après Girls’ Trip"
-],
-"dv": [
-"O GTA Playbook lista com ampulheta e diz que some depois de Girls’ Trip; o GTABase diz que ela só começa aí e se completa sozinha.",
-"GTA Playbook lists it with an hourglass, gone after Girls’ Trip; GTABase says it only starts then and completes on its own.",
-"GTA Playbook la dit au sablier, perdue après Girls’ Trip ; GTABase dit qu'elle commence là et se termine seule."
+"https://gtaplaybook.com/gta6/answers/tourist-trap/",
+"https://www.gtabase.com/gta-6/missions/"
 ]
 },
 {
@@ -945,6 +910,30 @@
 ]
 },
 {
+"id": "c2-aluguel",
+"c": 2,
+"g": "so",
+"tipo": "dinheiro",
+"t": [
+"Falar com a Linda antes das compras",
+"See Linda before you go shopping",
+"Voir Linda avant les courses"
+],
+"d": [
+"Na recepção, o quarto sai por $ 900. Se fizer as compras primeiro, a conta vai para $ 1.080 e sobe de novo em Slam Dunk.",
+"At reception the room costs $900. Shop first and the bill is $1,080, and it goes up again at Slam Dunk.",
+"À la réception, la chambre coûte 900 $. Si vous faites les courses avant, c'est 1 080 $, et ça remonte à Slam Dunk."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/just-moved-in/"
+],
+"ate": [
+"Durante Just Moved In",
+"During Just Moved In",
+"Pendant Just Moved In"
+]
+},
+{
 "id": "c2-colar",
 "c": 2,
 "g": "so",
@@ -962,132 +951,6 @@
 "f": [
 "https://gtaplaybook.com/gta6/missables/",
 "https://gtaplaybook.com/gta6/chapters/chapter-2/",
-"https://www.gtabase.com/gta-6/missions/"
-],
-"ate": [
-"Antes de Checking Out",
-"Before Checking Out",
-"Avant Checking Out"
-]
-},
-{
-"id": "c2-wyman",
-"c": 2,
-"g": "so",
-"tipo": "missao",
-"t": [
-"Ajudar o Wyman com o Dominator",
-"Help Wyman with his Dominator",
-"Aider Wyman avec sa Dominator"
-],
-"d": [
-"No estacionamento do motel, com a Lucia, acelere o motor enquanto ele põe a gasolina de corrida.",
-"In the motel parking lot, as Lucia, rev the engine while he adds the racing fuel.",
-"Sur le parking du motel, avec Lucia, accélérez pendant qu'il verse le carburant de course."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/chapters/chapter-2/"
-],
-"ate": [
-"Antes de Checking Out",
-"Before Checking Out",
-"Avant Checking Out"
-]
-},
-{
-"id": "c2-boliche",
-"c": 2,
-"g": "so",
-"tipo": "missao",
-"t": [
-"Assaltar o boliche Kingpin com o parceiro",
-"Hit Kingpin Bowling together",
-"Braquer le bowling Kingpin à deux"
-],
-"d": [
-"O código do cofre é 0300. O mapa na parede da Brooks Boatworks mostra ele e mais dois da cidade.",
-"The safe code is 0300. The wall map at Brooks Boatworks shows it, plus two more in town.",
-"Le code du coffre est 0300. Le plan mural de Brooks Boatworks le donne, avec deux autres de la ville."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://www.gtabase.com/gta-6/missions/",
-"https://gtaplaybook.com/gta6/chapters/chapter-2/"
-],
-"ate": [
-"Antes de Checking Out",
-"Before Checking Out",
-"Avant Checking Out"
-]
-},
-{
-"id": "c2-penhores",
-"c": 2,
-"g": "so",
-"tipo": "missao",
-"t": [
-"Assaltar a Avery Pawn com o parceiro",
-"Hit Avery Pawn together",
-"Braquer Avery Pawn à deux"
-],
-"d": [
-"Loja de penhores cheia de coisas de valor em Port Gellhorn. Tem ampulheta.",
-"A pawn shop full of valuables in Port Gellhorn. It has an hourglass.",
-"Un prêteur sur gages plein d'objets de valeur à Port Gellhorn. Il y a un sablier."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://www.gtabase.com/gta-6/missions/"
-],
-"ate": [
-"Antes de Checking Out",
-"Before Checking Out",
-"Avant Checking Out"
-]
-},
-{
-"id": "c2-visual",
-"c": 2,
-"g": "so",
-"tipo": "missao",
-"t": [
-"Arma, cabelo e roupa nova para a Lucia",
-"A gun, new hair and clothes for Lucia",
-"Arme, coiffure et tenue pour Lucia"
-],
-"d": [
-"Pick Up a Gun, New Look e How Do I Look?: três tarefas curtas com ampulheta.",
-"Pick Up a Gun, New Look and How Do I Look?: three short hourglass jobs.",
-"Pick Up a Gun, New Look et How Do I Look? : trois petites missions au sablier."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://www.gtabase.com/gta-6/missions/"
-],
-"ate": [
-"Antes de Checking Out",
-"Before Checking Out",
-"Avant Checking Out"
-]
-},
-{
-"id": "c2-guincho",
-"c": 2,
-"g": "so",
-"tipo": "carro",
-"t": [
-"Tirar o carro da Lucia do pátio",
-"Get Lucia's car out of the impound",
-"Sortir la voiture de Lucia de la fourrière"
-],
-"d": [
-"A tarefa Impounded Vehicle também tem ampulheta.",
-"The Impounded Vehicle job has an hourglass too.",
-"La mission Impounded Vehicle a aussi un sablier."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
 "https://www.gtabase.com/gta-6/missions/"
 ],
 "ate": [
@@ -1147,6 +1010,31 @@
 "k": "vice-city-narcos--bryson-powers-standard"
 },
 {
+"id": "c2-wyman",
+"c": 2,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Ajudar o Wyman com o Dominator",
+"Help Wyman with his Dominator",
+"Aider Wyman avec sa Dominator"
+],
+"d": [
+"No estacionamento do motel, com a Lucia, acelere o motor enquanto ele põe a gasolina de corrida.",
+"In the motel parking lot, as Lucia, rev the engine while he adds the racing fuel.",
+"Sur le parking du motel, avec Lucia, accélérez pendant qu'il verse le carburant de course."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/chapters/chapter-2/"
+],
+"ate": [
+"Antes de Checking Out",
+"Before Checking Out",
+"Avant Checking Out"
+]
+},
+{
 "id": "c2-chapeu",
 "c": 2,
 "g": "so",
@@ -1172,28 +1060,160 @@
 ]
 },
 {
-"id": "c2-escopeta",
+"id": "c2-danca",
 "c": 2,
 "g": "so",
-"tipo": "arma",
+"tipo": "segredo",
 "t": [
-"Escopeta em cima da cama",
-"The shotgun on the bed",
-"Le fusil à pompe sur le lit"
+"Voltar ao Delights e falar com a Vicki",
+"Go back to Delights and see Vicki",
+"Retourner au Delights voir Vicki"
 ],
 "d": [
-"Pegue antes de sair do quarto do motel.",
-"Pick it up before you leave the motel room.",
-"Prenez-le avant de quitter la chambre du motel."
+"Vá direto depois da missão: ela tem uma cena especial para você.",
+"Go straight after the mission: she has a special scene for you.",
+"Allez-y juste après la mission : elle a une scène spéciale pour vous."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/missables/",
 "https://gtaplaybook.com/gta6/chapters/chapter-2/"
 ],
 "ate": [
-"Durante Checking Out",
-"During Checking Out",
-"Pendant Checking Out"
+"Logo depois de Girls’ Trip",
+"Right after Girls’ Trip",
+"Juste après Girls’ Trip"
+]
+},
+{
+"id": "c2-pilulas",
+"c": 2,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Got Pills?: esperar a ligação do Dunk",
+"Got Pills?: wait for Dunk's call",
+"Got Pills? : attendre l'appel de Dunk"
+],
+"d": [
+"Não tem marcador: ela se completa sozinha. Para adiantar, faça outras missões ou ligue para o Dunk.",
+"It has no marker and completes on its own. To speed it up, play other missions or call Dunk yourself.",
+"Pas de marqueur : elle se termine seule. Pour accélérer, faites d'autres missions ou appelez Dunk."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/",
+"https://www.gtabase.com/gta-6/missions/painkiller-supplier"
+],
+"ate": [
+"Depois de Girls’ Trip",
+"After Girls’ Trip",
+"Après Girls’ Trip"
+],
+"dv": [
+"O GTA Playbook lista com ampulheta e diz que some depois de Girls’ Trip; o GTABase diz que ela só começa aí e se completa sozinha.",
+"GTA Playbook lists it with an hourglass, gone after Girls’ Trip; GTABase says it only starts then and completes on its own.",
+"GTA Playbook la dit au sablier, perdue après Girls’ Trip ; GTABase dit qu'elle commence là et se termine seule."
+]
+},
+{
+"id": "c2-visual",
+"c": 2,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Arma, cabelo e roupa nova para a Lucia",
+"A gun, new hair and clothes for Lucia",
+"Arme, coiffure et tenue pour Lucia"
+],
+"d": [
+"Pick Up a Gun, New Look e How Do I Look?: três tarefas curtas com ampulheta.",
+"Pick Up a Gun, New Look and How Do I Look?: three short hourglass jobs.",
+"Pick Up a Gun, New Look et How Do I Look? : trois petites missions au sablier."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/"
+],
+"ate": [
+"Antes de Checking Out",
+"Before Checking Out",
+"Avant Checking Out"
+]
+},
+{
+"id": "c2-guincho",
+"c": 2,
+"g": "so",
+"tipo": "carro",
+"t": [
+"Tirar o carro da Lucia do pátio",
+"Get Lucia's car out of the impound",
+"Sortir la voiture de Lucia de la fourrière"
+],
+"d": [
+"A tarefa Impounded Vehicle também tem ampulheta.",
+"The Impounded Vehicle job has an hourglass too.",
+"La mission Impounded Vehicle a aussi un sablier."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/"
+],
+"ate": [
+"Antes de Checking Out",
+"Before Checking Out",
+"Avant Checking Out"
+]
+},
+{
+"id": "c2-boliche",
+"c": 2,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Assaltar o boliche Kingpin com o parceiro",
+"Hit Kingpin Bowling together",
+"Braquer le bowling Kingpin à deux"
+],
+"d": [
+"O código do cofre é 0300. O mapa na parede da Brooks Boatworks mostra ele e mais dois da cidade.",
+"The safe code is 0300. The wall map at Brooks Boatworks shows it, plus two more in town.",
+"Le code du coffre est 0300. Le plan mural de Brooks Boatworks le donne, avec deux autres de la ville."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/",
+"https://gtaplaybook.com/gta6/chapters/chapter-2/"
+],
+"ate": [
+"Antes de Checking Out",
+"Before Checking Out",
+"Avant Checking Out"
+]
+},
+{
+"id": "c2-penhores",
+"c": 2,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Assaltar a Avery Pawn com o parceiro",
+"Hit Avery Pawn together",
+"Braquer Avery Pawn à deux"
+],
+"d": [
+"Loja de penhores cheia de coisas de valor em Port Gellhorn. Tem ampulheta.",
+"A pawn shop full of valuables in Port Gellhorn. It has an hourglass.",
+"Un prêteur sur gages plein d'objets de valeur à Port Gellhorn. Il y a un sablier."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://www.gtabase.com/gta-6/missions/"
+],
+"ate": [
+"Antes de Checking Out",
+"Before Checking Out",
+"Avant Checking Out"
 ]
 },
 {
@@ -1227,70 +1247,48 @@
 ]
 },
 {
-"id": "c2-aluguel",
+"id": "c2-escopeta",
 "c": 2,
 "g": "so",
-"tipo": "dinheiro",
+"tipo": "arma",
 "t": [
-"Falar com a Linda antes das compras",
-"See Linda before you go shopping",
-"Voir Linda avant les courses"
+"Escopeta em cima da cama",
+"The shotgun on the bed",
+"Le fusil à pompe sur le lit"
 ],
 "d": [
-"Na recepção, o quarto sai por $ 900. Se fizer as compras primeiro, a conta vai para $ 1.080 e sobe de novo em Slam Dunk.",
-"At reception the room costs $900. Shop first and the bill is $1,080, and it goes up again at Slam Dunk.",
-"À la réception, la chambre coûte 900 $. Si vous faites les courses avant, c'est 1 080 $, et ça remonte à Slam Dunk."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/just-moved-in/"
-],
-"ate": [
-"Durante Just Moved In",
-"During Just Moved In",
-"Pendant Just Moved In"
-]
-},
-{
-"id": "c2-ovni",
-"c": 2,
-"g": "ini",
-"tipo": "segredo",
-"t": [
-"Ser levado pelo OVNI",
-"Get abducted by the UFO",
-"Se faire enlever par l'OVNI"
-],
-"d": [
-"Sem parceiro, depois das 2h, na estrada a noroeste do Starlet Motel. Procure um carro piscando. Aumenta vida, fôlego e Foco para sempre.",
-"Without your partner, after 2 AM, on the road north-west of the Starlet Motel. Look for a car with blinking lights. Raises health, stamina and Focus for good.",
-"Sans partenaire, après 2 h, sur la route au nord-ouest du Starlet Motel. Cherchez une voiture qui clignote. Vie, endurance et Concentration augmentent pour toujours."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/best-side-missions/",
-"https://gtaplaybook.com/gta6/answers/permanent-stat-boosts/",
-"https://www.gtabase.com/gta-6/side-missions/"
-]
-},
-{
-"id": "c2-satan",
-"c": 2,
-"g": "ini",
-"tipo": "segredo",
-"t": [
-"Derrotar Satã na fogueira",
-"Beat Satan at the bonfire",
-"Battre Satan au feu de camp"
-],
-"d": [
-"Fale com os dois metaleiros de Port Gellhorn, à noite. Antes de ir embora, pegue a escopeta Hellspawn encostada no trono: só há uma chance.",
-"Talk to the two metalheads in Port Gellhorn at night. Before you leave, take the Hellspawn shotgun by the throne: you only get one chance.",
-"Parlez aux deux métalleux de Port Gellhorn, la nuit. Avant de partir, prenez le fusil Hellspawn près du trône : une seule chance."
+"Pegue antes de sair do quarto do motel.",
+"Pick it up before you leave the motel room.",
+"Prenez-le avant de quitter la chambre du motel."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/answers/best-side-missions/",
-"https://gtaplaybook.com/gta6/answers/permanent-stat-boosts/",
-"https://www.gtabase.com/gta-6/side-missions/"
+"https://gtaplaybook.com/gta6/chapters/chapter-2/"
+],
+"ate": [
+"Durante Checking Out",
+"During Checking Out",
+"Pendant Checking Out"
+]
+},
+{
+"id": "c2-envelope",
+"c": 2,
+"g": "ini",
+"tipo": "dinheiro",
+"t": [
+"Buscar os $ 5.000 na casa do Jason",
+"Get the $5,000 from Jason's house",
+"Récupérer les 5 000 $ chez Jason"
+],
+"d": [
+"O envelope Rainy Day Fund continua sob o piso do quarto. A polícia atira sem avisar: entre por trás, pela rampa dos barcos.",
+"The Rainy Day Fund envelope is still under the bedroom floorboard. Police shoot on sight: go in from the back, by the boat ramp.",
+"L'enveloppe Rainy Day Fund est toujours sous le plancher de la chambre. La police tire à vue : passez par derrière, côté rampe à bateaux."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/tourist-trap/",
+"https://gtaplaybook.com/gta6/missables/"
 ]
 },
 {
@@ -1338,19 +1336,19 @@
 ]
 },
 {
-"id": "c2-cogumelo",
+"id": "c2-ovni",
 "c": 2,
 "g": "ini",
 "tipo": "segredo",
 "t": [
-"Fazer a viagem do cogumelo",
-"Take the mushroom trip",
-"Faire le voyage du champignon"
+"Ser levado pelo OVNI",
+"Get abducted by the UFO",
+"Se faire enlever par l'OVNI"
 ],
 "d": [
-"Coma o item ??? no contêiner laranja de Millport, perto do Lake Tallaloko, e ache a saída. Mais fôlego e uma tatuagem.",
-"Eat the ??? in the orange container in Millport, by Lake Tallaloko, and find your way out. More stamina and a tattoo.",
-"Mangez le ??? dans le conteneur orange de Millport, près du Lake Tallaloko, et trouvez la sortie. Endurance et tatouage en plus."
+"Sem parceiro, depois das 2h, na estrada a noroeste do Starlet Motel. Procure um carro piscando. Aumenta vida, fôlego e Foco para sempre.",
+"Without your partner, after 2 AM, on the road north-west of the Starlet Motel. Look for a car with blinking lights. Raises health, stamina and Focus for good.",
+"Sans partenaire, après 2 h, sur la route au nord-ouest du Starlet Motel. Cherchez une voiture qui clignote. Vie, endurance et Concentration augmentent pour toujours."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/answers/best-side-missions/",
@@ -1359,106 +1357,25 @@
 ]
 },
 {
-"id": "c2-billy",
+"id": "c2-satan",
 "c": 2,
 "g": "ini",
-"tipo": "missao",
+"tipo": "segredo",
 "t": [
-"Correr no Mud Club do Billy",
-"Ride at Billy's Mud Club",
-"Rouler au Mud Club de Billy"
+"Derrotar Satã na fogueira",
+"Beat Satan at the bonfire",
+"Battre Satan au feu de camp"
 ],
 "d": [
-"Thrillbillies paga prêmio em dinheiro. A série continua no Capítulo 3, sem pressa, e tem troféu.",
-"Thrillbillies pays prize money. The strand carries on in Chapter 3, no rush, and has a trophy.",
-"Thrillbillies rapporte une prime. La série continue au chapitre 3, sans urgence, et a un trophée."
+"Fale com os dois metaleiros de Port Gellhorn, à noite. Antes de ir embora, pegue a escopeta Hellspawn encostada no trono: só há uma chance.",
+"Talk to the two metalheads in Port Gellhorn at night. Before you leave, take the Hellspawn shotgun by the throne: you only get one chance.",
+"Parlez aux deux métalleux de Port Gellhorn, la nuit. Avant de partir, prenez le fusil Hellspawn près du trône : une seule chance."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
+"https://gtaplaybook.com/gta6/answers/best-side-missions/",
+"https://gtaplaybook.com/gta6/answers/permanent-stat-boosts/",
 "https://www.gtabase.com/gta-6/side-missions/"
-]
-},
-{
-"id": "c2-caca",
-"c": 2,
-"g": "ini",
-"tipo": "missao",
-"t": [
-"Aprender a caçar com o Bret",
-"Learn to hunt with Bret",
-"Apprendre à chasser avec Bret"
-],
-"d": [
-"Depois de Coffee Break, ele chama o Jason para Veteran Hunted.",
-"After Coffee Break he texts Jason for Veteran Hunted.",
-"Après Coffee Break, il invite Jason pour Veteran Hunted."
-],
-"f": [
-"https://gtaplaybook.com/gta6/chapters/chapter-2/",
-"https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
-"https://www.gtabase.com/gta-6/side-missions/"
-]
-},
-{
-"id": "c2-moses",
-"c": 2,
-"g": "ini",
-"tipo": "carro",
-"t": [
-"Vender e registrar carros no Moses",
-"Sell and register cars at Moses' shop",
-"Vendre et immatriculer chez Moses"
-],
-"d": [
-"O carro que você leva na missão Moses é registrado de graça, se não tiver rastreador. Escolha um bom.",
-"The car you bring to the Moses mission is registered for free, as long as it has no tracker. Pick a good one.",
-"La voiture amenée pour la mission Moses est immatriculée gratuitement si elle n'a pas de traceur. Choisissez-la bien."
-],
-"f": [
-"https://gtaplaybook.com/gta6/chapters/chapter-2/",
-"https://www.gtabase.com/gta-6/side-missions/",
-"https://gtaplaybook.com/gta6/answers/barn-finds/"
-]
-},
-{
-"id": "c2-15mil",
-"c": 2,
-"g": "ini",
-"tipo": "dinheiro",
-"t": [
-"Juntar $ 15.000 para a mudança",
-"Save $15,000 for the move",
-"Réunir 15 000 $ pour le départ"
-],
-"d": [
-"A tarefa Prepare for Vice City pede esse valor antes do fim do capítulo.",
-"Prepare for Vice City asks for it before the chapter can end.",
-"Prepare for Vice City le demande avant la fin du chapitre."
-],
-"f": [
-"https://gtaplaybook.com/gta6/chapters/chapter-2/",
-"https://www.gtabase.com/gta-6/missions/"
-]
-},
-{
-"id": "c2-envelope",
-"c": 2,
-"g": "ini",
-"tipo": "dinheiro",
-"t": [
-"Buscar os $ 5.000 na casa do Jason",
-"Get the $5,000 from Jason's house",
-"Récupérer les 5 000 $ chez Jason"
-],
-"d": [
-"O envelope Rainy Day Fund continua sob o piso do quarto. A polícia atira sem avisar: entre por trás, pela rampa dos barcos.",
-"The Rainy Day Fund envelope is still under the bedroom floorboard. Police shoot on sight: go in from the back, by the boat ramp.",
-"L'enveloppe Rainy Day Fund est toujours sous le plancher de la chambre. La police tire à vue : passez par derrière, côté rampe à bateaux."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/tourist-trap/",
-"https://gtaplaybook.com/gta6/missables/"
 ]
 },
 {
@@ -1482,22 +1399,24 @@
 "v": "busted-cheater-rebel"
 },
 {
-"id": "c2-arvore",
+"id": "c2-cogumelo",
 "c": 2,
 "g": "ini",
-"tipo": "casal",
+"tipo": "segredo",
 "t": [
-"Gravar J+L na árvore gigante",
-"Carve J+L into the giant tree",
-"Graver J+L sur l'arbre géant"
+"Fazer a viagem do cogumelo",
+"Take the mushroom trip",
+"Faire le voyage du champignon"
 ],
 "d": [
-"Depois de Coffee Break, leve os dois e uma faca à Old Goliath, em Ambrosia. Veja as iniciais antigas e depois grave. Ajuda muito a relação.",
-"After Coffee Break, bring both of them and a knife to Old Goliath in Ambrosia. Look at the old initials, then carve. A big relationship boost.",
-"Après Coffee Break, venez à deux avec un couteau à Old Goliath, à Ambrosia. Regardez les vieilles initiales, puis gravez. Gros gain pour la relation."
+"Coma o item ??? no contêiner laranja de Millport, perto do Lake Tallaloko, e ache a saída. Mais fôlego e uma tatuagem.",
+"Eat the ??? in the orange container in Millport, by Lake Tallaloko, and find your way out. More stamina and a tattoo.",
+"Mangez le ??? dans le conteneur orange de Millport, près du Lake Tallaloko, et trouvez la sortie. Endurance et tatouage en plus."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/answers/tree-carving/"
+"https://gtaplaybook.com/gta6/answers/best-side-missions/",
+"https://gtaplaybook.com/gta6/answers/permanent-stat-boosts/",
+"https://www.gtabase.com/gta-6/side-missions/"
 ]
 },
 {
@@ -1539,6 +1458,27 @@
 ]
 },
 {
+"id": "c2-moses",
+"c": 2,
+"g": "ini",
+"tipo": "carro",
+"t": [
+"Vender e registrar carros no Moses",
+"Sell and register cars at Moses' shop",
+"Vendre et immatriculer chez Moses"
+],
+"d": [
+"O carro que você leva na missão Moses é registrado de graça, se não tiver rastreador. Escolha um bom.",
+"The car you bring to the Moses mission is registered for free, as long as it has no tracker. Pick a good one.",
+"La voiture amenée pour la mission Moses est immatriculée gratuitement si elle n'a pas de traceur. Choisissez-la bien."
+],
+"f": [
+"https://gtaplaybook.com/gta6/chapters/chapter-2/",
+"https://www.gtabase.com/gta-6/side-missions/",
+"https://gtaplaybook.com/gta6/answers/barn-finds/"
+]
+},
+{
 "id": "c2-presente-moses",
 "c": 2,
 "g": "ini",
@@ -1560,6 +1500,67 @@
 "v": "moses-sultan"
 },
 {
+"id": "c2-caca",
+"c": 2,
+"g": "ini",
+"tipo": "missao",
+"t": [
+"Aprender a caçar com o Bret",
+"Learn to hunt with Bret",
+"Apprendre à chasser avec Bret"
+],
+"d": [
+"Depois de Coffee Break, ele chama o Jason para Veteran Hunted.",
+"After Coffee Break he texts Jason for Veteran Hunted.",
+"Après Coffee Break, il invite Jason pour Veteran Hunted."
+],
+"f": [
+"https://gtaplaybook.com/gta6/chapters/chapter-2/",
+"https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
+"https://www.gtabase.com/gta-6/side-missions/"
+]
+},
+{
+"id": "c2-arvore",
+"c": 2,
+"g": "ini",
+"tipo": "casal",
+"t": [
+"Gravar J+L na árvore gigante",
+"Carve J+L into the giant tree",
+"Graver J+L sur l'arbre géant"
+],
+"d": [
+"Depois de Coffee Break, leve os dois e uma faca à Old Goliath, em Ambrosia. Veja as iniciais antigas e depois grave. Ajuda muito a relação.",
+"After Coffee Break, bring both of them and a knife to Old Goliath in Ambrosia. Look at the old initials, then carve. A big relationship boost.",
+"Après Coffee Break, venez à deux avec un couteau à Old Goliath, à Ambrosia. Regardez les vieilles initiales, puis gravez. Gros gain pour la relation."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/tree-carving/"
+]
+},
+{
+"id": "c2-billy",
+"c": 2,
+"g": "ini",
+"tipo": "missao",
+"t": [
+"Correr no Mud Club do Billy",
+"Ride at Billy's Mud Club",
+"Rouler au Mud Club de Billy"
+],
+"d": [
+"Thrillbillies paga prêmio em dinheiro. A série continua no Capítulo 3, sem pressa, e tem troféu.",
+"Thrillbillies pays prize money. The strand carries on in Chapter 3, no rush, and has a trophy.",
+"Thrillbillies rapporte une prime. La série continue au chapitre 3, sans urgence, et a un trophée."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
+"https://www.gtabase.com/gta-6/side-missions/"
+]
+},
+{
 "id": "c2-ej",
 "c": 2,
 "g": "ini",
@@ -1579,6 +1580,47 @@
 "https://gtaplaybook.com/gta6/answers/legendary-weapons/"
 ],
 "v": "highwayman-sanchez"
+},
+{
+"id": "c2-15mil",
+"c": 2,
+"g": "ini",
+"tipo": "dinheiro",
+"t": [
+"Juntar $ 15.000 para a mudança",
+"Save $15,000 for the move",
+"Réunir 15 000 $ pour le départ"
+],
+"d": [
+"A tarefa Prepare for Vice City pede esse valor antes do fim do capítulo.",
+"Prepare for Vice City asks for it before the chapter can end.",
+"Prepare for Vice City le demande avant la fin du chapitre."
+],
+"f": [
+"https://gtaplaybook.com/gta6/chapters/chapter-2/",
+"https://www.gtabase.com/gta-6/missions/"
+]
+},
+{
+"id": "c2-salvar",
+"c": 2,
+"g": "fim",
+"tipo": "salvar",
+"t": [
+"Salvar em um espaço novo antes de Checking Out",
+"Save in a new slot before Checking Out",
+"Sauvegarder dans un nouvel emplacement avant Checking Out"
+],
+"d": [
+"O jogo não deixa repetir missões. Um salvamento manual separado é a sua única volta.",
+"The game has no mission replay. A separate manual save is your only way back.",
+"Le jeu ne permet pas de rejouer les missions. Une sauvegarde manuelle à part est votre seul retour possible."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/chapters/chapter-2/",
+"https://www.gtabase.com/gta-6/missions/"
+]
 },
 {
 "id": "c3-growler",
@@ -1607,6 +1649,31 @@
 "v": "vanessa-s-growler"
 },
 {
+"id": "c3-revistas",
+"c": 3,
+"g": "so",
+"tipo": "item",
+"t": [
+"Duas revistas do apartamento",
+"Two magazines in the apartment",
+"Deux magazines de l'appartement"
+],
+"d": [
+"Uma perto da banheira e outra na mesa em frente à TV. Se perder, há cópias em Little Cuba e em Capri.",
+"One by the bath and one on the table in front of the TV. Miss them and there are copies in Little Cuba and Capri.",
+"L'un près de la baignoire, l'autre sur la table devant la télé. Ratés ? Il y a des copies à Little Cuba et à Capri."
+],
+"f": [
+"https://gtaplaybook.com/gta6/chapters/chapter-3/",
+"https://gtaplaybook.com/gta6/answers/magazines/"
+],
+"ate": [
+"Antes de sair do apartamento",
+"Before you leave the apartment",
+"Avant de quitter l'appartement"
+]
+},
+{
 "id": "c3-murais",
 "c": 3,
 "g": "so",
@@ -1633,51 +1700,19 @@
 "v": "1010-cheetah"
 },
 {
-"id": "c3-yago",
+"id": "c3-yhotel",
 "c": 3,
 "g": "so",
-"tipo": "missao",
+"tipo": "carro",
 "t": [
-"Corrida contra o Yago",
-"Race Against Yago",
-"Course contre Yago"
+"Roubar os carros da entrada do Y Hotel",
+"Steal the cars in the Y Hotel driveway",
+"Voler les voitures devant l'Y Hotel"
 ],
 "d": [
-"Aparece alguns dias depois de Bumper to Bumper e paga até $ 3.800. Vá assim que a ampulheta surgir.",
-"Shows up a few days after Bumper to Bumper and pays up to $3,800. Go as soon as the hourglass appears.",
-"Apparaît quelques jours après Bumper to Bumper et paie jusqu'à 3 800 $. Allez-y dès que le sablier s'affiche."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/chapters/chapter-3/",
-"https://www.gtabase.com/gta-6/missions/",
-"https://www.gtabase.com/gta-6/missions/race-against-yago"
-],
-"ate": [
-"Enquanto a ampulheta estiver no mapa",
-"While the hourglass is on the map",
-"Tant que le sablier est sur la carte"
-],
-"dv": [
-"O GTABase diz que só o Jason joga; o GTA Playbook diz que pode ser qualquer um dos dois.",
-"GTABase says only Jason can play it; GTA Playbook says either of them can.",
-"GTABase dit que seul Jason peut la jouer ; GTA Playbook dit que les deux peuvent."
-]
-},
-{
-"id": "c3-halifax",
-"c": 3,
-"g": "so",
-"tipo": "missao",
-"t": [
-"Terminar as missões do Halifax",
-"Finish Halifax's jobs",
-"Finir les missions de Halifax"
-],
-"d": [
-"Dubious Provenance tem mais partes. Se você recusou no antiquário, ligue para ele: há um relógio, $ 2.500 e um Hustler em jogo.",
-"Dubious Provenance has more parts. If you turned him down at the antique shop, call him: a watch, $2,500 and a Hustler are at stake.",
-"Dubious Provenance a plusieurs parties. Si vous avez refusé chez l'antiquaire, appelez-le : une montre, 2 500 $ et une Hustler sont en jeu."
+"Quando o hotel virar sua casa, não dá mais. Veja a lista do Randy antes de vender.",
+"Once the hotel is your home, you can't. Check Randy's list before you sell.",
+"Quand l'hôtel devient votre maison, c'est fini. Vérifiez la liste de Randy avant de vendre."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/missables/",
@@ -1713,6 +1748,87 @@
 "Tem tempo contado",
 "It is on a timer",
 "Temps limité"
+]
+},
+{
+"id": "c3-halifax",
+"c": 3,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Terminar as missões do Halifax",
+"Finish Halifax's jobs",
+"Finir les missions de Halifax"
+],
+"d": [
+"Dubious Provenance tem mais partes. Se você recusou no antiquário, ligue para ele: há um relógio, $ 2.500 e um Hustler em jogo.",
+"Dubious Provenance has more parts. If you turned him down at the antique shop, call him: a watch, $2,500 and a Hustler are at stake.",
+"Dubious Provenance a plusieurs parties. Si vous avez refusé chez l'antiquaire, appelez-le : une montre, 2 500 $ et une Hustler sont en jeu."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/chapters/chapter-3/"
+],
+"ate": [
+"Antes de The Cartel Heist",
+"Before The Cartel Heist",
+"Avant The Cartel Heist"
+]
+},
+{
+"id": "c3-yago",
+"c": 3,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Corrida contra o Yago",
+"Race Against Yago",
+"Course contre Yago"
+],
+"d": [
+"Aparece alguns dias depois de Bumper to Bumper e paga até $ 3.800. Vá assim que a ampulheta surgir.",
+"Shows up a few days after Bumper to Bumper and pays up to $3,800. Go as soon as the hourglass appears.",
+"Apparaît quelques jours après Bumper to Bumper et paie jusqu'à 3 800 $. Allez-y dès que le sablier s'affiche."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/chapters/chapter-3/",
+"https://www.gtabase.com/gta-6/missions/",
+"https://www.gtabase.com/gta-6/missions/race-against-yago"
+],
+"ate": [
+"Enquanto a ampulheta estiver no mapa",
+"While the hourglass is on the map",
+"Tant que le sablier est sur la carte"
+],
+"dv": [
+"O GTABase diz que só o Jason joga; o GTA Playbook diz que pode ser qualquer um dos dois.",
+"GTABase says only Jason can play it; GTA Playbook says either of them can.",
+"GTABase dit que seul Jason peut la jouer ; GTA Playbook dit que les deux peuvent."
+]
+},
+{
+"id": "c3-golpe",
+"c": 3,
+"g": "so",
+"tipo": "dinheiro",
+"t": [
+"Preparar o golpe direito",
+"Prepare the heist properly",
+"Bien préparer le casse"
+],
+"d": [
+"Salve toda a carga em Company Property e arme as três torres em Hidden Charges. O golpe perfeito paga $ 150.000, em vez de uns $ 110.000.",
+"Save all the cargo in Company Property and rig all three towers in Hidden Charges. A perfect heist pays $150,000 instead of about $110,000.",
+"Sauvez toute la cargaison dans Company Property et piégez les trois tours dans Hidden Charges. Un casse parfait paie 150 000 $, pas 110 000 $."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/cartel-heist/"
+],
+"ate": [
+"Antes de The Cartel Heist",
+"Before The Cartel Heist",
+"Avant The Cartel Heist"
 ]
 },
 {
@@ -1766,77 +1882,22 @@
 ]
 },
 {
-"id": "c3-yhotel",
+"id": "c3-rodas",
 "c": 3,
-"g": "so",
+"g": "ini",
 "tipo": "carro",
 "t": [
-"Roubar os carros da entrada do Y Hotel",
-"Steal the cars in the Y Hotel driveway",
-"Voler les voitures devant l'Y Hotel"
+"Recuperar os carros apreendidos",
+"Get your impounded cars back",
+"Récupérer vos voitures saisies"
 ],
 "d": [
-"Quando o hotel virar sua casa, não dá mais. Veja a lista do Randy antes de vender.",
-"Once the hotel is your home, you can't. Check Randy's list before you sell.",
-"Quand l'hôtel devient votre maison, c'est fini. Vérifiez la liste de Randy avant de vendre."
+"A polícia apreende os carros do casal na mudança. Peça de volta no app Scooter Bros, por uns $ 700 a $ 900. Um já cumpre Get Your Wheels.",
+"Police impound the couple's cars in the move. Get them back in the Scooter Bros app for about $700-$900. One is enough for Get Your Wheels.",
+"La police saisit les voitures du couple au départ. Reprenez-les via l'appli Scooter Bros, 700 à 900 $. Une suffit pour Get Your Wheels."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/chapters/chapter-3/"
-],
-"ate": [
-"Antes de The Cartel Heist",
-"Before The Cartel Heist",
-"Avant The Cartel Heist"
-]
-},
-{
-"id": "c3-revistas",
-"c": 3,
-"g": "so",
-"tipo": "item",
-"t": [
-"Duas revistas do apartamento",
-"Two magazines in the apartment",
-"Deux magazines de l'appartement"
-],
-"d": [
-"Uma perto da banheira e outra na mesa em frente à TV. Se perder, há cópias em Little Cuba e em Capri.",
-"One by the bath and one on the table in front of the TV. Miss them and there are copies in Little Cuba and Capri.",
-"L'un près de la baignoire, l'autre sur la table devant la télé. Ratés ? Il y a des copies à Little Cuba et à Capri."
-],
-"f": [
-"https://gtaplaybook.com/gta6/chapters/chapter-3/",
-"https://gtaplaybook.com/gta6/answers/magazines/"
-],
-"ate": [
-"Antes de sair do apartamento",
-"Before you leave the apartment",
-"Avant de quitter l'appartement"
-]
-},
-{
-"id": "c3-golpe",
-"c": 3,
-"g": "so",
-"tipo": "dinheiro",
-"t": [
-"Preparar o golpe direito",
-"Prepare the heist properly",
-"Bien préparer le casse"
-],
-"d": [
-"Salve toda a carga em Company Property e arme as três torres em Hidden Charges. O golpe perfeito paga $ 150.000, em vez de uns $ 110.000.",
-"Save all the cargo in Company Property and rig all three towers in Hidden Charges. A perfect heist pays $150,000 instead of about $110,000.",
-"Sauvez toute la cargaison dans Company Property et piégez les trois tours dans Hidden Charges. Un casse parfait paie 150 000 $, pas 110 000 $."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/cartel-heist/"
-],
-"ate": [
-"Antes de The Cartel Heist",
-"Before The Cartel Heist",
-"Avant The Cartel Heist"
+"https://www.gtabase.com/gta-6/missions/get-your-wheels"
 ]
 },
 {
@@ -1884,6 +1945,47 @@
 ]
 },
 {
+"id": "c3-andy",
+"c": 3,
+"g": "ini",
+"tipo": "missao",
+"t": [
+"Entrar na Cellerica com a Andy",
+"Join Cellerica with Andy",
+"Rejoindre Cellerica avec Andy"
+],
+"d": [
+"Só com a Lucia. Pague a taxa de $ 5.000: ela volta no fim, com mais $ 10.000 e um troféu.",
+"Lucia only. Pay the $5,000 fee: you get it back at the end, plus $10,000 and a trophy.",
+"Avec Lucia seulement. Payez les 5 000 $ : ils reviennent à la fin, avec 10 000 $ et un trophée."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/andy/",
+"https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
+"https://www.gtabase.com/gta-6/side-missions/"
+]
+},
+{
+"id": "c3-orca",
+"c": 3,
+"g": "ini",
+"tipo": "missao",
+"t": [
+"Libertar a orca do aquário",
+"Free the orca from the aquarium",
+"Libérer l'orque de l'aquarium"
+],
+"d": [
+"Sisters of the Sea é uma das missões dos ativistas do Dodos Rising. Há também o chimpanzé e o ovo raro do zoológico.",
+"Sisters of the Sea is one of the Dodos Rising activists' jobs. There is also the chimp and the rare zoo egg.",
+"Sisters of the Sea est une des missions des militants Dodos Rising. Il y a aussi le chimpanzé et l'œuf rare du zoo."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
+"https://www.gtabase.com/gta-6/side-missions/"
+]
+},
+{
 "id": "c3-raposa",
 "c": 3,
 "g": "ini",
@@ -1900,28 +2002,6 @@
 ],
 "f": [
 "https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/answers/random-encounters/",
-"https://www.gtabase.com/gta-6/side-missions/"
-]
-},
-{
-"id": "c3-capri",
-"c": 3,
-"g": "ini",
-"tipo": "arma",
-"t": [
-"Ser preso em Capri e fugir",
-"Get arrested in Capri and break out",
-"Se faire arrêter à Capri et s'évader"
-],
-"d": [
-"Deixe os policiais de lá te pegarem com 1 ou 2 estrelas. Na fuga, pegue a escopeta Moreland 850 no porta-malas da viatura: é a única vez.",
-"Let the local cops catch you with 1 or 2 stars. On the way out, take the Moreland 850 shotgun from the police car's trunk: it is a one-time chance.",
-"Laissez les policiers vous prendre avec 1 ou 2 étoiles. En fuyant, prenez le fusil Moreland 850 dans le coffre de la voiture : une seule occasion."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/answers/best-side-missions/",
 "https://gtaplaybook.com/gta6/answers/random-encounters/",
 "https://www.gtabase.com/gta-6/side-missions/"
 ]
@@ -1965,102 +2045,24 @@
 ]
 },
 {
-"id": "c3-andy",
+"id": "c3-capri",
 "c": 3,
 "g": "ini",
-"tipo": "missao",
+"tipo": "arma",
 "t": [
-"Entrar na Cellerica com a Andy",
-"Join Cellerica with Andy",
-"Rejoindre Cellerica avec Andy"
+"Ser preso em Capri e fugir",
+"Get arrested in Capri and break out",
+"Se faire arrêter à Capri et s'évader"
 ],
 "d": [
-"Só com a Lucia. Pague a taxa de $ 5.000: ela volta no fim, com mais $ 10.000 e um troféu.",
-"Lucia only. Pay the $5,000 fee: you get it back at the end, plus $10,000 and a trophy.",
-"Avec Lucia seulement. Payez les 5 000 $ : ils reviennent à la fin, avec 10 000 $ et un trophée."
+"Deixe os policiais de lá te pegarem com 1 ou 2 estrelas. Na fuga, pegue a escopeta Moreland 850 no porta-malas da viatura: é a única vez.",
+"Let the local cops catch you with 1 or 2 stars. On the way out, take the Moreland 850 shotgun from the police car's trunk: it is a one-time chance.",
+"Laissez les policiers vous prendre avec 1 ou 2 étoiles. En fuyant, prenez le fusil Moreland 850 dans le coffre de la voiture : une seule occasion."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/answers/andy/",
-"https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
-"https://www.gtabase.com/gta-6/side-missions/"
-]
-},
-{
-"id": "c3-orca",
-"c": 3,
-"g": "ini",
-"tipo": "missao",
-"t": [
-"Libertar a orca do aquário",
-"Free the orca from the aquarium",
-"Libérer l'orque de l'aquarium"
-],
-"d": [
-"Sisters of the Sea é uma das missões dos ativistas do Dodos Rising. Há também o chimpanzé e o ovo raro do zoológico.",
-"Sisters of the Sea is one of the Dodos Rising activists' jobs. There is also the chimp and the rare zoo egg.",
-"Sisters of the Sea est une des missions des militants Dodos Rising. Il y a aussi le chimpanzé et l'œuf rare du zoo."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/strangers-and-freaks/",
-"https://www.gtabase.com/gta-6/side-missions/"
-]
-},
-{
-"id": "c3-roubos",
-"c": 3,
-"g": "ini",
-"tipo": "dinheiro",
-"t": [
-"Começar os assaltos grandes",
-"Start the big robberies",
-"Commencer les gros braquages"
-],
-"d": [
-"Joalherias do Yasmani depois de Boobie Time. Bancos pequenos e Payday Loans depois de Credit Check.",
-"Yasmani's jewellery stores after Boobie Time. Small banks and Payday Loans after Credit Check.",
-"Les bijouteries de Yasmani après Boobie Time. Petites banques et Payday Loans après Credit Check."
-],
-"f": [
-"https://gtaplaybook.com/gta6/chapters/chapter-3/",
-"https://www.gtabase.com/gta-6/missions/"
-]
-},
-{
-"id": "c3-rodas",
-"c": 3,
-"g": "ini",
-"tipo": "carro",
-"t": [
-"Recuperar os carros apreendidos",
-"Get your impounded cars back",
-"Récupérer vos voitures saisies"
-],
-"d": [
-"A polícia apreende os carros do casal na mudança. Peça de volta no app Scooter Bros, por uns $ 700 a $ 900. Um já cumpre Get Your Wheels.",
-"Police impound the couple's cars in the move. Get them back in the Scooter Bros app for about $700-$900. One is enough for Get Your Wheels.",
-"La police saisit les voitures du couple au départ. Reprenez-les via l'appli Scooter Bros, 700 à 900 $. Une suffit pour Get Your Wheels."
-],
-"f": [
-"https://www.gtabase.com/gta-6/missions/get-your-wheels"
-]
-},
-{
-"id": "c3-blammer",
-"c": 3,
-"g": "ini",
-"tipo": "dinheiro",
-"t": [
-"Roubar o colar Gold Blammer",
-"Steal the Gold Blammer necklace",
-"Voler le collier Gold Blammer"
-],
-"d": [
-"Peça uma dica ao Yasmani e comece pela Vice City Gun & Pawn. Rende $ 15.000. Faça antes de That's Where the Money Is…, ou pode sumir.",
-"Ask Yasmani for a tip and start at Vice City Gun & Pawn. Worth $15,000. Do it before That's Where the Money Is…, or it may vanish.",
-"Demandez un tuyau à Yasmani et commencez par Vice City Gun & Pawn. 15 000 $. À faire avant That's Where the Money Is…, sinon il peut disparaître."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/steal-the-gold-blammer/",
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/answers/best-side-missions/",
+"https://gtaplaybook.com/gta6/answers/random-encounters/",
 "https://www.gtabase.com/gta-6/side-missions/"
 ]
 },
@@ -2085,6 +2087,46 @@
 ]
 },
 {
+"id": "c3-roubos",
+"c": 3,
+"g": "ini",
+"tipo": "dinheiro",
+"t": [
+"Começar os assaltos grandes",
+"Start the big robberies",
+"Commencer les gros braquages"
+],
+"d": [
+"Joalherias do Yasmani depois de Boobie Time. Bancos pequenos e Payday Loans depois de Credit Check.",
+"Yasmani's jewellery stores after Boobie Time. Small banks and Payday Loans after Credit Check.",
+"Les bijouteries de Yasmani après Boobie Time. Petites banques et Payday Loans après Credit Check."
+],
+"f": [
+"https://gtaplaybook.com/gta6/chapters/chapter-3/",
+"https://www.gtabase.com/gta-6/missions/"
+]
+},
+{
+"id": "c3-blammer",
+"c": 3,
+"g": "ini",
+"tipo": "dinheiro",
+"t": [
+"Roubar o colar Gold Blammer",
+"Steal the Gold Blammer necklace",
+"Voler le collier Gold Blammer"
+],
+"d": [
+"Peça uma dica ao Yasmani e comece pela Vice City Gun & Pawn. Rende $ 15.000. Faça antes de That's Where the Money Is…, ou pode sumir.",
+"Ask Yasmani for a tip and start at Vice City Gun & Pawn. Worth $15,000. Do it before That's Where the Money Is…, or it may vanish.",
+"Demandez un tuyau à Yasmani et commencez par Vice City Gun & Pawn. 15 000 $. À faire avant That's Where the Money Is…, sinon il peut disparaître."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/steal-the-gold-blammer/",
+"https://www.gtabase.com/gta-6/side-missions/"
+]
+},
+{
 "id": "c3-randy",
 "c": 3,
 "g": "ini",
@@ -2105,29 +2147,24 @@
 ]
 },
 {
-"id": "c4-felipe",
-"c": 4,
-"g": "so",
-"tipo": "missao",
+"id": "c3-salvar",
+"c": 3,
+"g": "fim",
+"tipo": "salvar",
 "t": [
-"Bad Driver!: achar o Felipe",
-"Bad Driver!: track down Felipe",
-"Bad Driver! : retrouver Felipe"
+"Salvar em um espaço novo antes de The Cartel Heist",
+"Save in a new slot before The Cartel Heist",
+"Sauvegarder dans un nouvel emplacement avant The Cartel Heist"
 ],
 "d": [
-"Só aparece se ele te deixou na mão em The Cartel Heist. Vale $ 20.000 ou um Impaler grátis, conforme a escolha.",
-"Only if he bailed on you in The Cartel Heist. Worth $20,000 or a free Impaler, depending on your choice.",
-"Seulement s'il vous a lâché pendant The Cartel Heist. 20 000 $ ou une Impaler gratuite, selon votre choix."
+"O jogo não deixa repetir missões. Um salvamento manual separado é a sua única volta.",
+"The game has no mission replay. A separate manual save is your only way back.",
+"Le jeu ne permet pas de rejouer les missions. Une sauvegarde manuelle à part est votre seul retour possible."
 ],
 "f": [
 "https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/chapters/chapter-4/",
+"https://gtaplaybook.com/gta6/chapters/chapter-3/",
 "https://www.gtabase.com/gta-6/missions/"
-],
-"ate": [
-"Antes de Power Play",
-"Before Power Play",
-"Avant Power Play"
 ]
 },
 {
@@ -2193,6 +2230,30 @@
 ]
 },
 {
+"id": "c4-caixas",
+"c": 4,
+"g": "so",
+"tipo": "dinheiro",
+"t": [
+"Roubar os 3 caixas cheios do Yasmani",
+"Hit Yasmani's three full ATMs",
+"Braquer les 3 distributeurs pleins de Yasmani"
+],
+"d": [
+"A dica do Yasmani vale só um dia do jogo, então vá logo.",
+"Yasmani's tip is only good for one in-game day, so go at once.",
+"Le tuyau de Yasmani ne vaut qu'une journée de jeu : allez-y vite."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/"
+],
+"ate": [
+"Vale um dia do jogo",
+"One in-game day",
+"Une journée de jeu"
+]
+},
+{
 "id": "c4-encontro",
 "c": 4,
 "g": "so",
@@ -2215,6 +2276,81 @@
 "Melhor antes de Making Gainz",
 "Best before Making Gainz",
 "De préférence avant Making Gainz"
+]
+},
+{
+"id": "c4-moto",
+"c": 4,
+"g": "so",
+"tipo": "carro",
+"t": [
+"Registrar a moto que o Dre'Quan dá",
+"Register the bike Dre'Quan gives you",
+"Immatriculer la moto offerte par Dre'Quan"
+],
+"d": [
+"Leve a SFB 1000 direto a uma Pay 'n' Spray e registre por $ 3.150, ou ela pode sumir.",
+"Ride the SFB 1000 straight to a Pay 'n' Spray and register it for $3,150, or you can lose it.",
+"Amenez la SFB 1000 directement à un Pay 'n' Spray et immatriculez-la pour 3 150 $, sinon elle peut disparaître."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/"
+],
+"ate": [
+"Logo que pegar a moto",
+"As soon as you pick it up",
+"Dès que vous la récupérez"
+],
+"v": "kd-s-sfb-1000"
+},
+{
+"id": "c4-felipe",
+"c": 4,
+"g": "so",
+"tipo": "missao",
+"t": [
+"Bad Driver!: achar o Felipe",
+"Bad Driver!: track down Felipe",
+"Bad Driver! : retrouver Felipe"
+],
+"d": [
+"Só aparece se ele te deixou na mão em The Cartel Heist. Vale $ 20.000 ou um Impaler grátis, conforme a escolha.",
+"Only if he bailed on you in The Cartel Heist. Worth $20,000 or a free Impaler, depending on your choice.",
+"Seulement s'il vous a lâché pendant The Cartel Heist. 20 000 $ ou une Impaler gratuite, selon votre choix."
+],
+"f": [
+"https://gtaplaybook.com/gta6/missables/",
+"https://gtaplaybook.com/gta6/chapters/chapter-4/",
+"https://www.gtabase.com/gta-6/missions/"
+],
+"ate": [
+"Antes de Power Play",
+"Before Power Play",
+"Avant Power Play"
+]
+},
+{
+"id": "c4-vip",
+"c": 4,
+"g": "so",
+"tipo": "dinheiro",
+"t": [
+"Dar uma mesa VIP ao criador do Spree-For-All",
+"Give a VIP table to the Spree-For-All creator",
+"Donner une table VIP au créateur de Spree-For-All"
+],
+"d": [
+"Ele paga $ 50.000 adiantado, a maior oferta. Quando precisar liberar uma mesa, tire o grupo dele.",
+"The Spree-For-All developer pays $50,000 upfront, the biggest offer. When you need to free a table, move his group out.",
+"Le créateur de Spree-For-All paie 50 000 $ d'avance, la meilleure offre. Quand il faudra libérer une table, sortez son groupe."
+],
+"f": [
+"https://gtaplaybook.com/gta6/answers/headliners/"
+],
+"ate": [
+"Durante Headliners",
+"During Headliners",
+"Pendant Headliners"
 ]
 },
 {
@@ -2267,55 +2403,6 @@
 ]
 },
 {
-"id": "c4-moto",
-"c": 4,
-"g": "so",
-"tipo": "carro",
-"t": [
-"Registrar a moto que o Dre'Quan dá",
-"Register the bike Dre'Quan gives you",
-"Immatriculer la moto offerte par Dre'Quan"
-],
-"d": [
-"Leve a SFB 1000 direto a uma Pay 'n' Spray e registre por $ 3.150, ou ela pode sumir.",
-"Ride the SFB 1000 straight to a Pay 'n' Spray and register it for $3,150, or you can lose it.",
-"Amenez la SFB 1000 directement à un Pay 'n' Spray et immatriculez-la pour 3 150 $, sinon elle peut disparaître."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/"
-],
-"ate": [
-"Logo que pegar a moto",
-"As soon as you pick it up",
-"Dès que vous la récupérez"
-],
-"v": "kd-s-sfb-1000"
-},
-{
-"id": "c4-caixas",
-"c": 4,
-"g": "so",
-"tipo": "dinheiro",
-"t": [
-"Roubar os 3 caixas cheios do Yasmani",
-"Hit Yasmani's three full ATMs",
-"Braquer les 3 distributeurs pleins de Yasmani"
-],
-"d": [
-"A dica do Yasmani vale só um dia do jogo, então vá logo.",
-"Yasmani's tip is only good for one in-game day, so go at once.",
-"Le tuyau de Yasmani ne vaut qu'une journée de jeu : allez-y vite."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/"
-],
-"ate": [
-"Vale um dia do jogo",
-"One in-game day",
-"Une journée de jeu"
-]
-},
-{
 "id": "c4-bolso",
 "c": 4,
 "g": "so",
@@ -2341,27 +2428,42 @@
 ]
 },
 {
-"id": "c4-vip",
+"id": "c4-carros",
 "c": 4,
-"g": "so",
-"tipo": "dinheiro",
+"g": "ini",
+"tipo": "carro",
 "t": [
-"Dar uma mesa VIP ao criador do Spree-For-All",
-"Give a VIP table to the Spree-For-All creator",
-"Donner une table VIP au créateur de Spree-For-All"
+"Escolher dois carros de graça",
+"Pick two free cars",
+"Choisir deux voitures gratuites"
 ],
 "d": [
-"Ele paga $ 50.000 adiantado, a maior oferta. Quando precisar liberar uma mesa, tire o grupo dele.",
-"The Spree-For-All developer pays $50,000 upfront, the biggest offer. When you need to free a table, move his group out.",
-"Le créateur de Spree-For-All paie 50 000 $ d'avance, la meilleure offre. Quand il faudra libérer une table, sortez son groupe."
+"Company Cars dá um carro para o Jason e outro para a Lucia. O Pfister Comet S2 é o mais rápido; o Kamacho é o melhor na terra.",
+"Company Cars gives Jason and Lucia a car each. The Pfister Comet S2 is the fastest; the Kamacho is the one for dirt.",
+"Company Cars offre une voiture à Jason et une à Lucia. La Pfister Comet S2 est la plus rapide ; le Kamacho est fait pour la terre."
 ],
 "f": [
-"https://gtaplaybook.com/gta6/answers/headliners/"
+"https://gtaplaybook.com/gta6/answers/company-cars/"
+]
+},
+{
+"id": "c4-guardar",
+"c": 4,
+"g": "ini",
+"tipo": "dinheiro",
+"t": [
+"Começar a juntar para o final",
+"Start saving for the ending",
+"Commencer à épargner pour la fin"
 ],
-"ate": [
-"Durante Headliners",
-"During Headliners",
-"Pendant Headliners"
+"d": [
+"O melhor final pede $ 2.000.000 na poupança, e a taxa do advogado Abe é de $ 75.000 neste capítulo.",
+"The best ending wants $2,000,000 in Family Savings, and lawyer Abe's fee is $75,000 in this chapter.",
+"La meilleure fin demande 2 000 000 $ d'épargne, et l'avocat Abe prend 75 000 $ dans ce chapitre."
+],
+"f": [
+"https://gtaplaybook.com/gta6/chapters/chapter-4/",
+"https://gtaplaybook.com/gta6/checklist/"
 ]
 },
 {
@@ -2405,42 +2507,24 @@
 ]
 },
 {
-"id": "c4-guardar",
+"id": "c4-salvar",
 "c": 4,
-"g": "ini",
-"tipo": "dinheiro",
+"g": "fim",
+"tipo": "salvar",
 "t": [
-"Começar a juntar para o final",
-"Start saving for the ending",
-"Commencer à épargner pour la fin"
+"Salvar em um espaço novo antes de Sunset",
+"Save in a new slot before Sunset",
+"Sauvegarder dans un nouvel emplacement avant Sunset"
 ],
 "d": [
-"O melhor final pede $ 2.000.000 na poupança, e a taxa do advogado Abe é de $ 75.000 neste capítulo.",
-"The best ending wants $2,000,000 in Family Savings, and lawyer Abe's fee is $75,000 in this chapter.",
-"La meilleure fin demande 2 000 000 $ d'épargne, et l'avocat Abe prend 75 000 $ dans ce chapitre."
+"O jogo não deixa repetir missões. Um salvamento manual separado é a sua única volta.",
+"The game has no mission replay. A separate manual save is your only way back.",
+"Le jeu ne permet pas de rejouer les missions. Une sauvegarde manuelle à part est votre seul retour possible."
 ],
 "f": [
+"https://gtaplaybook.com/gta6/missables/",
 "https://gtaplaybook.com/gta6/chapters/chapter-4/",
-"https://gtaplaybook.com/gta6/checklist/"
-]
-},
-{
-"id": "c4-carros",
-"c": 4,
-"g": "ini",
-"tipo": "carro",
-"t": [
-"Escolher dois carros de graça",
-"Pick two free cars",
-"Choisir deux voitures gratuites"
-],
-"d": [
-"Company Cars dá um carro para o Jason e outro para a Lucia. O Pfister Comet S2 é o mais rápido; o Kamacho é o melhor na terra.",
-"Company Cars gives Jason and Lucia a car each. The Pfister Comet S2 is the fastest; the Kamacho is the one for dirt.",
-"Company Cars offre une voiture à Jason et une à Lucia. La Pfister Comet S2 est la plus rapide ; le Kamacho est fait pour la terre."
-],
-"f": [
-"https://gtaplaybook.com/gta6/answers/company-cars/"
+"https://www.gtabase.com/gta-6/missions/"
 ]
 },
 {
@@ -2574,90 +2658,6 @@
 ],
 "f": [
 "https://gtaplaybook.com/gta6/answers/after-the-story/"
-]
-},
-{
-"id": "c1-salvar",
-"c": 1,
-"g": "fim",
-"tipo": "salvar",
-"t": [
-"Salvar em um espaço novo antes de Tourist Trap",
-"Save in a new slot before Tourist Trap",
-"Sauvegarder dans un nouvel emplacement avant Tourist Trap"
-],
-"d": [
-"O jogo não deixa repetir missões. Um salvamento manual separado é a sua única volta.",
-"The game has no mission replay. A separate manual save is your only way back.",
-"Le jeu ne permet pas de rejouer les missions. Une sauvegarde manuelle à part est votre seul retour possible."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/answers/tourist-trap/",
-"https://www.gtabase.com/gta-6/missions/"
-]
-},
-{
-"id": "c2-salvar",
-"c": 2,
-"g": "fim",
-"tipo": "salvar",
-"t": [
-"Salvar em um espaço novo antes de Checking Out",
-"Save in a new slot before Checking Out",
-"Sauvegarder dans un nouvel emplacement avant Checking Out"
-],
-"d": [
-"O jogo não deixa repetir missões. Um salvamento manual separado é a sua única volta.",
-"The game has no mission replay. A separate manual save is your only way back.",
-"Le jeu ne permet pas de rejouer les missions. Une sauvegarde manuelle à part est votre seul retour possible."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/chapters/chapter-2/",
-"https://www.gtabase.com/gta-6/missions/"
-]
-},
-{
-"id": "c3-salvar",
-"c": 3,
-"g": "fim",
-"tipo": "salvar",
-"t": [
-"Salvar em um espaço novo antes de The Cartel Heist",
-"Save in a new slot before The Cartel Heist",
-"Sauvegarder dans un nouvel emplacement avant The Cartel Heist"
-],
-"d": [
-"O jogo não deixa repetir missões. Um salvamento manual separado é a sua única volta.",
-"The game has no mission replay. A separate manual save is your only way back.",
-"Le jeu ne permet pas de rejouer les missions. Une sauvegarde manuelle à part est votre seul retour possible."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/chapters/chapter-3/",
-"https://www.gtabase.com/gta-6/missions/"
-]
-},
-{
-"id": "c4-salvar",
-"c": 4,
-"g": "fim",
-"tipo": "salvar",
-"t": [
-"Salvar em um espaço novo antes de Sunset",
-"Save in a new slot before Sunset",
-"Sauvegarder dans un nouvel emplacement avant Sunset"
-],
-"d": [
-"O jogo não deixa repetir missões. Um salvamento manual separado é a sua única volta.",
-"The game has no mission replay. A separate manual save is your only way back.",
-"Le jeu ne permet pas de rejouer les missions. Une sauvegarde manuelle à part est votre seul retour possible."
-],
-"f": [
-"https://gtaplaybook.com/gta6/missables/",
-"https://gtaplaybook.com/gta6/chapters/chapter-4/",
-"https://www.gtabase.com/gta-6/missions/"
 ]
 },
 {

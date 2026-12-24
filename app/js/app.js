@@ -438,11 +438,13 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   function poeSolo(b) {
     if (solo() === b) return;
     $('app').classList.toggle('solo', b); $('solo-x').hidden = !b;
-    if (b) { fechaPainel(); sugere(false); legenda(false); if ($('z-marca').getAttribute('aria-pressed') === 'true') $('z-marca').click(); }
+    if (b) { endireita(); fechaPainel(); sugere(false); legenda(false); if ($('z-marca').getAttribute('aria-pressed') === 'true') $('z-marca').click(); }
     desenhaPinos(); mapa.medir();
   }
   // o mapa passa a mostrar só as cartas; a vista, o marcador e os filtros dos veículos ficam guardados
+  let deOnde = null; // a carta que estava aberta ao ir para o mapa
   function poeOutra(o) {
+    if (!outra) deOnde = folha.open ? topoFolha().id : null;
     fechaFolha(true);
     if (outra) { outra = o; desenhaPinos(); o.enquadra(mapa); return; }
     lugar[E.modo] = { marca: E.marca, vista: mapa.vista() }; clearTimeout(tSalva); tSalva = 0;
@@ -455,7 +457,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     desenhaPinos(); // tira as cartas do mapa antes de qualquer outro desenho
     if (E.modo !== (E.base === 'oficial' && !falhou ? 'oficial' : 'esquema')) { montado = false; trocaMapa(); }
     else { mapa.marca(E.marca); mapa.regioes(F.regs); mapa.repoe(lugar[E.modo].vista); }
-    poeSolo(false); mostraAba(E.aba); o.volta();
+    poeSolo(false); mostraAba(E.aba); o.volta(); if (E.aba === 'guia') roteiro.foco(deOnde).focus({ preventScroll: true });
   }
   function saiSolo() { if (outra) return saiOutra(); poeSolo(false); soltaSel(); desenhaPinos(); $('tela').focus({ preventScroll: true }); }
   function vaiAoMapa(v) {
@@ -494,6 +496,26 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     try { if (b) await document.documentElement.requestFullscreen(); else if (document.fullscreenElement) await document.exitFullscreen(); } catch { /* sem API: fica só o modo do app */ }
   }
   $('solo-x').onclick = saiSolo;
+  $('cartao').addEventListener('click', e => { if (solo() && e.target.closest('.xis')) { e.stopImmediatePropagation(); e.preventDefault(); if (!outra) E.sel = null; saiSolo(); cartao(); } }, true); // segunda saída, perto do polegar
+  { // no iPhone o clique do × pode se perder: fecha quando o dedo solta, pela posição do toque
+    let t0 = null;
+    const botao = (x, y) => { const m = [...document.querySelectorAll('dialog[open]')].filter(d => d.matches(':modal')).pop() || document; return [...m.querySelectorAll('.xis,.solo-x')].find(b => { const r = b.getBoundingClientRect(); return r.width && x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; }); };
+    addEventListener('touchstart', e => { const t = e.touches.length === 1 ? e.touches[0] : null, b = t && botao(t.clientX, t.clientY); t0 = b ? { b, x: t.clientX, y: t.clientY } : null; }, { capture: true, passive: true });
+    addEventListener('touchcancel', () => { t0 = null; }, true);
+    addEventListener('touchend', e => {
+      if (!t0) return; const { b, x, y } = t0, t = e.changedTouches[0]; t0 = null;
+      if (Math.hypot(t.clientX - x, t.clientY - y) > 24 || !b.isConnected) return;
+      if (e.cancelable) { e.preventDefault(); b.click(); } // sem o clique repetido no que estava atrás
+    }, { capture: true, passive: false });
+    // pinçar sobre o mapa ou o topo da folha não amplia a página (o mapa tem o próprio zoom)
+    document.addEventListener('gesturestart', e => { if (e.target.closest && e.target.closest('#mapa,#folha-topo')) e.preventDefault(); }, { passive: false });
+  }
+  // página ampliada ou deslocada pelo teclado deixa os botões da direita fora da tela: volta ao normal
+  function endireita() {
+    if (scrollX || scrollY) scrollTo(0, 0);
+    const v = window.visualViewport; if (!v || v.scale < 1.02) return;
+    const m = document.querySelector('meta[name=viewport]'), c = m.content; m.content = c + ',maximum-scale=1'; setTimeout(() => { m.content = c; }, 300);
+  }
   $('z-cheia').onclick = alternaCheia;
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) cheia(false); });
   $('faixa').onclick = () => { F.pos = 'sem'; trocaAba('lista'); mudou(); $('n-lista').focus(); };
@@ -632,12 +654,12 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   let rolagem = null;
   const rolavel = () => larga.matches && !outra && E.aba !== 'mapa' ? $(E.aba) : null;
   function mantem() {
-    const i = rolavel() && volta && volta.isConnected && volta.closest('[data-id]'); if (i) i.scrollIntoView({ block: 'nearest' });
+    const i = rolavel() && volta && volta.isConnected && volta.closest('[data-id],[data-g]'); if (i) i.scrollIntoView({ block: 'nearest' });
     const r = rolagem; if (r) requestAnimationFrame(() => requestAnimationFrame(() => { r.depois = r.e.scrollTop; })); // o navegador ainda ajusta a rolagem ao estreitar
   }
   function devolve(parada) { const r = rolagem; rolagem = null; if (parada && r.e === rolavel()) { r.e.scrollTop = r.antes; r.e.dispatchEvent(new Event('scroll')); } } // avisa já: o álbum anota a posição antes de o mapa cobrir a página
   function abreFolha(t) {
-    if (!folha.open) { pilha = []; volta = document.activeElement; const e = rolavel(); rolagem = e && { e, antes: e.scrollTop }; mostraFolha(); }
+    if (!folha.open) { pilha = []; volta = document.activeElement; endireita(); const e = rolavel(); rolagem = e && { e, antes: e.scrollTop }; mostraFolha(); }
     const a = topoFolha();
     if (a && ((a.tipo === 'grupo' && t.tipo === 'ficha') || (a.tipo === 'cartas' && t.tipo === 'carta'))) a.st = $('folha-c').scrollTop; else pilha = [];
     pilha.push(t); revelado = null; $('toast').hidden = true;
@@ -652,7 +674,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
     pilha = []; folha.close(); marcaAberto(); folha.style.transform = ''; hash(''); devolve(parada);
     mapa.medir(); cartao();
     if (!semFoco && era && era.passou && !outra && E.aba === 'cartas' && cartas.naTela(era.id)) cartas.foco(era.id).focus(); // depois das setas, para na última carta vista
-    else if (!semFoco) { const e = volta && volta.isConnected && volta !== document.body && volta.offsetParent ? volta : E.aba === 'mapa' || outra ? $('tela') : E.aba === 'cartas' ? cartas.foco(era && era.id) : E.aba === 'guia' ? roteiro.foco() : $('n-lista'); e.focus({ preventScroll: true }); }
+    else if (!semFoco) { const e = volta && volta.isConnected && volta !== document.body && volta.offsetParent ? volta : E.aba === 'mapa' || outra ? $('tela') : E.aba === 'cartas' ? cartas.foco(era && era.id) : E.aba === 'guia' ? roteiro.foco(era && era.id) : $('n-lista'); e.focus({ preventScroll: true }); }
     volta = null;
   }
   const abreFicha = id => { if (POR.has(id)) abreFolha({ tipo: 'ficha', id }); };
@@ -679,7 +701,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   function leHash() {
     const m = /^#([vc])=(.+)$/.exec(location.hash), t = topoFolha(); let id = null;
     try { id = m && decodeURIComponent(m[2]); } catch { /* endereço inválido */ }
-    if (id && m[1] === 'c' && cartas && cartas.eh(id)) { if (!t || t.id !== id) { if (!outra && E.aba !== 'cartas') trocaAba('cartas'); abreFolha({ tipo: 'carta', id }); } }
+    if (id && m[1] === 'c' && cartas && cartas.eh(id)) { if (!t || t.id !== id) { if (!outra && E.aba !== 'cartas' && E.aba !== 'guia') trocaAba('cartas'); abreFolha({ tipo: 'carta', id }); } }
     else if (id && m[1] === 'v' && POR.has(id)) { if (outra) saiOutra(); if (!t || t.id !== id) abreFicha(id); } else if (folha.open && t && (t.tipo === 'ficha' || t.tipo === 'carta')) fechaFolha();
   }
   addEventListener('popstate', leHash);
@@ -809,7 +831,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   }
   document.querySelectorAll('[data-aba]').forEach(b => { b.onclick = () => {
     fechaFolha(true);
-    if (b.dataset.aba === 'cartas' && E.aba === 'cartas') cartas.inicio(); else trocaAba(b.dataset.aba);
+    if (b.dataset.aba === 'cartas' && E.aba === 'cartas') cartas.inicio(); else { const ja = E.aba === 'guia'; trocaAba(b.dataset.aba); if (ja && E.aba === 'guia') roteiro.inicio(); } // tocar de novo na aba volta ao começo
   }; });
   function tudo() { desenhaProgresso(); desenhaFiltros(); desenhaLista(); desenhaPinos(); }
   // o cartão não fica aberto com um veículo que os filtros esconderam
@@ -829,7 +851,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
     dados: D.cartas, raiz: $('cartas'), esc, norm, url, sitio, plural, fontes, T, naoBaixada, hMinhaFoto, abreFolha, fechaFolha, desenhaFolha, topoFolha, trocaEndereco: () => hash(endereco(topoFolha())), poeOutra, confirma, toast,
     larga: () => larga.matches, folhaAberta: () => folha.open, noMapa: () => !!outra, mudou() { const a = ganhasCartas; ganhasCartas = ganhas(); desenhaProgresso(); if (outra) desenhaPinos(); if (a) premia(a); }, conquistas: () => conq ? conq.botao() : '', pinos: () => { if (outra) desenhaPinos(); }
   }) : null;
-  const roteiro = D.guia ? Guia({ dados: D.guia, raiz: $('guia'), esc, plural, abreFolha, confirma, toast, apoio: document.querySelector('#lista .doa').outerHTML, temVeiculo: i => POR.has(i), temCarta: i => !!cartas && cartas.eh(i), mudou: () => desenhaProgresso() }) : null;
+  const roteiro = D.guia ? Guia({ dados: D.guia, raiz: $('guia'), esc, plural, abreFolha, confirma, toast, apoio: document.querySelector('#lista .doa').outerHTML, temVeiculo: i => POR.has(i), temCarta: i => !!cartas && cartas.eh(cartas.idDe(i)), idCarta: i => cartas.idDe(i), mudou: () => desenhaProgresso() }) : null;
   if (roteiro) $('guia').hidden = false; else document.querySelector('[data-aba=guia]').hidden = true;
   if (cartas) $('cartas').hidden = false; else document.querySelector('[data-aba=cartas]').hidden = true;
   conq = Conquistas({ V, CATS, REGS, SEM, esc, tenho: id => peguei.has(id), cartas: () => cartas && cartas.numeros() }); ganhasCartas = ganhas();
