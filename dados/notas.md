@@ -40,3 +40,9 @@ App de fãs, não oficial. 299 veículos: 186 carros, 42 motos, 30 outros, 19 ba
 - Recusaram acesso automatizado e foram deixados de lado: `alcasthq.com`, `www.theclick.gg`, `metaforge.app`. `allthings.how` recusou na checagem final de fotos.
 - Os marcadores do mapa do GTABase estão ofuscados e não foram decodificados.
 - Ids removidos por duplicidade: `ganado-promocional-bar-de-sucos` (= `smush-ganado`), `shitzu-squalo-ultimate` (= `typhoon-squalo`), `grotti-cheetah-95` (= `preziosa-cheetah`), `toros-de-ouro-macico-placa-cashtlks` (= `lustrous-toros`). Progresso salvo com esses ids é ignorado pelo app.
+
+## Segurança dos veículos (24/12/2026)
+- `seguranca` em cada veículo: `acesso` (destrancado, trancado, clonador), `alarme` (sim, nao, desligado) e `rastreador` (nenhum, padrao, avancado). `null` = não informado.
+- Fonte: página de cada veículo no GTA Boss (258 de 299). Quando o rastreador já tinha sido lido na tela do jogo (`lido: true`, 167), vale o da tela; em 6 casos o GTA Boss informa outro valor (`guia`) e a ficha mostra a divergência.
+- Correção: 11 veículos traziam "Key Cloner" nos requisitos, mas o carro do local está destrancado. O requisito saiu.
+- Explicações de alarme, chave e rastreador: GTA Playbook (stealing-a-car, trackers) e GTABase (how-to-remove-trackers). Não testado no jogo.

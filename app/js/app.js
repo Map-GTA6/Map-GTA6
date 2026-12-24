@@ -41,7 +41,7 @@
   const nomeReg = r => r === SEM ? T('Região desconhecida') : r;
 
   /* ---- estado salvo ---- */
-  const CHAVE = 'garagem.v1', PADRAO = { cats: [], regs: [], status: 'todos', missao: 'todas', pos: 'todas', foto: 'todas', ordem: 'regiao', q: '' };
+  const CHAVE = 'garagem.v1', PADRAO = { cats: [], regs: [], status: 'todos', missao: 'todas', acesso: 'todos', alarme: 'todos', rastreador: 'todos', pos: 'todas', foto: 'todas', ordem: 'regiao', q: '' };
   let salvo = null, semDisco = false;
   try { salvo = JSON.parse(localStorage.getItem(CHAVE)); } catch { /* sem acesso ou texto inválido */ }
   if (!salvo || typeof salvo !== 'object') salvo = {};
@@ -52,6 +52,7 @@
     if (Array.isArray(s.cats)) F.cats = s.cats.filter(c => Object.hasOwn(CATS, c));
     if (Array.isArray(s.regs)) F.regs = s.regs.filter(r => REGS.includes(r));
     um('status', ['todos', 'faltando', 'pegos']); um('missao', ['todas', 'necessaria', 'nao_precisa', 'desconhecido']);
+    um('acesso', ['todos', 'destrancado', 'trancado', 'clonador', 'ni']); um('alarme', ['todos', 'sim', 'nao', 'ni']); um('rastreador', ['todos', 'nenhum', 'padrao', 'avancado', 'ni']);
     um('pos', ['todas', 'com', 'sem']); um('foto', ['todas', 'sem']); um('ordem', ['regiao', 'nome', 'venda-', 'venda+', 'registro-', 'registro+']);
     if (typeof s.q === 'string') F.q = s.q.slice(0, 80);
   }
@@ -109,6 +110,34 @@
   const salvaLogo = () => { clearTimeout(tSalva); tSalva = setTimeout(salva, 250); };
   addEventListener('pagehide', () => { if (tSalva) salva(); });
 
+  /* ---- segurança: como se entra, alarme e rastreador, como no painel do WAiNK ---- */
+  const SEGS = ['acesso', 'alarme', 'rastreador'], seg = v => v.seguranca || {};
+  const SEG = {
+    acesso: { t: 'Como abrir', d: 'M7.500 20a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM10.700 12.300 19.500 3.500M15 8l3.500 3.500M17.500 5.500l3 3', destrancado: ['Destrancado', 'bom'], trancado: ['Trancado', 'medio'], clonador: ['Chave clonada', 'alto'] },
+    alarme: { t: 'Alarme', d: 'M6 17v-6a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21.500h4M12 5V2.500', nao: ['Sem alarme', 'bom'], desligado: ['Desligado', 'bom'], sim: ['Com alarme', 'medio'] },
+    rastreador: { t: 'Rastreador', d: 'M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7.800 16.200a6 6 0 0 1 0-8.400M16.200 7.800a6 6 0 0 1 0 8.400M4.900 19.100a10 10 0 0 1 0-14.200M19.100 4.900a10 10 0 0 1 0 14.200', nenhum: ['Sem rastreador', 'bom'], padrao: ['Padrão', 'medio'], avancado: ['Avançado', 'alto'] }
+  };
+  const segIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SEG[k].d}"/></svg>`;
+  // na lista: só o que atrapalha, mais o rastreador, que sempre interessa
+  function segLinha(v) {
+    const s = seg(v), CURTO = { padrao: 'Rastreador padrão', avancado: 'Rastreador avançado', sim: 'Alarme' };
+    const l = [['rastreador', s.rastreador], ['acesso', s.acesso === 'destrancado' ? null : s.acesso], ['alarme', s.alarme === 'sim' ? 'sim' : null]].filter(x => x[1]);
+    return l.length ? `<span class="segl">${l.map(([k, c]) => `<span class="g-${SEG[k][c][1]}">${segIc(k)}<span>${CURTO[c] || SEG[k][c][0]}</span></span>`).join(' ')}</span>` : '';
+  }
+  function hSeg(v) {
+    const s = seg(v), rodas = ['carro', 'moto'].includes(v.categoria), reg = rodas && v.registro != null, l = [];
+    if (!v.seguranca) return '<h3>Segurança</h3><p class="ni">não informado</p>';
+    if (s.acesso === 'trancado') l.push(rodas ? 'Trancado: quebre o vidro ou use o Slim Jim, que o Moses dá no capítulo 2. Depois faça a ligação direta.' : 'Trancado: é preciso abrir antes de ligar.');
+    if (s.acesso === 'clonador') l.push('Chave clonada: só liga com o Key Cloner, o app que o Randy dá no capítulo 3.');
+    if (s.alarme === 'sim' && v.categoria === 'carro') l.push(s.acesso === 'trancado' ? 'Alarme: toca se você quebrar o vidro. Com o Slim Jim, fica quieto.' : 'Alarme: toca se você quebrar o vidro.');
+    if (s.rastreador === 'nenhum' && reg) l.push('Sem rastreador: dá para registrar com o Moses a partir do capítulo 2.');
+    if (s.rastreador === 'padrao') l.push('Rastreador padrão: se você ficar parado, a polícia acha.' + (reg ? ' Sai quando você registra em um Pay ’n’ Spray, a partir do capítulo 3.' : ''));
+    if (s.rastreador === 'avancado') l.push('Rastreador avançado: se você andar devagar, a polícia acha. Vá rápido.' + (reg ? ' Só dá para registrar mais adiante, depois de um serviço do Randy.' : ''));
+    return `<h3>Segurança</h3><dl class="segs">${SEGS.map(k => { const c = SEG[k][s[k]]; return `<div class="${c ? 'g-' + c[1] : 'g-ni'}">${segIc(k)}<dt>${SEG[k].t}</dt><dd>${c ? c[0].replace(/^(Sem|Com) .*/, (_, p) => p === 'Sem' ? 'Não tem' : 'Tem') : 'não informado'}</dd></div>`; }).join('')}</dl>
+${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${s.guia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${`a tela do jogo mostra ${s.rastreador === 'nenhum' ? 'sem rastreador' : 'rastreador'}; o GTA Boss informa rastreador ${s.guia === 'padrao' ? 'padrão' : s.guia === 'avancado' ? 'avançado' : 'nenhum'}.`}</p>` : ''}
+<p class="nota">${s.lido ? 'Rastreador lido na tela do jogo; o resto, segundo o GTA Boss.' : 'Segundo o GTA Boss.'} Vale para o veículo parado no local. No jogo, confira com o WAiNK.</p>`;
+  }
+
   /* ---- filtros ---- */
   function filtrados(menos) {
     const ps = norm(F.q).split(/\s+/).filter(Boolean);
@@ -116,6 +145,7 @@
       && (menos === 'regs' || !F.regs.length || F.regs.includes(v.reg))
       && (F.status === 'todos' || (F.status === 'pegos') === peguei.has(v.id))
       && (F.missao === 'todas' || (v.missao_status || 'desconhecido') === F.missao)
+      && SEGS.every(k => F[k] === 'todos' || (k === 'alarme' && seg(v)[k] === 'desligado' ? 'nao' : seg(v)[k] || 'ni') === F[k])
       && (F.pos === 'todas' || (F.pos === 'com') === tem(v))
       && (F.foto === 'todas' || semFoto(v))
       && ps.every(p => v.busca.includes(p)));
@@ -176,7 +206,7 @@
     return `<li class="item${p ? ' pego' : ''}" data-id="${esc(v.id)}">
 <div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}<i class="tp cor-${v.categoria}">${ARTE.icone(v.categoria)}</i></button>${credito(v)}</div>
 <label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${onde}</span>
-<span class="precos"><span><em>Registro</em> ${pRegistro(v)}</span><span><em>${rVenda(v)}</em> ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
+<span class="precos"><span><em>Registro</em> ${pRegistro(v)}</span><span><em>${rVenda(v)}</em> ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span>${segLinha(v)}</span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
 <div class="pe">${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${v.missao && v.missao.perdivel === true ? '<span class="selo s-perde">Dá para perder</span>' : ''}
 <span class="acoes">${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver no mapa: ${n}">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
@@ -195,7 +225,7 @@
   function desenhaLista() {
     const l = ordena(filtrados()), alvo = $('linhas');
     // com busca ou filtro, os resultados vêm logo no alto; o filtro sem foto se desliga no cartão de progresso
-    $('lista').classList.toggle('filtrando', F.foto !== 'sem' && !!(F.q.trim() || F.cats.length || F.regs.length || F.status !== 'todos' || F.missao !== 'todas' || F.pos !== 'todas'));
+    $('lista').classList.toggle('filtrando', F.foto !== 'sem' && !!(F.q.trim() || F.cats.length || F.regs.length || F.status !== 'todos' || F.missao !== 'todas' || SEGS.some(k => F[k] !== 'todos') || F.pos !== 'todas'));
     const foco = alvo.contains(document.activeElement) ? document.activeElement : null;
     const fid = foco && foco.closest('.item'), idx = fid ? [...alvo.querySelectorAll('.item')].indexOf(fid) : -1;
     $('n-lista').textContent = plural(l.length, 'veículo', 'veículos');
@@ -247,9 +277,9 @@ ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data
     $('b-regiao').textContent = r === 1 ? (F.regs[0] === SEM ? 'Desconhecida' : F.regs[0]) : r ? `${r} regiões` : 'Região';
     $('b-regiao').setAttribute('aria-label', r ? 'Região: ' + F.regs.map(nomeReg).join(', ') : 'Região: todas');
     $('b-regiao').classList.toggle('on', r > 0);
-    const m = (F.missao !== 'todas') + (F.pos !== 'todas') + (F.foto !== 'todas');
+    const m = (F.missao !== 'todas') + SEGS.filter(k => F[k] !== 'todos').length + (F.pos !== 'todas') + (F.foto !== 'todas');
     $('b-mais').textContent = m ? `Mais (${m})` : 'Mais'; $('b-mais').classList.toggle('on', m > 0);
-    $('b-mais').setAttribute('aria-label', 'Mais filtros: missão, posição e foto' + (m ? `, ${m} em uso` : ''));
+    $('b-mais').setAttribute('aria-label', 'Mais filtros: missão, segurança, posição e foto' + (m ? `, ${m} em uso` : ''));
     $('ordem').value = F.ordem;
     if ($('q').value !== F.q) $('q').value = F.q;
     $('q-limpar').hidden = !F.q;
@@ -270,6 +300,9 @@ ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para sabe
       const g = (t, c, o) => `<fieldset><legend>${t}</legend>${o.map(([v, n]) => `<label class="op"><input type="radio" name="${c}" value="${v}" data-f="${c + v}" ${F[c] === v ? 'checked' : ''}> <span>${n}</span></label>`).join('')}</fieldset>`;
       p.innerHTML = `<div class="pcab"><h2>Mais filtros</h2><button type="button" class="xis" data-f="x" aria-label="Fechar painel">×</button></div>`
         + g('Missão', 'missao', [['todas', 'Todas'], ['necessaria', 'Precisa de missão'], ['nao_precisa', 'Não precisa de missão'], ['desconhecido', 'Não informado']])
+        + g('Como abrir', 'acesso', [['todos', 'Todos'], ['destrancado', 'Destrancado'], ['trancado', 'Trancado'], ['clonador', 'Chave clonada'], ['ni', 'Não informado']])
+        + g('Alarme', 'alarme', [['todos', 'Todos'], ['nao', 'Sem alarme'], ['sim', 'Com alarme'], ['ni', 'Não informado']])
+        + g('Rastreador', 'rastreador', [['todos', 'Todos'], ['nenhum', 'Sem rastreador'], ['padrao', 'Padrão'], ['avancado', 'Avançado'], ['ni', 'Não informado']])
         + g('Posição no mapa', 'pos', [['todas', 'Todas'], ['com', 'Com pino'], ['sem', 'Sem posição']])
         + g('Foto', 'foto', [['todas', 'Todas'], ['sem', 'Sem foto']])
         + `<button type="button" class="bt" data-acao="limpar" data-f="l">Limpar todos os filtros</button>`;
@@ -572,20 +605,22 @@ ${mostra ? '<h4>Fontes da missão</h4>' + fontes(m.fontes, 'Sem fonte') : ''}`;
     try { await FOTOS.remove(id); msgFoto = 'Sua foto foi removida.'; } catch { msgFoto = 'Não deu para remover a foto. Tente de novo.'; }
     fotosMudaram();
   }
+  const semRast = v => (v.precos_obs || '').replace(/ ?Rastreador: (nenhum|padrão|avançado)\./, '').trim(); // já aparece em Segurança
   function hFicha(v) {
     const p = peguei.has(v.id), mostra = E.spoiler || revelado === v.id, ni = '<span class="ni">não informado</span>';
     return `<div class="heroi cor-${v.categoria}"><figure class="foto"><div class="quadro">${foto(v, true)}</div><figcaption class="credito">${credito(v, true)}</figcaption></figure>
 <div class="heroi-t"><h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub"><span class="cor-${v.categoria}">${ARTE.icone(v.categoria)}</span><span>${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</span>${selo(v.confianca)}</p></div></div>
 <dl class="valores"><div><dt>Registro</dt><dd>${pRegistro(v)}</dd></div><div><dt>${rVenda(v)}</dt><dd>${pVenda(v)}${nVenda(v) ? `<small>${nVenda(v)}</small>` : ''}</dd></div></dl>
 <div class="acao2"><button type="button" class="bt grande${p ? ' feito' : ' forte'}" data-acao="alterna"${p ? ' aria-label="Peguei (toque para desmarcar)"' : ''}>${p ? '✓ Peguei' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>${tem(v) ? '<button type="button" class="bt" data-acao="ver">Ver no mapa</button>' : ''}</div>
+${hSeg(v)}
 <h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
 <h3>Local</h3><p>${local(v)}</p>${v.local_divergencia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${semSpoiler(v.local_divergencia, v, mostra)}</p>` : ''}${tem(v) ? `<p class="nota">${E.modo === 'oficial' ? (v.oficial && v.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : v.oficial ? 'Posição aproximada: marcada no nome do lugar no mapa. O ponto exato não é conhecido.' : `Só se sabe o quadrado ${v.quad.g} do mapa oficial. O lugar do pino dentro dele não indica o ponto exato.`) : v.mapa_precisao === 'quadrado' ? 'Pino aproximado: os guias indicam só o quadrado do mapa.' : v.mapa_precisao === 'area' ? 'Pino bem aproximado: só se sabe a área.' : 'Pino aproximado.'}</p>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}
 <h3>Missão necessária</h3>${hMissao(v, mostra)}
 <h3>Requisitos</h3><p>${semSpoiler(v.requisitos, v, mostra) || ni}</p>
 ${v.compra != null || CONF[v.precos_confianca] || v.precos_obs || (v.precos_fontes || []).length ? '<h3>Preços</h3>' : ''}${v.compra != null ? `<dl class="tab"><div><dt>Compra</dt><dd>${preco(v.compra)}</dd></div></dl>` : ''}
-${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.precos_obs ? `<p class="nota">${esc(v.precos_obs)}</p>` : ''}${(v.precos_fontes || []).length ? '<h4>Fontes dos preços</h4>' + fontes(v.precos_fontes, 'Sem fonte') : ''}
+${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${semRast(v) ? `<p class="nota">${esc(semRast(v))}</p>` : ''}${(v.precos_fontes || []).length ? '<h4>Fontes dos preços</h4>' + fontes(v.precos_fontes, 'Sem fonte') : ''}
 ${hMinhaFoto(v)}
-<h3>Fontes</h3>${fontes(v.fontes, 'Sem fonte')}`;
+<h3>Fontes</h3>${fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg(v).fonte] : [])])], 'Sem fonte')}`;
   }
   /* ---- cópia do progresso: um arquivo com o que está marcado, para outro aparelho ou depois de apagar o app ---- */
   let msgCopia = '', desfazCopia = null;
@@ -627,7 +662,7 @@ ${hMinhaFoto(v)}
 <label class="op"><input type="checkbox" data-spoiler ${E.spoiler ? 'checked' : ''}> <span>Mostrar sempre os nomes de missão</span></label>
 ${dob('De onde vêm', `<p>${esc(D.aviso || 'De resumos de busca de guias publicados na internet.')}</p><p>Nem tudo foi conferido nas páginas originais e nada foi conferido dentro do jogo. Pode haver erro.</p>
 <p>A lista pode estar incompleta: aqui há ${V.length} veículos, e os guias divergem sobre o total.</p>`)}
-${dob('O que falta', `<ul class="pontos"><li>${n(v => !tem(v))} sem posição no mapa e ${n(v => v.reg === SEM)} sem região conhecida.</li><li>${n(v => v.registro == null)} sem preço de registro e ${n(v => v.venda == null)} sem preço de venda.</li><li>${n(v => (v.missao_status || 'desconhecido') === 'desconhecido')} sem informação sobre missão.</li><li>${n(semFoto)} sem foto; no lugar aparece uma ilustração da categoria.</li></ul><p>Quando não sabemos, aparece “não informado” ou “local desconhecido”.</p>`)}
+${dob('O que falta', `<ul class="pontos"><li>${n(v => !tem(v))} sem posição no mapa e ${n(v => v.reg === SEM)} sem região conhecida.</li><li>${n(v => v.registro == null)} sem preço de registro e ${n(v => v.venda == null)} sem preço de venda.</li><li>${n(v => (v.missao_status || 'desconhecido') === 'desconhecido')} sem informação sobre missão.</li><li>${n(v => !v.seguranca)} sem informação de segurança.</li><li>${n(semFoto)} sem foto; no lugar aparece uma ilustração da categoria.</li></ul><p>Quando não sabemos, aparece “não informado” ou “local desconhecido”.</p>`)}
 ${dob('Selos', `<dl class="selos"><dt>${selo('confirmado')}</dt><dd>Mais de uma fonte diz o mesmo. Uma pode ter copiado a outra; não quer dizer conferido no jogo.</dd><dt>${selo('provavel')}</dt><dd>Uma fonte só, ou fontes com alguma diferença.</dd><dt>${selo('nao_verificado')}</dt><dd>Sem local claro ou com informação em conflito.</dd></dl>`)}
 ${dob('Mapa', `<p>O mapa oficial é da Rockstar Games e é baixado do <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">site dela</a>. ${window.MAPA_OFF ? 'O app guarda uma cópia só neste aparelho, para abrir sem internet; dá para remover em Camadas.' : 'Só fica guardado neste aparelho se você baixar a alta resolução ou escolher um arquivo seu, em Camadas.'} Quando o mapa não abre, aparece o esquema, um desenho nosso que não segue a costa nem as ruas do jogo.</p><p>A maior parte dos pinos foi medida em capturas do mapa do jogo publicadas pelo PowerPyx. Nos demais, o pino fica no nome do lugar ou no quadrado da grade, e a ficha avisa. A região de cada lugar foi deduzida por nós.</p>`)}
 ${cartas ? dob('Cartas colecionáveis', cartas.hSobre()) : ''}
