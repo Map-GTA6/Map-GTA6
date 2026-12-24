@@ -32,3 +32,7 @@ O app abre em português, inglês ou francês, conforme o idioma do aparelho; o 
 - Dados em `dados/cartas.json`. Lista e posições: [GTA Playbook](https://gtaplaybook.com/gta6/answers/collectible-cards/) e [PowerPyx](https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations/), com 383 posições medidas em capturas do mapa do jogo. Os textos foram resumidos e traduzidos pelo projeto.
 - As imagens não ficam no projeto: são carregadas da [GTA Wiki](https://gta.wiki/w/Collectible_Card_Sets), com link para a página de cada uma. A arte é da Rockstar Games.
 - As cartas com nudez aparecem cobertas (`semarte`), com link para a página original.
+
+## Licença
+
+Todos os direitos reservados: veja [LICENSE](LICENSE). O código pode ser lido, mas não copiado nem republicado sem autorização. O que é de terceiros (Rockstar Games, sites das fotos, fonte Changa One) continua com as regras deles.
