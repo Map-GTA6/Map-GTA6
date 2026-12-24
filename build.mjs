@@ -57,6 +57,19 @@ dados.cartas = JSON.parse(readFileSync(join(raiz, 'dados/cartas.json'), 'utf8'))
   }
   console.log(`cartas: ${l.length} em ${cs.length} coleções, ${l.filter(k => k.foto).length} com foto do lugar, ${l.filter(k => k.arte).length} com imagem da carta`);
 }
+// guia por capítulo: textos prontos nos três idiomas, cada tarefa com fonte
+dados.guia = JSON.parse(readFileSync(join(raiz, 'dados/guia.json'), 'utf8'));
+{
+  const tres = t => Array.isArray(t) && t.length === 3 && t.every(x => typeof x === 'string' && x.trim()), vistos = new Set(), caps = new Set(dados.guia.capitulos.map(c => c.n)), cartas = new Set(dados.cartas.cartas.map(k => k.id));
+  for (const c of dados.guia.capitulos) if (!tres(c.perde) || !tres(c.fica) || !c.onde || !c.fim) erros.push(`guia: capítulo ${c.n} incompleto`);
+  for (const t of dados.guia.tarefas) {
+    if (!t.id || vistos.has(t.id)) erros.push(`guia ${t.id}: sem id ou repetido`); vistos.add(t.id);
+    if (!caps.has(t.c) || !['so', 'ini', 'fim'].includes(t.g)) erros.push(`guia ${t.id}: capítulo ou grupo inválido`);
+    for (const k of ['t', 'd', 'ate', 'dv']) if ((t[k] || k === 't' || k === 'd') && !tres(t[k])) erros.push(`guia ${t.id}: "${k}" precisa de 3 textos`);
+    if (!t.f?.length || !t.f.every(u => /^https:\/\//.test(u))) erros.push(`guia ${t.id}: sem fonte`);
+    if (t.v && !ids.has(t.v)) erros.push(`guia ${t.id}: veículo inexistente`); if (t.k && !cartas.has(t.k)) erros.push(`guia ${t.id}: carta inexistente`);
+  }
+}
 avisos.forEach(a => console.warn('aviso:', a));
 const BLOQUEIA = /^https?:\/\/([^/]+\.)?gtabase\.com\//i; // esse site impede que outros exibam as imagens
 const semFoto = (dados.veiculos ?? []).filter(v => !v.foto_url || BLOQUEIA.test(v.foto_url));
