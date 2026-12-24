@@ -409,6 +409,20 @@
 }
 @media (hover:hover){.gi label:hover input:not(:checked)::before{box-shadow:inset 0 0 0 2px var(--accent)}.gi-pe a:hover{color:var(--text)}}
 
+/* ---- guia: segunda volta do juiz ---- */
+.guia:has(>.gaviso){display:grid;align-content:center}.gaviso{width:100%;margin-block:0!important}
+.guia summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}.guia summary::-webkit-details-marker{display:none}
+.guia summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 auto;border:solid var(--muted);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .18s}.guia details[open]>summary::after{rotate:225deg;margin-top:4px}
+.gperde{margin-top:8px;border-top:1px solid #ffffff14}.gperde summary{font-size:14px}.gperde dl{margin:0 0 6px!important}
+.gi .gi-dv{padding:0 10px;margin:6px 0 0 32px}.gi-dv summary{color:#f2d06b;font-size:13px}.gi-dv p{padding-bottom:10px;margin:0;font-size:13px}
+.gi.feita :is(.gi-dv,.gi-pe),.gi.feita>p:not(.gi-ate){display:none}.gi.feita{padding-bottom:4px}
+.gtopo h2{margin-bottom:10px}.gspoiler{margin-top:8px;font-size:13px}
+.item .loc{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media (max-width:899px){.gcaps button{min-height:52px;gap:5px}.gcap{padding:12px 16px 2px}.gcap-t{font-size:25px}.gcap-n{display:none}.gcap-f{margin-bottom:8px}.gcap .pt{margin-bottom:4px}.gseg{margin-top:10px!important}.gg{margin-top:8px!important}}
+@media (max-width:359px){.gi .gi-dv{margin-left:0}.gcaps button{min-height:46px}}
+@media (min-width:900px){.gperde{grid-column:2;grid-row:1/5;margin:0;border:0;align-self:center}.gperde summary{display:none}.gperde dl{margin:0!important}.gg ul{align-items:start}.vazio.repete{display:none}}
+@media (prefers-reduced-motion:reduce){.guia summary::after{transition:none}}
+
 /* ---- × sempre ao alcance no celular ---- */
 @media (pointer:coarse){select,input:not([type=checkbox],[type=radio],[type=file]){font-size:16px!important}} /* menor que isso, o iPhone amplia a página ao tocar */
 .xis,.solo-x{touch-action:manipulation;-webkit-user-select:none;user-select:none}

@@ -844,12 +844,26 @@ h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
 }
 @media (hover:hover){.gi label:hover input:not(:checked)::before{box-shadow:inset 0 0 0 2px var(--accent)}.gi-pe a:hover{color:var(--text)}}
 
+/* ---- guia: segunda volta do juiz ---- */
+.guia:has(>.gaviso){display:grid;align-content:center}.gaviso{width:100%;margin-block:0!important}
+.guia summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}.guia summary::-webkit-details-marker{display:none}
+.guia summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 auto;border:solid var(--muted);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .18s}.guia details[open]>summary::after{rotate:225deg;margin-top:4px}
+.gperde{margin-top:8px;border-top:1px solid #ffffff14}.gperde summary{font-size:14px}.gperde dl{margin:0 0 6px!important}
+.gi .gi-dv{padding:0 10px;margin:6px 0 0 32px}.gi-dv summary{color:#f2d06b;font-size:13px}.gi-dv p{padding-bottom:10px;margin:0;font-size:13px}
+.gi.feita :is(.gi-dv,.gi-pe),.gi.feita>p:not(.gi-ate){display:none}.gi.feita{padding-bottom:4px}
+.gtopo h2{margin-bottom:10px}.gspoiler{margin-top:8px;font-size:13px}
+.item .loc{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media (max-width:899px){.gcaps button{min-height:52px;gap:5px}.gcap{padding:12px 16px 2px}.gcap-t{font-size:25px}.gcap-n{display:none}.gcap-f{margin-bottom:8px}.gcap .pt{margin-bottom:4px}.gseg{margin-top:10px!important}.gg{margin-top:8px!important}}
+@media (max-width:359px){.gi .gi-dv{margin-left:0}.gcaps button{min-height:46px}}
+@media (min-width:900px){.gperde{grid-column:2;grid-row:1/5;margin:0;border:0;align-self:center}.gperde summary{display:none}.gperde dl{margin:0!important}.gg ul{align-items:start}.vazio.repete{display:none}}
+@media (prefers-reduced-motion:reduce){.guia summary::after{transition:none}}
+
 /* ---- × sempre ao alcance no celular ---- */
 @media (pointer:coarse){select,input:not([type=checkbox],[type=radio],[type=file]){font-size:16px!important}} /* menor que isso, o iPhone amplia a página ao tocar */
 .xis,.solo-x{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 @media (display-mode:standalone) and (pointer:coarse) and (orientation:portrait){.solo .solo-x{top:calc(max(59px,env(safe-area-inset-top)) - env(safe-area-inset-top) + 12px)}} /* abaixo do relógio mesmo se o aparelho não informar a faixa */
 </style>
-<meta name="garagem-versao" content="badcab5be69b">
+<meta name="garagem-versao" content="73e503691465">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1135,6 +1149,8 @@ window.TEXTOS = {
   "Você vê o que some quando ele acaba e o que vale a pena fazer.": ["You see what goes away when it ends and what is worth doing.", "Vous voyez ce qui disparaît à la fin et ce qui vaut le coup."],
   "Os outros ficam escondidos, para não dar spoiler.": ["The others stay hidden, so nothing is spoiled.", "Les autres restent cachés, pour éviter les spoilers."],
   "Acaba na missão": ["Ends with the mission", "Se termine avec la mission"],
+  "O que você perde e o que fica": ["What you lose and what you keep", "Ce qui est perdu ou gardé"],
+  "Fontes divergem": ["Sources disagree", "Sources en désaccord"],
   "Você perde": ["You lose", "Vous perdez"],
   "Fica com você": ["You keep", "Vous gardez"],
   "Mostrar tarefas": ["Show tasks", "Afficher les tâches"],
@@ -1154,7 +1170,6 @@ window.TEXTOS = {
   "{} de {} tarefas feitas": ["{} of {} tasks done", "{} tâches sur {} faites"],
   "{} tarefa": ["{} task", "{} tâche"],
   "{} tarefas": ["{} tasks", "{} tâches"],
-  "Fontes divergem:": ["Sources disagree:", "Sources en désaccord :"],
   "Ver veículo": ["View vehicle", "Voir le véhicule"],
   "Ver carta": ["View card", "Voir la carte"],
   "Abrir o Capítulo {}": ["Open Chapter {}", "Ouvrir le chapitre {}"],
@@ -1898,9 +1913,9 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
     const nos = new Map();
 
     /* ---- vista ---- */
-    const margens = () => ({ t: 0, r: 0, b: 0, l: 0, ...op.margens() });
+    const margens = pino => ({ t: 0, r: 0, b: 0, l: 0, ...op.margens(pino) });
     function centra(px, py, nk) {
-      const m = margens();
+      const m = margens(true);
       nk = lim(nk, kMin, kMin * ZOOM);
       return { x: px - (m.l - m.r) / 2 / nk, y: py - (m.t - m.b) / 2 / nk, k: nk };
     }
@@ -2663,9 +2678,11 @@ ${[...new Set(l.map(c => c.g))].map(g => `<h3 class="cq-g"><span>${g}</span><b>$
       const v = new Map(); for (const u of t.f) { const h = new URL(u).hostname; if (!v.has(h)) v.set(h, u); }
       return `<span>${v.size > 1 ? 'Fontes:' : 'Fonte:'}</span> ` + [...v].map(([h, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(IDIOMA.pronto(NOME[h] || h))}<span class="so-leitor"> (abre em outra aba)</span></a>`).join(', ');
     }
+    const abertos = new Set(), larga = matchMedia('(min-width: 900px)'); // gavetas abertas continuam abertas ao redesenhar
+    raiz.addEventListener('toggle', e => { const li = e.target.closest('[data-g]'), k = li ? li.dataset.g : 'perde'; if (e.target.isConnected) abertos[e.target.open ? 'add' : 'delete'](k); }, true);
     const cartao = t => { const ok = feitas.has(t.id);
       return `<li class="gi${ok ? ' feita' : ''}" data-g="${t.id}"><label><input type="checkbox" data-guia="${t.id}" ${ok ? 'checked' : ''}><svg class="gi-ic t-${t.tipo}" viewBox="0 0 24 24" aria-hidden="true"><path d="${DES[t.tipo]}"/></svg><strong id="gt-${t.id}">${x(t.t)}</strong></label>
-${t.ate ? `<p class="gi-ate${t.ate[1] === 'Before ' + C.find(c => c.n === t.c).fim ? ' no-fim' : ''}">${x(t.ate)}</p>` : ''}<p>${x(t.d)}</p>${t.dv ? `<p class="gi-dv"><b>Fontes divergem:</b> <span>${x(t.dv)}</span></p>` : ''}
+${t.ate ? `<p class="gi-ate${t.ate[1] === 'Before ' + C.find(c => c.n === t.c).fim ? ' no-fim' : ''}">${x(t.ate)}</p>` : ''}<p>${x(t.d)}</p>${t.dv ? `<details class="gi-dv"${abertos.has(t.id) ? ' open' : ''}><summary>Fontes divergem</summary><p>${x(t.dv)}</p></details>` : ''}
 <div class="gi-pe"><p>${fontes(t)}</p>${t.v && o.temVeiculo(t.v) ? `<button type="button" class="link" data-guia-v="${esc(t.v)}" aria-describedby="gt-${t.id}">Ver veículo</button>` : ''}${t.k && o.temCarta(t.k) ? `<button type="button" class="link" data-guia-k="${esc(t.k)}" aria-describedby="gt-${t.id}">Ver carta</button>` : ''}</div></li>`; };
     const grupo = (titulo, nota, l) => { const v = E.falta ? l.filter(t => !feitas.has(t.id)) : l; return v.length ? `<section class="gg"><h3>${titulo} <span class="gg-n">${quantas(l)}/${l.length}</span></h3><p class="nota">${nota}</p><ul>${v.map(cartao).join('')}</ul></section>` : ''; };
     const abas = () => `<div class="gcaps" role="group" aria-label="Capítulos">${C.map(c => { const l = do_(c.n), q = quantas(l); return `<button type="button" data-cap="${c.n}" aria-pressed="${E.cap === c.n}" aria-label="Capítulo ${c.n}: ${q} de ${l.length} feitas"><b>${c.n}</b>${q === l.length ? '<i>✓</i>' : `<i style="--p:${Math.round(q / l.length * 100)}%"></i>`}</button>`; }).join('')}</div>`;
@@ -2673,6 +2690,7 @@ ${t.ate ? `<p class="gi-ate${t.ate[1] === 'Before ' + C.find(c => c.n === t.c).f
     // como achar de novo, depois de redesenhar, o que estava com o foco
     function chaveFoco(a) {
       const d = a.dataset, li = a.closest('[data-g]');
+      if (a.matches('summary')) return li ? `[data-g="${li.dataset.g}"] summary` : '.gperde summary';
       if (li) return `[data-g="${li.dataset.g}"] ` + (d.guia ? 'input' : d.guiaV ? '[data-guia-v]' : d.guiaK ? '[data-guia-k]' : `a[href="${CSS.escape(a.getAttribute('href') || '')}"]`);
       return d.cap ? `${a.classList.contains('gprox') ? '.gprox' : '.gcaps '}[data-cap="${d.cap}"]` : d.gf ? `[data-gf="${d.gf}"]` : 'gzera' in d ? '[data-gzera]' : a.matches('.doa') ? '.doa' : '#guia-t';
     }
@@ -2686,7 +2704,7 @@ ${t.ate ? `<p class="gi-ate${t.ate[1] === 'Before ' + C.find(c => c.n === t.c).f
       const st = raiz.scrollTop, a = raiz.contains(document.activeElement) ? document.activeElement : null, foco = a && chaveFoco(a), c = capAtual();
       raiz.innerHTML = `<div class="gtopo"><h2 id="guia-t" tabindex="-1">Em que capítulo você está?</h2>${abas()}<p class="nota gspoiler">Contém spoilers: fala das missões da história.</p></div>` + (!c ? `<div class="gvazio"><p><b>Escolha o seu capítulo</b></p><p>Você vê o que some quando ele acaba e o que vale a pena fazer. Os outros ficam escondidos, para não dar spoiler.</p></div>` : `
 <section class="gcap" aria-label="Capítulo ${c.n}"><p class="gcap-n">Capítulo ${c.n}</p><p class="gcap-t" role="heading" aria-level="3">${esc(IDIOMA.pronto(c.onde))}</p><p class="gcap-f"><span>Acaba na missão</span> <b>${esc(IDIOMA.pronto(c.fim))}</b></p><div id="g-res">${resumo(c)}</div>
-<dl><div><dt>Você perde</dt><dd>${x(c.perde)}</dd></div><div><dt>Fica com você</dt><dd>${x(c.fica)}</dd></div></dl></section>
+<details class="gperde"${larga.matches || abertos.has('perde') ? ' open' : ''}><summary>O que você perde e o que fica</summary><dl><div><dt>Você perde</dt><dd>${x(c.perde)}</dd></div><div><dt>Fica com você</dt><dd>${x(c.fica)}</dd></div></dl></details></section>
 <div class="seg gseg" role="group" aria-label="Mostrar tarefas"><button type="button" data-gf="todas" aria-pressed="${!E.falta}">Todas</button><button type="button" data-gf="falta" aria-pressed="${E.falta}">Faltando</button></div>
 ${grupo('Só dá para fazer agora', 'Some ou fica diferente se você passar do ponto. Em ordem da história.', do_(c.n).filter(t => t.g === 'so'))}
 ${grupo('Vale a pena fazer', 'Começa neste capítulo e não some. Muita gente passa direto.', do_(c.n).filter(t => t.g === 'ini'))}
@@ -2695,7 +2713,7 @@ ${E.falta && quantas(do_(c.n)) === do_(c.n).length ? '<div class="gvazio"><p><b>
 ${C.some(z => z.n === c.n + 1) ? `<button type="button" class="bt grande gprox" data-cap="${c.n + 1}">Abrir o Capítulo ${c.n + 1}</button>` : ''}`)
         + `${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook e do GTABase, lidas em 24/12/2026. Não conferimos dentro do jogo e pode haver erro.</p>${quantas(T) ? '<button type="button" class="link gzera" data-gzera>Zerar guia</button>' : ''}`;
       raiz.scrollTop = topo ? 0 : st;
-      if (foco) { const e = raiz.querySelector(foco) || titulo(); e.focus({ preventScroll: true }); }
+      if (foco) { let e = raiz.querySelector(foco); if (e && !e.getClientRects().length) e = e.closest('.gi')?.querySelector('input'); (e || titulo()).focus({ preventScroll: true }); }
     }
     raiz.addEventListener('change', e => {
       const id = e.target.dataset.guia; if (!id) return;
@@ -2703,7 +2721,7 @@ ${C.some(z => z.n === c.n + 1) ? `<button type="button" class="bt grande gprox" 
       // em Faltando a tarefa marcada sai da lista: o foco passa para a vizinha, não para o começo da página
       const todas = [...raiz.querySelectorAll('.gi')], i = todas.findIndex(l => l.dataset.g === id), viz = document.activeElement === e.target && (todas[i + 1] || todas[i - 1]);
       desenha(); const li = raiz.querySelector(`[data-g="${id}"]`); if (!li && viz) raiz.querySelector(`[data-guia="${viz.dataset.g}"]`)?.focus(); if (li && feitas.has(id)) li.classList.add('agora');
-      if (quantas(do_(c.n)) === do_(c.n).length && antes < do_(c.n).length) o.toast(`Capítulo ${c.n} completo!`);
+      if (quantas(do_(c.n)) === do_(c.n).length && antes < do_(c.n).length && !E.falta && raiz.querySelector('#g-res').getBoundingClientRect().bottom < 60) o.toast(`Capítulo ${c.n} completo!`);
       o.mudou();
     });
     raiz.addEventListener('click', e => {
@@ -3054,13 +3072,15 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
 <p>${E.modo === 'oficial' ? 'A maioria dos pinos foi medida em capturas do mapa do jogo. Os outros são aproximados, e a ficha avisa. Quando só se sabe o quadrado, ele aparece contornado e os pinos ficam em fileiras dentro dele, sem indicar o ponto exato. Ao filtrar por região, ficam claros os quadrados dela; a divisão em regiões é nossa.' : 'Toda posição é aproximada: os guias só dão um quadrado ou uma área. O desenho é nosso e não segue o mapa do jogo.'}</p></details>`;
   function iniciaMapa() {
     mapa = Mapa({
-      margens() {
+      margens(pino) {
         IDIOMA.passa(); // mede já com os textos traduzidos
         if (solo()) return { t: 64, r: larga.matches && folha.open ? folha.offsetWidth : 14, b: $('cartao').offsetHeight + 50, l: 14 };
         if (!larga.matches) {
           const a = $('aviso'), baixa = innerHeight <= 640;
           if (!a.hidden && innerHeight <= 520) return { t: 8, r: a.offsetWidth + 20, b: 8, l: 170 };
           if (!a.hidden) return { t: baixa ? 14 : 34, r: 10, b: a.offsetHeight + 18, l: 10 };
+          const k = $('cartao'); // pino: entre o fim dos filtros e o alto do cartão, contando a altura do desenho
+          if (pino && !k.hidden && innerHeight > 520) return { t: $('filtros').getBoundingClientRect().bottom - $('tela').getBoundingClientRect().top + 66, r: 56, b: $('tela').getBoundingClientRect().bottom - k.getBoundingClientRect().top, l: 4 };
           return { t: $('filtros').offsetHeight + 2, r: innerHeight <= 520 ? 4 : baixa ? 100 : 56, b: baixa ? 48 : 76, l: 4 };
         }
         return { t: 14, r: folha.open ? folha.offsetWidth : 14, b: E.modo === 'oficial' ? 92 : 66, l: 14 };
@@ -3154,6 +3174,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     const f = $('faixa'); f.hidden = !sem;
     f.textContent = `${sem} sem local`; f.title = `${sem} ${F.regs.length === 1 && F.regs[0] !== SEM ? 'nesta região ' : ''}sem local no mapa · ver na Lista`;
     $('vazio').hidden = com.length > 0;
+    $('vazio').classList.toggle('repete', !l.length); // no computador a lista ao lado já diz isso
     $('vazio-txt').textContent = l.length ? 'Nenhum destes veículos tem posição conhecida no mapa.' : 'Nada por aqui com esses filtros.';
     cartao();
   }
@@ -3197,7 +3218,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     else { mapa.marca(E.marca); mapa.regioes(F.regs); mapa.repoe(lugar[E.modo].vista); }
     poeSolo(false); mostraAba(E.aba); o.volta(); if (E.aba === 'guia') roteiro.foco(deOnde).focus({ preventScroll: true });
   }
-  function saiSolo() { if (outra) return saiOutra(); poeSolo(false); soltaSel(); desenhaPinos(); $('tela').focus({ preventScroll: true }); }
+  function saiSolo() { if (outra) return saiOutra(); poeSolo(false); soltaSel(); desenhaPinos(); const v = E.sel && POR.get(E.sel); if (v && tem(v)) mapa.vaiPara(ponto(v), false); $('tela').focus({ preventScroll: true }); } // os filtros voltaram: o pino vai para o espaço livre
   function vaiAoMapa(v) {
     if (!tem(v)) return;
     if (!larga.matches) fechaFolha(true);

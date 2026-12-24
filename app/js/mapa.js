@@ -21,9 +21,9 @@
     const nos = new Map();
 
     /* ---- vista ---- */
-    const margens = () => ({ t: 0, r: 0, b: 0, l: 0, ...op.margens() });
+    const margens = pino => ({ t: 0, r: 0, b: 0, l: 0, ...op.margens(pino) });
     function centra(px, py, nk) {
-      const m = margens();
+      const m = margens(true);
       nk = lim(nk, kMin, kMin * ZOOM);
       return { x: px - (m.l - m.r) / 2 / nk, y: py - (m.t - m.b) / 2 / nk, k: nk };
     }

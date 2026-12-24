@@ -25,9 +25,11 @@
       const v = new Map(); for (const u of t.f) { const h = new URL(u).hostname; if (!v.has(h)) v.set(h, u); }
       return `<span>${v.size > 1 ? 'Fontes:' : 'Fonte:'}</span> ` + [...v].map(([h, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(IDIOMA.pronto(NOME[h] || h))}<span class="so-leitor"> (abre em outra aba)</span></a>`).join(', ');
     }
+    const abertos = new Set(), larga = matchMedia('(min-width: 900px)'); // gavetas abertas continuam abertas ao redesenhar
+    raiz.addEventListener('toggle', e => { const li = e.target.closest('[data-g]'), k = li ? li.dataset.g : 'perde'; if (e.target.isConnected) abertos[e.target.open ? 'add' : 'delete'](k); }, true);
     const cartao = t => { const ok = feitas.has(t.id);
       return `<li class="gi${ok ? ' feita' : ''}" data-g="${t.id}"><label><input type="checkbox" data-guia="${t.id}" ${ok ? 'checked' : ''}><svg class="gi-ic t-${t.tipo}" viewBox="0 0 24 24" aria-hidden="true"><path d="${DES[t.tipo]}"/></svg><strong id="gt-${t.id}">${x(t.t)}</strong></label>
-${t.ate ? `<p class="gi-ate${t.ate[1] === 'Before ' + C.find(c => c.n === t.c).fim ? ' no-fim' : ''}">${x(t.ate)}</p>` : ''}<p>${x(t.d)}</p>${t.dv ? `<p class="gi-dv"><b>Fontes divergem:</b> <span>${x(t.dv)}</span></p>` : ''}
+${t.ate ? `<p class="gi-ate${t.ate[1] === 'Before ' + C.find(c => c.n === t.c).fim ? ' no-fim' : ''}">${x(t.ate)}</p>` : ''}<p>${x(t.d)}</p>${t.dv ? `<details class="gi-dv"${abertos.has(t.id) ? ' open' : ''}><summary>Fontes divergem</summary><p>${x(t.dv)}</p></details>` : ''}
 <div class="gi-pe"><p>${fontes(t)}</p>${t.v && o.temVeiculo(t.v) ? `<button type="button" class="link" data-guia-v="${esc(t.v)}" aria-describedby="gt-${t.id}">Ver veículo</button>` : ''}${t.k && o.temCarta(t.k) ? `<button type="button" class="link" data-guia-k="${esc(t.k)}" aria-describedby="gt-${t.id}">Ver carta</button>` : ''}</div></li>`; };
     const grupo = (titulo, nota, l) => { const v = E.falta ? l.filter(t => !feitas.has(t.id)) : l; return v.length ? `<section class="gg"><h3>${titulo} <span class="gg-n">${quantas(l)}/${l.length}</span></h3><p class="nota">${nota}</p><ul>${v.map(cartao).join('')}</ul></section>` : ''; };
     const abas = () => `<div class="gcaps" role="group" aria-label="Capítulos">${C.map(c => { const l = do_(c.n), q = quantas(l); return `<button type="button" data-cap="${c.n}" aria-pressed="${E.cap === c.n}" aria-label="Capítulo ${c.n}: ${q} de ${l.length} feitas"><b>${c.n}</b>${q === l.length ? '<i>✓</i>' : `<i style="--p:${Math.round(q / l.length * 100)}%"></i>`}</button>`; }).join('')}</div>`;
@@ -35,6 +37,7 @@ ${t.ate ? `<p class="gi-ate${t.ate[1] === 'Before ' + C.find(c => c.n === t.c).f
     // como achar de novo, depois de redesenhar, o que estava com o foco
     function chaveFoco(a) {
       const d = a.dataset, li = a.closest('[data-g]');
+      if (a.matches('summary')) return li ? `[data-g="${li.dataset.g}"] summary` : '.gperde summary';
       if (li) return `[data-g="${li.dataset.g}"] ` + (d.guia ? 'input' : d.guiaV ? '[data-guia-v]' : d.guiaK ? '[data-guia-k]' : `a[href="${CSS.escape(a.getAttribute('href') || '')}"]`);
       return d.cap ? `${a.classList.contains('gprox') ? '.gprox' : '.gcaps '}[data-cap="${d.cap}"]` : d.gf ? `[data-gf="${d.gf}"]` : 'gzera' in d ? '[data-gzera]' : a.matches('.doa') ? '.doa' : '#guia-t';
     }
@@ -48,7 +51,7 @@ ${t.ate ? `<p class="gi-ate${t.ate[1] === 'Before ' + C.find(c => c.n === t.c).f
       const st = raiz.scrollTop, a = raiz.contains(document.activeElement) ? document.activeElement : null, foco = a && chaveFoco(a), c = capAtual();
       raiz.innerHTML = `<div class="gtopo"><h2 id="guia-t" tabindex="-1">Em que capítulo você está?</h2>${abas()}<p class="nota gspoiler">Contém spoilers: fala das missões da história.</p></div>` + (!c ? `<div class="gvazio"><p><b>Escolha o seu capítulo</b></p><p>Você vê o que some quando ele acaba e o que vale a pena fazer. Os outros ficam escondidos, para não dar spoiler.</p></div>` : `
 <section class="gcap" aria-label="Capítulo ${c.n}"><p class="gcap-n">Capítulo ${c.n}</p><p class="gcap-t" role="heading" aria-level="3">${esc(IDIOMA.pronto(c.onde))}</p><p class="gcap-f"><span>Acaba na missão</span> <b>${esc(IDIOMA.pronto(c.fim))}</b></p><div id="g-res">${resumo(c)}</div>
-<dl><div><dt>Você perde</dt><dd>${x(c.perde)}</dd></div><div><dt>Fica com você</dt><dd>${x(c.fica)}</dd></div></dl></section>
+<details class="gperde"${larga.matches || abertos.has('perde') ? ' open' : ''}><summary>O que você perde e o que fica</summary><dl><div><dt>Você perde</dt><dd>${x(c.perde)}</dd></div><div><dt>Fica com você</dt><dd>${x(c.fica)}</dd></div></dl></details></section>
 <div class="seg gseg" role="group" aria-label="Mostrar tarefas"><button type="button" data-gf="todas" aria-pressed="${!E.falta}">Todas</button><button type="button" data-gf="falta" aria-pressed="${E.falta}">Faltando</button></div>
 ${grupo('Só dá para fazer agora', 'Some ou fica diferente se você passar do ponto. Em ordem da história.', do_(c.n).filter(t => t.g === 'so'))}
 ${grupo('Vale a pena fazer', 'Começa neste capítulo e não some. Muita gente passa direto.', do_(c.n).filter(t => t.g === 'ini'))}
@@ -57,7 +60,7 @@ ${E.falta && quantas(do_(c.n)) === do_(c.n).length ? '<div class="gvazio"><p><b>
 ${C.some(z => z.n === c.n + 1) ? `<button type="button" class="bt grande gprox" data-cap="${c.n + 1}">Abrir o Capítulo ${c.n + 1}</button>` : ''}`)
         + `${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook e do GTABase, lidas em 24/12/2026. Não conferimos dentro do jogo e pode haver erro.</p>${quantas(T) ? '<button type="button" class="link gzera" data-gzera>Zerar guia</button>' : ''}`;
       raiz.scrollTop = topo ? 0 : st;
-      if (foco) { const e = raiz.querySelector(foco) || titulo(); e.focus({ preventScroll: true }); }
+      if (foco) { let e = raiz.querySelector(foco); if (e && !e.getClientRects().length) e = e.closest('.gi')?.querySelector('input'); (e || titulo()).focus({ preventScroll: true }); }
     }
     raiz.addEventListener('change', e => {
       const id = e.target.dataset.guia; if (!id) return;
@@ -65,7 +68,7 @@ ${C.some(z => z.n === c.n + 1) ? `<button type="button" class="bt grande gprox" 
       // em Faltando a tarefa marcada sai da lista: o foco passa para a vizinha, não para o começo da página
       const todas = [...raiz.querySelectorAll('.gi')], i = todas.findIndex(l => l.dataset.g === id), viz = document.activeElement === e.target && (todas[i + 1] || todas[i - 1]);
       desenha(); const li = raiz.querySelector(`[data-g="${id}"]`); if (!li && viz) raiz.querySelector(`[data-guia="${viz.dataset.g}"]`)?.focus(); if (li && feitas.has(id)) li.classList.add('agora');
-      if (quantas(do_(c.n)) === do_(c.n).length && antes < do_(c.n).length) o.toast(`Capítulo ${c.n} completo!`);
+      if (quantas(do_(c.n)) === do_(c.n).length && antes < do_(c.n).length && !E.falta && raiz.querySelector('#g-res').getBoundingClientRect().bottom < 60) o.toast(`Capítulo ${c.n} completo!`);
       o.mudou();
     });
     raiz.addEventListener('click', e => {

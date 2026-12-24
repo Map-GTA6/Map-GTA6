@@ -316,13 +316,15 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
 <p>${E.modo === 'oficial' ? 'A maioria dos pinos foi medida em capturas do mapa do jogo. Os outros são aproximados, e a ficha avisa. Quando só se sabe o quadrado, ele aparece contornado e os pinos ficam em fileiras dentro dele, sem indicar o ponto exato. Ao filtrar por região, ficam claros os quadrados dela; a divisão em regiões é nossa.' : 'Toda posição é aproximada: os guias só dão um quadrado ou uma área. O desenho é nosso e não segue o mapa do jogo.'}</p></details>`;
   function iniciaMapa() {
     mapa = Mapa({
-      margens() {
+      margens(pino) {
         IDIOMA.passa(); // mede já com os textos traduzidos
         if (solo()) return { t: 64, r: larga.matches && folha.open ? folha.offsetWidth : 14, b: $('cartao').offsetHeight + 50, l: 14 };
         if (!larga.matches) {
           const a = $('aviso'), baixa = innerHeight <= 640;
           if (!a.hidden && innerHeight <= 520) return { t: 8, r: a.offsetWidth + 20, b: 8, l: 170 };
           if (!a.hidden) return { t: baixa ? 14 : 34, r: 10, b: a.offsetHeight + 18, l: 10 };
+          const k = $('cartao'); // pino: entre o fim dos filtros e o alto do cartão, contando a altura do desenho
+          if (pino && !k.hidden && innerHeight > 520) return { t: $('filtros').getBoundingClientRect().bottom - $('tela').getBoundingClientRect().top + 66, r: 56, b: $('tela').getBoundingClientRect().bottom - k.getBoundingClientRect().top, l: 4 };
           return { t: $('filtros').offsetHeight + 2, r: innerHeight <= 520 ? 4 : baixa ? 100 : 56, b: baixa ? 48 : 76, l: 4 };
         }
         return { t: 14, r: folha.open ? folha.offsetWidth : 14, b: E.modo === 'oficial' ? 92 : 66, l: 14 };
@@ -416,6 +418,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     const f = $('faixa'); f.hidden = !sem;
     f.textContent = `${sem} sem local`; f.title = `${sem} ${F.regs.length === 1 && F.regs[0] !== SEM ? 'nesta região ' : ''}sem local no mapa · ver na Lista`;
     $('vazio').hidden = com.length > 0;
+    $('vazio').classList.toggle('repete', !l.length); // no computador a lista ao lado já diz isso
     $('vazio-txt').textContent = l.length ? 'Nenhum destes veículos tem posição conhecida no mapa.' : 'Nada por aqui com esses filtros.';
     cartao();
   }
@@ -459,7 +462,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     else { mapa.marca(E.marca); mapa.regioes(F.regs); mapa.repoe(lugar[E.modo].vista); }
     poeSolo(false); mostraAba(E.aba); o.volta(); if (E.aba === 'guia') roteiro.foco(deOnde).focus({ preventScroll: true });
   }
-  function saiSolo() { if (outra) return saiOutra(); poeSolo(false); soltaSel(); desenhaPinos(); $('tela').focus({ preventScroll: true }); }
+  function saiSolo() { if (outra) return saiOutra(); poeSolo(false); soltaSel(); desenhaPinos(); const v = E.sel && POR.get(E.sel); if (v && tem(v)) mapa.vaiPara(ponto(v), false); $('tela').focus({ preventScroll: true }); } // os filtros voltaram: o pino vai para o espaço livre
   function vaiAoMapa(v) {
     if (!tem(v)) return;
     if (!larga.matches) fechaFolha(true);
