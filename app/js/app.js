@@ -174,9 +174,9 @@
     const p = peguei.has(v.id), n = esc(v.nome), fim = ' · ' + esc(v.regiao || ''); let onde = local(v);
     if (semReg && v.regiao && onde.endsWith(fim)) onde = onde.slice(0, -fim.length);
     return `<li class="item${p ? ' pego' : ''}" data-id="${esc(v.id)}">
-<div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}</button>${credito(v)}</div>
+<div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}<i class="tp cor-${v.categoria}">${ARTE.icone(v.categoria)}</i></button>${credito(v)}</div>
 <label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${onde}</span>
-<span class="precos"><span>Registro: ${pRegistro(v)}</span><span>${rVenda(v)}: ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
+<span class="precos"><span><em>Registro</em> ${pRegistro(v)}</span><span><em>${rVenda(v)}</em> ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
 <div class="pe">${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${v.missao && v.missao.perdivel === true ? '<span class="selo s-perde">Dá para perder</span>' : ''}
 <span class="acoes">${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver no mapa: ${n}">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
@@ -207,7 +207,7 @@
     let h = '';
     if (!l.length) {
       const nada = F.status === 'pegos' && !V.some(v => peguei.has(v.id)), cheio = F.status === 'faltando' && V.every(v => peguei.has(v.id));
-      h = `<div class="nada"><p>${nada ? 'Você ainda não marcou nenhum veículo.' : cheio ? 'Garagem completa!' : 'Nada por aqui com esses filtros.'}</p><button type="button" class="bt forte" data-acao="limpar">Limpar filtros</button></div>`;
+      h = `<div class="nada"><span class="nada-i${cheio ? ' cheio' : ''}" aria-hidden="true">${cheio && conq ? conq.trofeu() : ARTE.icone(F.cats[0] || 'carro')}</span><strong>${nada ? 'Você ainda não marcou nenhum veículo.' : cheio ? 'Garagem completa!' : 'Nada por aqui com esses filtros.'}</strong>${nada ? '<p>Marque os que você já tem e eles aparecem aqui.</p>' : ''}<button type="button" class="bt forte" data-acao="limpar">Limpar filtros</button></div>`;
     } else if (F.ordem === 'regiao') {
       for (const r of REGS) { const g = l.filter(v => v.reg === r); if (g.length) h += `<h2 class="grupo">${esc(nomeReg(r))} <span>${g.length}</span></h2><ul class="itens">${g.map(linha).join('')}</ul>`; }
     } else {
@@ -219,7 +219,7 @@
     alvo.innerHTML = h; FOTOS.observa($('lista'));
     if (foco) {
       const its = alvo.querySelectorAll('.item'), it = (fid && acha(alvo, fid.dataset.id)) || its[Math.min(idx, its.length - 1)];
-      ((it && it.querySelector('input')) || $('n-lista')).focus({ preventScroll: true });
+      ((it && it.querySelector('input')) || alvo.querySelector('.nada .bt') || $('n-lista')).focus({ preventScroll: true });
     }
   }
   function desenhaProgresso() {
@@ -229,14 +229,17 @@
 <progress max="${V.length}" value="${n}" aria-label="Progresso total"></progress>
 ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data-acao="semfoto" aria-pressed="${F.foto === 'sem'}">${F.foto === 'sem' ? 'Mostrar todos de novo' : `${plural(V.filter(semFoto).length, 'veículo', 'veículos')} sem foto: ver quais`}</button>` : ''}<div data-fotos-off></div>
 <ul>${Object.keys(CATS).map(c => { const t = V.filter(v => v.categoria === c), k = t.filter(v => peguei.has(v.id)).length; return t.length ? `<li class="cor-${c}"><span>${ARTE.icone(c)}<em>${CATS[c][0]}</em></span><span><em>${k} de ${t.length}</em></span><progress max="${t.length}" value="${k}" aria-label="${CATS[c][0]}"></progress></li>` : ''; }).join('')}</ul>`;
+    $('progresso').classList.toggle('cheio', n === V.length);
     if (window.FOTOS_OFF) FOTOS_OFF.desenha();
     if (conq) document.querySelectorAll('.cq-bt').forEach(b => { b.innerHTML = conq.botao(); });
   }
   function desenhaFiltros() {
     const b = filtrados('cats'), foco = document.activeElement && document.activeElement.dataset.cat;
-    $('chips').innerHTML = `<button type="button" class="chip" data-cat="" aria-pressed="${!F.cats.length}">Todos <b>${b.length}</b></button>` + Object.keys(CATS).map(c => {
+    const pegos = c => { const l = V.filter(v => !c || v.categoria === c); return [l.filter(v => peguei.has(v.id)).length, l.length]; };
+    const dica = c => { const [n, t] = pegos(c); return `title="${n} de ${t} pegos"`; }, barra = c => { const [n, t] = pegos(c); return `<progress aria-hidden="true"${c ? ` class="cor-${c}"` : ''} max="${t || 1}" value="${n}"></progress>`; };
+    $('chips').innerHTML = `<button type="button" class="chip" data-cat="" aria-pressed="${!F.cats.length}" ${dica('')}><span class="cn">Todos</span> <b>${b.length}</b>${barra('')}</button>` + Object.keys(CATS).map(c => {
       const n = b.filter(v => v.categoria === c).length, on = F.cats.includes(c);
-      return `<button type="button" class="chip" data-cat="${c}" aria-pressed="${on}" ${n || on ? '' : 'disabled'}><span class="cor-${c}">${ARTE.icone(c)}</span>${CATS[c][0]} <b>${n}</b></button>`;
+      return `<button type="button" class="chip" data-cat="${c}" aria-pressed="${on}" ${n || on ? '' : 'disabled'} ${dica(c)}><span class="cor-${c}">${ARTE.icone(c)}</span><span class="cn">${CATS[c][0]}</span> <b>${n}</b>${barra(c)}</button>`;
     }).join('');
     if (foco != null) { const e = $('chips').querySelector(`[data-cat="${foco}"]`); if (e) e.focus({ preventScroll: true }); }
     $('seg').querySelectorAll('button').forEach(e => e.setAttribute('aria-pressed', e.dataset.status === F.status));
@@ -304,18 +307,24 @@ ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para sabe
   const RAIO = { quadrado: 62, area: 95 };
   const ponto = v => E.modo === 'oficial' ? pontoOf(v) : ({ id: v.id, x: v.mapa.x * 10, y: v.mapa.y * 10, r: RAIO[v.mapa_precisao] || 80 });
   const rotulo = v => `${v.nome}, ${T(CATS[v.categoria][1])}, ${oculta(v.local_nome, v, E.spoiler) || T('local desconhecido')}, ${T(CONF[v.confianca][1])}${peguei.has(v.id) ? ', ' + T('já peguei') : ''}`;
-  const legendaH = () => `<h2>Mapa</h2><div class="seg largo" role="group" aria-label="Mapa de fundo">${[['oficial', 'Mapa oficial'], ['esquema', 'Esquema']].map(([b, n]) => `<button type="button" data-base="${b}" aria-pressed="${E.base === b}">${n}</button>`).join('')}</div>
-${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, guardado só neste aparelho.</p><button type="button" class="bt" id="arq-tira">Remover meu arquivo</button>'
-    : `<p>A imagem vem do site da Rockstar Games${window.MAPA_OFF ? '.</p><div id="mapa-off"></div><p>Você também pode usar uma cópia sua:</p>' : ' e precisa de internet. Se você baixou o mapa de lá, use o seu arquivo: funciona offline.</p>'}<button type="button" class="bt" id="arq-abre">Usar meu arquivo do mapa</button>`) + '<div id="mapa-hd"></div><p id="arq-msg" class="msg" role="status"></p>' : ''}
-<h2>Legenda</h2><ul>${Object.keys(CATS).map(c => `<li><i class="lg cor-${c}">${ARTE.icone(c)}</i>${CATS[c][0]}</li>`).join('')}</ul>
+  const aberta = q => { const e = $('legenda').querySelector(q); return e && e.open ? ' open' : ''; };
+  const legendaH = () => `<div class="pcab"><h2>Camadas</h2><button type="button" class="xis" id="leg-x" aria-label="Fechar">×</button></div><div class="seg largo" role="group" aria-label="Mapa de fundo">${[['oficial', 'Mapa oficial'], ['esquema', 'Esquema']].map(([b, n]) => `<button type="button" data-base="${b}" aria-pressed="${E.base === b}">${n}</button>`).join('')}</div>
+${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summary>Alta resolução e offline</summary>` + (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, guardado só neste aparelho.</p><button type="button" class="bt" id="arq-tira">Remover meu arquivo</button>'
+    : `<p>A imagem vem do site da Rockstar Games${window.MAPA_OFF ? '.</p><div id="mapa-off"></div><p>Você também pode usar uma cópia sua:</p>' : ' e precisa de internet. Se você baixou o mapa de lá, use o seu arquivo: funciona offline.</p>'}<button type="button" class="bt" id="arq-abre">Usar meu arquivo do mapa</button>`) + '<div id="mapa-hd"></div><p id="arq-msg" class="msg" role="status"></p></details>' : ''}
+<details class="leg-pinos"${aberta('.leg-pinos')}><summary>Como ler os pinos</summary><ul>${Object.keys(CATS).map(c => `<li><i class="lg cor-${c}">${ARTE.icone(c)}</i>${CATS[c][0]}</li>`).join('')}</ul>
 <ul><li><i class="lg b-confirmado"></i>Borda cheia: fontes concordam</li><li><i class="lg b-provavel"></i>Tracejada: provável</li><li><i class="lg b-nao_verificado"></i>Pontilhada: não verificado</li><li><i class="lg feito">✓</i>Já peguei</li><li><i class="lg num">12</i>Vários veículos juntos</li><li><i class="lg bandeira">⚑</i>Meu marcador</li></ul>
-<p>${E.modo === 'oficial' ? 'A maioria dos pinos foi medida em capturas do mapa do jogo. Os outros são aproximados, e a ficha avisa. Quando só se sabe o quadrado, ele aparece contornado e os pinos ficam em fileiras dentro dele, sem indicar o ponto exato. Ao filtrar por região, ficam claros os quadrados dela; a divisão em regiões é nossa.' : 'Toda posição é aproximada: os guias só dão um quadrado ou uma área. O desenho é nosso e não segue o mapa do jogo.'}</p>`;
+<p>${E.modo === 'oficial' ? 'A maioria dos pinos foi medida em capturas do mapa do jogo. Os outros são aproximados, e a ficha avisa. Quando só se sabe o quadrado, ele aparece contornado e os pinos ficam em fileiras dentro dele, sem indicar o ponto exato. Ao filtrar por região, ficam claros os quadrados dela; a divisão em regiões é nossa.' : 'Toda posição é aproximada: os guias só dão um quadrado ou uma área. O desenho é nosso e não segue o mapa do jogo.'}</p></details>`;
   function iniciaMapa() {
     mapa = Mapa({
       margens() {
         IDIOMA.passa(); // mede já com os textos traduzidos
         if (solo()) return { t: 64, r: larga.matches && folha.open ? folha.offsetWidth : 14, b: $('cartao').offsetHeight + 50, l: 14 };
-        if (!larga.matches) return { t: $('filtros').offsetHeight + 6, r: 14, b: E.modo === 'oficial' ? 130 : 104, l: 14 };
+        if (!larga.matches) {
+          const a = $('aviso'), baixa = innerHeight <= 640;
+          if (!a.hidden && innerHeight <= 520) return { t: 8, r: a.offsetWidth + 20, b: 8, l: 170 };
+          if (!a.hidden) return { t: baixa ? 14 : 34, r: 10, b: a.offsetHeight + 18, l: 10 };
+          return { t: $('filtros').offsetHeight + 2, r: innerHeight <= 520 ? 4 : baixa ? 100 : 56, b: baixa ? 48 : 76, l: 4 };
+        }
         return { t: 14, r: folha.open ? folha.offsetWidth : 14, b: E.modo === 'oficial' ? 92 : 66, l: 14 };
       },
       imagem: estadoImagem,
@@ -351,10 +360,10 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
   }
 
   /* ---- mapa oficial ou esquema ---- */
-  let montado = false, arquivo = null, falhou = false; // arquivo = endereço blob: da imagem da pessoa
+  let abriu = false, montado = false, arquivo = null, falhou = false; // arquivo = endereço blob: da imagem da pessoa
   function estadoImagem(s) {
     $('carregando').hidden = s !== 'carregando';
-    if (s === 'ok') document.dispatchEvent(new Event('garagem:mapa'));
+    if (s === 'ok') { document.dispatchEvent(new Event('garagem:mapa')); if (!E.avisoVisto && !abriu && !larga.matches && E.aba === 'mapa' && !outra) { abriu = true; mapa.abertura(); } }
     if (s === 'hdfalhou') { HD.descarta(); return; } // quadros ilegíveis: volta ao mapa normal
     if (s !== 'falhou') return;
     falhou = true;
@@ -382,6 +391,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
   $('mapa-denovo').onclick = () => { falhou = false; trocaMapa(); };
   $('legenda').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'leg-x') { legenda(false); $('z-legenda').focus(); }
     if (b.dataset.base) { E.base = b.dataset.base; falhou = false; trocaMapa(); $('legenda').querySelector(`[data-base="${b.dataset.base}"]`).focus(); }
     if (b.id === 'arq-abre') $('arq').click();
     if (b.id === 'arq-tira') {
@@ -404,7 +414,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
     mapa.seleciona(sel && tem(sel) ? ponto(sel) : null);
     mapa.dados(com.map(ponto), String(++versao));
     const f = $('faixa'); f.hidden = !sem;
-    f.textContent = `${sem} ${F.regs.length === 1 && F.regs[0] !== SEM ? 'nesta região ' : ''}sem local no mapa · ver na Lista`;
+    f.textContent = `${sem} sem local`; f.title = `${sem} ${F.regs.length === 1 && F.regs[0] !== SEM ? 'nesta região ' : ''}sem local no mapa · ver na Lista`;
     $('vazio').hidden = com.length > 0;
     $('vazio-txt').textContent = l.length ? 'Nenhum destes veículos tem posição conhecida no mapa.' : 'Nada por aqui com esses filtros.';
     cartao();
@@ -464,7 +474,7 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
     const aperta = fundo - fil - 8 < 320 && !larga.matches; document.body.classList.toggle('sem-filtros', aperta);
     l.style.maxHeight = Math.max(90, Math.min(440, fundo - (aperta ? topo : fil) - 8)) + 'px';
   }
-  addEventListener('resize', cabeLegenda);
+  addEventListener('resize', cabeLegenda); $('legenda').addEventListener('toggle', cabeLegenda, true);
   $('z-mais').onclick = () => mapa.zoomBt(1.7);
   $('z-menos').onclick = () => mapa.zoomBt(1 / 1.7);
   $('z-centro').onclick = () => { mapa.volta(); salvaLogo(); };
@@ -491,6 +501,8 @@ ${E.base === 'oficial' ? (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, gu
   /* ---- folha (ficha, grupo, sobre) ---- */
   const folha = $('folha'); let pilha = [], volta = null, revelado = null;
   function topoFolha() { return pilha[pilha.length - 1]; }
+  const estiloAberto = document.head.appendChild(document.createElement('style'));
+  function marcaAberto() { const t = folha.open && topoFolha(); estiloAberto.textContent = t && t.id ? `:is(#lista,#cartas) [data-id="${CSS.escape(t.id)}"]{--aberto:2px solid var(--text)}` : ''; }
   const fontes = (l, vazio) => {
     const u = (Array.isArray(l) ? l : []).map(url).filter(Boolean);
     return u.length ? `<ul class="fontes">${u.map(x => `<li><a href="${esc(x.href)}" target="_blank" rel="noopener noreferrer">${esc(x.hostname.replace(/^www\./, ''))}<span class="so-leitor"> (abre em outra aba)</span></a></li>`).join('')}</ul>` : `<p class="ni">${vazio}</p>`;
@@ -538,21 +550,22 @@ ${mostra ? '<h4>Fontes da missão</h4>' + fontes(m.fontes, 'Sem fonte') : ''}`;
   }
   function hFicha(v) {
     const p = peguei.has(v.id), mostra = E.spoiler || revelado === v.id, ni = '<span class="ni">não informado</span>';
-    return `<figure class="foto"><div class="quadro">${foto(v, true)}</div><figcaption class="credito">${credito(v, true)}</figcaption></figure>
-<h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub">${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</p><p>${selo(v.confianca)}</p>
-<button type="button" class="bt grande${p ? '' : ' forte'}" data-acao="alterna">${p ? '✓ Peguei (toque para desmarcar)' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>
-${hMinhaFoto(v)}
+    return `<div class="heroi cor-${v.categoria}"><figure class="foto"><div class="quadro">${foto(v, true)}</div><figcaption class="credito">${credito(v, true)}</figcaption></figure>
+<div class="heroi-t"><h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub"><span class="cor-${v.categoria}">${ARTE.icone(v.categoria)}</span><span>${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</span>${selo(v.confianca)}</p></div></div>
+<dl class="valores"><div><dt>Registro</dt><dd>${pRegistro(v)}</dd></div><div><dt>${rVenda(v)}</dt><dd>${pVenda(v)}${nVenda(v) ? `<small>${nVenda(v)}</small>` : ''}</dd></div></dl>
+<div class="acao2"><button type="button" class="bt grande${p ? ' feito' : ' forte'}" data-acao="alterna"${p ? ' aria-label="Peguei (toque para desmarcar)"' : ''}>${p ? '✓ Peguei' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>${tem(v) ? '<button type="button" class="bt" data-acao="ver">Ver no mapa</button>' : ''}</div>
 <h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
-<h3>Local</h3><p>${local(v)}</p>${v.local_divergencia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${semSpoiler(v.local_divergencia, v, mostra)}</p>` : ''}${tem(v) ? `<p class="nota">${E.modo === 'oficial' ? (v.oficial && v.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : v.oficial ? 'Posição aproximada: marcada no nome do lugar no mapa. O ponto exato não é conhecido.' : `Só se sabe o quadrado ${v.quad.g} do mapa oficial. O lugar do pino dentro dele não indica o ponto exato.`) : v.mapa_precisao === 'quadrado' ? 'Pino aproximado: os guias indicam só o quadrado do mapa.' : v.mapa_precisao === 'area' ? 'Pino bem aproximado: só se sabe a área.' : 'Pino aproximado.'}</p><button type="button" class="bt" data-acao="ver">Ver no mapa</button>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}
+<h3>Local</h3><p>${local(v)}</p>${v.local_divergencia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${semSpoiler(v.local_divergencia, v, mostra)}</p>` : ''}${tem(v) ? `<p class="nota">${E.modo === 'oficial' ? (v.oficial && v.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : v.oficial ? 'Posição aproximada: marcada no nome do lugar no mapa. O ponto exato não é conhecido.' : `Só se sabe o quadrado ${v.quad.g} do mapa oficial. O lugar do pino dentro dele não indica o ponto exato.`) : v.mapa_precisao === 'quadrado' ? 'Pino aproximado: os guias indicam só o quadrado do mapa.' : v.mapa_precisao === 'area' ? 'Pino bem aproximado: só se sabe a área.' : 'Pino aproximado.'}</p>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}
 <h3>Missão necessária</h3>${hMissao(v, mostra)}
 <h3>Requisitos</h3><p>${semSpoiler(v.requisitos, v, mostra) || ni}</p>
-<h3>Preços</h3><dl class="tab"><div><dt>Registro</dt><dd>${pRegistro(v)}</dd></div><div><dt>${rVenda(v)}</dt><dd>${pVenda(v)}${nVenda(v) ? `<small>${nVenda(v)}</small>` : ''}</dd></div>${v.compra != null ? `<div><dt>Compra</dt><dd>${preco(v.compra)}</dd></div>` : ''}</dl>
+${v.compra != null || CONF[v.precos_confianca] || v.precos_obs || (v.precos_fontes || []).length ? '<h3>Preços</h3>' : ''}${v.compra != null ? `<dl class="tab"><div><dt>Compra</dt><dd>${preco(v.compra)}</dd></div></dl>` : ''}
 ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.precos_obs ? `<p class="nota">${esc(v.precos_obs)}</p>` : ''}${(v.precos_fontes || []).length ? '<h4>Fontes dos preços</h4>' + fontes(v.precos_fontes, 'Sem fonte') : ''}
+${hMinhaFoto(v)}
 <h3>Fontes</h3>${fontes(v.fontes, 'Sem fonte')}`;
   }
   /* ---- cópia do progresso: um arquivo com o que está marcado, para outro aparelho ou depois de apagar o app ---- */
   let msgCopia = '', desfazCopia = null;
-  const hCopia = () => `<p>Salve um arquivo com os veículos e as cartas marcados e recupere depois, neste ou em outro aparelho. As suas fotos não vão no arquivo.</p><div class="copia"><button type="button" class="bt" data-acao="copia">Salvar cópia</button><button type="button" class="bt" data-acao="recupera">Recuperar cópia</button></div><div class="copia-msg" role="status">${msgCopia ? `<p>${msgCopia}</p>${desfazCopia ? '<button type="button" class="link" data-acao="descopia">Desfazer</button>' : ''}` : ''}</div>`;
+  const hCopia = () => `<p>Salve um arquivo com os veículos e as cartas marcados e recupere depois, neste ou em outro aparelho. As suas fotos não vão no arquivo.</p><div class="copia"><button type="button" class="bt" data-acao="copia">Salvar cópia</button><button type="button" class="bt" data-acao="recupera">Recuperar cópia</button><button type="button" class="link" data-acao="zerar" ${V.some(v => peguei.has(v.id)) ? '' : 'disabled'}>Zerar progresso</button></div><div class="copia-msg" role="status">${msgCopia ? `<p>${msgCopia}</p>${desfazCopia ? '<button type="button" class="link" data-acao="descopia">Desfazer</button>' : ''}` : ''}</div>`;
   function avisaCopia(m, desfaz) { msgCopia = m; desfazCopia = desfaz || null; if (folha.open) { desenhaFolha(); const e = document.querySelector('.copia-msg'); if (e) requestAnimationFrame(() => e.scrollIntoView({ block: 'nearest' })); } }
   function salvaCopia() {
     const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [];
@@ -578,30 +591,34 @@ ${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${v.preco
     premia(antes);
   }
   $('arq-copia').onchange = e => { const a = e.target.files[0]; e.target.value = ''; if (a) leCopia(a); };
+  const dob = (t, h) => `<details class="dob" data-dob="${t}"><summary><h3>${t}</h3></summary><div>${h}</div></details>`; // seção que abre, no Sobre
+  $('folha-c').addEventListener('scroll', e => folha.classList.toggle('rolou', e.target.scrollTop > 260), { passive: true }); // na carta, o topo ganha fundo quando o texto chega nele
   function hSobre() {
     const n = f => V.filter(f).length, d = /^(\d{4})-(\d\d)-(\d\d)/.exec(D.atualizado_em || '');
-    return `<h2 id="folha-t" tabindex="-1">Sobre os dados</h2>
+    return `<h2 id="folha-t" tabindex="-1">Sobre os dados</h2><p class="nota sb-data"><span>Atualizado em</span> <span>${d ? IDIOMA.id === 'en' ? new Date(d[0]).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : `${d[3]}/${d[2]}/${d[1]}` : 'não informado'}</span></p>
 <p class="alerta neutro">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.</p>
-<h3>Apoie o projeto</h3><p>O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.</p><p><a class="bt grande forte apoio" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><span>Apoiar no Ko-fi</span><span class="so-leitor"> (abre em outra aba)</span></a></p>
-<h3>Seu progresso</h3><p>Fica só neste aparelho e neste navegador. Limpar os dados do navegador apaga tudo, inclusive as suas fotos.</p>${hCopia()}
-<h3>De onde vêm</h3><p>${esc(D.aviso || 'De resumos de busca de guias publicados na internet.')}</p><p>Nem tudo foi conferido nas páginas originais e nada foi conferido dentro do jogo. Pode haver erro.</p>
-<p>A lista pode estar incompleta: aqui há ${V.length} veículos, e os guias divergem sobre o total.</p>
-<h3>O que falta</h3><ul class="pontos"><li>${n(v => !tem(v))} sem posição no mapa e ${n(v => v.reg === SEM)} sem região conhecida.</li><li>${n(v => v.registro == null)} sem preço de registro e ${n(v => v.venda == null)} sem preço de venda.</li><li>${n(v => (v.missao_status || 'desconhecido') === 'desconhecido')} sem informação sobre missão.</li><li>${n(semFoto)} sem foto; no lugar aparece uma ilustração da categoria.</li></ul><p>Quando não sabemos, aparece “não informado” ou “local desconhecido”.</p>
-<h3>Selos</h3><dl class="selos"><dt>${selo('confirmado')}</dt><dd>Mais de uma fonte diz o mesmo. Uma pode ter copiado a outra; não quer dizer conferido no jogo.</dd><dt>${selo('provavel')}</dt><dd>Uma fonte só, ou fontes com alguma diferença.</dd><dt>${selo('nao_verificado')}</dt><dd>Sem local claro ou com informação em conflito.</dd></dl>
-<h3>Mapa</h3><p>O mapa oficial é da Rockstar Games e é baixado do <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">site dela</a>. ${window.MAPA_OFF ? 'O app guarda uma cópia só neste aparelho, para abrir sem internet; dá para remover em Camadas.' : 'Só fica guardado neste aparelho se você baixar a alta resolução ou escolher um arquivo seu, em Camadas.'} Quando o mapa não abre, aparece o esquema, um desenho nosso que não segue a costa nem as ruas do jogo.</p><p>A maior parte dos pinos foi medida em capturas do mapa do jogo publicadas pelo PowerPyx. Nos demais, o pino fica no nome do lugar ou no quadrado da grade, e a ficha avisa. A região de cada lugar foi deduzida por nós.</p>
-${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é o valor lido no painel de escaneamento, no lugar onde o veículo aparece. Não é o valor em estado perfeito, e guias às vezes dão outro bem maior; quando há, ele aparece como “guia”. “Venda (perfeito)” só aparece quando a fonte diz que o valor é do veículo sem danos. Nos outros casos fica “Venda”, com o aviso de que o estado não foi informado. Danos reduzem o valor.</p>
-<h3>Fotos</h3><p>As fotos vêm dos sites citados embaixo de cada uma e ${window.FOTOS_OFF ? 'ficam guardadas só neste aparelho depois de vistas ou baixadas; antes disso precisam de internet' : 'precisam de internet'}. As que você adiciona ficam só neste aparelho, funcionam sem internet e aparecem no lugar das do site.</p><div data-fotos-off></div>
+<section class="sb-cx sb-doa"><h3>Apoie o projeto</h3><p>O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.</p><p><a class="bt grande forte apoio" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><span>Apoiar no Ko-fi</span><span class="so-leitor"> (abre em outra aba)</span></a></p></section>
+<section class="sb-cx"><h3>Seu progresso</h3><p>Fica só neste aparelho e neste navegador. Limpar os dados do navegador apaga tudo, inclusive as suas fotos.</p>${hCopia()}</section>
 <label class="op"><input type="checkbox" data-spoiler ${E.spoiler ? 'checked' : ''}> <span>Mostrar sempre os nomes de missão</span></label>
-<h3>Atualizado em</h3><p>${d ? IDIOMA.id === 'en' ? new Date(d[0]).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : `${d[3]}/${d[2]}/${d[1]}` : 'não informado'}</p><h3>Fontes gerais</h3>${fontes(D.fontes_gerais, 'Sem fonte')}`;
+${dob('De onde vêm', `<p>${esc(D.aviso || 'De resumos de busca de guias publicados na internet.')}</p><p>Nem tudo foi conferido nas páginas originais e nada foi conferido dentro do jogo. Pode haver erro.</p>
+<p>A lista pode estar incompleta: aqui há ${V.length} veículos, e os guias divergem sobre o total.</p>`)}
+${dob('O que falta', `<ul class="pontos"><li>${n(v => !tem(v))} sem posição no mapa e ${n(v => v.reg === SEM)} sem região conhecida.</li><li>${n(v => v.registro == null)} sem preço de registro e ${n(v => v.venda == null)} sem preço de venda.</li><li>${n(v => (v.missao_status || 'desconhecido') === 'desconhecido')} sem informação sobre missão.</li><li>${n(semFoto)} sem foto; no lugar aparece uma ilustração da categoria.</li></ul><p>Quando não sabemos, aparece “não informado” ou “local desconhecido”.</p>`)}
+${dob('Selos', `<dl class="selos"><dt>${selo('confirmado')}</dt><dd>Mais de uma fonte diz o mesmo. Uma pode ter copiado a outra; não quer dizer conferido no jogo.</dd><dt>${selo('provavel')}</dt><dd>Uma fonte só, ou fontes com alguma diferença.</dd><dt>${selo('nao_verificado')}</dt><dd>Sem local claro ou com informação em conflito.</dd></dl>`)}
+${dob('Mapa', `<p>O mapa oficial é da Rockstar Games e é baixado do <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">site dela</a>. ${window.MAPA_OFF ? 'O app guarda uma cópia só neste aparelho, para abrir sem internet; dá para remover em Camadas.' : 'Só fica guardado neste aparelho se você baixar a alta resolução ou escolher um arquivo seu, em Camadas.'} Quando o mapa não abre, aparece o esquema, um desenho nosso que não segue a costa nem as ruas do jogo.</p><p>A maior parte dos pinos foi medida em capturas do mapa do jogo publicadas pelo PowerPyx. Nos demais, o pino fica no nome do lugar ou no quadrado da grade, e a ficha avisa. A região de cada lugar foi deduzida por nós.</p>`)}
+${cartas ? dob('Cartas colecionáveis', cartas.hSobre()) : ''}
+${dob('Preços', `<p>“Venda (tela do jogo)” é o valor lido no painel de escaneamento, no lugar onde o veículo aparece. Não é o valor em estado perfeito, e guias às vezes dão outro bem maior; quando há, ele aparece como “guia”. “Venda (perfeito)” só aparece quando a fonte diz que o valor é do veículo sem danos. Nos outros casos fica “Venda”, com o aviso de que o estado não foi informado. Danos reduzem o valor.</p>`)}
+${dob('Fotos', `<p>As fotos vêm dos sites citados embaixo de cada uma e ${window.FOTOS_OFF ? 'ficam guardadas só neste aparelho depois de vistas ou baixadas; antes disso precisam de internet' : 'precisam de internet'}. As que você adiciona ficam só neste aparelho, funcionam sem internet e aparecem no lugar das do site.</p><div data-fotos-off></div>`)}
+${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   }
   function desenhaFolha(topo) {
     const t = topoFolha(); if (!t) return;
-    const c = $('folha-c'), st = c.scrollTop, at = c.contains(document.activeElement) ? document.activeElement : null;
-    const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : '';
+    const c = $('folha-c'), st = c.scrollTop, abertas = topo ? [] : [...c.querySelectorAll('.dob[open]')].map(e => e.dataset.dob), at = c.contains(document.activeElement) ? document.activeElement : null;
+    const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.matches('.dob>summary') ? `[data-dob="${at.parentNode.dataset.dob}"]>summary` : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : '';
     c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'conquistas' ? conq.folha() + '<h3>Cópia do progresso</h3>' + hCopia() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids)
       : `<h2 id="folha-t" tabindex="-1">${plural(t.ids.length, 'veículo', 'veículos')} nesta área</h2><p class="nota">Estes veículos ficam no mesmo lugar ou muito perto uns dos outros.</p><ul class="itens">${t.ids.map(i => POR.get(i)).sort(porNome).map(linha).join('')}</ul>`;
+    c.querySelectorAll('.dob').forEach(e => { e.open = abertas.includes(e.dataset.dob); });
     FOTOS.observa(c); if (window.FOTOS_OFF) FOTOS_OFF.desenha();
-    $('folha-volta').hidden = pilha.length < 2;
+    $('folha-volta').hidden = pilha.length < 2; marcaAberto();
     c.scrollTop = topo ? t.st || 0 : st;
     if (topo) $('folha-t').focus({ preventScroll: true });
     else if (at) { const r = item ? [...c.querySelectorAll('[data-id]')].find(e => e.dataset.id === item.dataset.id) : c; ((r && alvo && r.querySelector(alvo)) || $('folha-t')).focus({ preventScroll: true }); }
@@ -631,7 +648,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     if (!folha.open) return;
     const era = topoFolha();
     const r = rolagem, parada = !!r && (r.depois == null || Math.abs(r.e.scrollTop - r.depois) < 2); // medido antes de a página alargar
-    pilha = []; folha.close(); folha.style.transform = ''; hash(''); devolve(parada);
+    pilha = []; folha.close(); marcaAberto(); folha.style.transform = ''; hash(''); devolve(parada);
     mapa.medir(); cartao();
     if (!semFoco && era && era.passou && !outra && E.aba === 'cartas' && cartas.naTela(era.id)) cartas.foco(era.id).focus(); // depois das setas, para na última carta vista
     else if (!semFoco) { const e = volta && volta.isConnected && volta !== document.body && volta.offsetParent ? volta : E.aba === 'mapa' || outra ? $('tela') : E.aba === 'cartas' ? cartas.foco(era && era.id) : $('n-lista'); e.focus({ preventScroll: true }); }
@@ -639,6 +656,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   }
   const abreFicha = id => { if (POR.has(id)) abreFolha({ tipo: 'ficha', id }); };
   $('folha-x').onclick = () => fechaFolha();
+  $('folha-c').addEventListener('scroll', e => folha.classList.toggle('rolada', e.target.scrollTop > 100), { passive: true }); // o topo ganha fundo quando o texto chega nele
   $('folha-volta').onclick = () => { pilha.pop(); revelado = null; desenhaFolha(true); hash(''); cartao(); };
   $('b-sobre').onclick = () => { msgCopia = ''; abreFolha({ tipo: 'sobre' }); };
   folha.addEventListener('cancel', e => { e.preventDefault(); fechaFolha(); });
@@ -670,7 +688,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     const antes = ganhas();
     salva(p => on ? p.add(id) : p.delete(id)); desenhaProgresso(); desenhaFiltros();
     const it = F.status === 'todos' && acha($('linhas'), id);
-    if (it) { it.classList.toggle('pego', on); it.querySelector('[data-pego]').checked = on; } else if (F.status !== 'todos') desenhaLista();
+    if (it) { it.classList.toggle('pego', on); it.classList.toggle('agora', on); setTimeout(() => it.classList.remove('agora'), 800); it.querySelector('[data-pego]').checked = on; } else if (F.status !== 'todos') desenhaLista();
     desenhaPinos(); if (folha.open && topoFolha().tipo !== 'sobre') desenhaFolha();
     if (!quieto && !(folha.open && !larga.matches)) toast(semDisco ? `${on ? 'Marcado' : 'Desmarcado'}, mas não será salvo neste navegador` : on ? 'Guardado na garagem' : 'Desmarcado', () => marca(id, !on, true));
     premia(antes);
@@ -685,7 +703,7 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
     l.forEach(c => avisadas.add(c.id));
     const c = l[l.length - 1], m = $('medalha'), modal = folha.open && !larga.matches;
     (modal ? folha : document.body).insertBefore(m, modal ? null : folha); // a ficha aberta no celular cobre todo o resto
-    m.innerHTML = `<button type="button" data-acao="conquistas"><span class="cq-m">${c.ic}</span><span class="cq-tx"><small>Conquista desbloqueada</small><b>${esc(c.nome)}</b>${l.length > 1 ? `<small>e mais ${l.length - 1}</small>` : ''}</span></button><span class="confete" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--x:${(i * 73 % 100 - 50) * 3.2}px;--y:${70 + i * 37 % 90}px;--g:${i * 97 % 540}deg;--h:${['#f976b0', '#ffab84', '#ffdf80', '#89f5e3', '#bdb1ff'][i % 5]}"></i>`).join('')}</span>`;
+    m.innerHTML = `<button type="button" data-acao="conquistas"><span class="cq-m cq-s${c.selo}">${c.ic}</span><span class="cq-tx"><small>Conquista desbloqueada</small><b>${esc(c.nome)}</b>${l.length > 1 ? `<small>e mais ${l.length - 1}</small>` : ''}</span></button><span class="confete" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--x:${(i * 73 % 100 - 50) * 3.2}px;--y:${70 + i * 37 % 90}px;--g:${i * 97 % 540}deg;--h:${['#f976b0', '#ffab84', '#ffdf80', '#89f5e3', '#bdb1ff'][i % 5]}"></i>`).join('')}</span>`;
     clearTimeout(tMedalha); tMedalha = setTimeout(escondeMedalha, 4500);
   }
   let tToast;
@@ -720,8 +738,8 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   function confirma(texto, sim) { $('conf-p').textContent = texto; aoConfirmar = sim; $('confirma').showModal(); $('conf-nao').focus(); }
   $('conf-sim').onclick = () => { $('confirma').close(); aoConfirmar(); };
   function zera() {
-    const antes = [...peguei]; salva(p => p.clear()); tudo();
-    toast('Progresso zerado', () => { salva(p => antes.forEach(i => p.add(i))); tudo(); });
+    const antes = [...peguei]; salva(p => p.clear()); tudo(); if (folha.open) larga.matches ? desenhaFolha() : fechaFolha(); // o Desfazer não aparece por cima da folha no celular
+    toast('Progresso zerado', () => { salva(p => antes.forEach(i => p.add(i))); tudo(); if (folha.open) desenhaFolha(); });
   }
   $('chips').addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
@@ -812,8 +830,8 @@ ${cartas ? cartas.hSobre() : ''}<h3>Preços</h3><p>“Venda (tela do jogo)” é
   }) : null;
   if (cartas) $('cartas').hidden = false; else document.querySelector('[data-aba=cartas]').hidden = true;
   conq = Conquistas({ V, CATS, REGS, SEM, esc, tenho: id => peguei.has(id), cartas: () => cartas && cartas.numeros() }); ganhasCartas = ganhas();
-  $('aviso').hidden = E.avisoVisto;
-  $('b-aviso').onclick = () => { E.avisoVisto = true; $('aviso').hidden = true; salva(); mapa.medir(); if (E.aba === 'mapa') $('tela').focus({ preventScroll: true }); };
+  $('aviso').hidden = E.avisoVisto; $('aviso-n').textContent = V.length;
+  $('b-aviso').onclick = () => { E.avisoVisto = true; $('aviso').hidden = true; salva(); mapa.medir(true); if (E.aba === 'mapa') $('tela').focus({ preventScroll: true }); };
   iniciaMapa(); trocaAba(E.aba); pronto = true; trocaMapa();
   HD.le().catch(() => { /* sem acesso */ });
   if (E.base === 'oficial') OFICIAL.le().then(async f => { if (f && !arquivo) { arquivo = await OFICIAL.confere(f); falhou = false; trocaMapa(); } }).catch(() => { /* sem arquivo guardado */ });

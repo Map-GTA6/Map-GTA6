@@ -1,6 +1,6 @@
 {
  "atualizado_em": "2026-12-23",
- "aviso": "App de fãs, não oficial. Dados conferidos em 23/12/2026 em páginas de guias (PowerPyx, GTA Playbook, GTABase, GTA Boss), não dentro do jogo. 'confirmado' = duas ou mais fontes abertas citam o mesmo lugar (guias podem copiar uns aos outros). Pinos mostram o lugar aproximado, não o ponto exato.",
+ "aviso": "App de fãs, não oficial. Dados conferidos em 23/12/2026 em páginas de guias (PowerPyx, GTA Playbook, GTABase, GTA Boss), não dentro do jogo. 'confirmado' = duas ou mais fontes abertas citam o mesmo lugar (guias podem copiar uns aos outros). No mapa oficial, a maioria dos pinos foi medida em capturas do mapa do jogo; os outros são aproximados, e a ficha avisa.",
  "mapa_legenda": "x/y 0-100: centro do lugar na grade do mapa oficial (lida em gta6.mgn.gg), ajustado às âncoras de design/interface.md. Vários veículos dividem o mesmo pino. regiao = uma das seis regiões do app, atribuída por proximidade (classificação nossa). mapa=null quando não há lugar fixo conhecido.",
  "fontes_gerais": [
   "https://gtaplaybook.com/gta6/answers/standout-vehicles/",

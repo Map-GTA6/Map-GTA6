@@ -107,15 +107,15 @@
     const album = () => ALB.find(a => a.id === E.album);
     const resumo = () => {
       const n = quantas(C), cheios = ALB.filter(a => a.l.length && quantas(a.l) === a.l.length).length;
-      return `<div class="pt"><strong>${n === C.length ? 'Todas as cartas coladas!' : `${n} de ${C.length} cartas`}</strong><button type="button" class="link" data-c="zerar" ${n ? '' : 'disabled'}>Zerar cartas</button></div>${barra(n, C.length, 'Progresso das cartas')}
-<p class="ct-comp">${cheios} de ${ALB.length} coleções completas</p><p class="nota">Segundo os guias, os 100% do jogo pedem 15 coleções completas, e vender uma carta não tira ela da coleção.</p>`;
+      return `<div class="pt"><strong>${n === C.length ? 'Todas as cartas coladas!' : `${n} de ${C.length} cartas`}</strong></div>${barra(n, C.length, 'Progresso das cartas')}
+<p class="ct-comp">${cheios} de ${ALB.length} coleções completas</p><div class="ct-segs" aria-hidden="true">${ALB.map((a, i) => `<i class="${i < cheios ? 'ok' : ''}${i === 14 ? ' meta' : ''}"></i>`).join('')}</div><small class="ct-meta">Meta dos guias: 15</small>`;
     };
     function achadas() {
       const ps = norm(E.q).split(/\s+/).filter(Boolean), t = norm(E.q).trim();
       return C.filter(k => ps.every(p => k.busca.includes(p))).sort((a, b) => b.nn.includes(t) - a.nn.includes(t));
     }
     function miolo() {
-      if (!norm(E.q).trim()) return `<h2 class="ct-h">Álbuns</h2><ul class="ct-capas">${ALB.map(capa).join('')}</ul>`;
+      if (!norm(E.q).trim()) return `<h2 class="ct-h">Álbuns</h2><ul class="ct-capas">${ALB.map(capa).join('')}</ul><p class="nota">Segundo os guias, os 100% do jogo pedem 15 coleções completas, e vender uma carta não tira ela da coleção.</p><button type="button" class="link ct-zera" data-c="zerar" ${quantas(C) ? '' : 'disabled'}>Zerar cartas</button>`;
       const l = achadas();
       return l.length ? `<h2 class="ct-h" role="status">${plural(l.length, 'carta encontrada', 'cartas encontradas')}</h2><ul class="ct-lins">${l.slice(0, LIMITE).map(linha).join('')}</ul>${l.length > LIMITE ? `<p class="nota">Aparecem as primeiras ${LIMITE}. Escreva mais para achar as outras.</p>` : ''}` : '<p class="nada" role="status">Nenhuma carta com esse nome, cor ou lugar.</p>';
     }
@@ -129,8 +129,8 @@
       const l = doFiltro(a);
       return l.length ? `<ul class="ct-grade">${l.map(celula).join('')}</ul>` : `<p class="nada">${E.filtro === 'tenho' ? 'Nenhuma figurinha colada ainda. Toque no círculo de uma carta quando pegar.' : 'Não falta nenhuma!'}</p>`;
     }
-    const albumH = a => `<div class="ct-album" style="${tinta(a)}"><header class="ct-cab"><button type="button" class="bt" data-c="inicio">‹ Álbuns</button>${ico(a.tipo)}<h2 id="ct-t" tabindex="-1">${nome(a.nome)}</h2><div id="ct-pn" class="ct-pn">${cabeca(a)}</div></header>
-<div class="ct-bar"><div class="seg" role="group" aria-label="Mostrar">${[['todas', 'Todas'], ['faltando', 'Faltando'], ['tenho', 'Tenho']].map(([v, n]) => `<button type="button" data-c="filtro" data-v="${v}" aria-pressed="${E.filtro === v}">${n}</button>`).join('')}</div>${a.l.some(k => k.p) ? '<button type="button" class="bt" data-c="mapa-album" aria-label="Ver coleção no mapa">Ver no mapa</button>' : ''}</div>
+    const albumH = a => `<div class="ct-album${quantas(a.l) === a.l.length ? ' cheio' : ''}" style="${tinta(a)}"><header class="ct-cab"><button type="button" class="bt" data-c="inicio">‹ Álbuns</button>${ico(a.tipo)}<h2 id="ct-t" tabindex="-1">${nome(a.nome)}</h2><div id="ct-pn" class="ct-pn">${cabeca(a)}</div></header>
+<div class="ct-bar"><div class="seg" role="group" aria-label="Mostrar">${[['todas', 'Todas'], ['faltando', 'Faltando'], ['tenho', 'Tenho']].map(([v, n]) => `<button type="button" data-c="filtro" data-v="${v}" aria-pressed="${E.filtro === v}">${n}</button>`).join('')}</div>${a.l.some(k => k.p) ? '<button type="button" class="bt ct-mapa" data-c="mapa-album" aria-label="Ver coleção no mapa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Ver no mapa</span></button>' : ''}</div>
 <div id="ct-pag" class="ct-pag">${pagina(a)}</div><div id="ct-pe" class="ct-pe">${pe(a)}</div>${a.l.some(k => k.arte) ? '<p class="nota ct-cred">Imagens das cartas: GTA Wiki. O link de cada uma está na ficha.</p>' : ''}</div>`;
 
     const rol = {}, vista = () => E.album || 'inicio', visivel = () => raiz.offsetParent !== null;
@@ -166,13 +166,20 @@
       const a = album();
       if (visivel()) {
         if (ids && a && E.filtro === 'todas') {
-          ids.forEach(troca); $('ct-pn').innerHTML = cabeca(a);
+          ids.forEach(troca); $('ct-pn').innerHTML = cabeca(a); raiz.querySelector('.ct-album').classList.toggle('cheio', quantas(a.l) === a.l.length);
           const fp = $('ct-pe').contains(document.activeElement); $('ct-pe').innerHTML = pe(a); if (fp) $('ct-pe').querySelector('button').focus({ preventScroll: true });
           FOTOS.observa(raiz);
         } else desenha();
       }
       o.mudou();
       const t = o.topoFolha(); if (o.folhaAberta() && t && /^cartas?$/.test(t.tipo)) o.desenhaFolha();
+    }
+    // álbum completo: só as figurinhas à vista pulam, uma depois da outra; não segura toques nem rolagem
+    function festa() {
+      if (!visivel()) return;
+      const r = raiz.getBoundingClientRect(), l = [...raiz.querySelectorAll('.ct-cel')].filter(c => { const q = c.getBoundingClientRect(); return q.bottom > r.top && q.top < r.bottom; });
+      l.forEach((c, i) => { c.style.setProperty('--i', i); c.classList.add('pula'); });
+      setTimeout(() => l.forEach(c => c.classList.remove('pula')), 600 + l.length * 55);
     }
     function marca(ids, on) {
       const antes = new Set(ids.filter(i => tem(POR.get(i)))), a = POR.get(ids[0]).a, cheio = quantas(a.l) === a.l.length;
@@ -181,6 +188,7 @@
       muda(() => on);
       if (o.folhaAberta() && !o.larga()) return; // o próprio botão da ficha desfaz
       const completou = on && !cheio && quantas(a.l) === a.l.length;
+      if (completou) festa();
       o.toast(semDisco ? `${on ? 'Marcado' : 'Desmarcado'}, mas não será salvo neste navegador` : completou ? 'Álbum completo!' : ids.length > 1 ? (on ? 'Álbum marcado' : 'Álbum desmarcado') : on ? 'Figurinha colada' : 'Figurinha retirada', () => { colando = null; muda(i => antes.has(i)); });
     }
 
@@ -276,10 +284,10 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
       // da cópia do progresso: põe só as que faltam e diz quais foram; tira: desfaz
       junta(ids) { const l = [...new Set(ids)].filter(i => POR.has(PRE + i)); let novas = []; salva(s => { novas = l.filter(i => !s.has(i)); novas.forEach(i => s.add(i)); }); depois(); return novas; },
       tira(ids) { salva(s => ids.forEach(i => s.delete(i))); depois(); },
-      numeros: () => ({ n: quantas(C), t: C.length, albuns: ALB.length, cheios: ALB.filter(a => a.l.length && quantas(a.l) === a.l.length).length }),
+      numeros: () => ({ n: quantas(C), t: C.length, albuns: ALB.length, tam: ALB.map(a => a.l.length).sort((x, y) => x - y), cheios: ALB.filter(a => a.l.length && quantas(a.l) === a.l.length).length }),
       artes: () => artes, fotos: () => todas,
       refoto(id) { const k = POR.get(id); for (const u of [k.foto, k.arte && k.arte.u, k.arte && k.arte.g]) if (u) FOTOS.esquece(u.href); desenha(); o.pinos(); if (o.folhaAberta()) o.desenhaFolha(); },
-      hSobre: () => `<h3>Cartas colecionáveis</h3><p>São ${C.length} cartas em ${ALB.length} coleções. A lista vem do GTA Playbook e os lugares, dos guias do PowerPyx; os textos foram resumidos e traduzidos por nós.</p><p>${C.filter(k => k.exato).length} pinos foram medidos em capturas do mapa do jogo; os outros seguem o mapa do guia. As fotos dos lugares são do PowerPyx.</p>${artes.length ? '<p>As imagens das cartas vêm da GTA Wiki, com link para a página de cada uma na ficha. A arte é da Rockstar Games. As que têm nudez ficam cobertas, com um botão que abre a página original.</p>' : ''}${o.fontes(fontesGerais, 'Sem fonte')}`,
+      hSobre: () => `<p>São ${C.length} cartas em ${ALB.length} coleções. A lista vem do GTA Playbook e os lugares, dos guias do PowerPyx; os textos foram resumidos e traduzidos por nós.</p><p>${C.filter(k => k.exato).length} pinos foram medidos em capturas do mapa do jogo; os outros seguem o mapa do guia. As fotos dos lugares são do PowerPyx.</p>${artes.length ? '<p>As imagens das cartas vêm da GTA Wiki, com link para a página de cada uma na ficha. A arte é da Rockstar Games. As que têm nudez ficam cobertas, com um botão que abre a página original.</p>' : ''}${o.fontes(fontesGerais, 'Sem fonte')}`,
       estado: () => ({ tenho: [...tenho], album: E.album, filtro: E.filtro })
     };
   };

@@ -18,15 +18,18 @@
   window.Conquistas = function (o) {
     const { V, CATS, REGS, SEM, esc, tenho, cartas } = o, total = V.length;
     const soma = l => l.reduce((a, v) => a + (v.venda || 0), 0);
+    // com os mais caros primeiro, quantos veículos bastam para $ 500.000
+    const menos500 = V.map(v => v.venda || 0).sort((a, b) => b - a).reduce((a, x) => a.s < 500000 ? { s: a.s + x, n: a.n + 1 } : a, { s: 0, n: 0 }).n;
     function lista() {
       const p = V.filter(v => tenho(v.id)), n = p.length, r = [];
-      const poe = (g, id, nome, desc, feito, meta, ic) => { if (meta > 0) r.push({ g, id, nome, desc, n: Math.min(feito, meta), t: meta, ok: feito >= meta, ic }); };
+      // forma do selo: quantos veículos ou cartas a conquista pede, no mínimo (até 10, 11 a 99, 100 ou mais)
+      const poe = (g, id, nome, desc, feito, meta, ic, itens = meta) => { if (meta > 0) r.push({ g, id, selo: itens <= 10 ? 1 : itens < 100 ? 2 : 3, nome, desc, n: Math.min(feito, meta), t: meta, ok: feito >= meta, ic }); };
       const G = 'Garagem', plural = q => q === 1 ? 'Pegue 1 veículo' : `Pegue ${q} veículos`;
       [[1, 'Primeira chave', 'chave'], [10, 'Novo na cidade', 'garagem'], [50, 'Garagem cheia', 'garagem'], [100, 'Três dígitos', 'trofeu'], [200, 'Febre de garagem', 'trofeu']]
         .forEach(([q, nome, ic]) => { if (q < total) poe(G, 'v' + q, nome, plural(q), n, q, desenho(ic)); });
       const cs = Object.keys(CATS).filter(c => V.some(v => v.categoria === c));
       poe(G, 'mistura', 'De tudo um pouco', 'Pegue um veículo de cada tipo', cs.filter(c => p.some(v => v.categoria === c)).length, cs.length, desenho('mistura'));
-      if (soma(V) > 500000) { poe(G, 'dinheiro', 'Meio milhão', 'Junte $ 500.000 em veículos, pelo preço de venda', soma(p), 500000, desenho('moeda')); r[r.length - 1].pct = true; }
+      if (soma(V) > 500000) { poe(G, 'dinheiro', 'Meio milhão', 'Junte $ 500.000 em veículos, pelo preço de venda', soma(p), 500000, desenho('moeda'), menos500); r[r.length - 1].pct = true; }
       poe(G, 'tudo', 'Lenda de Leonida', 'Pegue todos os veículos', n, total, desenho('coroa'));
       const NOME = { carro: 'Rei do asfalto', moto: 'Duas rodas', barco: 'Capitão', aviao: 'Nas nuvens', helicoptero: 'Hélice a mil', outro: 'Faz de tudo' };
       const DESC = { carro: 'Pegue todos os carros', moto: 'Pegue todas as motos', barco: 'Pegue todos os barcos', aviao: 'Pegue todos os aviões', helicoptero: 'Pegue todos os helicópteros', outro: 'Pegue todos os outros veículos' };
@@ -34,28 +37,32 @@
       REGS.filter(x => x !== SEM).forEach(x => { const l = V.filter(v => v.reg === x); poe('Regiões', 'r-' + x, x, 'Pegue todos os veículos da região', l.filter(v => tenho(v.id)).length, l.length, desenho('pino')); });
       const k = cartas();
       if (k) {
-        const C = 'Cartas';
+        const C = 'Cartas', menores = q => k.tam.slice(0, q).reduce((a, n) => a + n, 0); // cartas dos q menores álbuns
         poe(C, 'k1', 'Primeira figurinha', 'Cole 1 carta', k.n, 1, desenho('carta'));
-        poe(C, 'a1', 'Álbum fechado', 'Complete 1 coleção', k.cheios, 1, desenho('album'));
-        if (k.albuns > 5) poe(C, 'a5', 'Estante cheia', 'Complete 5 coleções', k.cheios, 5, desenho('album'));
+        poe(C, 'a1', 'Álbum fechado', 'Complete 1 coleção', k.cheios, 1, desenho('album'), menores(1));
+        if (k.albuns > 5) poe(C, 'a5', 'Estante cheia', 'Complete 5 coleções', k.cheios, 5, desenho('album'), menores(5));
         poe(C, 'metade', 'Meio caminho', 'Cole metade das cartas', k.n, Math.ceil(k.t / 2), desenho('carta'));
-        if (k.albuns > 15) poe(C, 'a15', 'Rumo aos 100%', 'Complete 15 coleções', k.cheios, 15, desenho('trofeu'));
+        if (k.albuns > 15) poe(C, 'a15', 'Rumo aos 100%', 'Complete 15 coleções', k.cheios, 15, desenho('trofeu'), menores(15));
         poe(C, 'ktudo', 'Colecionador lendário', 'Cole todas as cartas', k.n, k.t, desenho('coroa'));
       }
       return r;
     }
     const conta = c => c.pct ? `${Math.floor(c.n / c.t * 100)}%` : `${c.n} de ${c.t}`;
-    const item = c => `<li class="cq${c.ok ? ' ok' : ''}"><span class="cq-m">${c.ic}</span><strong>${esc(c.nome)}</strong><small>${esc(c.desc)}</small>${c.ok ? '<em>Conquistada</em>' : `<em>${conta(c)}</em><progress max="${c.t}" value="${c.n}" aria-hidden="true"></progress>`}</li>`;
+    const anel = c => c.ok ? ' role="img" aria-label="Conquistada"' : ` style="--p:${c.n ? Math.max(3, c.n / c.t * 100).toFixed(1) : 0}"`;
+    const item = c => `<li class="cq cq-s${c.selo}${c.ok ? ' ok' : ''}"><span class="cq-m"${anel(c)}>${c.ic}</span><strong>${esc(c.nome)}</strong><small>${esc(c.desc)}</small>${c.ok ? '' : `<em>${conta(c)}</em>`}</li>`;
+    const proxima = l => l.filter(c => !c.ok).sort((a, b) => b.n / b.t - a.n / a.t || a.t - b.t)[0];
     return {
       lista, trofeu: () => desenho('trofeu'),
       botao() {
-        const l = lista(), f = l.filter(c => c.ok).length, prox = l.filter(c => !c.ok).sort((a, b) => b.n / b.t - a.n / a.t || a.t - b.t)[0];
+        const l = lista(), f = l.filter(c => c.ok).length, prox = proxima(l);
         return `<span class="cq-m">${desenho('trofeu')}</span><span class="cq-tx"><b>Conquistas</b><small>${prox ? `<span>Próxima:</span> <span>${esc(prox.nome)}</span>` : 'Você ganhou todas!'}</small></span><span class="cq-n">${f}/${l.length}</span>`;
       },
       folha() {
-        const l = lista(), f = l.filter(c => c.ok).length;
-        return `<h2 id="folha-t" tabindex="-1">Conquistas</h2><div class="cq-topo"><strong>${f} de ${l.length}</strong><progress max="${l.length}" value="${f}" aria-label="Progresso das conquistas"></progress></div>
-${[...new Set(l.map(c => c.g))].map(g => `<h3>${g}</h3><ul class="cqs">${l.filter(c => c.g === g).map(item).join('')}</ul>`).join('')}<p class="nota">São conquistas deste app, não os troféus do jogo.</p>`;
+        const l = lista(), f = l.filter(c => c.ok).length, p = proxima(l);
+        return `<h2 id="folha-t" tabindex="-1">Conquistas</h2><div class="cq-topo${p ? '' : ' tudo'}"><strong>${f} de ${l.length}</strong><progress max="${l.length}" value="${f}" aria-label="Progresso das conquistas"></progress></div><p class="nota">São conquistas deste app, não os troféus do jogo.</p>
+${p ? `<div class="cq-px"><span class="cq-m"${anel(p)}>${p.ic}</span><div><span>Próxima:</span><strong>${esc(p.nome)}</strong><small>${esc(p.desc)}</small><em>${conta(p)}</em></div></div>` : '<p class="nota">Você ganhou todas!</p>'}
+<div class="cq-leg"><p>A forma do selo mostra quantos veículos ou cartas a conquista pede:</p><span><i class="cq-s1"></i>até 10</span><span><i class="cq-s2"></i>11 a 99</span><span><i class="cq-s3"></i>100 ou mais</span></div>
+${[...new Set(l.map(c => c.g))].map(g => `<h3 class="cq-g"><span>${g}</span><b>${l.filter(c => c.g === g && c.ok).length}/${l.filter(c => c.g === g).length}</b></h3><ul class="cqs">${l.filter(c => c.g === g).map(item).join('')}</ul>`).join('')}`;
       }
     };
   };

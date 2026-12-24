@@ -4,8 +4,8 @@
   const RAIO = 48;                 // distância mínima entre pinos, em px
   // lim = área útil em unidades do mundo; zoom = aproximação máxima em relação à visão geral
   const MUNDOS = {
-    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 16 },
-    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, zoom: 40, zoomHd: 60 }
+    esquema: { alt: 1000, lim: [105, 40, 980, 990], zoom: 18 },
+    oficial: { alt: OFICIAL.ALTURA, lim: OFICIAL.LIM, visao: [112, 98, 912, 1262], zoom: 40, zoomHd: 60 }
   };
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = i => document.getElementById(i);
@@ -13,7 +13,7 @@
 
   window.Mapa = function (op) {
     const tela = $('tela'), svg = $('svg'), cam = $('pinos'), rot = $('rotulos'), focoOf = $('foco-of').firstElementChild, quad = $('quadros'), img = $('oficial');
-    let modo = 'esquema', ALT = 1000, LIM = MUNDOS.esquema.lim, ZOOM = MUNDOS.esquema.zoom;
+    let modo = 'esquema', ALT = 1000, LIM = MUNDOS.esquema.lim, ZOOM = MUNDOS.esquema.zoom, VIS = LIM;
     svg.innerHTML = ARTE.mapa();
     const mundo = $('mundo'), area = $('area');
     let W = 0, H = 0, x = 510, y = 515, k = 0, kMin = .5, geral = true;
@@ -31,14 +31,15 @@
       const m = margens(), lw = Math.max(80, W - m.l - m.r), lh = Math.max(80, H - m.t - m.b);
       return centra((c[0] + c[2]) / 2, (c[1] + c[3]) / 2, Math.min(lw / Math.max(1, c[2] - c[0]), lh / Math.max(1, c[3] - c[1])));
     }
-    const visao = () => enquadre(LIM);
-    function medir() {
+    const visao = () => enquadre(VIS);
+    function medir(suave) { // true: desliza até a visão geral em vez de pular
       const r = tela.getBoundingClientRect();
       if (!r.width || !r.height) return false;
       const mudou = r.width !== W || r.height !== H;
       W = r.width; H = r.height;
       const m = margens(), ant = kMin;
-      kMin = Math.max(.12, Math.min((W - m.l - m.r) / (LIM[2] - LIM[0]), Math.max(120, H - m.t - m.b) / (LIM[3] - LIM[1])));
+      kMin = Math.max(.12, Math.min((W - m.l - m.r) / (VIS[2] - VIS[0]), Math.max(120, H - m.t - m.b) / (VIS[3] - VIS[1])));
+      if (suave === true && k && geral) { voa(visao(), 450); geral = true; return true; }
       if (!k || geral) { const v = visao(); x = v.x; y = v.y; k = v.k; }
       else if (mudou) k = lim(k * (kMin / ant || 1), kMin, kMin * ZOOM);
       if (pend) { const v = pend; pend = null; geral = false; x = v.x; y = v.y; k = kMin * v.z; }
@@ -50,11 +51,12 @@
       const m = margens(), ox = (m.l - m.r) / 2 / k, oy = (m.t - m.b) / 2 / k;
       x = lim(x, LIM[0] - ox, LIM[2] - ox); y = lim(y, LIM[1] - oy, LIM[3] - oy);
     }
-    function para() { cancelAnimationFrame(anim); anim = 0; }
+    let abrindo = false;
+    function para() { cancelAnimationFrame(anim); if (anim) ultima = ''; anim = 0; if (abrindo) { abrindo = false; nitidez(); } }
     function voa(v, ms = 650) {
       para(); geral = false;
       const a = { x, y, k }, t0 = performance.now();
-      const fim = () => { x = v.x; y = v.y; k = v.k; desenha(); op.mudouVista(); };
+      const fim = () => { para(); ultima = ''; x = v.x; y = v.y; k = v.k; desenha(); op.mudouVista(); };
       if (calmo.matches || !ms) return fim();
       const passo = t => {
         const u = lim((t - t0) / ms, 0, 1), e = u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2;
@@ -78,9 +80,15 @@
     const volta = () => { voa(visao()); geral = true; };
 
     /* ---- grupos ---- */
-    function agrupa() {
-      const m = new Map(), soltos = []; soltos.q = [];
+    let base = null, baseDe = null;
+    function juntaIguais() {
+      const m = new Map(); baseDe = pontos;
       for (const p of pontos) { const c = p.x + ',' + p.y + (p.q ? p.q.g : ''); if (!m.has(c)) m.set(c, { x: p.x, y: p.y, v: [] }); m.get(c).v.push(p); }
+      base = [...m];
+    }
+    function agrupa() {
+      if (baseDe !== pontos) juntaIguais();
+      const m = new Map(base.map(([c, a]) => [c, { ...a }])), soltos = []; soltos.q = [];
       // só o quadrado é conhecido: perto o bastante, os pinos viram uma grade arrumada dentro dele
       for (const [c, a] of m) {
         const q = a.v[0].q; if (!q) continue;
@@ -119,10 +127,11 @@
       const a = d.cls + d.html + d.rot;
       if (e._a !== a) { e.className = 'pino ' + d.cls; e.innerHTML = d.html; e.setAttribute('aria-label', d.rot); e._a = a; }
       if (d.anel) e.style.setProperty('--anel', d.anel);
-      e._x = wx; e._y = wy; e._acao = d.acao;
+      e._x = wx; e._y = wy; e._dy = dy; e._acao = d.acao;
       e.style.transform = `translate(${(wx * k).toFixed(1)}px,${(wy * k + dy).toFixed(1)}px)`;
       usados.add(chave);
     }
+    let kG = 0, assinG = '', soltosG = [];
     function desenha() {
       if (!W) return;
       limita();
@@ -136,16 +145,20 @@
       quadros();
       const as = k.toFixed(5) + '|' + assin;
       if (as === ultima) return;
-      ultima = as;
+      const nova = ultima !== ''; ultima = as;
       nitidez();
-      for (const e of rot.children) e.style.transform = `translate(${(e._x * k).toFixed(1)}px,${(e._y * k).toFixed(1)}px)`;
+      if (modo !== 'oficial') for (const e of rot.children) e.style.transform = `translate(${(e._x * k).toFixed(1)}px,${(e._y * k).toFixed(1)}px)`;
+      if (anim && nova && assin === assinG && Math.abs(k / kG - 1) < .06) {
+        for (const e of nos.values()) e.style.transform = `translate(${(e._x * k).toFixed(1)}px,${(e._y * k + e._dy).toFixed(1)}px)`;
+        return desenhaQuadros(soltosG);
+      }
       const usados = new Set(), gs = agrupa(), ehSel = g => sel && g.v.length === 1 && g.v[0].id === sel.id;
       for (const g of gs) {
         if (ehSel(g)) continue;
         if (g.v.length === 1) no('p' + g.v[0].id, op.pino(g.v[0]), g.x, g.y, usados);
         else { const ids = g.v.map(p => p.id); no('c' + ids.join(), { ...op.grupo(ids), acao: () => tocaGrupo(g.v) }, g.x, g.y, usados); }
       }
-      desenhaQuadros(gs.q);
+      desenhaQuadros(gs.q); kG = k; assinG = assin; soltosG = gs.q;
       if (marca) no('marca', op.marca(), marca.x, marca.y, usados);
       if (sel) {
         const s = gs.find(ehSel) || sel, perto = gs.some(g => !ehSel(g) && !g.solto && Math.hypot(g.x - s.x, g.y - s.y) * k < 34);
@@ -201,7 +214,7 @@
       } finally { clearTimeout(relogio); }
     }
     function nitidez() {
-      if (modo !== 'oficial' || hd || !nivel || nivel === Infinity || tNitidez) return;
+      if (modo !== 'oficial' || hd || !nivel || nivel === Infinity || tNitidez || abrindo) return;
       tNitidez = setTimeout(() => {
         tNitidez = 0;
         const px = 1000 * k * Math.min(3, devicePixelRatio || 1), w = OFICIAL.niveis.find(n => n >= px * .9) || OFICIAL.niveis[OFICIAL.niveis.length - 1];
@@ -317,13 +330,15 @@
       medir, volta, zoomBt,
       // m = 'esquema' ou 'oficial'; arquivo = endereço blob: da imagem da pessoa, se houver
       modo(m, arquivo) {
-        para(); modo = m; ALT = MUNDOS[m].alt; LIM = MUNDOS[m].lim;
+        para(); modo = m; ALT = MUNDOS[m].alt; LIM = MUNDOS[m].lim; VIS = MUNDOS[m].visao || LIM;
         const alta = m === 'oficial' && HD.tem(); ZOOM = alta ? MUNDOS[m].zoomHd : MUNDOS[m].zoom;
-        local = arquivo || null; limpaImagem(); tela.classList.toggle('modo-oficial', m === 'oficial');
+        local = arquivo || null; limpaImagem(); tela.classList.toggle('modo-oficial', m === 'oficial'); tela.classList.toggle('meu-arquivo', m === 'oficial' && !!local && !alta);
         geral = true; ultima = ''; pend = null; medir();
         if (alta) { const eu = vez; op.imagem('carregando'); hd = HD.camada(img, () => eu === vez && op.imagem('ok'), () => eu === vez && op.imagem('hdfalhou')); quadros(); }
         else if (m === 'oficial') carrega(local ? Infinity : OFICIAL.niveis[0]);
       },
+      // primeira visita: começa mais perto e recua até a ilha inteira
+      abertura() { if (calmo.matches || !geral || hd) return; const v = visao(); x = v.x; y = v.y; k = v.k * 1.7; voa(v, 1100); clearTimeout(tNitidez); tNitidez = 0; geral = abrindo = true; },
       dados(ps, versao) { pontos = ps; assin = versao; desenha(); },
       seleciona(p) {
         sel = p; area.style.display = p && !p.q ? '' : 'none';
@@ -340,7 +355,7 @@
         regs = ns.length > 0; ultima = '';
         // no mapa oficial: escurece tudo menos os quadrados da região
         const qs = modo === 'oficial' && regs ? op.quadrosDe(ns) : [], cx = q => `M${q.x0} ${q.y0}H${q.x1}V${q.y1}H${q.x0}z`;
-        focoOf.innerHTML = qs.length ? `<path class="fora" fill-rule="evenodd" d="M0 0H1000V${ALT}H0z${qs.map(cx).join('')}"/><path class="borda" d="${qs.map(cx).join('')}"/>` : '';
+        focoOf.innerHTML = qs.length ? `<path class="fora" fill-rule="evenodd" d="M-4000 -4000H5000V5400H-4000z${qs.map(cx).join('')}"/><path class="borda" d="${qs.map(cx).join('')}"/>` : '';
         mundo.classList.toggle('foco', ns.length > 0);
         mundo.querySelectorAll('.reg').forEach(e => e.classList.toggle('on', ns.includes(e.dataset.r)));
         for (const e of rot.children) e.classList.toggle('apagado', ns.length > 0 && !!e.dataset.r && !ns.includes(e.dataset.r));

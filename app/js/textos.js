@@ -1,8 +1,12 @@
 /* Textos da tela: português -> [inglês, francês]. {} = trecho variável, na mesma ordem.
    Os textos dos veículos ficam em dados/traducoes.json. O português continua escrito direto no código. */
 window.TEXTOS = {
+  'Meta dos guias: 15': ['Guides’ goal: 15', 'Objectif des guides : 15'],
+  'A forma do selo mostra quantos veículos ou cartas a conquista pede:': ['The badge shape shows how many vehicles or cards the achievement needs:', 'La forme du badge indique combien de véhicules ou de cartes le succès demande :'],
+  'até 10': ['up to 10', 'jusqu’à 10'], '11 a 99': ['11 to 99', '11 à 99'], '100 ou mais': ['100 or more', '100 ou plus'],
   'Apoie o projeto': ['Support the project', 'Soutenir le projet'],
   'O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.': ['The app is free for everyone. If it helped you, you can make a donation. It is optional and does not unlock anything extra.', 'L’appli est gratuite pour tous. Si elle vous a aidé, vous pouvez faire un don. C’est facultatif et cela ne débloque rien de plus.'],
+  'Peguei (toque para desmarcar)': ['Got it (tap to undo)', 'Obtenu (touchez pour annuler)'], '* estado do veículo não informado': ['* vehicle condition not stated', '* état du véhicule non précisé'], 'Marque os que você já tem e eles aparecem aqui.': ['Tick the ones you have and they will show up here.', 'Cochez ceux que vous avez : ils apparaîtront ici.'],
   '* estado do veículo não informado pela fonte': ['* vehicle condition not stated by the source', '* état du véhicule non précisé par la source'],
   'Ver no mapa: {}': ['Show on map: {}', 'Voir sur la carte : {}'], 'Filtros': ['Filters', 'Filtres'], 'Aviso': ['Notice', 'Avis'],
   'Conquistas': ["Achievements", "Succès"],
@@ -26,7 +30,7 @@ window.TEXTOS = {
   'Pegue 1 veículo': ["Collect 1 vehicle", "Récupérez 1 véhicule"],
   'Pegue {} veículos': ["Collect {} vehicles", "Récupérez {} véhicules"],
   'Pegue um veículo de cada tipo': ["Collect one vehicle of each type", "Récupérez un véhicule de chaque type"],
-  'Junte $ 500.000 em veículos, pelo preço de venda': ["Collect $500,000 worth of vehicles, by sale price", "Réunissez 500 000 $ de véhicules, au prix de vente"],
+  'Junte $ 500.000 em veículos, pelo preço de venda': ["Collect $500,000 worth of vehicles, by sale price", "Réunissez 500 000 $ de véhicules, au prix de vente"],
   'Pegue todos os veículos': ["Collect every vehicle", "Récupérez tous les véhicules"],
   'Rei do asfalto': ["King of the road", "Roi du bitume"],
   'Duas rodas': ["Two wheels", "Deux roues"],
@@ -74,6 +78,7 @@ window.TEXTOS = {
   'Projeto de fã, não oficial': ['Unofficial fan project', 'Projet de fan non officiel'],
   'Sobre': ['About', 'Infos'], 'Seções': ['Sections', 'Sections'], 'Mapa': ['Map', 'Carte'], 'Lista': ['List', 'Liste'], 'Idioma': ['Language', 'Langue'],
   'Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.': ['Unofficial fan project, not affiliated with Rockstar Games or Take-Two. Map positions were measured or estimated by us and may contain errors.', 'Projet de fan non officiel, sans lien avec Rockstar Games ou Take-Two. Les positions sur la carte ont été mesurées ou estimées par nos soins et peuvent contenir des erreurs.'],
+  'veículos para achar': ['vehicles to find', 'véhicules à trouver'], '{} sem local': ['{} not on map', '{} sans lieu'], 'Alta resolução e offline': ['High resolution and offline', 'Haute résolution et hors ligne'], 'Como ler os pinos': ['How to read the pins', 'Lire les repères'],
   'Entendi': ['Got it', 'Compris'], 'Buscar veículo ou lugar': ['Search vehicle or place', 'Chercher véhicule ou lieu'], 'Limpar busca': ['Clear search', 'Effacer la recherche'],
   'Categorias': ['Categories', 'Catégories'], 'Progresso': ['Progress', 'Progression'], 'Todos': ['All', 'Tous'], 'Todas': ['All', 'Toutes'], 'Faltando': ['Missing', 'Restants'], 'Pegos': ['Collected', 'Obtenus'],
   'Região': ['Region', 'Région'], 'Mais': ['More', 'Plus'], 'Mais ({})': ['More ({})', 'Plus ({})'], 'Desconhecida': ['Unknown', 'Inconnue'], '{} regiões': ['{} regions', '{} régions'],
