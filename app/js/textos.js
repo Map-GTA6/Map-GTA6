@@ -1,6 +1,9 @@
 /* Textos da tela: português -> [inglês, francês]. {} = trecho variável, na mesma ordem.
    Os textos dos veículos ficam em dados/traducoes.json. O português continua escrito direto no código. */
 window.TEXTOS = {
+  // atualização do app
+  'Atualização do app': ['App update', "Mise à jour de l'appli"], 'Procurar atualização': ['Check for updates', 'Rechercher une mise à jour'], 'Procurando…': ['Checking…', 'Recherche…'], 'O app procura sozinho e avisa quando houver uma versão nova.': ['The app checks on its own and tells you when there is a new version.', "L'appli vérifie toute seule et vous prévient quand une nouvelle version est disponible."],
+  'Você já está com a versão mais recente.': ['You already have the latest version.', 'Vous avez déjà la dernière version.'], 'Sem internet. Tente de novo mais tarde.': ['No internet. Try again later.', 'Pas de connexion internet. Réessayez plus tard.'], 'Não deu para procurar agora. Tente de novo em alguns minutos.': ["Couldn't check right now. Try again in a few minutes.", 'Impossible de vérifier pour le moment. Réessayez dans quelques minutes.'],
   // favoritos
   'Favorito': ['Favorite', 'Favori'], 'favorito': ['favorite', 'favori'], 'com favoritos': ['with favorites', 'avec des favoris'],
   'Favoritos': ['Favorites', 'Favoris'], 'Favoritar': ['Add to favorites', 'Ajouter aux favoris'], 'Nos favoritos': ['In favorites', 'Dans vos favoris'], 'Favorito: {}': ['Favorite: {}', 'Favori : {}'], 'Saiu dos favoritos': ['Removed from favorites', 'Retiré des favoris'],

@@ -87,19 +87,41 @@
       : '<p><button type="button" class="bt" data-pwa-pede>Instalar app</button></p>'}</section>`;
     const b = c.querySelector('[data-pwa-pede]'); if (b) b.onclick = pede;
   }
-  window.INSTALA = { desenha };
+  window.INSTALA = { desenha: () => { desenha(); desenhaVersao(); } };
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); convite = e; mostra(); });
   addEventListener('appinstalled', () => { convite = null; link.hidden = instala.hidden = true; desenha(); });
 
   /* ---- nova versão ---- */
   let reg = null, pediu = false;
-  const nova = barra('pwa-nova', 'Nova versão disponível.', () => {
-    pediu = true;
-    if (reg && reg.waiting) reg.waiting.postMessage('ATIVAR'); else location.reload();
-  }, 'Atualizar');
+  const atualiza = () => { pediu = true; if (reg && reg.waiting) reg.waiting.postMessage('ATIVAR'); else location.reload(); };
+  const nova = barra('pwa-nova', 'Nova versão disponível.', atualiza, 'Atualizar');
   nova.setAttribute('role', 'status');
   const semOff = barra('pwa-falha', 'Não deu para preparar o uso sem internet. O app funciona, mas só com internet. Recarregue a página para tentar de novo.');
   semOff.setAttribute('role', 'status');
+  // no Sobre: procurar uma versão nova na hora, sem fechar o app
+  const pronta = () => !!(reg && reg.waiting && navigator.serviceWorker.controller);
+  let ultima = Date.now(), msgVersao = '', procurando = false;
+  function desenhaVersao() {
+    const c = document.querySelector('[data-versao]'); if (!c || !('serviceWorker' in navigator)) return;
+    if (!c.firstChild) { c.innerHTML = '<section class="sb-cx sb-inst"><h3>Atualização do app</h3><p role="status"></p><p><button type="button" class="bt"></button></p></section>'; c.querySelector('button').onclick = () => { if (pronta()) atualiza(); else procura(); }; }
+    const [m] = c.querySelectorAll('p'), b = c.querySelector('button'), tx = pronta() ? 'Nova versão disponível.' : msgVersao || 'O app procura sozinho e avisa quando houver uma versão nova.', nb = pronta() ? 'Atualizar' : 'Procurar atualização';
+    if (m._t !== tx) { m.textContent = tx; m._t = tx; } if (b._t !== nb) { b.textContent = nb; b._t = nb; }
+    b.classList.toggle('forte', pronta()); if (procurando) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+  }
+  async function procura() {
+    if (procurando) return;
+    const diz = (m, p) => { msgVersao = m; procurando = p; desenhaVersao(); };
+    diz('Procurando…', true); ultima = Date.now();
+    try {
+      if (navigator.onLine === false) throw 0;
+      const r = reg || await navigator.serviceWorker.getRegistration(); if (!r) throw 0; reg = r;
+      await r.update();
+      const w = r.installing; // achou: espera ficar pronta
+      if (w) await new Promise(ok => { const f = () => { if (w.state !== 'installing') ok(); }; w.addEventListener('statechange', f); f(); setTimeout(ok, 75000); });
+      if (w && !r.waiting && w.state !== 'activated' && w.state !== 'activating') throw 0;
+      diz('Você já está com a versão mais recente.', false);
+    } catch { diz(navigator.onLine === false ? 'Sem internet. Tente de novo mais tarde.' : 'Não deu para procurar agora. Tente de novo em alguns minutos.', false); }
+  }
   document.getElementById('aviso').after(nova, semOff, instala);
   document.querySelector('.rodape').append(' ', link);
   mostra();
@@ -117,14 +139,16 @@
       const t = setTimeout(olha, 75000);
       w0.addEventListener('statechange', () => { if (w0.state === 'redundant') olha(); if (w0.state === 'activated') { clearTimeout(t); semOff.hidden = true; } });
     }
-    const avisa = () => { if (reg.waiting && navigator.serviceWorker.controller) nova.hidden = false; };
+    const avisa = () => { if (reg.waiting && navigator.serviceWorker.controller) { nova.hidden = false; desenhaVersao(); } };
     const segue = w => { if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') avisa(); }); };
     avisa(); segue(reg.installing);
     reg.addEventListener('updatefound', () => segue(reg.installing));
-    let ultima = Date.now();
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState !== 'visible' || Date.now() - ultima < 30 * 60e3) return;
+    // com o app aberto: ao voltar para ele, quando a internet volta e a cada 10 minutos. Confere só um arquivo pequeno
+    const confere = espera => {
+      if (document.visibilityState !== 'visible' || navigator.onLine === false || Date.now() - ultima < espera) return;
       ultima = Date.now(); reg.update().catch(() => { /* sem internet */ });
-    });
+    };
+    document.addEventListener('visibilitychange', () => confere(60e3)); addEventListener('pageshow', () => confere(60e3)); addEventListener('online', () => confere(60e3));
+    setInterval(() => confere(10 * 60e3 - 5e3), 60e3);
   });
 })();
