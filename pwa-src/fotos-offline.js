@@ -102,6 +102,8 @@
     desenha, tem: u => salvas.has(u),
     vista: u => { if (!salvas.has(u)) pronto.then(() => guarda(u)).then(desenha).catch(() => { /* só não fica salva */ }); }
   };
-  pronto.then(() => pede('FOTOS_ESTADO', 20000, { atuais: [...GARAGEM.fotos(), ...GARAGEM.fotosCartas()] })).then(r => { r.urls.forEach(u => salvas.add(u)); todos.forEach(x => x.confere()); GARAGEM.redesenha(); }).catch(() => { /* versão antiga no comando */ });
-  GARAGEM.redesenha();
+  // o que está salvo só muda a lista e o álbum sem internet; com ela, basta o quadro do download
+  const atualiza = () => navigator.onLine === false ? GARAGEM.redesenha() : desenha();
+  pronto.then(() => pede('FOTOS_ESTADO', 20000, { atuais: [...GARAGEM.fotos(), ...GARAGEM.fotosCartas()] })).then(r => { r.urls.forEach(u => salvas.add(u)); todos.forEach(x => x.confere()); atualiza(); }).catch(() => { /* versão antiga no comando */ });
+  atualiza();
 })();

@@ -117,7 +117,7 @@
   /* ---- estado e botões ---- */
   let info = null, estado = 'sem', frac = 0, msg = '', corte = null; // sem, baixando, preparando, salvo
   const avisa = () => document.dispatchEvent(new Event('garagem:hd'));
-  const pct = () => Math.round(frac * 100) + '%';
+  const pct = () => Math.round(frac * 100) + (IDIOMA.id === 'fr' ? '\u00a0%' : '%');
   function desenha() {
     const d = document.getElementById('mapa-hd'); if (!d) return;
     const ch = estado + '|' + msg, andando = estado === 'baixando' || estado === 'preparando';
@@ -133,7 +133,7 @@
   }
   async function roda(pega) {
     if (corte) return false;
-    const c = corte = new AbortController(), vivo = () => c.signal.throwIfAborted(), anda = f => { frac = f; desenha(); };
+    const c = corte = new AbortController(), vivo = () => { if (c.signal.aborted) throw new DOMException('cancelado', 'AbortError'); }, anda = f => { frac = f; desenha(); };
     const muda = (e, m = '') => { estado = e; msg = m; frac = 0; desenha(); };
     try {
       muda('baixando');

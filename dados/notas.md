@@ -46,3 +46,8 @@ App de fãs, não oficial. 299 veículos: 186 carros, 42 motos, 30 outros, 19 ba
 - Fonte: página de cada veículo no GTA Boss (258 de 299). Quando o rastreador já tinha sido lido na tela do jogo (`lido: true`, 167), vale o da tela; em 6 casos o GTA Boss informa outro valor (`guia`) e a ficha mostra a divergência.
 - Correção: 11 veículos traziam "Key Cloner" nos requisitos, mas o carro do local está destrancado. O requisito saiu.
 - Explicações de alarme, chave e rastreador: GTA Playbook (stealing-a-car, trackers) e GTABase (how-to-remove-trackers). Não testado no jogo.
+- 13 veículos sem página própria no GTA Boss têm só o que a própria ficha já dizia: rastreador lido na tela do jogo (10) e "Key Cloner" dos requisitos (6). Ficam sem `fonte`; o resto é `null`.
+
+## Divergências em aberto (25/12/2026)
+- Carta `americas-next-top-hooker--angel-gold`: a área diz Catalan Key, mas o pino do guia (75.1, 47.9) cai onde os veículos citam Catalan Island; as outras cartas de Catalan Key ficam perto de (74, 62). Falta conferir na página.
+- Andares: os guias usam a contagem americana ("third floor" = 2 andares acima da rua). Em francês as cartas dizem "3e niveau"; em português ficou "3º andar".

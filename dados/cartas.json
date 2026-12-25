@@ -878,11 +878,11 @@
 "c": 1,
 "nome": "Bryson Powers",
 "cor": "Standard",
-"area": "Port Gellhorn",
+"area": "Vice Beach",
 "onde": [
-"Starlet Motel: em cima da máquina de lavar, na lavanderia. Se estiver fechada com tábuas, há outra na mesa da cabana de salva-vidas de Vice Beach.",
-"Starlet Motel: on the washing machine in the laundry room. If it is boarded up, there is another on the table in the Vice Beach lifeguard hut.",
-"Starlet Motel : sur la machine à laver de la buanderie. Si elle est condamnée, une autre se trouve sur la table du poste de secours de Vice Beach."
+"Cabana de salva-vidas: na mesa. No Capítulo 2, também no Starlet Motel, em Port Gellhorn: em cima da máquina de lavar, na lavanderia (fechada com tábuas depois).",
+"Lifeguard hut: on the table. In Chapter 2, also at the Starlet Motel in Port Gellhorn: on the washing machine in the laundry room (boarded up afterward).",
+"Poste de secours : sur la table. Au chapitre 2, aussi au Starlet Motel, à Port Gellhorn : sur la machine à laver de la buanderie (condamnée ensuite)."
 ],
 "x": 87.95,
 "y": 47.969,
@@ -1595,7 +1595,7 @@
 "area": "Rockridge",
 "onde": [
 "Estacionamento ao lado do Fleeca Field: canto sudoeste do terraço.",
-"Parking garage beside Fleeca Field: south-west corner of the roof.",
+"Parking garage beside Fleeca Field: southwest corner of the roof.",
 "Parking voisin du Fleeca Field : angle sud-ouest du toit."
 ],
 "x": 64.278,
@@ -1789,7 +1789,7 @@
 "area": "Ocean Beach",
 "onde": [
 "Depósito mais ao sul, perto da praia: cofre em cima de um arquivo, código 02605. Tire os paletes da porta com a empilhadeira do lado noroeste ou batendo com um carro.",
-"Southernmost storage unit near the beach: safe atop a filing cabinet, code 02605. Clear the pallets with the forklift on the north-west side, or by ramming them with a car.",
+"Southernmost storage unit near the beach: safe atop a filing cabinet, code 02605. Clear the pallets with the forklift on the northwest side, or by ramming them with a car.",
 "Box le plus au sud, près de la plage : coffre sur un classeur, code 02605. Dégagez les palettes avec le chariot élévateur côté nord-ouest ou en les percutant en voiture."
 ],
 "x": 86.809,
@@ -2273,7 +2273,7 @@
 "onde": [
 "Adella Whittaker Condominium: suba de elevador ao 5º andar; mesa no quartinho de um apartamento.",
 "Adella Whittaker Condominium: elevator to the fifth floor; desk in a unit's storage closet.",
-"Adella Whittaker Condominium : ascenseur jusqu'au 5e étage ; bureau dans le débarras d'un appartement."
+"Adella Whittaker Condominium : ascenseur jusqu'au 5e niveau ; bureau dans le débarras d'un appartement."
 ],
 "x": 83.387,
 "y": 48.281,
@@ -2858,7 +2858,7 @@
 "prec": "guia",
 "outro": [
 "Belville: cabine telefônica nos fundos do galpão da Cellerica, a leste da joalheria Brilliant Cuts",
-"Belville: phone box behind the Cellerica warehouse, east of the Brilliant Cuts jeweller",
+"Belville: phone booth behind the Cellerica warehouse, east of the Brilliant Cuts jeweler",
 "Belville : cabine téléphonique derrière l’entrepôt Cellerica, à l’est de la bijouterie Brilliant Cuts"
 ],
 "foto": "https://www.powerpyx.com/wp-content/uploads/gta6-card-liberty-city-swingers-location-3.jpg",
@@ -3456,7 +3456,7 @@
 "onde": [
 "Imperial Plaza, na NW 9th Ave: 3º andar, quarto apartamento, prateleira perto da TV.",
 "Imperial Plaza, NW 9th Ave: third floor, fourth unit, shelf near the TV.",
-"Imperial Plaza, NW 9th Ave : 3e étage, quatrième appartement, étagère près de la TV."
+"Imperial Plaza, NW 9th Ave : 3e niveau, quatrième appartement, étagère près de la TV."
 ],
 "x": 68.044,
 "y": 47.199,
@@ -3499,7 +3499,7 @@
 "area": "Capri",
 "onde": [
 "Península a noroeste de Capri: vila com academia na garagem, no balcão.",
-"Peninsula north-west of Capri: villa with a garage gym, on the counter.",
+"Peninsula northwest of Capri: villa with a garage gym, on the counter.",
 "Péninsule au nord-ouest de Capri : villa avec salle de sport au garage, sur le comptoir."
 ],
 "x": 25.847,
@@ -3640,7 +3640,7 @@
 "onde": [
 "El Lado Soleado Condominiums: andar de cima, segundo da esquerda, mesa do videogame.",
 "El Lado Soleado Condominiums: upstairs, second unit from the left, table near the gaming setup.",
-"El Lado Soleado Condominiums : à l'étage, deuxième logement à gauche, table du coin jeux vidéo."
+"El Lado Soleado Condominiums : à l'étage, deuxième logement en partant de la gauche, table du coin jeux vidéo."
 ],
 "x": 66.061,
 "y": 52.865,
@@ -3785,7 +3785,7 @@
 "onde": [
 "Perto da Mirimar Dr: prédio amarelo, 3º andar, estante na porta do apartamento 16.",
 "Off Mirimar Dr: yellow block, third floor, bookshelf at apartment 16's door.",
-"Près de Mirimar Dr : immeuble jaune, 3e étage, bibliothèque à la porte de l'appartement 16."
+"Près de Mirimar Dr : immeuble jaune, 3e niveau, bibliothèque à la porte de l'appartement 16."
 ],
 "x": 67.159,
 "y": 46.754,
@@ -3813,7 +3813,7 @@
 "onde": [
 "Ajax Gym: 3º andar, corredor dos funcionários atrás das esteiras, mural de cortiça.",
 "Ajax Gym: third floor, staff corridor past the treadmills, corkboard.",
-"Ajax Gym : 3e étage, couloir du personnel derrière les tapis de course, tableau en liège."
+"Ajax Gym : 3e niveau, couloir du personnel derrière les tapis de course, tableau en liège."
 ],
 "x": 82.741,
 "y": 45.517,
@@ -3835,7 +3835,7 @@
 "onde": [
 "Perto da Emory Ave: vila com entrada em U, degraus da frente.",
 "Off Emory Ave: villa with a U-shaped driveway, front steps.",
-"Près de Emory Ave : villa à l'allée en U, marches de l'entrée."
+"Près d'Emory Ave : villa à l'allée en U, marches de l'entrée."
 ],
 "x": 64.14,
 "y": 64.631,
@@ -3856,7 +3856,7 @@
 "area": "Washington Beach",
 "onde": [
 "Praia nordeste: prédio dos salva-vidas, no balcão.",
-"North-east beach: lifeguard building, on the counter.",
+"Northeast beach: lifeguard building, on the counter.",
 "Plage nord-est : bâtiment des sauveteurs, sur le comptoir."
 ],
 "x": 86.453,
@@ -6056,7 +6056,7 @@
 "c": 9,
 "nome": "Tyson Brooks",
 "cor": "Standard",
-"area": "Waning Sands",
+"area": "Millport",
 "onde": [
 "Sudeste de Millport, logo ao sul da rodovia: academia na garagem ao lado da casa de fazenda, no balcão branco. Force o portão por baixo.",
 "Southeast of Millport, just south of the highway: garage gym beside a farmhouse, on the white counter. Pry the garage door up from below.",
@@ -6632,7 +6632,7 @@
 "prec": "guia",
 "outro": [
 "Decor District: mesa no fundo da garagem com luz neon e robôs, a nordeste da Stockyard Speedshop",
-"Decor District: table at the back of the neon-lit garage full of robots, north-east of Stockyard Speedshop",
+"Decor District: table at the back of the neon-lit garage full of robots, northeast of Stockyard Speedshop",
 "Decor District : table au fond du garage aux néons rempli de robots, au nord-est du Stockyard Speedshop"
 ],
 "foto": "https://www.powerpyx.com/wp-content/uploads/gta6-card-americas-next-top-location-10.jpg",
@@ -10062,11 +10062,6 @@
 "x": 64.227,
 "y": 21.383,
 "prec": "guia",
-"outro": [
-"Millport: banheiro da Rushwood Logging, ao sul do lago Tallaloko",
-"Millport: toilet at Rushwood Logging, south of Lake Tallaloko",
-"Millport : toilettes de Rushwood Logging, au sud du lac Tallaloko"
-],
 "foto": "https://www.powerpyx.com/wp-content/uploads/gta-6-right-wing-americas-hero-36-4.jpg",
 "n": 29,
 "arte": {

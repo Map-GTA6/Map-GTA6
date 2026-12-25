@@ -47,7 +47,7 @@
       }
       return r;
     }
-    const conta = c => c.pct ? `${Math.floor(c.n / c.t * 100)}%` : `${c.n} de ${c.t}`;
+    const conta = c => c.pct ? `${Math.floor(c.n / c.t * 100)}${IDIOMA.id === 'fr' ? '\u00a0%' : '%'}` : `${c.n} de ${c.t}`;
     const anel = c => c.ok ? ' role="img" aria-label="Conquistada"' : ` style="--p:${c.n ? Math.max(3, c.n / c.t * 100).toFixed(1) : 0}"`;
     const item = c => `<li class="cq cq-s${c.selo}${c.ok ? ' ok' : ''}"><span class="cq-m"${anel(c)}>${c.ic}</span><strong>${esc(c.nome)}</strong><small>${esc(c.desc)}</small>${c.ok ? '' : `<em>${conta(c)}</em>`}</li>`;
     const proxima = l => l.filter(c => !c.ok).sort((a, b) => b.n / b.t - a.n / a.t || a.t - b.t)[0];

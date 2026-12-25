@@ -55,10 +55,11 @@
   const cors = u => /^https:\/\/gta\.wiki\//.test(typeof u === 'string' ? u : u.href);
   const prontas = new Set(), ruins = new Set(), fila = new Set(), ativas = new Map();
   let relogio = 0;
+  const vem = (i, on) => { if (i.parentNode) i.parentNode.classList.toggle('vem', on); }; // o desenho pulsa enquanto a foto demora
   function anda() {
     clearTimeout(relogio);
     const agora = Date.now();
-    for (const [i, t] of ativas) if (!i.isConnected || agora - t > ESPERA) { ativas.delete(i); if (i.isConnected) i.dispatchEvent(new Event('error')); else i.removeAttribute('src'); }
+    for (const [i, t] of ativas) if (!i.isConnected || agora - t > ESPERA) { ativas.delete(i); if (i.isConnected) i.dispatchEvent(new Event('error')); else i.removeAttribute('src'); } else if (agora - t > 500) vem(i, true);
     let espera = Infinity;
     for (const i of fila) {
       if (!i.isConnected) { fila.delete(i); continue; }
@@ -80,12 +81,12 @@
     if (navigator.onLine === false || f.n >= ESPERAS.length) return; // segue para quem mostra "foto indisponível"
     e.stopImmediatePropagation();
     if (Date.now() >= f.ate) { f.ate = Date.now() + ESPERAS[f.n++]; falhas.set(u, f); } // a mesma foto na lista e na ficha conta uma vez
-    ativas.delete(i); i.removeAttribute('src'); i.removeAttribute('crossorigin'); fila.add(i); anda();
+    vem(i, false); ativas.delete(i); i.removeAttribute('src'); i.removeAttribute('crossorigin'); fila.add(i); anda();
   }, true);
   function fim(i, bem) {
     const u = i.dataset.src; if (!u) return;
     if (bem) { prontas.add(u); falhas.delete(u); i.classList.add('ok'); if (window.FOTOS_OFF && i.naturalWidth) FOTOS_OFF.vista(u); } else if (navigator.onLine !== false) ruins.add(u);
-    ativas.delete(i); fila.delete(i); anda();
+    vem(i, false); ativas.delete(i); fila.delete(i); anda();
   }
   document.addEventListener('load', e => { if (e.target.matches && e.target.matches('img[data-foto]')) fim(e.target, true); }, true);
   const vigias = new WeakMap();
@@ -94,7 +95,7 @@
     if (vigias.has(raiz)) vigias.get(raiz).disconnect();
     const v = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { v.unobserve(e.target); fila.add(e.target); } anda(); }, { root: raiz, rootMargin: '250px 0px' });
     vigias.set(raiz, v);
-    for (const i of raiz.querySelectorAll('img[data-src]:not([src])')) prontas.has(i.dataset.src) ? (i.src = i.dataset.src) : v.observe(i);
+    for (const i of raiz.querySelectorAll('img[data-src]:not([src])')) prontas.has(i.dataset.src) ? (i.classList.add('ja'), i.src = i.dataset.src) : v.observe(i); // ja: vista antes, aparece sem transição
     anda();
   }
   // sites que impedem que outros exibam suas imagens: o app nem pede
