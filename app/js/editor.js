@@ -71,8 +71,40 @@
     return [+(u / g.w + .5).toFixed(4), +(v / g.h + .5).toFixed(4)];
   }
   /* ---- 2. cor ---- */
-  function receita(st) {
-    const f = (FILTROS[st.filtro] || FILTROS.nenhum)[1], z = st.forca, p = {};
+  /* medidas da foto: o app não sabe o que aparece nela, só o quanto é clara, colorida, contrastada e amarelada */
+  const medidas = new WeakMap(), so = v => lim(v, 0, 1);
+  function mede(img) {
+    let M = medidas.get(img); if (M) return M;
+    const [w, h] = dims(img); let k = Math.max(w, h), c = img, W = w, H = h; while (k > 96) { k = Math.max(96, k / 2); const n = tela(w * k / Math.max(w, h), h * k / Math.max(w, h)), x = n.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, W, H, 0, 0, n.width, n.height); c = n; W = n.width; H = n.height; }
+    if (c === img) { c = tela(w, h); c.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, w, h); }
+    const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data, L = [], n = d.length / 4; let cor = 0, peso = 0, tom = 0, neutros = 0, estouro = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const R = d[i] / 255, G = d[i + 1] / 255, B = d[i + 2] / 255, l = .3 * R + .59 * G + .11 * B, a = Math.max(R, G, B), z = a ? (a - Math.min(R, G, B)) / a : 0; L.push(l);
+      cor += z * l; peso += l; if (l > .97) estouro++; if (z < .3 && l > .15 && l < .9) { tom += (R - B) / l; neutros++; }
+    }
+    L.sort((a, b) => a - b); const q = p => L[Math.min(n - 1, Math.floor(p * n))];
+    M = { meio: q(.5), esc: q(.1), vao: q(.98) - q(.02), sat: peso ? cor / peso : 0, tom: neutros > n * .15 ? tom / neutros : 0, estouro: estouro / n }; medidas.set(img, M); return M;
+  }
+  // botão Automático: corrige só o que falta nesta foto, e só até certo ponto (cena noturna continua noturna)
+  function sugere(img) {
+    const M = mede(img), a = {}, m = lim(M.meio, .03, .97), alvo = m + (.42 - m) * (m < .42 ? .55 : .5), poe = (k, v) => { v = Math.round(v * 100) / 100; if (Math.abs(v) >= .04) a[k] = v; };
+    poe('l', lim(-Math.log2(Math.log(alvo) / Math.log(m)) / 1.1, -.5, .5)); poe('c', lim((.82 - M.vao) * .65, 0, .32) * (1 - .65 * Math.max(so((.32 - m) / .24), so((m - .58) / .27)))); // contraste forte desfaria o clareamento poe('h', M.estouro > .02 ? -lim(M.estouro * 3, .12, .35) : 0); poe('s', lim((.07 - M.esc) * 3, 0, .2));
+    poe('t', M.sat < .04 ? 0 : M.sat < .32 ? (.32 - M.sat) * .9 : M.sat > .72 ? (.72 - M.sat) * .6 : 0); if (Math.abs(M.tom) > .06) poe('q', lim(-M.tom * 1.6, -.35, .35)); return a; // sem cor nenhuma = preto e branco de propósito
+  }
+  const AUTO = ['l', 'c', 'h', 's', 't', 'q'];
+  // filtro na medida da foto: noite não vira breu, cor forte não estoura, foto apagada ganha mais
+  function dose(f, M) {
+    if (!M) return f; const esc = so((.32 - M.meio) / .24), cla = so((M.meio - .58) / .27), viva = so((M.sat - .42) / .35), sem = so((.3 - M.sat) / .25), duro = so((M.vao - .85) / .15), chapa = so((.6 - M.vao) / .35), g = { ...f };
+    if (f.c > 0) g.c = f.c * (1 - .7 * esc) * (1 - .25 * duro) * (1 + .5 * chapa);
+    if (f.s < 0) g.s = f.s * (1 - .8 * esc); if (f.l < 0) g.l = f.l * (1 - .8 * esc); if (f.l > 0) g.l = f.l * (1 - .7 * cla);
+    if (f.c > 0 || f.l < 0) g.l = (g.l || 0) + (.12 + .3 * Math.max(0, f.c || 0)) * esc;
+    if (f.v) g.v = f.v * (1 - .6 * esc); if (f.t > 0) g.t = f.t * (1 - .7 * viva) * (1 + .5 * sem);
+    if (f.q) g.q = f.q * (1 - .6 * so(M.tom * Math.sign(f.q) / .3));
+    if (f.ss) g.ss = f.ss.map(v => v * (1 - .35 * esc)); if (f.sh) g.sh = f.sh.map(v => v * (1 - .4 * cla));
+    return g;
+  }
+  function receita(st, M) {
+    const f = dose((FILTROS[st.filtro] || FILTROS.nenhum)[1], M), z = st.forca, p = {};
     for (const [k] of AJUSTES) p[k] = (st.aj[k] || 0) + (f[k] || 0) * z;
     p.t = Math.max(-1, p.t); p.ss = (f.ss || [0, 0, 0]).map(v => v * z); p.sh = (f.sh || [0, 0, 0]).map(v => v * z);
     return p;
@@ -161,7 +193,7 @@
     x.restore();
     return { c, e, a, W, H };
   }
-  const gera = (img, st, max = FINAL) => monta(colore(recorta(img, st, max), receita(st)), st).c;
+  const gera = (img, st, max = FINAL) => monta(colore(recorta(img, st, max), receita(st, mede(img))), st).c;
   const jpeg = (c, q = .92) => new Promise((ok, no) => c.toBlob(b => { c.width = c.height = 1; b ? ok(b) : no(new Error('sem memória')); }, 'image/jpeg', q));
 
   /* ---- janela ---- */
@@ -185,7 +217,7 @@
       quadro = 0; const v = compara ? { ...novo(), rot: st.rot, esp: st.esp, prop: st.prop, zoom: st.zoom, cx: st.cx, cy: st.cy, ang: st.ang } : st;
       const a = JSON.stringify([v.rot, v.esp, v.prop, v.zoom, v.cx, v.cy, v.ang, v.borra]), b = a + JSON.stringify([v.filtro, v.forca, v.aj]);
       if (a !== kc) { cort = recorta(base, v, PREVIA); kc = a; }
-      if (b !== kf) { foto = tela(cort.width, cort.height); foto.getContext('2d', { willReadFrequently: true }).drawImage(cort, 0, 0); colore(foto, receita(v)); kf = b; }
+      if (b !== kf) { foto = tela(cort.width, cort.height); foto.getContext('2d', { willReadFrequently: true }).drawImage(cort, 0, 0); colore(foto, receita(v, mede(img))); kf = b; }
       area = monta(foto, v, !compara && ferr === 'texto' ? st.textos[sel] : null);
       cv.width = area.c.width; cv.height = area.c.height; cx.drawImage(area.c, 0, 0);
       const k = Math.min((palco.clientWidth - 16) / cv.width, (palco.clientHeight - 16) / cv.height); cv.style.width = cv.width * k + 'px'; cv.style.height = cv.height * k + 'px';
@@ -199,6 +231,8 @@
     const regua = (id, nome, v, min, max, passo, txt) => `<label class="ed-reg"><span>${nome}</span><input type="range" data-r="${id}" min="${min}" max="${max}" step="${passo}" value="${v}"><output>${txt}</output></label>`;
     const cores = (v, id) => `<div class="ed-cores" role="group" aria-label="Cor">${CORES.map(([c, n]) => `<button type="button" data-cor="${id}" data-v="${c}" style="--c:${c}" aria-label="${n}" aria-pressed="${v === c}"></button>`).join('')}</div>`;
     const op = (k, v, n, ok) => `<button type="button" class="chip" data-op="${k}" data-v="${v}" aria-pressed="${ok}">${n}</button>`;
+    const autoOk = () => { const s = sugere(img); return Object.keys(s).length > 0 && AUTO.every(k => (st.aj[k] || 0) === (s[k] || 0)); };
+    const botAuto = () => `<button type="button" class="chip" data-e="auto" aria-pressed="${autoOk()}">Automático</button>`;
     const pct = v => String(Math.round(v * 100));
     const DICA = { borrar: 'Passe o dedo no que quer esconder. A foto original continua no álbum sem o borrão.', cortar: 'Arraste a foto para enquadrar. Use dois dedos para aproximar.', desenho: 'Desenhe com o dedo na foto.', texto: 'Arraste o texto. Use dois dedos para mudar o tamanho.' };
     function painel() {
@@ -206,8 +240,8 @@
       dlg.querySelectorAll('[data-ferr]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ferr === ferr)); p.dataset.f = ferr;
       const t = st.textos[sel], A = AJUSTES.find(a => a[0] === aj);
       p.innerHTML = {
-        filtros: () => `${st.filtro === 'nenhum' ? '<p class="ed-reg ed-nada">Escolha um filtro</p>' : regua('forca', 'Intensidade', st.forca, 0, 1.3, .01, pct(st.forca))}<div class="ed-tira ed-filtros">${Object.entries(FILTROS).map(([k, [n]]) => `<button type="button" data-op="filtro" data-v="${k}" aria-pressed="${st.filtro === k}"><canvas width="132" height="132"></canvas><span>${n}</span></button>`).join('')}</div>`,
-        ajustes: () => `${regua('aj', A[1], st.aj[aj] || 0, A[2] ? 0 : -1, 1, .01, pct(st.aj[aj] || 0))}<div class="ed-tira">${AJUSTES.map(([k, n]) => `<button type="button" class="chip${st.aj[k] ? ' mexido' : ''}" data-aj="${k}" aria-pressed="${aj === k}">${n}</button>`).join('')}</div>`,
+        filtros: () => `${st.filtro === 'nenhum' ? `<div class="ed-reg ed-nada"><span>Escolha um filtro ou</span>${botAuto()}</div>` : regua('forca', 'Intensidade', st.forca, 0, 1.3, .01, pct(st.forca))}<div class="ed-tira ed-filtros">${Object.entries(FILTROS).map(([k, [n]]) => `<button type="button" data-op="filtro" data-v="${k}" aria-pressed="${st.filtro === k}"><canvas width="132" height="132"></canvas><span>${n}</span></button>`).join('')}</div>`,
+        ajustes: () => `${regua('aj', A[1], st.aj[aj] || 0, A[2] ? 0 : -1, 1, .01, pct(st.aj[aj] || 0))}<div class="ed-tira">${botAuto()}${AJUSTES.map(([k, n]) => `<button type="button" class="chip${st.aj[k] ? ' mexido' : ''}" data-aj="${k}" aria-pressed="${aj === k}">${n}</button>`).join('')}</div>`,
         cortar: () => `${regua('ang', 'Endireitar', st.ang, -25, 25, .5, st.ang + '°')}${regua('zoom', 'Aproximar', st.zoom, 1, 4, .01, st.zoom.toFixed(1) + '×')}<div class="ed-tira"><button type="button" class="chip" data-e="gira">Girar</button><button type="button" class="chip" data-e="espelha">Espelhar</button>${PROPS.map(([k, n]) => op('prop', k, n, st.prop === k)).join('')}</div>`,
         texto: () => t ? `<div class="ed-txt"><textarea rows="1" maxlength="120" data-t aria-label="Texto" placeholder="Escreva aqui"></textarea><button type="button" class="bt" data-e="maistxt" aria-label="Adicionar outro texto">+</button><button type="button" class="bt" data-e="tiratxt">Apagar</button></div>${regua('tam', 'Tamanho', t.tam, .03, .4, .005, pct(t.tam))}${cores(t.cor, 'texto')}<div class="ed-tira">${ESTILOS.map(([k, n]) => op('est', k, n, t.est === k)).join('')}</div>` : `<button type="button" class="bt grande forte" data-e="maistxt">Adicionar texto</button>${st.textos.length ? '<p class="nota">Toque em um texto da foto para mudar.</p>' : ''}`,
         desenho: () => `${regua('esp', 'Espessura', pincel.esp, .004, .08, .002, pct(pincel.esp * 10))}${cores(pincel.cor, 'pincel')}<div class="ed-tira"><button type="button" class="chip" data-e="tirarisco"${st.tracos.length ? '' : ' disabled'}>Apagar último traço</button><button type="button" class="chip" data-e="tirariscos"${st.tracos.length ? '' : ' disabled'}>Apagar desenho</button></div>`,
@@ -215,8 +249,8 @@
         moldura: () => `<div class="ed-tira">${Object.entries(MOLD).map(([k, [n]]) => op('mold', k, n, st.mold === k)).join('')}</div>`
       }[ferr]();
       if (ferr === 'texto' && t) p.querySelector('[data-t]').value = t.t; // por valor: o texto da pessoa não passa pela tradução
-      const tira = p.querySelector('.ed-tira'); if (tira) { if (mesmo) tira.scrollLeft = rol; else { const a = tira.querySelector('[aria-pressed=true]'); if (a) tira.scrollLeft = a.offsetLeft - 80; } }
-      if (ferr === 'filtros') { const k = 132 / Math.min(base.width, base.height); p.querySelectorAll('[data-op=filtro]').forEach(b => { const c = b.querySelector('canvas'); c.getContext('2d', { willReadFrequently: true }).drawImage(base, (132 - base.width * k) / 2, (132 - base.height * k) / 2, base.width * k, base.height * k); colore(c, receita({ ...novo(), filtro: b.dataset.v })); }); }
+      const tira = p.querySelector('.ed-tira'); if (tira) { if (mesmo) tira.scrollLeft = rol; else { const a = tira.querySelector('[aria-pressed=true]:not([data-e=auto])'); if (a) tira.scrollLeft = a.offsetLeft - 80; } }
+      if (ferr === 'filtros') { const k = 132 / Math.min(base.width, base.height); p.querySelectorAll('[data-op=filtro]').forEach(b => { const c = b.querySelector('canvas'); c.getContext('2d', { willReadFrequently: true }).drawImage(base, (132 - base.width * k) / 2, (132 - base.height * k) / 2, base.width * k, base.height * k); colore(c, receita({ ...novo(), filtro: b.dataset.v }, mede(img))); }); }
       if (fk) { const e = p.querySelector(fk); if (e) e.focus({ preventScroll: true }); }
       $('.ed-dica').textContent = DICA[ferr] || ''; pede();
     }
@@ -224,6 +258,9 @@
     const sai = () => mudado() ? confirma('As mudanças desta foto serão perdidas.', fecha, 'Sair sem salvar?', 'Sair') : fecha();
     const ACAO = {
       sai, desfaz: () => vai(-1), refaz: () => vai(1), compara() { },
+      auto() { // liga e desliga; o que a pessoa mexeu em nitidez, vinheta etc. fica
+        const s = sugere(img), on = autoOk(); for (const k of AUTO) delete st.aj[k]; if (!on) Object.assign(st.aj, s); guarda(); painel(); if (!Object.keys(s).length) $('.ed-dica').textContent = 'Esta foto já está equilibrada.';
+      },
       gira() { st.rot = (st.rot + 1) % 4; st.cx = st.cy = .5; guarda(); painel(); }, espelha() { st.esp = !st.esp; st.cx = 1 - st.cx; guarda(); pede(); },
       maistxt() { st.textos.push({ t: '', x: .5, y: st.textos.length % 2 ? .2 : .8, tam: .11, cor: '#ffffff', est: 'forte' }); sel = st.textos.length - 1; painel(); $('[data-t]').focus(); },
       tiratxt() { st.textos.splice(sel, 1); sel = -1; guarda(); painel(); },
@@ -249,7 +286,7 @@
       let v = +t.value, s = pct(v); if (k === 'aj') { if (Math.abs(v) < .03) v = 0; st.aj[aj] = v; s = pct(v); } else if (k === 'tam') st.textos[sel].tam = v; else if (k === 'borr') pincel.borr = v; else if (k === 'esp') { pincel.esp = v; s = pct(v * 10); } else { if (k === 'ang' && Math.abs(v) < 1) v = 0; st[k] = v; if (k === 'ang') s = v + '°'; if (k === 'zoom') s = v.toFixed(1) + '×'; }
       t.nextElementSibling.textContent = s; pede();
     });
-    dlg.addEventListener('change', e => { if (!['esp', 'borr'].includes(e.target.dataset.r)) { guarda(); if (e.target.dataset.r === 'aj') { const c = $(`[data-aj="${aj}"]`); if (c) c.classList.toggle('mexido', !!st.aj[aj]); } } });
+    dlg.addEventListener('change', e => { if (!['esp', 'borr'].includes(e.target.dataset.r)) { guarda(); if (e.target.dataset.r === 'aj') { const c = $(`[data-aj="${aj}"]`); if (c) c.classList.toggle('mexido', !!st.aj[aj]); const u = $('[data-e=auto]'); if (u) u.setAttribute('aria-pressed', autoOk()); } } });
     dlg.addEventListener('cancel', e => { e.preventDefault(); if (!ocupado) sai(); });
     { const b = $('[data-e=compara]'), poe = v => () => { if (compara !== v) { compara = v; pede(); } }; b.addEventListener('pointerdown', poe(true)); for (const n of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) b.addEventListener(n, poe(false)); b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') poe(true)(); }); b.addEventListener('keyup', poe(false)); b.addEventListener('contextmenu', e => e.preventDefault()); }
     /* gestos na foto */
@@ -284,5 +321,5 @@
     addEventListener('resize', pede);
     dlg.showModal(); botoes(); painel(); $('[data-ferr=filtros]').focus({ preventScroll: true });
   }
-  window.Editor = Editor; window.Editor.gera = gera; window.Editor.novo = novo; window.Editor.jpeg = jpeg;
+  window.Editor = Editor; window.Editor.gera = gera; window.Editor.novo = novo; window.Editor.jpeg = jpeg; window.Editor.sugere = sugere; window.Editor.mede = mede;
 })();
