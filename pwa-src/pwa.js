@@ -53,7 +53,7 @@
   // só oferece a quem já usa: 2ª visita ou algo marcado. O link na Lista e o Sobre valem sempre.
   // Dentro do TikTok, Instagram etc. avisa logo: ali o que se marca não fica guardado
   const lido = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
-  const marcou = () => [lido('garagem.v1').peguei, lido('garagem.cartas.v1').tenho, lido('garagem.guia.v1').feitas].some(l => Array.isArray(l) && l.length > 0);
+  const marcou = () => [lido('garagem.v1').peguei, lido('garagem.cartas.v1').tenho, lido('garagem.guia.v1').feitas, lido('garagem.favoritos.v1').ids].some(l => Array.isArray(l) && l.length > 0);
   let usa = !!app || marcou();
   try { // na mesma aba continua sendo a mesma visita, mesmo recarregando
     const v = sessionStorage.getItem('garagem.visita') || (lido('garagem.v1').avisoVisto === true ? '2' : '1');

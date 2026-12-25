@@ -47,7 +47,7 @@
   const RECENTE = 'garagem.busca';
   function buscaRecente() { try { const [t, ...q] = (sessionStorage.getItem(RECENTE) || '').split('|'); return Date.now() - t < 3e5 ? q.join('|').slice(0, 80) : ''; } catch { return ''; } }
   function guardaBusca() { try { if (F.q) sessionStorage.setItem(RECENTE, Date.now() + '|' + F.q); else sessionStorage.removeItem(RECENTE); } catch { /* sem acesso */ } }
-  const CHAVE = 'garagem.v1', PADRAO = { cats: [], regs: [], status: 'todos', missao: 'todas', acesso: 'todos', alarme: 'todos', rastreador: 'todos', pos: 'todas', foto: 'todas', ordem: 'regiao', q: '' };
+  const CHAVE = 'garagem.v1', PADRAO = { cats: [], regs: [], status: 'todos', missao: 'todas', acesso: 'todos', alarme: 'todos', rastreador: 'todos', pos: 'todas', foto: 'todas', fav: false, ordem: 'regiao', q: '' };
   let salvo = null, semDisco = false;
   try { salvo = JSON.parse(localStorage.getItem(CHAVE)); } catch { /* sem acesso ou texto inválido */ }
   if (!salvo || typeof salvo !== 'object') salvo = {};
@@ -60,7 +60,7 @@
     um('status', ['todos', 'faltando', 'pegos']); um('missao', ['todas', 'necessaria', 'nao_precisa', 'desconhecido']);
     um('acesso', ['todos', 'destrancado', 'trancado', 'clonador', 'ni']); um('alarme', ['todos', 'sim', 'nao', 'ni']); um('rastreador', ['todos', 'nenhum', 'padrao', 'avancado', 'ni']);
     um('pos', ['todas', 'com', 'sem']); um('foto', ['todas', 'sem']); um('ordem', ['regiao', 'nome', 'venda-', 'venda+', 'registro-', 'registro+']);
-    F.q = buscaRecente();
+    F.fav = s.fav === true; F.q = buscaRecente();
   }
   const temCartas = !!(window.Cartas && D.cartas && Array.isArray(D.cartas.cartas) && Array.isArray(D.cartas.colecoes));
   // atalhos do ícone instalado: ?aba=lista. Sai do endereço logo, para recarregar não voltar sempre a ela
@@ -149,8 +149,22 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
 <p class="nota">${s.lido ? s.fonte ? 'Rastreador lido na tela do jogo; o resto, segundo o GTA Boss.' : 'Rastreador lido na tela do jogo.' : 'Segundo o GTA Boss.'} Vale para o veículo parado no local. No jogo, confira com o WAiNK.</p>`;
   }
 
+  /* ---- favoritos ---- */
+  const FAV = Favoritos({ semDisco: () => toast('O progresso não será salvo neste navegador.'), mudou: () => { desenhaFiltros(); guardadas.clear(); listaVelha = true; if (pronto) desenhaLista(); if (F.fav) desenhaPinos(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); } });
+  const nFav = () => V.filter(v => FAV.tem(v.id)).length;
+  // estrela no canto da foto: vazada = guardar, cheia = já é favorito
+  const hEstrela = (id, n) => `<button type="button" class="fav" data-acao="fav" aria-pressed="${FAV.tem(id)}" aria-label="Favorito: ${n}">${FAV.ESTRELA}</button>`;
+  function favorita(id) {
+    const on = !FAV.tem(id), naFolha = folha.open && !larga.matches; FAV.poe(id, on); guardadas.delete(id);
+    document.querySelectorAll('.fav').forEach(b => { const i = b.closest('[data-id]'); if (i && i.dataset.id === id) b.setAttribute('aria-pressed', on); });
+    desenhaFiltros(); if (F.fav) { desenhaLista(); desenhaPinos(); }
+    if (cartas && cartas.eh(id)) cartas.desenha();
+    if (folha.open && ['ficha', 'carta'].includes(topoFolha().tipo)) desenhaFolha();
+    if (!on && F.fav && !naFolha && POR.has(id)) toast('Saiu dos favoritos', () => favorita(id), true);
+  }
+
   /* ---- filtros ---- */
-  function filtrados(menos) {
+  function filtrados(menos, semFav) {
     const achados = norm(F.q).trim() ? procura().tem : null;
     return V.filter(v => (menos === 'cats' || !F.cats.length || F.cats.includes(v.categoria))
       && (menos === 'regs' || !F.regs.length || F.regs.includes(v.reg))
@@ -159,9 +173,10 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
       && SEGS.every(k => F[k] === 'todos' || (k === 'alarme' && seg(v)[k] === 'desligado' ? 'nao' : seg(v)[k] || 'ni') === F[k])
       && (F.pos === 'todas' || (F.pos === 'com') === tem(v))
       && (F.foto === 'todas' || semFoto(v))
+      && (semFav || !F.fav || FAV.tem(v.id))
       && (!achados || achados.has(v)));
   }
-  const temFiltro = () => !!(F.q.trim() || F.cats.length || F.regs.length || F.status !== 'todos' || F.missao !== 'todas' || SEGS.some(k => F[k] !== 'todos') || F.pos !== 'todas');
+  const temFiltro = () => !!(F.q.trim() || F.cats.length || F.regs.length || F.status !== 'todos' || F.missao !== 'todas' || SEGS.some(k => F[k] !== 'todos') || F.pos !== 'todas' || F.fav);
   // busca sem resultado exato: o aviso vem antes dos parecidos
   const avisoPerto = () => norm(F.q).trim() && procura().perto ? `<p class="nota perto">Nada com “${esc(F.q.trim())}”. Você quis dizer:</p>` : '';
   const larga = matchMedia('(min-width: 900px)');
@@ -222,7 +237,7 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
     const p = peguei.has(v.id), n = esc(v.nome), fim = ' · ' + esc(v.regiao || ''); let onde = local(v);
     if (semReg && v.regiao && onde.endsWith(fim)) onde = onde.slice(0, -fim.length);
     return `<li class="item${p ? ' pego' : ''}" data-id="${esc(v.id)}">
-<div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}<i class="tp cor-${v.categoria}">${ARTE.icone(v.categoria)}</i></button>${credito(v)}</div>
+<div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}<i class="tp cor-${v.categoria}">${ARTE.icone(v.categoria)}</i></button>${hEstrela(v.id, n)}${credito(v)}</div>
 <label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${onde}</span>
 <span class="precos"><span><em>Registro</em> ${pRegistro(v)}</span><span><em>${rVenda(v)}</em> ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span>${segLinha(v)}</span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
@@ -270,7 +285,7 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
   let listaVelha = true;
   // só a busca está em uso: a tela vazia culpa o texto digitado, não os filtros
   const soBusca = () => !!F.q.trim() && Object.keys(PADRAO).every(k => k === 'q' || k === 'ordem' || (Array.isArray(F[k]) ? !F[k].length : F[k] === PADRAO[k]));
-  const semNada = () => soBusca() ? IDIOMA.pronto(T('Nenhum resultado para “{}”.').replace('{}', () => F.q.trim())) : 'Nada por aqui com esses filtros.', rLimpa = () => soBusca() ? 'Limpar busca' : 'Limpar filtros';
+  const semNada = () => soBusca() ? IDIOMA.pronto(T('Nenhum resultado para “{}”.').replace('{}', () => F.q.trim())) : F.fav && !nFav() ? 'Nenhum veículo favorito ainda.' : 'Nada por aqui com esses filtros.', rLimpa = () => soBusca() ? 'Limpar busca' : 'Limpar filtros';
   const poeLista = () => { if (listaVelha && pronto) desenhaLista(); };
   function desenhaLista() {
     const l = ordena(filtrados()), alvo = $('linhas');
@@ -287,7 +302,7 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
     const b = [];
     if (!l.length) {
       const nada = F.status === 'pegos' && !V.some(v => peguei.has(v.id)), cheio = F.status === 'faltando' && V.every(v => peguei.has(v.id));
-      b.push(bloco('nada', `<div class="nada"><span class="nada-i${cheio ? ' cheio' : ''}" aria-hidden="true">${cheio && conq ? conq.trofeu() : ARTE.icone(F.cats[0] || 'carro')}</span><strong>${nada ? 'Você ainda não marcou nenhum veículo.' : cheio ? 'Garagem completa!' : esc(semNada())}</strong>${nada ? '<p>Marque os que você já tem e eles aparecem aqui.</p>' : ''}<button type="button" class="bt forte" data-acao="limpar">${rLimpa()}</button></div>`));
+      b.push(bloco('nada', `<div class="nada"><span class="nada-i${cheio ? ' cheio' : ''}" aria-hidden="true">${cheio && conq ? conq.trofeu() : ARTE.icone(F.cats[0] || 'carro')}</span><strong>${nada ? 'Você ainda não marcou nenhum veículo.' : cheio ? 'Garagem completa!' : esc(semNada())}</strong>${nada ? '<p>Marque os que você já tem e eles aparecem aqui.</p>' : F.fav && !nFav() ? '<p>Toque na estrela de um veículo para guardar aqui.</p>' : ''}<button type="button" class="bt forte" data-acao="limpar">${rLimpa()}</button></div>`));
     } else if (F.ordem === 'regiao') {
       for (const r of REGS) { const g = l.filter(v => v.reg === r); if (g.length) b.push(bloco('h' + r, `<h2 class="grupo">${esc(nomeReg(r))} <span>${g.length}</span></h2>`), itens(r, g)); }
     } else {
@@ -315,10 +330,10 @@ ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data
     if (conq) document.querySelectorAll('.cq-bt').forEach(b => { b.innerHTML = conq.botao(); });
   }
   function desenhaFiltros() {
-    const b = filtrados('cats'), foco = document.activeElement && document.activeElement.dataset.cat;
+    const b = filtrados('cats'), foco = document.activeElement && document.activeElement.dataset.cat, favs = nFav(), temFav = favs > 0 || F.fav;
     const pegos = c => { const l = V.filter(v => !c || v.categoria === c); return [l.filter(v => peguei.has(v.id)).length, l.length]; };
     const dica = c => { const [n, t] = pegos(c); return `title="${n} de ${t} pegos"`; }, barra = c => { const [n, t] = pegos(c); return `<progress aria-hidden="true"${c ? ` class="cor-${c}"` : ''} max="${t || 1}" value="${n}"></progress>`; };
-    $('chips').innerHTML = `<button type="button" class="chip" data-cat="" aria-pressed="${!F.cats.length}" ${dica('')}><span class="cn">Todos</span> <b>${b.length}</b>${barra('')}</button>` + Object.keys(CATS).map(c => {
+    $('chips').innerHTML = `<button type="button" class="chip" data-cat="" aria-pressed="${!F.cats.length && !F.fav}" ${dica('')}><span class="cn">Todos</span> <b>${F.fav ? filtrados('cats', true).length : b.length}</b>${barra('')}</button>` + (temFav ? `<button type="button" class="chip chip-fav" data-cat="*" aria-pressed="${F.fav}"><span class="est">${FAV.ESTRELA}</span><span class="cn">Favoritos</span> <b>${favs}</b></button>` : '') + Object.keys(CATS).map(c => {
       const n = b.filter(v => v.categoria === c).length, on = F.cats.includes(c);
       return `<button type="button" class="chip" data-cat="${c}" aria-pressed="${on}" ${n || on ? '' : 'disabled'} ${dica(c)}><span class="cor-${c}">${ARTE.icone(c)}</span><span class="cn">${CATS[c][0]}</span> <b>${n}</b>${barra(c)}</button>`;
     }).join('');
@@ -697,7 +712,7 @@ ${mostra ? '<h4>Fontes da missão</h4>' + fontes(m.fontes, 'Sem fonte') : ''}`;
 <div class="heroi-t"><h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub"><span class="cor-${v.categoria}">${ARTE.icone(v.categoria)}</span><span>${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</span>${selo(v.confianca)}</p></div></div>
 <dl class="valores"><div><dt>Registro</dt><dd>${pRegistro(v)}</dd></div><div><dt>${rVenda(v)}</dt><dd>${pVenda(v)}${nGuia(v) ? `<small>${nVenda(v)}</small>` : ''}</dd></div></dl>${nVenda(v) && !nGuia(v) ? '<p class="nota">Venda: estado do veículo não informado pela fonte.</p>' : ''}
 <div class="acao2"><button type="button" class="bt grande${p ? ' feito' : ' forte'}" data-acao="alterna"${p ? ' aria-label="Peguei (toque para desmarcar)"' : ''}>${p ? '✓ Peguei' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>${tem(v) ? '<button type="button" class="bt" data-acao="ver">Ver no mapa</button>' : ''}</div>
-${hEnvia()}${hSeg(v)}
+${hEnvia(v.id)}${hSeg(v)}
 <h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
 <h3>Local</h3><p>${local(v)}</p>${v.local_divergencia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${semSpoiler(v.local_divergencia, v, mostra)}</p>` : ''}${tem(v) ? `<p class="nota">${E.modo === 'oficial' ? (v.oficial && v.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : v.oficial ? 'Posição aproximada: marcada no nome do lugar no mapa. O ponto exato não é conhecido.' : `Só se sabe o quadrado ${v.quad.g} do mapa oficial. O lugar do pino dentro dele não indica o ponto exato.`) : v.mapa_precisao === 'quadrado' ? 'Pino aproximado: os guias indicam só o quadrado do mapa.' : v.mapa_precisao === 'area' ? 'Pino bem aproximado: só se sabe a área.' : 'Pino aproximado.'}</p>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}
 <h3>Missão</h3>${hMissao(v, mostra)}
@@ -708,7 +723,7 @@ ${hMinhaFoto(v)}
 <h3>Fontes</h3>${fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg(v).fonte] : [])])], 'Sem fonte')}`;
   }
   /* ---- mandar o link de um veículo ou de uma carta: só o endereço, nada do que está marcado ---- */
-  const hEnvia = () => /^https?:$/.test(location.protocol) ? '<p class="envia"><button type="button" class="link" data-acao="compartilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.500 8 12 3.500 16.500 8M6 12H5v8.500h14V12h-1"/></svg>Compartilhar</button><span class="nota" role="status"></span></p>' : '';
+  const hEnvia = id => `<p class="envia"><button type="button" class="link fav-f${FAV.tem(id) ? ' on' : ''}" data-acao="fav">${FAV.ESTRELA}${FAV.tem(id) ? 'Nos favoritos' : 'Favoritar'}</button>` + (/^https?:$/.test(location.protocol) ? '<button type="button" class="link" data-acao="compartilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.500 8 12 3.500 16.500 8M6 12H5v8.500h14V12h-1"/></svg>Compartilhar</button><span class="nota" role="status"></span>' : '') + '</p>';
   async function compartilha(b) {
     const t = topoFolha(); if (!t) return;
     const u = location.origin + location.pathname + endereco(t);
@@ -726,13 +741,13 @@ ${hMinhaFoto(v)}
   let msgCopia = '', desfazCopia = null;
   const hCopia = () => `<p>Salve um arquivo com tudo o que você marcou e recupere depois, neste ou em outro aparelho. As suas fotos não vão no arquivo.</p><div class="copia"><button type="button" class="bt" data-acao="copia">Salvar cópia</button><button type="button" class="bt" data-acao="recupera">Recuperar cópia</button><button type="button" class="link" data-acao="zerar" ${V.some(v => peguei.has(v.id)) ? '' : 'disabled'}>Zerar progresso</button></div><div class="copia-msg" role="status">${msgCopia ? `<p>${msgCopia}</p>${desfazCopia ? '<button type="button" class="link" data-acao="descopia">Desfazer</button>' : ''}` : ''}</div>`;
   function avisaCopia(m, desfaz) { msgCopia = m; desfazCopia = desfaz || null; if (folha.open) { desenhaFolha(); const e = document.querySelector('.copia-msg'); if (e) requestAnimationFrame(() => e.scrollIntoView({ block: 'nearest' })); } else toast(m, desfaz); }
-  const contas = (v, c, g) => { const l = [T(plural(v.length, 'veículo', 'veículos')), T(plural(c.length, 'carta', 'cartas'))]; if (g.length) l.push(T(plural(g.length, 'tarefa', 'tarefas'))); const u = l.pop(); return `${l.join(', ')} ${T('e')} ${u}`; };
+  const contas = (v, c, g, f = []) => { const l = [T(plural(v.length, 'veículo', 'veículos')), T(plural(c.length, 'carta', 'cartas'))]; if (g.length) l.push(T(plural(g.length, 'tarefa', 'tarefas'))); if (f.length) l.push(T(plural(f.length, 'favorito', 'favoritos'))); const u = l.pop(); return `${l.join(', ')} ${T('e')} ${u}`; };
   function salvaCopia() {
-    const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [], g = roteiro ? roteiro.tidas() : [];
-    if (!v.length && !c.length && !g.length) { avisaCopia('Ainda não há nada marcado para salvar.'); return; }
+    const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [], g = roteiro ? roteiro.tidas() : [], f = FAV.lista();
+    if (!v.length && !c.length && !g.length && !f.length) { avisaCopia('Ainda não há nada marcado para salvar.'); return; }
     const d = new Date(), dia = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
-    const a = new File([JSON.stringify({ app: 'map-gta6', versao: 1, data: dia, veiculos: v, cartas: c, guia: g })], `map-gta6-progresso-${dia}.json`, { type: 'application/json' });
-    const feito = () => avisaCopia(IDIOMA.pronto(`${contas(v, c, g)} ${T('no arquivo.')}`));
+    const a = new File([JSON.stringify({ app: 'map-gta6', versao: 1, data: dia, veiculos: v, cartas: c, guia: g, favoritos: f })], `map-gta6-progresso-${dia}.json`, { type: 'application/json' });
+    const feito = () => avisaCopia(IDIOMA.pronto(`${contas(v, c, g, f)} ${T('no arquivo.')}`));
     const baixa = () => { const u = URL.createObjectURL(a), l = document.createElement('a'); l.href = u; l.download = a.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); feito(); };
     // no celular abre o menu de compartilhar, onde dá para guardar em Arquivos ou mandar para si
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) navigator.share({ files: [a] }).then(feito, e => { if (e.name !== 'AbortError') baixa(); });
@@ -744,10 +759,10 @@ ${hMinhaFoto(v)}
     if (!d || d.app !== 'map-gta6' || !Array.isArray(d.veiculos) || !Array.isArray(d.cartas)) { avisaCopia('Este arquivo não é uma cópia do progresso deste app.'); return; }
     const so = l => l.filter(i => typeof i === 'string'), antes = ganhas(), l = [...new Set(so(d.veiculos))].filter(i => POR.has(i)); let nv = [];
     salva(p => { nv = l.filter(i => !p.has(i)); nv.forEach(i => p.add(i)); }); // só soma: nada do que já está marcado sai
-    const nc = cartas ? cartas.junta(so(d.cartas)) : [], ng = roteiro && Array.isArray(d.guia) ? roteiro.junta(so(d.guia)) : [];
-    tudo(); ganhasCartas = ganhas();
-    if (!nv.length && !nc.length && !ng.length) { avisaCopia('Tudo o que está na cópia já estava marcado aqui.'); return; }
-    avisaCopia(IDIOMA.pronto(`${T('Recuperado:')} ${contas(nv, nc, ng)}. ${semDisco ? T('O progresso não será salvo neste navegador.') : T('O que já estava marcado continua.')}`), () => { salva(p => nv.forEach(i => p.delete(i))); if (cartas) cartas.tira(nc); if (roteiro) roteiro.tira(ng); tudo(); ganhasCartas = ganhas(); escondeMedalha(); avisaCopia('Recuperação desfeita.'); });
+    const nc = cartas ? cartas.junta(so(d.cartas)) : [], ng = roteiro && Array.isArray(d.guia) ? roteiro.junta(so(d.guia)) : [], nf = Array.isArray(d.favoritos) ? FAV.junta(so(d.favoritos).filter(i => POR.has(i) || (cartas && cartas.eh(i)))) : [];
+    guardadas.clear(); tudo(); ganhasCartas = ganhas();
+    if (!nv.length && !nc.length && !ng.length && !nf.length) { avisaCopia('Tudo o que está na cópia já estava marcado aqui.'); return; }
+    avisaCopia(IDIOMA.pronto(`${T('Recuperado:')} ${contas(nv, nc, ng, nf)}. ${semDisco ? T('O progresso não será salvo neste navegador.') : T('O que já estava marcado continua.')}`), () => { salva(p => nv.forEach(i => p.delete(i))); if (cartas) cartas.tira(nc); if (roteiro) roteiro.tira(ng); FAV.tira(nf); guardadas.clear(); tudo(); ganhasCartas = ganhas(); escondeMedalha(); avisaCopia('Recuperação desfeita.'); });
     premia(antes);
   }
   $('arq-copia').onchange = e => { const a = e.target.files[0]; e.target.value = ''; if (a) leCopia(a); };
@@ -953,6 +968,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
     ({
       ficha: () => abreFicha(id), ver: () => vaiAoMapa(POR.get(id)), alterna: () => marca(id, !peguei.has(id)),
       refoto: () => { if (cartas && cartas.eh(id)) { cartas.refoto(id); return; } const u = fotoUtil(POR.get(id)); if (!u) return; FOTOS.esquece(u.href); desenhaLista(); desenhaPinos(); if (folha.open) desenhaFolha(); },
+      fav: () => favorita(id),
       camera: () => escolheFoto(id, true), galeria: () => escolheFoto(id), tirafoto: () => tiraFoto(id, b),
       semfoto: () => { F.foto = F.foto === 'sem' ? 'todas' : 'sem'; mudou(); const x = document.querySelector('[data-acao=semfoto]'); if (x) x.focus({ preventScroll: true }); },
       revela: () => { revelado = id; desenhaFolha(); }, dessel: () => { seleciona(null); $('tela').focus({ preventScroll: true }); },
@@ -973,7 +989,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   }
   $('chips').addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
-    const c = b.dataset.cat; F.cats = !c ? [] : F.cats.includes(c) ? F.cats.filter(x => x !== c) : [...F.cats, c]; mudou();
+    const c = b.dataset.cat; if (c === '*') { F.fav = !F.fav; mudou(); return; } if (!c) F.fav = false; F.cats = !c ? [] : F.cats.includes(c) ? F.cats.filter(x => x !== c) : [...F.cats, c]; mudou();
   });
   $('seg').addEventListener('click', e => { const s = e.target.dataset.status; if (s) { F.status = s; mudou(); } });
   $('ordem').onchange = e => { F.ordem = e.target.value; mudou(); };
@@ -1075,7 +1091,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   }
   let ganhasCartas = null; // como estavam na última mudança do álbum
   const cartas = temCartas ? Cartas({
-    dados: D.cartas, raiz: $('cartas'), esc, norm, url, sitio, plural, fontes, T, naoBaixada, hMinhaFoto, hEnvia, abreFolha, fechaFolha, desenhaFolha, topoFolha, trocaEndereco: () => acerta(), mudouAlbum: () => acerta(), poeOutra, confirma, toast, diz,
+    dados: D.cartas, raiz: $('cartas'), esc, norm, url, sitio, plural, fontes, T, naoBaixada, hMinhaFoto, hEnvia, FAV, abreFolha, fechaFolha, desenhaFolha, topoFolha, trocaEndereco: () => acerta(), mudouAlbum: () => acerta(), poeOutra, confirma, toast, diz,
     larga: () => larga.matches, folhaAberta: () => folha.open, noMapa: () => !!outra, mudou() { const a = ganhasCartas; ganhasCartas = ganhas(); desenhaProgresso(); if (outra) desenhaPinos(); if (a) premia(a); }, conquistas: () => conq ? conq.botao() : '', pinos: () => { if (outra) desenhaPinos(); }
   }) : null;
   const roteiro = D.guia ? Guia({ dados: D.guia, raiz: $('guia'), esc, plural, abreFolha, confirma, toast, apoio: document.querySelector('#lista .doa').outerHTML, temVeiculo: i => POR.has(i), temCarta: i => !!cartas && cartas.eh(cartas.idDe(i)), idCarta: i => cartas.idDe(i), mudou: () => desenhaProgresso() }) : null;
@@ -1091,5 +1107,5 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   leHash(); iniciaHistorico(); larga.addEventListener('change', poeLista);
   $('app').classList.add('pronto');
   const deSites = [...new Set(V.map(v => fotoUtil(v)).filter(Boolean).map(u => u.href))];
-  window.GARAGEM = { camadas, copia: salvaCopia, marcou: () => peguei.size > 0 || !!(cartas && cartas.tidas().length) || !!(roteiro && roteiro.tidas().length), fotosCartas: () => cartas ? cartas.fotos() : [], artes: () => cartas ? cartas.artes() : [], fotos: () => deSites, redesenha: () => { desenhaProgresso(); desenhaLista(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); }, estado: () => ({ ...mapa.estado(), filtros: { ...F }, peguei: [...peguei], aba: E.aba, sel: E.sel }) }; // leitura, para testes
+  window.GARAGEM = { camadas, copia: salvaCopia, marcou: () => peguei.size > 0 || !!(cartas && cartas.tidas().length) || !!(roteiro && roteiro.tidas().length) || FAV.lista().length > 0, fotosCartas: () => cartas ? cartas.fotos() : [], artes: () => cartas ? cartas.artes() : [], fotos: () => deSites, redesenha: () => { desenhaProgresso(); desenhaLista(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); }, estado: () => ({ ...mapa.estado(), filtros: { ...F }, peguei: [...peguei], aba: E.aba, sel: E.sel }) }; // leitura, para testes
 })();

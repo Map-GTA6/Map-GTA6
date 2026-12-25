@@ -118,8 +118,15 @@
       const { tem: n } = BUSCADOR.procura(norm(E.q));
       return [...n.keys()].sort((a, b) => n.get(a) - n.get(b));
     }
+    // favoritas de todos os álbuns, no alto: as 4 primeiras, e o resto por um botão
+    const estrelas = () => C.filter(k => o.FAV.tem(k.id));
+    let todasFav = false;
+    function favoritas() {
+      const l = estrelas(), pinos = l.filter(k => k.p).length; if (!l.length) return '';
+      return `<section class="ct-favs"><h2 class="ct-h">Cartas favoritas <span>${l.length}</span></h2><ul class="ct-lins">${(todasFav ? l : l.slice(0, 4)).map(linha).join('')}</ul>${l.length > 4 || pinos > 1 ? `<div class="ct-fb">${l.length > 4 ? `<button type="button" class="bt" data-c="fav-todas" aria-expanded="${todasFav}">${todasFav ? 'Mostrar menos' : `Ver as ${l.length} favoritas`}</button>` : ''}${pinos > 1 ? `<button type="button" class="bt" data-c="mapa-fav">Ver as ${pinos} no mapa</button>` : ''}</div>` : ''}</section>`;
+    }
     function miolo() {
-      if (!norm(E.q).trim()) return `<h2 class="ct-h">Álbuns</h2><ul class="ct-capas">${ALB.map(capa).join('')}</ul><p class="nota">Segundo os guias, os 100% do jogo pedem 15 coleções completas, e vender uma carta não tira ela da coleção.</p><button type="button" class="link ct-zera" data-c="zerar" ${quantas(C) ? '' : 'disabled'}>Zerar cartas</button>`;
+      if (!norm(E.q).trim()) return `${favoritas()}<h2 class="ct-h">Álbuns</h2><ul class="ct-capas">${ALB.map(capa).join('')}</ul><p class="nota">Segundo os guias, os 100% do jogo pedem 15 coleções completas, e vender uma carta não tira ela da coleção.</p><button type="button" class="link ct-zera" data-c="zerar" ${quantas(C) ? '' : 'disabled'}>Zerar cartas</button>`;
       const l = achadas(), pinos = l.filter(k => k.p).length, perto = BUSCADOR.procura(norm(E.q)).perto;
       return l.length ? `${perto ? `<p class="nota perto">Nada com “${esc(E.q.trim())}”. Você quis dizer:</p>` : ''}<h2 class="ct-h">${plural(l.length, 'carta encontrada', 'cartas encontradas')}</h2>${pinos > 1 ? `<button type="button" class="bt ct-ver" data-c="mapa-busca">Ver as ${pinos} no mapa</button>` : ''}<ul class="ct-lins">${l.slice(0, LIMITE).map(linha).join('')}</ul>${l.length > LIMITE ? `<p class="nota">Aparecem as primeiras ${LIMITE}. Escreva mais para achar as outras.</p>` : ''}` : '<p class="nada">Nenhuma carta com esse nome, cor ou lugar.</p>';
     }
@@ -216,7 +223,7 @@
       const k = POR.get(id), m = tem(k), l = k.a.l, so = o.noMapa() && ver && ver.ids.length === 1 ? ' disabled style="visibility:hidden"' : '';
       return `<div class="ct-palco" style="${tinta(k.a)}"><button type="button" class="ct-seta"${so} data-c="ant" aria-label="Carta anterior">‹</button>${figura(k, 'gr')}<button type="button" class="ct-seta"${so} data-c="prox" aria-label="Próxima carta">›</button></div>${creditoArte(k)}
 <h2 id="folha-t" tabindex="-1">${nome(k.nome)}</h2><p>${corH(k)}</p><p class="sub"><span>${nome(k.a.nome)}</span> ${k.n ? `· <span class="ct-pos">${numero(k)}</span>` : ''}</p>
-<button type="button" class="bt grande${m ? ' feito' : ' forte'}" data-c="alterna"${m ? ' aria-label="Tenho (toque para desmarcar)"' : ''}>${m ? '✓ Tenho' : 'Já tenho'}</button>${quantas(l) === l.length ? '<p class="ct-cheio" role="status">Álbum completo!</p>' : ''}${o.hEnvia()}
+<button type="button" class="bt grande${m ? ' feito' : ' forte'}" data-c="alterna"${m ? ' aria-label="Tenho (toque para desmarcar)"' : ''}>${m ? '✓ Tenho' : 'Já tenho'}</button>${quantas(l) === l.length ? '<p class="ct-cheio" role="status">Álbum completo!</p>' : ''}${o.hEnvia(k.id)}
 <h3>Onde está</h3><p><strong>${nome(k.area)}</strong></p><p>${nome(k.onde)}</p>${k.outro ? `<p class="alerta neutro"><strong>Outro guia indica outro lugar:</strong> <span>${nome(k.outro)}</span></p>` : ''}
 ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p class="nota">${k.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : 'Posição aproximada: vem do mapa do guia, não de uma medida nossa.'}</p>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}${fotoLugar(k)}
 <h3>Sua foto desta carta</h3>${o.hMinhaFoto(k)}
@@ -271,6 +278,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
         filtro: () => { E.filtro = b.dataset.v; salva(); desenha(); },
         todas: () => marca(a.l.map(k => k.id), true), nenhuma: () => marca(a.l.map(k => k.id), false),
         mapa: () => o.noMapa() && ver && ver.ids.includes(id) ? noMapa(ver.ids, id, ver.busca) : noMapa([id], id), 'mapa-busca': () => noMapa(achadas().filter(k => k.p).map(k => k.id), null, E.q.trim()), 'mapa-album': () => noMapa(a.l.map(k => k.id), null),
+        'fav-todas': () => { todasFav = !todasFav; desenha(); const x = raiz.querySelector('[data-c="fav-todas"]'); if (x) x.focus({ preventScroll: true }); }, 'mapa-fav': () => noMapa(estrelas().filter(k => k.p).map(k => k.id), null, T('Cartas favoritas')),
         ant: () => passa(-1), prox: () => passa(1),
         limpa: () => { poeBusca($('ct-q').value = ''); b.hidden = true; $('ct-q').focus(); desenha(); },
         zerar: () => o.confirma(`Você vai desmarcar ${plural(quantas(C), 'carta', 'cartas')}. Os veículos não mudam.`, () => { const antes = [...tenho]; salva(p => p.clear()); depois(); o.toast('Cartas zeradas', () => { salva(p => antes.forEach(i => p.add(i))); depois(); }, true); })
