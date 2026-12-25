@@ -150,13 +150,13 @@
  .base:has(.cartao:not([hidden]),.mapa-aviso:not([hidden])) .ctrl{bottom:calc(100% + 8px)}
  .base:has(.cartao:not([hidden])) .faixa,.base:has(.legenda:not([hidden])) .ctrl{display:none}
  /* primeira visita: o mapa aparece inteiro e o aviso legal vira um cartão embaixo */
- .aba-mapa .aviso{grid-area:corpo;align-self:end;justify-self:center;z-index:5;width:min(480px,100% - 20px);margin:0 10px 10px;padding:16px;border-radius:24px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 10px 34px #0007}
- .aba-mapa .aviso h2{display:block;font-size:21px;line-height:1.15;letter-spacing:-.02em}.aba-mapa .aviso h2 b{font:400 30px/1 Numeros,var(--font);color:var(--accent)}
- .aba-mapa .aviso p{margin:6px 0 12px;flex:none}
- .aba-mapa .aviso .bt{background:var(--sol);border:0;color:var(--on-accent);min-height:48px;font-size:16px;font-weight:700}
- .aba-mapa .aviso:not([hidden])~.filtros{display:none}
- .aba-mapa .aviso:not([hidden])~.mapa :is(.ctrl,.faixa){display:none}
- .aba-mapa .aviso:not([hidden])~.mapa .base{top:8px;bottom:auto}
+ .aba-mapa #aviso{grid-area:corpo;align-self:end;justify-self:center;z-index:5;width:min(480px,100% - 20px);margin:0 10px 10px;padding:16px;border-radius:24px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 10px 34px #0007}
+ .aba-mapa #aviso h2{display:block;font-size:21px;line-height:1.15;letter-spacing:-.02em}.aba-mapa #aviso h2 b{font:400 30px/1 Numeros,var(--font);color:var(--accent)}
+ .aba-mapa #aviso p{margin:6px 0 12px;flex:none}
+ .aba-mapa #aviso .bt{background:var(--sol);border:0;color:var(--on-accent);min-height:48px;font-size:16px;font-weight:700}
+ .aba-mapa #aviso:not([hidden])~.filtros{display:none}
+ .aba-mapa #aviso:not([hidden])~.mapa :is(.ctrl,.faixa){display:none}
+ .aba-mapa #aviso:not([hidden])~.mapa .base{top:8px;bottom:auto}
 }
 /* tela sem altura para coluna e cartão: enquanto ele está aberto ficam só zoom e recentralizar, embaixo, ao lado do crédito */
 @media (max-height:800px) and (max-width:899px){
@@ -170,13 +170,13 @@
  .ctrl button{height:44px;min-width:44px}
  .base:not(:has(.cartao:not([hidden]))) .ctrl{flex-flow:row wrap;width:96px;padding:4px}
  .cartao .tx>*{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.cartao .tx>:is(strong,span){-webkit-line-clamp:2}
- .aba-mapa .aviso{padding:12px 14px}.aba-mapa .aviso h2{font-size:18px}.aba-mapa .aviso h2 b{font-size:25px}.aba-mapa .aviso p{font-size:12px;margin:2px 0 8px}.aba-mapa .aviso .bt{min-height:44px;font-size:15px}
+ .aba-mapa #aviso{padding:12px 14px}.aba-mapa #aviso h2{font-size:18px}.aba-mapa #aviso h2 b{font-size:25px}.aba-mapa #aviso p{font-size:12px;margin:2px 0 8px}.aba-mapa #aviso .bt{min-height:44px;font-size:15px}
 }
 @media (max-width:359px){.cartao .cb{grid-template-columns:1fr auto;gap:6px}.cartao .cb .bt{padding:0 9px;font-size:12.5px}}
 /* celular deitado: controles sempre em linha; o aviso fica à direita e a ilha à esquerda; o cartão ocupa o lugar dos filtros */
 @media (max-height:520px) and (max-width:899px){
  .base:not(:has(.cartao:not([hidden]))) .ctrl{flex-flow:row;width:auto;padding:0 4px}
- .aba-mapa .aviso{justify-self:end;width:380px}
+ .aba-mapa #aviso{justify-self:end;width:380px}
  .aba-mapa:has(.cartao:not([hidden])) .filtros{visibility:hidden}
 }
 @media (min-width:360px) and (max-width:379px){.aba-mapa .seg button{padding:0 7px}.aba-mapa .linha2>.bt{padding:0 9px}.aba-mapa .linha2:has(#b-regiao.on){gap:4px}.aba-mapa .linha2:has(#b-regiao.on) .seg button{padding:0 6px}}
@@ -410,7 +410,7 @@
 @media (hover:hover){.gi label:hover input:not(:checked)::before{box-shadow:inset 0 0 0 2px var(--accent)}.gi-pe a:hover{color:var(--text)}}
 
 /* ---- guia: segunda volta do juiz ---- */
-.guia:has(>.gaviso){display:grid;align-content:center}.gaviso{width:100%;margin-block:0!important}
+.guia:has(>.gaviso){display:grid;align-content:safe center}.gaviso{width:100%;margin-block:0!important}
 .guia summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}.guia summary::-webkit-details-marker{display:none}
 .guia summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 auto;border:solid var(--muted);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .18s}.guia details[open]>summary::after{rotate:225deg;margin-top:4px}
 .gperde{margin-top:8px;border-top:1px solid #ffffff14}.gperde summary{font-size:14px}.gperde dl{margin:0 0 6px!important}
@@ -440,3 +440,128 @@
 .g-bom{color:var(--ok)}.g-medio{color:var(--maybe)}.g-alto{color:var(--perigo)}.g-ni{color:var(--muted)}
 .segl{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:5px;font-size:12.5px;line-height:1.4}.segl>span{display:inline-flex;align-items:center;gap:4px}.segl svg{width:15px;height:15px;flex:none}
 .segs~.pontos+.nota{margin-top:8px}
+
+/* mandar o link da ficha */
+.envia{display:flex;align-items:center;gap:4px;margin:4px 0 0;min-height:44px}.envia .link{display:inline-flex;align-items:center;gap:7px;padding:0 8px 0 0;color:var(--muted)}
+.envia svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.envia .nota{color:var(--ok)}
+/* lista: a linha que acaba de entrar só é calculada perto da tela, até o app marcá-la como real (app.js);
+   quem não conhece a regra calcula todas. A tocada ou com foco sai antes: a regra cortaria a onda e o contorno */
+#linhas .item{content-visibility:auto;contain-intrinsic-height:auto 200px}
+#linhas .item:is(.real,.agora,:focus-within){content-visibility:visible}
+/* Safari antigo: sem color-mix (antes do 16.2) os fundos das cartas sumiam; sem dvh (antes do 15.4) a ficha perdia a altura */
+@supports not (background:color-mix(in srgb,red,blue)){
+ .fig-q{background:radial-gradient(circle at 50% 38%,var(--k),#100c22 130%)}.fig.falta .fig-q{background:#1d1c36}
+ .fig.cheia:is(.ck-ouro,.ck-prata,.ck-bronze){background:linear-gradient(125deg,var(--k),#fff 22%,var(--k) 42%,var(--k) 62%,#fff 80%,var(--k))}
+ .ct-tampa{background:linear-gradient(#100c2280,#100c2280),linear-gradient(160deg,var(--a),var(--b) 75%)}
+ .ct-pag{background:linear-gradient(#17162bb0,#17162bb0),var(--b)}
+ .ct-capa{background:linear-gradient(#16152680,#16152680),radial-gradient(130% 95% at 50% 0,var(--a),var(--surface) 78%)}
+ .ct-cab{background:linear-gradient(#0d0c1a94,#0d0c1a94),linear-gradient(180deg,var(--a),var(--bg))}
+ .ct-palco{background:linear-gradient(#16152673,#16152673),radial-gradient(90% 85% at 50% 32%,var(--a),var(--surface) 88%)}
+ .cq.ok{background:linear-gradient(#0d0c1ac2,#0d0c1ac2),radial-gradient(90% 60% at 50% 18%,var(--m1),var(--bg))}
+}
+@supports not (height:1dvh){
+ .painel{max-height:max(200px,min(500px,calc(100vh - 290px)))}.folha{height:88vh;max-height:88vh}.heroi .quadro{max-height:42vh}
+ @media (max-height:520px) and (max-width:899px){.folha{height:96vh;max-height:96vh}}
+ @media (min-width:900px){.folha{height:100vh;max-height:none}}
+}
+/* aviso de que o app não abriu, e as janelas onde <dialog> não existe (Safari antes do 15.4); ver vigia.js */
+.falhou{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:var(--bg)}
+.falhou h2{font-size:22px;line-height:1.2}.falhou p{max-width:340px;margin:10px 0 20px;color:var(--muted)}
+.sem-dialogo:not([open]){display:none}.sem-dialogo{z-index:60}.confirma.sem-dialogo{position:fixed;top:30%;left:0;right:0;z-index:61}
+@media (max-width:899px){.sem-dialogo[open]{box-shadow:0 0 0 100vmax #000a}}
+.sb-7{margin-top:8px}
+@supports not selector(:has(a)){@media (max-width:899px){#progresso .pt .link,#progresso>.link[aria-pressed=false],#progresso>[data-fotos-off]{display:none}}} /* Safari antes do 15.4: a lista de cima com :has é ignorada inteira */
+/* ações da lista: ficha e mapa lado a lado */
+.acoes{flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:359px){.item .acoes{flex-wrap:nowrap;white-space:nowrap}.item .acoes .link{padding:0 5px}.item .acoes .link:last-child{margin-right:-5px}}
+/* convite de instalar: em tela baixa, cede o lugar ao aviso do mapa */
+@media (max-height:640px) and (max-width:899px){.aba-mapa#app:has(#mapa-aviso:not([hidden]))>#pwa-instala{display:none}}
+/* instalar, no Sobre */
+.sb-inst ol{margin:8px 0 0;padding-left:22px}.sb-inst li{margin-top:6px}.sb-inst .bt{margin-top:4px}
+/* ---- acabamento da lista, da ficha e do painel ---- */
+/* progresso: rótulo pequeno e número embaixo, para caber em qualquer idioma */
+#progresso{min-width:0}#progresso .pt{min-height:44px}#progresso .pg{display:grid;gap:2px}
+#progresso .pg small{font:600 13px/1.2 var(--font);letter-spacing:0;color:var(--muted)}#progresso .pg span{line-height:1.1;white-space:nowrap}
+@media (max-width:899px){#progresso .pt{min-height:0}.aba-lista .lista:not(.filtrando){grid-template-columns:minmax(0,1fr) minmax(160px,1fr)}.lista>#progresso.cheio .pt strong{white-space:normal}}
+/* computador, aba Mapa: progresso e conquistas lado a lado, e a lista começa mais alto */
+@media (min-width:900px){
+ .aba-mapa .lista:not(.filtrando){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;align-content:start}
+ .aba-lista #progresso .pt{margin-bottom:5px}
+ .aba-mapa .lista>*{grid-column:1/-1;min-width:0}
+ .aba-mapa .lista:not(.filtrando)>#progresso{grid-column:1;display:grid;align-content:center;gap:7px;padding:10px 14px}.aba-mapa #progresso .pt{min-height:0}.aba-mapa #progresso .pt .link{display:none}
+ .aba-mapa .lista:not(.filtrando)>.cq-bt{grid-column:2;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 10px;align-content:center;padding:10px 12px}
+ .aba-mapa .cq-bt .cq-m{grid-row:1/3;width:40px;height:40px}.aba-mapa .cq-bt .cq-tx b{font-size:13px;font-weight:600;color:var(--muted);line-height:1.2}.aba-mapa .cq-bt .cq-tx small{display:none}.aba-mapa .cq-bt .cq-n{grid-column:2;line-height:1.1}
+ .aba-mapa .lista:not(.filtrando):has(>#progresso>[data-fotos-off]>progress,>#progresso>.link[aria-pressed=true])>:is(#progresso,.cq-bt){grid-column:1/-1}
+}
+/* segurança: nenhuma palavra partida em tela estreita */
+@media (max-width:389px){.segs{gap:6px}.segs>div{padding:11px 4px}.segs dd{font-size:12.5px}}
+/* botões da ficha: cada um em uma linha; se não couberem lado a lado, ficam empilhados */
+.acao2{display:flex;flex-wrap:wrap}.acao2 .bt{flex:1 1 auto;width:auto;padding:0 12px;font-size:13.5px}.acao2 .bt.grande{flex-grow:999;white-space:nowrap;font-size:15px}
+.valores+.nota{margin-top:8px;font-size:13px}
+@media (max-width:359px){.valores dt{font-size:11.5px;letter-spacing:-.02em}.valores>div{padding-inline:10px}}
+/* painel de filtros: título e × sempre à vista ao rolar */
+.painel{padding-top:0;scroll-padding-top:56px}.painel .pcab{position:sticky;top:0;z-index:1;margin:0 -14px;padding:4px 4px 0 14px;background:var(--surface)}
+/* sem resultado: o texto digitado quebra onde precisar; no mapa, a sugestão vazia já dá o recado */
+.nada strong,.vazio p{overflow-wrap:anywhere;min-width:0;max-width:100%}
+.busca:has(>.sugestoes:not([hidden])>.nota:first-child)~.mapa .vazio{display:none}
+/* ---- acabamento de Cartas, Guia, medalha e fotos ---- */
+@media (min-width:900px){.medalha{top:72px;left:auto;right:16px;transform:none}.medalha:has(~.folha[open]){right:416px}} /* fora das abas */
+.cartas.buscando>:is(.progresso,.cq-bt,.doa){display:none}.cartas.buscando{padding-top:4px}@media (min-width:900px){.cartas.buscando{padding-top:12px}}
+/* a barra do álbum cabe em uma linha: "Ver no mapa" vira ícone */
+@media (max-width:430px){.ct-mapa{width:44px;padding:0!important;display:grid;place-items:center}.ct-mapa span{display:none}.ct-mapa svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}}
+/* foto: entra suave; o desenho pulsa só quando ela demora */
+img[data-foto]:not(.ja){transition:opacity .2s}
+.vem>.ilustra{animation:foto-vem 1.2s ease-in-out infinite alternate}@keyframes foto-vem{to{opacity:.45}}
+/* textos soltos alinhados com a marca (16px) no celular; os cartões continuam em 12 */
+@media (max-width:899px){.ct-h{padding-inline:4px}.cartas>#ct-miolo>:is(.nota,.nada){padding-inline:4px}.ct-cab{padding-inline:16px}.ct-cred,[data-cartas-off]{padding-inline:4px}
+ .gtopo :is(h2,.gspoiler),.gg>.nota,.gfim{padding-inline:4px}.gg h3{padding-inline:6px}.gzera{padding-inline:4px}}
+[data-cartas-off] p{font-size:13px;line-height:1.45;color:var(--muted)}
+/* ==== acessibilidade: só modos especiais e telas muito pequenas ==== */
+/* foco sobre fundo claro (aviso e pinos no mar); o mapa em si já tem anel escuro */
+.toast button:focus-visible{outline:3px solid var(--bg);outline-offset:-3px;border-radius:12px}
+.pino:focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px var(--bg);border-radius:12px}
+/* texto muito ampliado: os dois preços viram uma coluna só quando não cabem lado a lado */
+.valores{grid-template-columns:repeat(auto-fill,minmax(max(50% - 4px,min(100%,8.5em)),1fr))}
+/* cores forçadas (alto contraste do sistema): o que está escolhido ou marcado continua diferente do resto */
+@media (forced-colors:active){
+ :is([aria-pressed=true]:not(.ct-ok),.abas [aria-current],.op:has(input[type=radio]:checked)){forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}
+ :is([aria-pressed=true]:not(.ct-ok),.abas [aria-current],.op:has(input[type=radio]:checked)) :is(span,b,svg){background:none!important;color:HighlightText!important}
+ .abas [aria-current] svg{stroke:currentColor}.seg button[aria-pressed=true]::before{display:none}
+ .gcaps [aria-pressed=true]{outline-color:CanvasText}
+ :is(.item .corpo,.gi) input::before{border:2px solid ButtonText}
+ :is(.item .corpo,.gi) input:checked::before,.op input[type=checkbox]:checked,.ct-ok[aria-pressed=true] span{forced-color-adjust:none;border-color:ButtonText}
+ .ct-ok[aria-pressed=false] span{font-size:0}
+ .toast,.medalha button,.ctrl,.folha,.aviso{border:1px solid ButtonText}
+ /* desenhos com cor própria */
+ .tela,.lg,.fig-q,.ct-cor,.gcaps i,progress{forced-color-adjust:none}
+}
+/* página ampliada a 200% no celular (195 px) */
+@media (max-width:300px){
+ .topo{flex-wrap:wrap;gap:0 8px;padding-block:4px}.marca{flex-basis:100%}.prog-topo{margin-right:auto}
+ .abas svg{padding:3px 10px}
+ .doa,.cartas>.doa{flex-wrap:wrap;justify-content:center;padding:10px 12px;text-align:center}.doa b{margin:0;white-space:normal}
+ .valores,.segs,.acao2,.cqs,.cartao .cb{grid-template-columns:minmax(0,1fr)}
+ .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.bt{white-space:normal;line-height:1.2}
+ .aba-lista .lista:not(.filtrando)>:is(#progresso,.cq-bt){grid-column:1/-1}.lista-topo{flex-wrap:wrap;padding-bottom:4px}
+ .item,.folha-c .item{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:4px}.item .col{grid-row:auto}.item .mini{width:100%}.item .pe{grid-column:1}
+ .cartas>.cq-bt{gap:8px;padding-inline:10px}.cartas>.cq-bt .cq-m{width:36px;height:36px}.cq-px{flex-direction:column;align-items:flex-start}
+ .guia:has(>.gaviso){grid-template-columns:minmax(0,1fr)}
+ /* mapa: filtros em duas linhas que rolam de lado, controles em 3 × 2 acima do crédito, painel por cima dos filtros */
+ .aba-mapa .filtros{gap:4px;padding-top:4px}.linha2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg{flex:none}
+ .aba-mapa .painel{top:4px;max-height:calc(100dvh - 210px)}
+ .base:not(:has(.cartao:not([hidden]))) .ctrl{flex-flow:row wrap;width:140px;padding:4px;height:auto;bottom:28px}.aba-mapa .faixa{display:none}
+ .cartao .mini{width:56px;height:56px}
+}
+@media (max-height:520px) and (max-width:399px){.aba-mapa :is(#aviso,.aviso){justify-self:center;width:calc(100% - 20px);max-height:calc(100% - 20px);overflow-y:auto}}
+/* tela baixa e estreita (computador a 400%): o topo da Lista rola para fora e as abas ficam */
+@media (max-height:520px) and (max-width:599px){
+ .aba-lista#app{overflow-y:auto;overscroll-behavior:contain;grid-template-rows:auto auto auto auto minmax(calc(100dvh - 72px),1fr) auto}
+ .aba-lista .lista{overscroll-behavior:auto}.aba-lista .abas{position:sticky;bottom:0;z-index:31}
+}
+/* celular deitado: busca e filtros à esquerda, a Lista com a altura toda à direita */
+@media (max-height:520px) and (min-width:600px) and (max-width:899px){
+ .aba-lista#app{grid-template:"aviso aviso" auto "topo corpo" auto "busca corpo" auto "filtros corpo" auto ". corpo" minmax(0,1fr) "abas abas" auto/320px minmax(0,1fr)}
+ .aba-lista .lista{padding-top:8px}.aba-lista .marca h1{font-size:17px;white-space:nowrap}
+ .aba-lista .painel{left:100%;right:auto;top:-52px;width:min(340px,100vw - 332px);max-height:calc(100dvh - 128px)}
+ .aba-lista .aviso:not([hidden])~.filtros .painel{max-height:calc(100dvh - 200px)}
+}

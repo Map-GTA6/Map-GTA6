@@ -5,26 +5,30 @@
   const CHAVE = 'garagem.idioma', NOMES = { pt: 'Português', en: 'English', fr: 'Français' }, LOC = { pt: 'pt-BR', en: 'en-US', fr: 'fr-FR' };
   let id = null;
   try { id = localStorage.getItem(CHAVE); if (!Object.hasOwn(NOMES, id || '')) id = localStorage.getItem('garagem.v1') ? 'pt' : null; } catch { /* sem acesso */ }
+  // quem vem das páginas fr/ e en/ traz o idioma no endereço; só vale se ainda não há escolha salva
+  if (!id) id = (/[?&]l=(pt|en|fr)(?=&|$)/.exec(location.search) || [])[1] || null;
   // primeira vez: o idioma do aparelho. Quem já usava o app continua em português
   if (!id) id = (navigator.languages || [navigator.language]).map(l => String(l).slice(0, 2).toLowerCase()).find(l => Object.hasOwn(NOMES, l)) || 'en';
   try { localStorage.setItem(CHAVE, id); } catch { /* sem acesso */ }
   const col = id === 'fr' ? 1 : 0, faltas = new Set(), prontos = new Set();
   const troca = i => { try { localStorage.setItem(CHAVE, i); } catch { return false; } location.reload(); return true; };
 
+  // tipografia francesa: espaço que não quebra antes de : ; ? ! % $ » e depois de «, milhares juntos e apóstrofo curvo
+  const fino = id === 'fr' ? s => String(s).replace(/ (?=[:;?!%$»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\p{L})'(?=\p{L})/gu, '$1’') : s => s;
   let t = s => s, passa = () => { }, pronto = s => s;
   if (id !== 'pt') {
     const exatos = new Map(), modelos = [];
-    for (const [k, v] of [...Object.entries((window.DADOS && DADOS.traducoes) || {}), ...Object.entries(window.TEXTOS)]) {
-      prontos.add(v[col]);
-      if (!k.includes('{}')) { exatos.set(k, v[col]); continue; }
+    for (const [k, par] of [...Object.entries((window.DADOS && DADOS.traducoes) || {}), ...Object.entries(window.TEXTOS)]) {
+      const v = fino(par[col]); prontos.add(v);
+      if (!k.includes('{}')) { exatos.set(k, v); continue; }
       const p = k.split('{}'); // modelo que começa por {} é contagem: só aceita número
-      modelos.push({ p, peso: k.length, r: new RegExp('^' + p.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(k.startsWith('{}') ? '([\\d.,]+)' : '(.+?)') + '$', 's'), v: v[col] });
+      modelos.push({ p, peso: k.length, r: new RegExp('^' + p.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(k.startsWith('{}') ? '([\\d.,]+)' : '(.+?)') + '$', 's'), v });
     }
     modelos.sort((a, b) => b.peso - a.peso); // o mais específico primeiro
     const cache = new Map(), numero = s => /^\d{1,3}(\.\d{3})+$/.test(s) ? (+s.replace(/\./g, '')).toLocaleString(LOC[id]) : s;
     const acha = s => {
       if (exatos.has(s)) return exatos.get(s);
-      const fr = s.split(/(?<=[.!?]) (?=\S)/); // várias frases: só vale se todas tiverem tradução
+      const fr = s.replace(/([.!?]) (?=\S)/g, '$1\u0001').split('\u0001'); // (sem lookbehind: o Safari só lê a partir do 16.4) várias frases: só vale se todas tiverem tradução
       if (fr.length > 1) { const l = fr.map(acha); if (l.every(x => x != null)) return l.join(' '); }
       for (const m of modelos) {
         if (!s.startsWith(m.p[0]) || !s.endsWith(m.p[m.p.length - 1])) continue;
@@ -53,7 +57,7 @@
     const trata = l => { for (const m of l) { if (m.type === 'attributes') atributo(m.target, m.attributeName); else if (m.type === 'characterData') texto(m.target); else m.addedNodes.forEach(arvore); } };
     const vigia = new MutationObserver(trata);
     passa = () => trata(vigia.takeRecords());
-    document.documentElement.lang = id; document.title = t(document.title); arvore(document.body);
+    document.documentElement.lang = id; document.title = t(document.title); { const d = document.querySelector('meta[name=description]'); if (d) d.content = t(d.content); } arvore(document.body);
     vigia.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATR });
   }
   // textos de um veículo; a observação de preço fica em português porque o app lê o conteúdo dela
@@ -61,10 +65,14 @@
     ...v, nome: t(v.nome), local_nome: v.local_nome && t(v.local_nome), como_obter: v.como_obter && t(v.como_obter), requisitos: v.requisitos && t(v.requisitos), colecao: v.colecao && t(v.colecao), local_divergencia: v.local_divergencia && t(v.local_divergencia),
     missao: v.missao && { ...v.missao, nome: v.missao.nome && t(v.missao.nome), obs: v.missao.obs && t(v.missao.obs) }
   };
-  window.IDIOMA = { id, loc: LOC[id], t, pronto, veiculo, passa, troca, faltas };
+  window.IDIOMA = { id, loc: LOC[id], t, fino, pronto, veiculo, passa, troca, faltas };
   const s = document.getElementById('lingua');
   if (s) {
     s.innerHTML = Object.entries(NOMES).map(([k, n]) => `<option value="${k}" lang="${k}">${n}</option>`).join('');
-    s.value = id; document.getElementById('lingua-t').textContent = id.toUpperCase(); s.onchange = () => { if (!troca(s.value)) s.value = id; };
+    s.value = id; document.getElementById('lingua-t').textContent = id.toUpperCase(); s.onchange = () => { try { if (tecla) sessionStorage.setItem(VOLTA, '1'); } catch { /* sem acesso */ } if (!troca(s.value)) s.value = id; };
+    // trocar pelo teclado recarrega a página: o foco volta para o idioma, e a próxima seta segue dali
+    const VOLTA = 'garagem.idioma.foco'; let tecla = false;
+    s.addEventListener('keydown', () => { tecla = true; }); s.addEventListener('pointerdown', () => { tecla = false; });
+    try { if (sessionStorage.getItem(VOLTA)) { sessionStorage.removeItem(VOLTA); addEventListener('DOMContentLoaded', () => { if (document.activeElement === document.body) s.focus({ preventScroll: true }); }); } } catch { /* sem acesso */ }
   }
 })();

@@ -1,8 +1,12 @@
 {
   "name": "Map GTA6",
   "short_name": "Map GTA6",
-  "description": "Projeto de fã, não oficial: mapa e checklist dos veículos especiais de GTA 6.",
-  "lang": "pt-BR",
+  "description": "Projet de fan non officiel : carte et checklist des véhicules spéciaux de GTA 6.",
+  "description_localized": {
+    "en": "Unofficial fan project: map and checklist of the special vehicles in GTA 6.",
+    "pt": "Projeto de fã, não oficial: mapa e checklist dos veículos especiais de GTA 6."
+  },
+  "lang": "fr",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
@@ -14,5 +18,15 @@
     { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icones/icone-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Liste", "name_localized": { "en": "List", "pt": "Lista" }, "url": "./?aba=lista", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Cartes", "name_localized": { "en": "Cards", "pt": "Cartas" }, "url": "./?aba=cartas", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Guide", "name_localized": { "en": "Guide", "pt": "Guia" }, "url": "./?aba=guia", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "divulgacao/liste.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Liste des véhicules" },
+    { "src": "divulgacao/cartes.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Album des cartes à collectionner" },
+    { "src": "divulgacao/large.jpg", "sizes": "1440x900", "type": "image/jpeg", "form_factor": "wide", "label": "Schéma des régions et liste des véhicules" }
   ]
 }

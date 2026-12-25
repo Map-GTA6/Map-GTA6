@@ -18,7 +18,7 @@
       if (muda) { if (!semDisco) { const d = le(), l = lista(d); if (l) feitas = new Set(l); if (d.visto === true) E.visto = true; } muda(feitas); } // outra janela pode ter marcado
       try { localStorage.setItem(CHAVE, JSON.stringify({ feitas: [...feitas], cap: E.cap, falta: E.falta, visto: E.visto })); semDisco = false; } catch { if (!semDisco) { semDisco = true; o.toast('O progresso não será salvo neste navegador.'); } }
     }
-    const x = l => { const s = l[L].replace(/([$\d]) (?=[\d$%])/g, '$1\u00a0').replace(/ (?=[:;?!%])/g, '\u00a0'); IDIOMA.pronto(s); return esc(s); }, do_ = n => T.filter(t => t.c === n), quantas = l => l.filter(t => feitas.has(t.id)).length;
+    const x = l => { const s = IDIOMA.fino(l[L].replace(/([$\d]) (?=[\d$%])/g, '$1\u00a0').replace(/ (?=[:;?!%])/g, '\u00a0')); IDIOMA.pronto(s); return esc(s); }, do_ = n => T.filter(t => t.c === n), quantas = l => l.filter(t => feitas.has(t.id)).length;
     const capAtual = () => C.find(c => c.n === E.cap);
     const NOME = { 'gtaplaybook.com': 'GTA Playbook', 'www.gtabase.com': 'GTABase' };
     function fontes(t) { // uma ligação por site: a página mais específica vem primeiro
@@ -52,7 +52,7 @@ ${t.ate ? `<p class="gi-ate${t.ate[1] === 'Before ' + C.find(c => c.n === t.c).f
       raiz.innerHTML = `<div class="gtopo"><h2 id="guia-t" tabindex="-1">Em que capítulo você está?</h2>${abas()}<p class="nota gspoiler">Contém spoilers: fala das missões da história.</p></div>` + (!c ? `<div class="gvazio"><p><b>Escolha o seu capítulo</b></p><p>Você vê o que some quando ele acaba e o que vale a pena fazer. Os outros ficam escondidos, para não dar spoiler.</p></div>` : `
 <section class="gcap" aria-label="Capítulo ${c.n}"><p class="gcap-n">Capítulo ${c.n}</p><p class="gcap-t" role="heading" aria-level="3">${esc(IDIOMA.pronto(c.onde))}</p><p class="gcap-f"><span>Acaba na missão</span> <b>${esc(IDIOMA.pronto(c.fim))}</b></p><div id="g-res">${resumo(c)}</div>
 <details class="gperde"${larga.matches || abertos.has('perde') ? ' open' : ''}><summary>O que você perde e o que fica</summary><dl><div><dt>Você perde</dt><dd>${x(c.perde)}</dd></div><div><dt>Fica com você</dt><dd>${x(c.fica)}</dd></div></dl></details></section>
-<div class="seg gseg" role="group" aria-label="Mostrar tarefas"><button type="button" data-gf="todas" aria-pressed="${!E.falta}">Todas</button><button type="button" data-gf="falta" aria-pressed="${E.falta}">Faltando</button></div>
+<div class="seg gseg" role="group" aria-label="Mostrar tarefas"><button type="button" data-gf="todas" aria-pressed="${!E.falta}">Todas</button><button type="button" data-gf="falta" aria-pressed="${E.falta}">Faltam</button></div>
 ${grupo('Só dá para fazer agora', 'Some ou fica diferente se você passar do ponto. Em ordem da história.', do_(c.n).filter(t => t.g === 'so'))}
 ${grupo('Vale a pena fazer', 'Começa neste capítulo e não some. Muita gente passa direto.', do_(c.n).filter(t => t.g === 'ini'))}
 ${grupo('Antes de passar', 'A última coisa a fazer no capítulo.', do_(c.n).filter(t => t.g === 'fim'))}

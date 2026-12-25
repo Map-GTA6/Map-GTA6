@@ -41,9 +41,9 @@
       return `top:${p(-c * h)};left:${p(-e * w)};width:${p(w)};height:${p(h)}`;
     };
     const C = D.cartas.filter(k => ALB[k.c]).map(k => {
-      const a = ALB[k.c], cor = Object.hasOwn(CORES, k.cor) ? CORES[k.cor] : [k.cor || 'Comum', 'comum'], onde = String(k.onde[col] || k.onde[0]), ar = k.arte && url(k.arte.mini || k.arte.url);
+      const a = ALB[k.c], cor = Object.hasOwn(CORES, k.cor) ? CORES[k.cor] : [k.cor || 'Comum', 'comum'], onde = IDIOMA.fino(k.onde[col] || k.onde[0]), ar = k.arte && url(k.arte.mini || k.arte.url);
       const c = {
-        id: PRE + k.id, nome: k.nome, cor: T(cor[0]), cls: 'ck-' + cor[1], a, area: k.area || '', onde, outro: k.outro ? k.outro[col] : '', exato: k.prec === 'captura',
+        id: PRE + k.id, nome: k.nome, cor: T(cor[0]), cls: 'ck-' + cor[1], a, area: k.area || '', onde, outro: k.outro ? IDIOMA.fino(k.outro[col]) : '', exato: k.prec === 'captura',
         p: num(k.x) && num(k.y) ? { id: PRE + k.id, x: k.x * 10, y: k.y / 100 * OFICIAL.ALTURA, r: 20, exato: k.prec === 'captura' } : null,
         foto: k.foto ? url(k.foto) : null, arte: ar ? { u: ar, g: url(k.arte.url), p: url(k.arte.pagina), outra: !!k.arte.dup, corte: corta(k.arte.m) } : null, semarte: k.semarte ? url(k.semarte) : null, original: k.ver ? url(k.ver) : null, n: k.n > 0 ? k.n : null, s: semente(k.id),
         busca: norm([k.nome, k.cor, cor[0], T(cor[0]), k.area, onde, a.nome, k.n && 'nº ' + k.n].join(' \n ')), nn: norm(k.nome)
@@ -51,6 +51,7 @@
       a.l.push(c); return c;
     });
     ALB.forEach(a => a.l.sort((x, y) => (x.n || 999) - (y.n || 999)));
+    const BUSCADOR = Busca(C, k => ({ nome: k.nn, lugar: norm([k.cor, k.area, k.a.nome].join('\n')), tudo: k.busca }));
     const WIKI = 'https://gta.wiki/w/Collectible_Card_Sets', fontesGerais = [...(D.fontes || []), ...(C.some(k => k.arte || k.semarte || k.original) && !(D.fontes || []).some(f => /^https:\/\/gta\.wiki\//.test(f)) ? [WIKI] : [])];
     const POR = new Map(C.map(k => [k.id, k]));
     const rotulo = k => `${k.nome}, ${k.cor}`;
@@ -62,18 +63,19 @@
     const E = { album: null, filtro: 'todas', q: guardada() }, tenho = new Set();
     let semDisco = false, colando = null, tCola = 0, ultimo = null, ver = null;
     const le = () => { try { const d = JSON.parse(localStorage.getItem(CHAVE)); return d && typeof d === 'object' ? d : null; } catch { return null; } };
-    const lista = d => d && Array.isArray(d.tenho) ? d.tenho.map(String) : null;
+    const lista = d => d && Array.isArray(d.tenho) ? d.tenho.filter(i => typeof i === 'string') : null;
     { const d = le(); (lista(d) || []).forEach(i => tenho.add(i)); if (d && ALB.some(a => a.id === d.album)) E.album = d.album; if (d && ['todas', 'faltando', 'tenho'].includes(d.filtro)) E.filtro = d.filtro; }
     // antes de gravar relê o que está salvo: outra janela pode ter marcado algo
     function salva(muda) {
       const l = semDisco ? null : lista(le());
       if (l) { tenho.clear(); l.forEach(i => tenho.add(i)); }
       if (muda) muda(tenho);
-      try { localStorage.setItem(CHAVE, JSON.stringify({ tenho: [...tenho], album: E.album, filtro: E.filtro })); } catch { if (!semDisco) { semDisco = true; o.toast('O progresso não será salvo neste navegador.'); } }
+      try { localStorage.setItem(CHAVE, JSON.stringify({ tenho: [...tenho], album: E.album, filtro: E.filtro })); semDisco = false; } catch { if (!semDisco) { semDisco = true; o.toast('O progresso não será salvo neste navegador.'); } }
     }
     addEventListener('storage', e => {
       if (e.key !== CHAVE && e.key !== null) return;
       const l = e.key === null || !e.newValue ? [] : lista(le());
+      if (l && semDisco) tenho.forEach(i => { if (!l.includes(i)) l.push(i); }); // o que esta janela não conseguiu gravar continua na tela
       if (!l || (l.length === tenho.size && l.every(i => tenho.has(i)))) return;
       tenho.clear(); l.forEach(i => tenho.add(i)); depois();
     });
@@ -104,6 +106,8 @@
       const n = quantas(a.l), t = a.l.length;
       return `<li><button type="button" class="ct-capa${n === t ? ' completo' : ''}" data-c="album" data-album="${esc(a.id)}" style="${tinta(a)}" aria-label="${nome(`${a.nome}, ${T(`${n} de ${t}`)}`)}"><span class="ct-arte">${ico(a.tipo)}</span>${n === t ? '<span class="ct-selo">Completo</span>' : ''}<span class="ct-tit"><strong>${nome(a.nome)}</strong><span class="ct-n">${n}/${t}</span>${barra(n, t, 'Progresso')}</span></button></li>`;
     }
+    // buscando: só o campo e os resultados, como na Lista
+    const poeBuscando = () => raiz.classList.toggle('buscando', !E.album && !!norm(E.q).trim());
     const album = () => ALB.find(a => a.id === E.album);
     const resumo = () => {
       const n = quantas(C), cheios = ALB.filter(a => a.l.length && quantas(a.l) === a.l.length).length;
@@ -111,13 +115,13 @@
 <p class="ct-comp">${cheios} de ${ALB.length} coleções completas</p><div class="ct-segs" aria-hidden="true">${ALB.map((a, i) => `<i class="${i < cheios ? 'ok' : ''}${i === 14 ? ' meta' : ''}"></i>`).join('')}</div><small class="ct-meta">Meta dos guias: 15</small>`;
     };
     function achadas() {
-      const ps = norm(E.q).split(/\s+/).filter(Boolean), t = norm(E.q).trim();
-      return C.filter(k => ps.every(p => k.busca.includes(p))).sort((a, b) => b.nn.includes(t) - a.nn.includes(t));
+      const { tem: n } = BUSCADOR.procura(norm(E.q));
+      return [...n.keys()].sort((a, b) => n.get(a) - n.get(b));
     }
     function miolo() {
       if (!norm(E.q).trim()) return `<h2 class="ct-h">Álbuns</h2><ul class="ct-capas">${ALB.map(capa).join('')}</ul><p class="nota">Segundo os guias, os 100% do jogo pedem 15 coleções completas, e vender uma carta não tira ela da coleção.</p><button type="button" class="link ct-zera" data-c="zerar" ${quantas(C) ? '' : 'disabled'}>Zerar cartas</button>`;
-      const l = achadas();
-      return l.length ? `<h2 class="ct-h" role="status">${plural(l.length, 'carta encontrada', 'cartas encontradas')}</h2><ul class="ct-lins">${l.slice(0, LIMITE).map(linha).join('')}</ul>${l.length > LIMITE ? `<p class="nota">Aparecem as primeiras ${LIMITE}. Escreva mais para achar as outras.</p>` : ''}` : '<p class="nada" role="status">Nenhuma carta com esse nome, cor ou lugar.</p>';
+      const l = achadas(), pinos = l.filter(k => k.p).length, perto = BUSCADOR.procura(norm(E.q)).perto;
+      return l.length ? `${perto ? `<p class="nota perto">Nada com “${esc(E.q.trim())}”. Você quis dizer:</p>` : ''}<h2 class="ct-h">${plural(l.length, 'carta encontrada', 'cartas encontradas')}</h2>${pinos > 1 ? `<button type="button" class="bt ct-ver" data-c="mapa-busca">Ver as ${pinos} no mapa</button>` : ''}<ul class="ct-lins">${l.slice(0, LIMITE).map(linha).join('')}</ul>${l.length > LIMITE ? `<p class="nota">Aparecem as primeiras ${LIMITE}. Escreva mais para achar as outras.</p>` : ''}` : '<p class="nada">Nenhuma carta com esse nome, cor ou lugar.</p>';
     }
     const inicioH = () => `<section class="progresso" aria-label="Progresso das cartas"><div id="ct-res">${resumo()}</div></section><button type="button" class="cq-bt" data-acao="conquistas">${o.conquistas()}</button><a class="doa" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9.5 1.8c0 3.4-2.5 6.9-9.5 11.9z"/></svg><span>Gostou do app?</span> <b>Apoiar no Ko-fi</b><span class="so-leitor"> (abre em outra aba)</span></a>
 <div class="busca ct-busca" role="search"><label class="so-leitor" for="ct-q">Buscar carta, cor ou lugar</label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="ct-q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar carta, cor ou lugar" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(E.q)}"><button type="button" class="ct-limpa" data-c="limpa" aria-label="Limpar busca" ${E.q ? '' : 'hidden'}>×</button></div>
@@ -130,10 +134,10 @@
       return l.length ? `<ul class="ct-grade">${l.map(celula).join('')}</ul>` : `<p class="nada">${E.filtro === 'tenho' ? 'Nenhuma figurinha colada ainda. Toque no círculo de uma carta quando pegar.' : 'Não falta nenhuma!'}</p>`;
     }
     const albumH = a => `<div class="ct-album${quantas(a.l) === a.l.length ? ' cheio' : ''}" style="${tinta(a)}"><header class="ct-cab"><button type="button" class="bt" data-c="inicio">‹ Álbuns</button>${ico(a.tipo)}<h2 id="ct-t" tabindex="-1">${nome(a.nome)}</h2><div id="ct-pn" class="ct-pn">${cabeca(a)}</div></header>
-<div class="ct-bar"><div class="seg" role="group" aria-label="Mostrar">${[['todas', 'Todas'], ['faltando', 'Faltando'], ['tenho', 'Tenho']].map(([v, n]) => `<button type="button" data-c="filtro" data-v="${v}" aria-pressed="${E.filtro === v}">${n}</button>`).join('')}</div>${a.l.some(k => k.p) ? '<button type="button" class="bt ct-mapa" data-c="mapa-album" aria-label="Ver coleção no mapa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Ver no mapa</span></button>' : ''}</div>
+<div class="ct-bar"><div class="seg" role="group" aria-label="Mostrar">${[['todas', 'Todas'], ['faltando', 'Faltam'], ['tenho', 'Tenho']].map(([v, n]) => `<button type="button" data-c="filtro" data-v="${v}" aria-pressed="${E.filtro === v}">${n}</button>`).join('')}</div>${a.l.some(k => k.p) ? '<button type="button" class="bt ct-mapa" data-c="mapa-album" aria-label="Ver coleção no mapa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Ver no mapa</span></button>' : ''}</div>
 <div id="ct-pag" class="ct-pag">${pagina(a)}</div><div id="ct-pe" class="ct-pe">${pe(a)}</div>${a.l.some(k => k.arte) ? '<p class="nota ct-cred">Imagens das cartas: GTA Wiki. O link de cada uma está na ficha.</p>' : ''}</div>`;
 
-    const rol = {}, vista = () => E.album || 'inicio', visivel = () => raiz.offsetParent !== null;
+    const rol = {}, vista = () => E.album || 'inicio', visivel = () => $('app').classList.contains('aba-cartas'); // sem medir a página
     raiz.addEventListener('scroll', () => { if (visivel()) rol[vista()] = raiz.scrollTop; }, { passive: true });
     const acha = id => [...raiz.querySelectorAll('[data-id]')].find(e => e.dataset.id === id);
     const titulo = () => $('ct-t') || raiz;
@@ -141,6 +145,7 @@
       if (!visivel()) return;
       const f = raiz.contains(document.activeElement) ? document.activeElement : null, li = f && f.closest('[data-id]'), fc = f && f.dataset.c, fv = f && (f.dataset.v || f.dataset.album), a = album(), st = rol[vista()] || 0, lugar = li ? [...raiz.querySelectorAll('[data-id]')].indexOf(li) : -1;
       if (f && f.id === 'ct-q' && !a) { $('ct-res').innerHTML = resumo(); $('ct-miolo').innerHTML = miolo(); } else raiz.innerHTML = a ? albumH(a) : inicioH();
+      poeBuscando();
       raiz.scrollTop = st; FOTOS.observa(raiz); if (window.FOTOS_OFF) FOTOS_OFF.desenha();
       if (f && f !== raiz && f.id !== 'ct-q') {
         const ls = [...raiz.querySelectorAll('[data-id]')], saiu = li && !acha(li.dataset.id), e = saiu ? ls[Math.min(lugar, ls.length - 1)] : li ? acha(li.dataset.id) : raiz, b = e && fc && [...e.querySelectorAll(`[data-c="${fc}"]`)].find(x => !fv || (x.dataset.v || x.dataset.album) === fv);
@@ -149,7 +154,7 @@
       }
     }
     function abre(id) {
-      E.album = id; if (id) { rol[id] = 0; E.filtro = 'todas'; } salva(); desenha();
+      E.album = id; if (id) { rol[id] = 0; E.filtro = 'todas'; } salva(); desenha(); o.mudouAlbum();
       const c = !id && ultimo && [...raiz.querySelectorAll('[data-album]')].find(x => x.dataset.album === ultimo);
       (c || titulo()).focus({ preventScroll: true });
     }
@@ -211,7 +216,7 @@
       const k = POR.get(id), m = tem(k), l = k.a.l, so = o.noMapa() && ver && ver.ids.length === 1 ? ' disabled style="visibility:hidden"' : '';
       return `<div class="ct-palco" style="${tinta(k.a)}"><button type="button" class="ct-seta"${so} data-c="ant" aria-label="Carta anterior">‹</button>${figura(k, 'gr')}<button type="button" class="ct-seta"${so} data-c="prox" aria-label="Próxima carta">›</button></div>${creditoArte(k)}
 <h2 id="folha-t" tabindex="-1">${nome(k.nome)}</h2><p>${corH(k)}</p><p class="sub"><span>${nome(k.a.nome)}</span> ${k.n ? `· <span class="ct-pos">${numero(k)}</span>` : ''}</p>
-<button type="button" class="bt grande${m ? '' : ' forte'}" data-c="alterna">${m ? '✓ Tenho (toque para desmarcar)' : 'Já tenho'}</button>${quantas(l) === l.length ? '<p class="ct-cheio" role="status">Álbum completo!</p>' : ''}
+<button type="button" class="bt grande${m ? ' feito' : ' forte'}" data-c="alterna"${m ? ' aria-label="Tenho (toque para desmarcar)"' : ''}>${m ? '✓ Tenho' : 'Já tenho'}</button>${quantas(l) === l.length ? '<p class="ct-cheio" role="status">Álbum completo!</p>' : ''}${o.hEnvia()}
 <h3>Onde está</h3><p><strong>${nome(k.area)}</strong></p><p>${nome(k.onde)}</p>${k.outro ? `<p class="alerta neutro"><strong>Outro guia indica outro lugar:</strong> <span>${nome(k.outro)}</span></p>` : ''}
 ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p class="nota">${k.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : 'Posição aproximada: vem do mapa do guia, não de uma medida nossa.'}</p>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}${fotoLugar(k)}
 <h3>Sua foto desta carta</h3>${o.hMinhaFoto(k)}
@@ -221,26 +226,28 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
     function passa(d) {
       const t = o.topoFolha(), k = POR.get(t.id), l = k.a.l, n = l[(l.indexOf(k) + d + l.length) % l.length];
       t.id = n.id; t.passou = true; o.trocaEndereco(); if (o.noMapa() && ver && ver.ids.includes(n.id)) ver.sel = n.id;
-      o.desenhaFolha(); o.pinos();
+      o.desenhaFolha(); o.pinos(); o.diz(IDIOMA.pronto(`${rotulo(n)}, ${T(tem(n) ? 'já tenho' : 'ainda falta')}`)); // o foco fica na seta
     }
 
     /* ---- no mapa ---- */
     const ponto = i => POR.get(i).p;
-    function noMapa(ids, sel) {
-      const a = POR.get(ids[0]).a, t = o.topoFolha(), pts = ids.map(ponto).filter(Boolean);
-      const v = { ids, sel, foco: o.noMapa() && ver ? ver.foco : (o.folhaAberta() && t && t.id) || null }; ver = v;
+    // busca = o que foi procurado, quando as cartas vêm da busca e não de um álbum
+    function noMapa(ids, sel, busca = '') {
+      const a = POR.get(ids[0]).a, l0 = ids.map(i => POR.get(i)), t = o.topoFolha(), pts = ids.map(ponto).filter(Boolean);
+      const v = { ids, sel, busca, foco: o.noMapa() && ver ? ver.foco : (o.folhaAberta() && t && t.id) || null }; ver = v;
       const rot = k => IDIOMA.pronto(`${rotulo(k)}, ${k.area}${tem(k) ? ', ' + T('já tenho') : ''}`), abreK = id => o.abreFolha({ tipo: 'carta', id });
       o.poeOutra({
         pontos: () => pts, sel: () => v.sel ? ponto(v.sel) : null,
         enquadra: m => v.sel ? m.vaiPara(ponto(v.sel), true) : m.mostra(pts),
         pino(p) { const k = POR.get(p.id), m = tem(k); return { cls: `carta ${k.cls}${m ? ' feito' : ''}`, html: m ? '<i>✓</i>' : `<i>${ico(k.a.tipo)}</i>`, rot: rot(k), acao: () => { v.sel = k.id; o.pinos(); } }; },
         pinoSel(p) { const k = POR.get(p.id); return { cls: `sel carta ${k.cls}`, html: `<i>${ico(k.a.tipo)}</i>`, rot: IDIOMA.pronto(T('Carta selecionada') + ': ' + rot(k)), acao: () => abreK(k.id) }; },
-        grupo(l) { const n = l.filter(i => tem(POR.get(i))).length, q = l.length; return { cls: 'junto carta' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,${a.tinta[0]} 0)`, rot: IDIOMA.pronto(`${T(`${q} cartas próximas`)}, ${n}/${q}`) }; },
+        grupo(l) { const n = l.filter(i => tem(POR.get(i))).length, q = l.length; return { cls: 'junto carta' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,${busca ? 'var(--accent)' : a.tinta[0]} 0)`, rot: IDIOMA.pronto(`${T(`${q} cartas próximas`)}, ${n}/${q}`) }; },
         cartao(c) {
           const k = v.sel && POR.get(v.sel), f = o.topoFolha(), at = c.contains(document.activeElement) ? document.activeElement.dataset.c : null;
           c.hidden = !!k && o.larga() && o.folhaAberta() && !!f && f.id === k.id; if (c.hidden) return;
           if (!k) {
             delete c.dataset.id;
+            if (busca) { c.innerHTML = `<div class="tx ct-tx"><strong>${nome(busca)}</strong><span>${quantas(l0)} de ${l0.length}</span><small>Toque em um pino para ver a carta</small></div>`; return; }
             c.innerHTML = `<span class="ct-mini" style="${tinta(a)}">${ico(a.tipo)}</span><div class="tx"><strong>${nome(a.nome)}</strong><span>${quantas(a.l)} de ${a.l.length}</span><small>Toque em um pino para ver a carta</small></div>`;
             return;
           }
@@ -263,15 +270,16 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
         album: () => { ultimo = b.dataset.album; abre(ultimo); }, inicio: () => { ultimo = E.album; abre(null); },
         filtro: () => { E.filtro = b.dataset.v; salva(); desenha(); },
         todas: () => marca(a.l.map(k => k.id), true), nenhuma: () => marca(a.l.map(k => k.id), false),
-        mapa: () => o.noMapa() && ver && ver.ids.includes(id) ? noMapa(ver.ids, id) : noMapa([id], id), 'mapa-album': () => noMapa(a.l.map(k => k.id), null),
+        mapa: () => o.noMapa() && ver && ver.ids.includes(id) ? noMapa(ver.ids, id, ver.busca) : noMapa([id], id), 'mapa-busca': () => noMapa(achadas().filter(k => k.p).map(k => k.id), null, E.q.trim()), 'mapa-album': () => noMapa(a.l.map(k => k.id), null),
         ant: () => passa(-1), prox: () => passa(1),
         limpa: () => { poeBusca($('ct-q').value = ''); b.hidden = true; $('ct-q').focus(); desenha(); },
-        zerar: () => o.confirma(`Você vai desmarcar ${plural(quantas(C), 'carta', 'cartas')}. Os veículos não mudam.`, () => { const antes = [...tenho]; salva(p => p.clear()); depois(); o.toast('Cartas zeradas', () => { salva(p => antes.forEach(i => p.add(i))); depois(); }); })
+        zerar: () => o.confirma(`Você vai desmarcar ${plural(quantas(C), 'carta', 'cartas')}. Os veículos não mudam.`, () => { const antes = [...tenho]; salva(p => p.clear()); depois(); o.toast('Cartas zeradas', () => { salva(p => antes.forEach(i => p.add(i))); depois(); }, true); })
       })[b.dataset.c]();
     });
     raiz.addEventListener('input', e => {
       if (e.target.id !== 'ct-q') return;
-      poeBusca(e.target.value.slice(0, 80)); raiz.querySelector('.ct-limpa').hidden = !E.q; $('ct-miolo').innerHTML = miolo(); FOTOS.observa(raiz);
+      poeBusca(e.target.value.slice(0, 80)); raiz.querySelector('.ct-limpa').hidden = !E.q; $('ct-miolo').innerHTML = miolo(); poeBuscando(); raiz.scrollTop = 0; FOTOS.observa(raiz);
+      const n = norm(E.q).trim() && achadas().length; o.diz(n === '' ? '' : n ? plural(n, 'carta encontrada', 'cartas encontradas') : 'Nenhuma carta com esse nome, cor ou lugar.');
     });
     raiz.addEventListener('keydown', e => { if (e.target.id !== 'ct-q') return; if (e.key === 'Enter') e.target.blur(); else if (e.key === 'Escape' && E.q) { e.stopPropagation(); raiz.querySelector('.ct-limpa').click(); } });
 
@@ -280,7 +288,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
       desenha, foco, naTela: id => !!acha(id), hCarta, hGrupo, eh: id => POR.has(id), idDe: i => PRE + i, // id do arquivo de dados -> id usado no app
      
       inicio() { if (E.album) { ultimo = E.album; abre(null); } else raiz.scrollTop = 0; },
-      topo: () => { const n = quantas(C); return `<span aria-hidden="true">✓ ${n}/${C.length}</span><span class="so-leitor">${n} de ${C.length} cartas</span>`; },
+      album: () => E.album, topo: () => { const n = quantas(C); return `<span aria-hidden="true">✓ ${n}/${C.length}</span><span class="so-leitor">${n} de ${C.length} cartas</span>`; },
       tidas: () => C.filter(tem).map(k => chave(k.id)),
       // da cópia do progresso: põe só as que faltam e diz quais foram; tira: desfaz
       junta(ids) { const l = [...new Set(ids)].filter(i => POR.has(PRE + i)); let novas = []; salva(s => { novas = l.filter(i => !s.has(i)); novas.forEach(i => s.add(i)); }); depois(); return novas; },

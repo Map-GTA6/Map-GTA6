@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'nod
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { paginas, SITIO } from './pwa-src/paginas.mjs';
 
 const soPwa = process.argv.includes('--pwa');
 const raiz = dirname(fileURLToPath(import.meta.url));
@@ -102,8 +103,10 @@ if (!soPwa) {
   const src = join(raiz, 'pwa-src'), fora = join(app, 'pwa'), txt = f => readFileSync(join(src, f), 'utf8');
   const icones = readdirSync(join(src, 'icones')).filter(f => f.endsWith('.png')).sort();
   const troca = (t, de, por) => { if (!t.includes(de)) throw new Error('marcador ausente: ' + de); return t.replace(de, () => por); };
-  let pag = troca(html, '</head>', `${txt('cabeca.html')}<style>\n${txt('pwa.css')}</style>\n</head>`);
+  const cabeca = txt('cabeca.html').replaceAll('__SITIO__', SITIO).replaceAll('__VEICULOS__', dados.veiculos.length).replaceAll('__CARTAS__', dados.cartas.cartas.length);
+  let pag = troca(html, '</head>', `${cabeca}<style>\n${txt('pwa.css')}</style>\n</head>`);
   pag = troca(pag, '</body>', `<script>\n${txt('mapa-offline.js')}</script>\n<script>\n${txt('fotos-offline.js')}</script>\n<script>\n${txt('pwa.js')}</script>\n${txt('visitas.html')}</body>`);
+  pag = troca(pag, '</div></noscript>', '<br><p><a style="color:#89f5e3" href="fr/" lang="fr">Liste des véhicules, sans JavaScript</a></p><br><p><a style="color:#89f5e3" href="en/" lang="en">Vehicle list, without JavaScript</a></p></div></noscript>');
   // o contador só aceita visitas com a origem; fotos, mapa e links pedem no-referrer um a um
   pag = troca(pag, '<meta name="referrer" content="no-referrer">', '<meta name="referrer" content="strict-origin">');
   const manifesto = txt('manifest.webmanifest'), sw = troca(txt('sw.js'), '__MAPA__', /const BASE = '([^']+)'/.exec(readFileSync(join(app, 'js/oficial.js'), 'utf8'))[1]);
@@ -113,9 +116,18 @@ if (!soPwa) {
   const versao = h.digest('hex').slice(0, 12);
   rmSync(fora, { recursive: true, force: true });
   mkdirSync(join(fora, 'icones'), { recursive: true });
-  writeFileSync(join(fora, 'index.html'), troca(pag, '__VERSAO__', versao));
+  // trava: só rodam os scripts deste arquivo (pelo resumo de cada um) e o contador; o resto da página não executa nada de fora
+  let final = troca(pag, '__VERSAO__', versao);
+  const resumos = [...final.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`), CF = 'https://static.cloudflareinsights.com';
+  final = troca(final, '<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${resumos.join(' ')} ${CF}; style-src 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com ${CF} https://media-rockstargames-com.akamaized.net; manifest-src 'self'; worker-src 'self'; font-src 'self' data:; base-uri 'none'; form-action 'none'">`);
+  writeFileSync(join(fora, 'index.html'), final);
   writeFileSync(join(fora, 'manifest.webmanifest'), manifesto);
-  writeFileSync(join(fora, 'sw.js'), troca(troca(sw, '__VERSAO__', versao), '/*__ICONES__*/', icones.map(f => `'icones/${f}'`).join(', ')));
+  writeFileSync(join(fora, 'sw.js'), troca(troca(sw, '__VERSAO__', versao), '/*__ICONES__*/', icones.filter(f => !f.startsWith('icone-512')).map(f => `'icones/${f}'`).join(', ')));
   icones.forEach(f => writeFileSync(join(fora, 'icones', f), readFileSync(join(src, 'icones', f))));
+  // divulgação: só para quem abre o link, fora do que o service worker guarda
+  mkdirSync(join(fora, 'divulgacao'));
+  for (const f of readdirSync(join(src, 'divulgacao')).filter(f => /\.(jpg|png)$/.test(f))) writeFileSync(join(fora, 'divulgacao', f), readFileSync(join(src, 'divulgacao', f)));
+  const w = {}; new Function('window', readFileSync(join(app, 'js/textos.js'), 'utf8'))(w);
+  for (const [l, h] of paginas(dados, w.TEXTOS)) { mkdirSync(join(fora, l)); writeFileSync(join(fora, l, 'index.html'), h); }
   console.log(`ok: app/pwa versão ${versao}, ${dados.veiculos.length} veículos`);
 }

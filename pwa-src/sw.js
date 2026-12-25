@@ -15,21 +15,31 @@ const RESERVA = 60e6; // espaço que as fotos nunca ocupam: fica para o mapa, o 
 const PAGINA = ESCOPO;
 const EXTRAS = ['manifest.webmanifest', /*__ICONES__*/].map(f => new URL(f, ESCOPO).href);
 
-self.addEventListener('install', e => e.waitUntil((async () => {
+// desiste depois de ms; o Safari antes do 16 não tem AbortSignal.timeout
+const prazo = ms => { if (AbortSignal.timeout) return AbortSignal.timeout(ms); const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+
+async function prepara() {
   // lê o corpo logo: com Cache-Control: no-store, respostas deixadas abertas travam a instalação no Chromium
-  const pega = async u => {
-    const r = await fetch(u, { cache: 'reload', signal: AbortSignal.timeout(60000) });
+  // 'no-cache' confere com o servidor e só baixa de novo o que mudou; a página já veio na visita
+  const pega = async (u, cache = 'no-cache') => {
+    const r = await fetch(u, { cache, signal: prazo(60000) });
     if (!r.ok) throw new Error('falha ao baixar ' + u);
     return new Response(await r.blob(), { headers: { 'Content-Type': r.headers.get('content-type') || '' } });
   };
-  const texto = await (await pega(PAGINA)).text();
+  const certa = t => t.includes(`name="garagem-versao" content="${VERSAO}"`);
+  let texto = await (await pega(PAGINA)).text();
+  if (!certa(texto)) texto = await (await pega(PAGINA, 'reload')).text(); // sem passar pelo cache do navegador
   // hospedagem ainda servindo a página antiga: desiste e tenta na próxima visita
-  if (!texto.includes(`name="garagem-versao" content="${VERSAO}"`)) throw new Error('página de outra versão');
-  const outros = await Promise.all(EXTRAS.map(pega));
+  if (!certa(texto)) throw new Error('página de outra versão');
+  const outros = await Promise.all(EXTRAS.map(u => pega(u)));
   const c = await caches.open(CACHE);
   await c.put(PAGINA, new Response(texto, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
   await Promise.all(outros.map((o, i) => c.put(EXTRAS[i], o)));
-})()));
+}
+self.addEventListener('install', e => e.waitUntil(prepara()));
+// o navegador apagou o que estava guardado: prepara de novo, com a mesma conferência de versão. Se falhar, não insiste até o próximo início
+let refazendo = null;
+const refaz = () => refazendo || (refazendo = prepara().then(() => { refazendo = null; }, () => { /* hospedagem já com outra versão, ou sem internet */ }));
 
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const n of await caches.keys()) if (n.startsWith(PREFIXO) && n !== CACHE) await caches.delete(n);
@@ -55,7 +65,7 @@ const ACOES = {
   MAPA_ESTADO: async () => ({ salvo: !!(await noMapa(SALVO)) }),
   // a resposta é opaca (o site não manda CORS): a página confere se a imagem abre antes de confirmar
   MAPA_BAIXAR: async () => {
-    const r = await fetch(MAPA, { mode: 'no-cors', credentials: 'omit', cache: 'reload', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(180000) });
+    const r = await fetch(MAPA, { mode: 'no-cors', credentials: 'omit', cache: 'reload', referrerPolicy: 'no-referrer', signal: prazo(180000) });
     await (await caches.open(CACHE_MAPA)).put(PROVA, r);
   },
   MAPA_CONFERIDO: async () => {
@@ -69,9 +79,9 @@ const ACOES = {
   FOTO_ABRIU: async ({ url, cors }) => {
     let r = esperando.get(url); esperando.delete(url);
     if (await naFoto(url)) return { salva: true };
-    const { quota = Infinity, usage = 0 } = await navigator.storage.estimate();
+    const { quota = Infinity, usage = 0 } = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate().catch(() => ({})) : {}; // o Safari antes do 17 não informa
     if (quota - usage < RESERVA) return { cota: true };
-    if (!r) r = await fetch(url, { mode: cors ? 'cors' : 'no-cors', credentials: 'omit', cache: 'force-cache', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(30000) });
+    if (!r) r = await fetch(url, { mode: cors ? 'cors' : 'no-cors', credentials: 'omit', cache: 'force-cache', referrerPolicy: 'no-referrer', signal: prazo(30000) });
     try { await (await caches.open(CACHE_FOTOS)).put(url, r); } catch (x) { if (x.name === 'QuotaExceededError') return { cota: true }; throw x; }
     return { salva: true };
   },
@@ -103,5 +113,8 @@ self.addEventListener('fetch', e => {
   u.search = u.hash = '';
   const chave = e.request.mode === 'navigate' && (u.href === PAGINA || u.href === PAGINA + 'index.html') ? PAGINA : EXTRAS.includes(u.href) ? u.href : null;
   if (!chave) return; // o resto vai direto para a rede
-  e.respondWith((async () => (await (await caches.open(CACHE)).match(chave)) || fetch(e.request))());
+  e.respondWith((async () => {
+    const r = await (await caches.open(CACHE)).match(chave); if (r) return r;
+    e.waitUntil(refaz()); return fetch(e.request);
+  })());
 });

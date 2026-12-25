@@ -5,6 +5,14 @@
   const CHAVE = 'garagem.pwa.v1'; // só "dispensou o aviso"; o progresso continua em garagem.v1
   const instalado = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches && !document.fullscreenElement || navigator.standalone === true;
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  // navegador de dentro de outro app: não instala, não funciona sem internet, e o que se marca ali não passa para o Safari nem o Chrome
+  const APPS = [[/musical_ly|BytedanceWebview|TikTok/i, 'do TikTok'], [/Instagram/i, 'do Instagram'], [/FBAN|FBAV/, 'do Facebook'], [/Snapchat/i, 'do Snapchat']];
+  const dentro = () => {
+    const u = navigator.userAgent; if (instalado() || !(ios || /Android/.test(u))) return '';
+    const a = APPS.find(x => x[0].test(u)); return a ? a[1] : /iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) ? 'deste app' : '';
+  };
+  const app = dentro();
+  window.PWA = { limpaSozinho: () => ios && !app && !instalado() }; // o Safari apaga os dados de sites sem uso por 7 dias; o app instalado escapa
   let dispensou = false;
   try { dispensou = localStorage.getItem(CHAVE) === 'dispensou'; } catch { /* sem acesso */ }
 
@@ -20,13 +28,42 @@
 
   /* ---- instalar ---- */
   let convite = null;
-  const instala = barra('pwa-instala', ios
+  async function copiaLink(b, p) {
+    const u = location.origin + location.pathname; let ok = false;
+    try { await navigator.clipboard.writeText(u); ok = true; } catch {
+      const c = document.createElement('textarea'); c.value = u; c.readOnly = true; c.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.append(c); c.select(); c.setSelectionRange(0, u.length);
+      try { ok = document.execCommand('copy'); } catch { /* sem suporte */ }
+      c.remove(); b.focus({ preventScroll: true });
+    }
+    if (ok) b.textContent = 'Link copiado'; else { p.textContent = u; p.style.cssText = 'user-select:text;-webkit-user-select:text;overflow-wrap:anywhere'; b.hidden = true; } // sem cópia: mostra o endereço para copiar à mão
+  }
+  const instala = app ? barra('pwa-instala', `Você está no navegador ${app}. Copie o link e abra no ${ios ? 'Safari' : 'Chrome'} para guardar o que marcar e usar sem internet.`,
+    e => copiaLink(e.currentTarget, instala.querySelector('p')), 'Copiar link', dispensa) : barra('pwa-instala', ios
     ? 'Instalar app: toque em Compartilhar e depois em “Adicionar à Tela de Início”. O que você marcou aqui pode não passar para o app instalado.'
     : 'Instale no celular ou computador para abrir como app, até sem internet.',
-  ios ? null : pede, 'Instalar app', () => { dispensou = true; try { localStorage.setItem(CHAVE, 'dispensou'); } catch { /* sem acesso */ } });
+  ios ? () => GARAGEM.copia() : pede, ios ? 'Salvar uma cópia' : 'Instalar app', dispensa);
+  function dispensa() { dispensou = true; try { localStorage.setItem(CHAVE, 'dispensou'); } catch { /* sem acesso */ } }
+  const SEM_COPIA = instala.querySelector('p').textContent;
+  function ofereceCopia() { // iPhone: o app instalado começa vazio; quem já marcou algo leva por uma cópia
+    if (!ios || app) return;
+    const tem = !!window.GARAGEM && GARAGEM.marcou();
+    instala.querySelector('.bt').hidden = !tem;
+    instala.querySelector('p').textContent = tem ? 'Instalar app: toque em Compartilhar e depois em “Adicionar à Tela de Início”. Salve uma cópia e recupere no app instalado.' : SEM_COPIA;
+  }
+  // só oferece a quem já usa: 2ª visita ou algo marcado. O link na Lista e o Sobre valem sempre.
+  // Dentro do TikTok, Instagram etc. avisa logo: ali o que se marca não fica guardado
+  const lido = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
+  const marcou = () => [lido('garagem.v1').peguei, lido('garagem.cartas.v1').tenho, lido('garagem.guia.v1').feitas].some(l => Array.isArray(l) && l.length > 0);
+  let usa = !!app || marcou();
+  try { // na mesma aba continua sendo a mesma visita, mesmo recarregando
+    const v = sessionStorage.getItem('garagem.visita') || (lido('garagem.v1').avisoVisto === true ? '2' : '1');
+    sessionStorage.setItem('garagem.visita', v); if (v === '2') usa = true;
+  } catch { /* sem acesso */ }
+  // quem marca algo pela primeira vez vê o convite só na próxima troca de aba: a lista não pula debaixo do dedo
+  document.querySelector('.abas').addEventListener('click', () => { if (!usa && marcou()) { usa = true; mostra(); } });
   const link = document.createElement('button');
   link.type = 'button'; link.className = 'link'; link.id = 'pwa-link'; link.textContent = 'Instalar app'; link.hidden = true;
-  link.onclick = () => { if (ios) { instala.hidden = false; } else pede(); };
+  link.onclick = () => { if (ios) { ofereceCopia(); instala.hidden = false; } else pede(); };
   async function pede() {
     if (!convite) return;
     const c = convite; convite = null; mostra();
@@ -34,11 +71,25 @@
     try { await c.userChoice; } catch { /* fechado */ }
   }
   function mostra() {
-    const pode = !instalado() && (ios || !!convite);
-    link.hidden = !pode; instala.hidden = !pode || dispensou;
+    const pode = !instalado() && (ios || !!convite || !!app);
+    ofereceCopia(); link.hidden = !pode || !!app; instala.hidden = !pode || dispensou || !usa; desenha();
   }
+  // passo a passo no Sobre, junto de "Seu progresso"; dentro do TikTok, Instagram etc. os passos não valem: lá, copiar o link
+  function desenha() {
+    const c = document.querySelector('[data-instala]'); if (!c) return;
+    if (app) {
+      c.innerHTML = `<section class="sb-cx sb-inst"><h3>Instalar app</h3><p>Você está no navegador ${app}. Copie o link e abra no ${ios ? 'Safari' : 'Chrome'} para guardar o que marcar e usar sem internet.</p><p><button type="button" class="bt">Copiar link</button></p></section>`;
+      const [p] = c.querySelectorAll('p'), b = c.querySelector('button'); b.onclick = () => copiaLink(b, p); return;
+    }
+    if (instalado() || !(ios || convite)) { c.innerHTML = ''; return; }
+    c.innerHTML = `<section class="sb-cx sb-inst"><h3>Instalar app</h3><p>Abre como um app, em tela cheia e até sem internet.</p>${ios
+      ? '<ol><li>Salve uma cópia do progresso no botão aqui em cima. O que você marcou pode não passar para o app instalado.</li><li>Toque em Compartilhar. Se não aparecer, toque primeiro em “•••”.</li><li>Escolha “Adicionar à Tela de Início” e toque em “Adicionar”.</li><li>No app instalado, abra o Sobre e recupere a cópia.</li></ol>'
+      : '<p><button type="button" class="bt" data-pwa-pede>Instalar app</button></p>'}</section>`;
+    const b = c.querySelector('[data-pwa-pede]'); if (b) b.onclick = pede;
+  }
+  window.INSTALA = { desenha };
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); convite = e; mostra(); });
-  addEventListener('appinstalled', () => { convite = null; link.hidden = instala.hidden = true; });
+  addEventListener('appinstalled', () => { convite = null; link.hidden = instala.hidden = true; desenha(); });
 
   /* ---- nova versão ---- */
   let reg = null, pediu = false;
@@ -52,6 +103,7 @@
   document.getElementById('aviso').after(nova, semOff, instala);
   document.querySelector('.rodape').append(' ', link);
   mostra();
+  document.querySelector('.abas').addEventListener('click', ofereceCopia); // só ao trocar de aba, para a lista não pular ao marcar
 
   if (!('serviceWorker' in navigator)) return;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (pediu) { pediu = false; location.reload(); } });

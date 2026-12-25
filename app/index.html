@@ -50,6 +50,7 @@
   </div>
   <p id="contagem" class="so-leitor" role="status" aria-live="polite"></p>
   <div id="lista" class="lista" role="region" aria-label="Lista de veículos">
+    <button type="button" class="pula-lista" data-pula>Pular a lista e ir para o mapa</button>
     <section id="progresso" class="progresso" aria-label="Seu progresso"></section>
     <button type="button" class="cq-bt" data-acao="conquistas"></button>
     <a class="doa" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9.5 1.8c0 3.4-2.5 6.9-9.5 11.9z"/></svg><span>Gostou do app?</span> <b>Apoiar no Ko-fi</b><span class="so-leitor"> (abre em outra aba)</span></a>
@@ -79,6 +80,7 @@
       <div id="mapa-aviso" class="mapa-aviso" role="status" hidden><p>O mapa oficial não carregou. Este é o esquema.</p><button type="button" class="bt" id="mapa-denovo">Tentar de novo</button></div>
       <div id="cartao" class="cartao" hidden></div>
       <div id="legenda" class="legenda" hidden></div>
+      <button type="button" id="fora" class="faixa fora" hidden></button>
       <button type="button" id="faixa" class="faixa" hidden></button>
       <div class="ctrl" role="group" aria-label="Controles do mapa">
         <button type="button" id="z-mais" aria-label="Aproximar" title="Aproximar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -92,14 +94,16 @@
     </div>
   </section>
 </div>
-<div id="toast" class="toast" hidden><span id="toast-txt" role="status"></span><button type="button" id="toast-bt">Desfazer</button></div>
+<div id="toast" class="toast" hidden><span id="toast-txt"></span><button type="button" id="toast-bt">Desfazer</button></div>
+<p id="diz" class="so-leitor" role="status"></p>
 <div id="medalha" class="medalha" role="status"></div>
-<dialog id="folha" class="folha" aria-labelledby="folha-t"><div class="folha-topo" id="folha-topo"><span class="alca" aria-hidden="true"></span><button type="button" id="folha-volta" class="bt" hidden>‹ Voltar</button><button type="button" id="folha-x" class="xis" aria-label="Fechar">×</button></div><div id="folha-c" class="folha-c"></div></dialog>
+<dialog id="folha" class="folha" aria-labelledby="folha-t"><div class="folha-topo" id="folha-topo"><span class="alca" aria-hidden="true"></span><button type="button" id="folha-volta" class="bt" hidden>‹ Voltar</button><button type="button" id="folha-x" class="xis" aria-label="Fechar">×</button></div><div id="folha-c" class="folha-c"></div><p id="folha-diz" class="so-leitor" role="status"></p></dialog>
 <dialog id="confirma" class="confirma" aria-labelledby="conf-t"><h2 id="conf-t">Zerar o progresso?</h2><p id="conf-p"></p><div><button type="button" class="bt" id="conf-nao">Cancelar</button><button type="button" class="bt perigo" id="conf-sim">Zerar tudo</button></div></dialog>
 <input type="file" id="arq-foto" accept="image/*" hidden><input type="file" id="arq-camera" accept="image/*" capture="environment" hidden>
 <input type="file" id="arq-copia" accept=".json,application/json,text/plain" hidden>
 <input type="file" id="arq" accept="image/jpeg,image/png,application/zip,.zip" hidden>
-<noscript><p style="padding:20px">Este app precisa de JavaScript para mostrar o mapa e a lista.</p></noscript>
+<noscript><div style="position:fixed;inset:0;z-index:99;padding:24px;background:#0d0c1a;overflow:auto"><p lang="fr">Cette app a besoin de JavaScript pour afficher la carte et la liste.</p><br><p lang="en">This app needs JavaScript to show the map and the list.</p><br><p>Este app precisa de JavaScript para mostrar o mapa e a lista.</p></div></noscript>
+<script src="js/vigia.js"></script>
 <script src="js/dados.js"></script>
 <script src="js/textos.js"></script>
 <script src="js/idioma.js"></script>
@@ -108,6 +112,7 @@
 <script src="js/fotos.js"></script>
 <script src="js/hd.js"></script>
 <script src="js/mapa.js"></script>
+<script src="js/busca.js"></script>
 <script src="js/cartas.js"></script>
 <script src="js/conquistas.js"></script>
 <script src="js/guia.js"></script>

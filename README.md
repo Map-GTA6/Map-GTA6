@@ -17,7 +17,9 @@ Reunidos de guias, com valores lidos em capturas do jogo quando disponíveis. A 
 O mapa é da Rockstar Games e as fotos são dos sites creditados em cada uma. Elas não estão neste repositório: o app as carrega dos sites de origem.
 
 ## Como atualizar
-Edite `dados/veiculos.json`, rode `node build.mjs` e copie o conteúdo de `app/pwa/` para `docs/`, que é a pasta publicada no GitHub Pages.
+Edite `dados/veiculos.json`, rode `node build.mjs` e copie todo o conteúdo de `app/pwa/` (com as pastas `icones`, `divulgacao`, `fr` e `en`) para `docs/`, que é a pasta publicada no GitHub Pages.
+
+A imagem que aparece ao compartilhar o link e as capturas do manifesto são feitas por `pwa-src/gera-divulgacao.cjs`; refaça se a aparência mudar.
 
 ## Idiomas
 

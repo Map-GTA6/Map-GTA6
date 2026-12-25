@@ -33,7 +33,7 @@
     }
     const visao = () => enquadre(VIS);
     function medir(suave) { // true: desliza até a visão geral em vez de pular
-      const r = tela.getBoundingClientRect();
+      const r = caixa = tela.getBoundingClientRect();
       if (!r.width || !r.height) return false;
       const mudou = r.width !== W || r.height !== H;
       W = r.width; H = r.height;
@@ -132,7 +132,11 @@
       usados.add(chave);
     }
     let kG = 0, assinG = '', soltosG = [];
+    // gestos: vários movimentos no mesmo quadro viram um desenho só
+    let quadro = 0;
+    const agenda = () => { if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; desenha(); }); };
     function desenha() {
+      if (quadro) { cancelAnimationFrame(quadro); quadro = 0; }
       if (!W) return;
       limita();
       const tx = W / 2 - x * k, ty = H / 2 - y * k, z = k / kMin;
@@ -148,7 +152,7 @@
       const nova = ultima !== ''; ultima = as;
       nitidez();
       if (modo !== 'oficial') for (const e of rot.children) e.style.transform = `translate(${(e._x * k).toFixed(1)}px,${(e._y * k).toFixed(1)}px)`;
-      if (anim && nova && assin === assinG && Math.abs(k / kG - 1) < .06) {
+      if ((anim || dedos.size === 2) && nova && assin === assinG && Math.abs(k / kG - 1) < .06) {
         for (const e of nos.values()) e.style.transform = `translate(${(e._x * k).toFixed(1)}px,${(e._y * k + e._dy).toFixed(1)}px)`;
         return desenhaQuadros(soltosG);
       }
@@ -224,13 +228,13 @@
 
     /* ---- gestos ---- */
     const dedos = new Map();
-    let arrastou = false, ini = null, traco = [], pinca = null, ultimo = null;
-    const pos = e => { const r = tela.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    let caixa = null, arrastou = false, ini = null, traco = [], pinca = null, ultimo = null;
+    const pos = e => { const r = dedos.size && caixa || (caixa = tela.getBoundingClientRect()); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     const par = () => { const [a, b] = [...dedos.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
     const prende = i => { try { tela.setPointerCapture(i); } catch { /* ponteiro já saiu */ } };
     tela.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button) return;
-      para();
+      para(); if (quadro) desenha();
       const p = pos(e);
       if (!dedos.size) { arrastou = false; ini = p; traco = [{ ...p, t: e.timeStamp }]; }
       dedos.set(e.pointerId, p);
@@ -247,17 +251,19 @@
         }
         x -= (p.x - a.x) / k; y -= (p.y - a.y) / k; geral = false;
         traco.push({ ...p, t: e.timeStamp }); if (traco.length > 12) traco.shift();
-        dedos.set(e.pointerId, p); desenha();
+        dedos.set(e.pointerId, p); agenda();
       } else if (dedos.size === 2) {
         dedos.set(e.pointerId, p);
         const n = par(), nk = lim(k * n.d / pinca.d, kMin, kMin * ZOOM);
         const wx = x + (pinca.x - W / 2) / k, wy = y + (pinca.y - H / 2) / k;
         k = nk; x = wx - (n.x - W / 2) / k; y = wy - (n.y - H / 2) / k;
-        pinca = n; geral = false; desenha();
+        pinca = n; geral = false; agenda();
       }
     });
     const solta = e => {
       if (!dedos.delete(e.pointerId)) return;
+      if (pinca) ultima = ''; // na pinça os grupos só acompanham; ao soltar, são refeitos
+      if (pinca || quadro) desenha();
       if (dedos.size) { traco = []; pinca = dedos.size === 2 ? par() : null; return; }
       tela.classList.remove('arrasta');
       if (e.type === 'pointercancel') return;

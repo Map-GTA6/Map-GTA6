@@ -420,3 +420,12 @@ h2,h3,.nome{text-wrap:balance}.nota,.folha-c p{text-wrap:pretty}
 .confete i{position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:2px;background:var(--h);opacity:0;animation:confete 1.3s .25s ease-out}@keyframes confete{0%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--g))}}
 @media (max-width:359px){.cq{padding:12px}.cq strong{font-size:15px}.prog-topo{padding:0 2px}}
 .copia{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.copia-msg:not(:empty){margin-top:10px;padding:10px 14px;border-radius:var(--r);background:var(--surface-2);font-size:14px}.copia-msg .link{padding:0}
+
+/* busca: aviso de parecidos, atalhos nas sugestões e resultados fora da tela */
+.perto{margin:0;padding:10px 4px;font-size:14px;overflow-wrap:anywhere}
+.sugestoes .sug-ir{color:var(--accent);font-size:15px;font-weight:600;min-height:46px}
+.fora{color:var(--accent)}
+.ct-ver{margin:0 0 12px}.cartao .ct-tx{grid-column:1/-1}
+/* atalho do teclado no computador: a Lista vem antes do mapa e tem mais de mil paradas */
+.pula-lista{display:none}
+@media (min-width:900px){.aba-mapa .pula-lista{display:block;position:fixed;z-index:30;top:76px;left:16px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;clip-path:inset(50%);pointer-events:none}.aba-mapa .pula-lista:focus{clip-path:none;pointer-events:auto}}

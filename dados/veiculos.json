@@ -111,7 +111,12 @@
     "y": 16.6
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
-   "seguranca": null
+   "seguranca": {
+    "acesso": null,
+    "alarme": null,
+    "rastreador": "nenhum",
+    "lido": true
+   }
   },
   {
    "id": "chrome-street-blazer",
@@ -212,7 +217,12 @@
     "y": 62.7
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
-   "seguranca": null
+   "seguranca": {
+    "acesso": "clonador",
+    "alarme": null,
+    "rastreador": "nenhum",
+    "lido": true
+   }
   },
   {
    "id": "dirt-rocket-zombie-bobber",
@@ -630,7 +640,12 @@
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-all-terrain-standout-vehicle-locations/",
    "ponto_precisao": "captura",
-   "seguranca": null
+   "seguranca": {
+    "acesso": null,
+    "alarme": null,
+    "rastreador": "nenhum",
+    "lido": true
+   }
   },
   {
    "id": "sludge-wraith-injection",
@@ -927,7 +942,12 @@
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations/",
    "ponto_precisao": "captura",
-   "seguranca": null
+   "seguranca": {
+    "acesso": "clonador",
+    "alarme": null,
+    "rastreador": null,
+    "lido": false
+   }
   },
   {
    "id": "big-shot-baller-std",
@@ -3488,10 +3508,10 @@
    "colecao": "Fine Art",
    "como_obter": "Van com pintura de elfos, diante de um muro com arco-íris e disco voador.",
    "local_nome": "Casa de festas perto do Gellhorn Raceway",
-   "regiao": "Port Gellhorn",
+   "regiao": "Grassrivers",
    "mapa": {
     "x": 23.0,
-    "y": 29.0
+    "y": 66.0
    },
    "mapa_precisao": "quadrado",
    "requisitos": null,
@@ -3538,10 +3558,10 @@
    "colecao": "Fine Art",
    "como_obter": "Van colorida estacionada fora da casa de festas.",
    "local_nome": "Casa à beira do rio perto do Gellhorn Raceway",
-   "regiao": "Port Gellhorn",
+   "regiao": "Grassrivers",
    "mapa": {
     "x": 23.0,
-    "y": 29.0
+    "y": 66.0
    },
    "mapa_precisao": "quadrado",
    "requisitos": null,
@@ -3771,7 +3791,12 @@
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
    "ponto_precisao": "captura",
-   "seguranca": null
+   "seguranca": {
+    "acesso": null,
+    "alarme": null,
+    "rastreador": "nenhum",
+    "lido": true
+   }
   },
   {
    "id": "king-of-swing-youga",
@@ -4945,6 +4970,7 @@
    ],
    "precos_obs": "Valor lido na tela do jogo, no local onde o veículo aparece. Rastreador: nenhum.",
    "missao": null,
+   "perdivel": true,
    "missao_status": "desconhecido",
    "local_divergencia": null,
    "grade": "G7",
@@ -6802,7 +6828,12 @@
    "grade": null,
    "ponto_oficial": null,
    "foto_pagina": "https://www.gtaboss.gg/gta-6/vehicles/vapid-audacity-sandking",
-   "seguranca": null
+   "seguranca": {
+    "acesso": "clonador",
+    "alarme": null,
+    "rastreador": null,
+    "lido": false
+   }
   },
   {
    "id": "partytime-caddy",
@@ -9157,7 +9188,12 @@
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/",
    "ponto_precisao": "captura",
-   "seguranca": null
+   "seguranca": {
+    "acesso": null,
+    "alarme": null,
+    "rastreador": "nenhum",
+    "lido": true
+   }
   },
   {
    "id": "tropical-manchez",
@@ -9391,7 +9427,12 @@
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
    "ponto_precisao": "captura",
-   "seguranca": null
+   "seguranca": {
+    "acesso": null,
+    "alarme": null,
+    "rastreador": "nenhum",
+    "lido": true
+   }
   },
   {
    "id": "grady-s-slamvan",
@@ -10454,7 +10495,12 @@
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
    "ponto_precisao": "captura",
-   "seguranca": null
+   "seguranca": {
+    "acesso": null,
+    "alarme": null,
+    "rastreador": "padrao",
+    "lido": true
+   }
   },
   {
    "id": "cherry-bomb-chino",
@@ -11116,7 +11162,12 @@
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations/",
    "ponto_precisao": "captura",
-   "seguranca": null
+   "seguranca": {
+    "acesso": "clonador",
+    "alarme": null,
+    "rastreador": "padrao",
+    "lido": true
+   }
   },
   {
    "id": "darkling-dominator",
@@ -11679,7 +11730,12 @@
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
    "ponto_precisao": "captura",
-   "seguranca": null
+   "seguranca": {
+    "acesso": "clonador",
+    "alarme": null,
+    "rastreador": "padrao",
+    "lido": true
+   }
   },
   {
    "id": "mojito-tempesta",
@@ -11829,7 +11885,12 @@
    },
    "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
    "ponto_precisao": "captura",
-   "seguranca": null
+   "seguranca": {
+    "acesso": null,
+    "alarme": null,
+    "rastreador": "nenhum",
+    "lido": true
+   }
   },
   {
    "id": "pixel-elegy",
@@ -12085,7 +12146,12 @@
    "grade": null,
    "ponto_oficial": null,
    "foto_pagina": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/",
-   "seguranca": null
+   "seguranca": {
+    "acesso": "clonador",
+    "alarme": null,
+    "rastreador": null,
+    "lido": false
+   }
   },
   {
    "id": "venturas-blvd-elegy",
@@ -13675,6 +13741,7 @@
    ],
    "precos_obs": "Valor lido na tela do jogo, no local onde o veículo aparece. Rastreador: padrão.",
    "missao": null,
+   "perdivel": true,
    "missao_status": "desconhecido",
    "local_divergencia": null,
    "grade": "G9",
@@ -14421,6 +14488,7 @@
    ],
    "precos_obs": "Segundo guias, este tipo de veículo não pode ser registrado nem vendido (barcos, aeronaves, militares e bicicletas).",
    "missao": null,
+   "perdivel": true,
    "missao_status": "desconhecido",
    "local_divergencia": null,
    "grade": "K6",
