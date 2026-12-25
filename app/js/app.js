@@ -632,9 +632,10 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   $('solo-x').onclick = saiSolo;
   document.querySelector('[data-pula]').onclick = () => $('tela').focus({ preventScroll: true });
   { // no iPhone o clique do × pode se perder: fecha quando o dedo solta, pela posição do toque
+    // só vale o × da janela tocada: o de uma janela que está atrás não rouba o toque dos botões da frente
     let t0 = null;
-    const botao = (x, y) => { const m = [...document.querySelectorAll('dialog[open]')].filter(d => d.matches('.confirma,[aria-modal=true]')).pop() || document; return [...m.querySelectorAll('.xis,.solo-x')].find(b => { const r = b.getBoundingClientRect(); return r.width && x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; }); };
-    addEventListener('touchstart', e => { const t = e.touches.length === 1 ? e.touches[0] : null, b = t && botao(t.clientX, t.clientY); t0 = b ? { b, x: t.clientX, y: t.clientY } : null; }, { capture: true, passive: true });
+    const botao = (x, y, alvo) => { const m = alvo.closest && alvo.closest('dialog') || [...document.querySelectorAll('dialog[open]')].filter(d => d.matches('.confirma,[aria-modal=true]')).pop() || document; return [...m.querySelectorAll('.xis,.solo-x')].find(b => { const r = b.getBoundingClientRect(); return r.width && x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; }); };
+    addEventListener('touchstart', e => { const t = e.touches.length === 1 ? e.touches[0] : null, b = t && botao(t.clientX, t.clientY, e.target); t0 = b ? { b, x: t.clientX, y: t.clientY } : null; }, { capture: true, passive: true });
     addEventListener('touchcancel', () => { t0 = null; }, true);
     addEventListener('touchend', e => {
       if (!t0) return; const { b, x, y } = t0, t = e.changedTouches[0]; t0 = null;
