@@ -150,14 +150,14 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
   }
 
   /* ---- favoritos ---- */
-  const FAV = Favoritos({ semDisco: () => toast('O progresso não será salvo neste navegador.'), mudou: () => { desenhaFiltros(); guardadas.clear(); listaVelha = true; if (pronto) desenhaLista(); if (F.fav) desenhaPinos(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); } });
+  const FAV = Favoritos({ semDisco: () => toast('O progresso não será salvo neste navegador.'), mudou: () => { desenhaFiltros(); guardadas.clear(); listaVelha = true; if (pronto) { desenhaLista(); desenhaPinos(); } if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); } });
   const nFav = () => V.filter(v => FAV.tem(v.id)).length;
   // estrela no canto da foto: vazada = guardar, cheia = já é favorito
   const hEstrela = (id, n) => `<button type="button" class="fav" data-acao="fav" aria-pressed="${FAV.tem(id)}" aria-label="Favorito: ${n}">${FAV.ESTRELA}</button>`;
   function favorita(id) {
     const on = !FAV.tem(id), naFolha = folha.open && !larga.matches; FAV.poe(id, on); guardadas.delete(id);
     document.querySelectorAll('.fav').forEach(b => { const i = b.closest('[data-id]'); if (i && i.dataset.id === id) b.setAttribute('aria-pressed', on); });
-    desenhaFiltros(); if (F.fav) { desenhaLista(); desenhaPinos(); }
+    desenhaFiltros(); if (F.fav) desenhaLista(); desenhaPinos(); // a estrelinha do pino acompanha
     if (cartas && cartas.eh(id)) cartas.desenha();
     if (folha.open && ['ficha', 'carta'].includes(topoFolha().tipo)) desenhaFolha();
     if (!on && F.fav && !naFolha && POR.has(id)) toast('Saiu dos favoritos', () => favorita(id), true);
@@ -418,7 +418,7 @@ ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para sabe
 ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summary>Alta resolução e offline</summary>` + (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, guardado só neste aparelho.</p><button type="button" class="bt" id="arq-tira">Remover meu arquivo</button>'
     : `<p>A imagem vem do site da Rockstar Games${window.MAPA_OFF ? '.</p><div id="mapa-off"></div><p>Você também pode usar uma cópia sua:</p>' : ' e precisa de internet. Se você baixou o mapa de lá, use o seu arquivo: funciona offline.</p>'}<button type="button" class="bt" id="arq-abre">Usar meu arquivo do mapa</button>`) + '<div id="mapa-hd"></div><p id="arq-msg" class="msg" role="status"></p></details>' : ''}
 <details class="leg-pinos"${aberta('.leg-pinos')}><summary>Como ler os pinos</summary><ul>${Object.keys(CATS).map(c => `<li><i class="lg cor-${c}">${ARTE.icone(c)}</i>${CATS[c][0]}</li>`).join('')}</ul>
-<ul><li><i class="lg b-confirmado"></i>Borda cheia: fontes concordam</li><li><i class="lg b-provavel"></i>Tracejada: provável</li><li><i class="lg b-nao_verificado"></i>Pontilhada: não verificado</li><li><i class="lg feito">✓</i>Já peguei</li><li><i class="lg num">12</i>Vários veículos juntos</li><li><i class="lg bandeira">⚑</i>Meu marcador</li></ul>
+<ul><li><i class="lg b-confirmado"></i>Borda cheia: fontes concordam</li><li><i class="lg b-provavel"></i>Tracejada: provável</li><li><i class="lg b-nao_verificado"></i>Pontilhada: não verificado</li><li><i class="lg feito">✓</i>Já peguei</li><li><i class="lg lg-fav">${FAV.ESTRELA}</i>Favorito</li><li><i class="lg num">12</i>Vários veículos juntos</li><li><i class="lg bandeira">⚑</i>Meu marcador</li></ul>
 <p>${E.modo === 'oficial' ? 'A maioria dos pinos foi medida em capturas do mapa do jogo. Os outros são aproximados, e a ficha avisa. Quando só se sabe o quadrado, ele aparece contornado e os pinos ficam em fileiras dentro dele, sem indicar o ponto exato. Ao filtrar por região, ficam claros os quadrados dela; a divisão em regiões é nossa.' : 'Toda posição é aproximada: os guias só dão um quadrado ou uma área. O desenho é nosso e não segue o mapa do jogo.'}</p></details>`;
   function iniciaMapa() {
     mapa = Mapa({
@@ -438,14 +438,14 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
       imagem: estadoImagem,
       quadrosDe: rs => { const m = new Map(); for (const v of V) if (v.quad && rs.includes(v.reg)) m.set(v.quad.g, v.quad); return [...m.values()]; },
       mudouVista() { salvaLogo(); veFora(150); },
-      pino(p) { if (outra) return outra.pino(p); const v = POR.get(p.id), f = peguei.has(v.id); return { cls: `cor-${v.categoria} b-${v.confianca}${f ? ' feito' : ''}`, html: f ? '<i>✓</i>' : `<i>${ARTE.icone(v.categoria)}</i>`, rot: rotulo(v), acao: () => { seleciona(v); abreFicha(v.id); } }; },
-      pinoSel(p) { if (outra) return outra.pinoSel(p); const v = POR.get(p.id); return { cls: `sel cor-${v.categoria}`, html: `<i>${ARTE.icone(v.categoria)}</i>`, rot: 'Selecionado: ' + rotulo(v), acao: () => abreFicha(v.id) }; },
+      pino(p) { if (outra) return outra.pino(p); const v = POR.get(p.id), f = peguei.has(v.id); return FAV.pino({ cls: `cor-${v.categoria} b-${v.confianca}${f ? ' feito' : ''}`, html: f ? '<i>✓</i>' : `<i>${ARTE.icone(v.categoria)}</i>`, rot: rotulo(v), acao: () => { seleciona(v); abreFicha(v.id); } }, v.id); },
+      pinoSel(p) { if (outra) return outra.pinoSel(p); const v = POR.get(p.id); return FAV.pino({ cls: `sel cor-${v.categoria}`, html: `<i>${ARTE.icone(v.categoria)}</i>`, rot: 'Selecionado: ' + rotulo(v), acao: () => abreFicha(v.id) }, v.id); },
       grupo(ids) {
         if (outra) return outra.grupo(ids);
         const vs = ids.map(i => POR.get(i)), n = vs.filter(v => peguei.has(v.id)).length, t = vs.length, ps = [];
         let a = 0;
         for (const c of Object.keys(CATS)) { const q = vs.filter(v => v.categoria === c).length; if (q) ps.push(`var(--${c}) ${a / t * 360}deg ${(a += q) / t * 360}deg`); }
-        return { cls: 'junto' + (t > 99 ? ' tres' : '') + (n === t ? ' feito' : ''), html: `<i>${t}</i>`, anel: `conic-gradient(${ps.join()})`, rot: `${t} veículos próximos, ${plural(n, 'já pego', 'já pegos')}` };
+        return FAV.pino({ cls: 'junto' + (t > 99 ? ' tres' : '') + (n === t ? ' feito' : ''), html: `<i>${t}</i>`, anel: `conic-gradient(${ps.join()})`, rot: `${t} veículos próximos, ${plural(n, 'já pego', 'já pegos')}` }, ...ids);
       },
       marca: () => ({ cls: 'bandeira', html: '<i>⚑</i>', rot: 'Meu marcador. Ativar para remover', acao() { const m = E.marca; poeMarca(null); toast('Marcador removido', () => poeMarca(m)); } }),
       poeMarca(p) { poeMarca(p); $('z-marca').setAttribute('aria-pressed', 'false'); toast('Marcador salvo. Toque nele para remover.'); },

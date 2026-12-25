@@ -581,3 +581,6 @@ img[data-foto]:not(.ja){transition:opacity .2s}
 }
 .ct-favs .ct-h span{color:var(--muted);font:400 14px/1 Numeros,var(--font)}.ct-fb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 @media (forced-colors:active){.fav svg,.chip-fav svg{forced-color-adjust:none}}
+.pf{position:absolute;right:-1px;top:-1px;width:19px;height:19px;border-radius:50%;background:#0d0c1a;display:grid;place-items:center;pointer-events:none}
+.pf svg,.lg-fav svg{width:14px;height:14px;fill:var(--maybe);stroke:var(--maybe);stroke-width:1.5;stroke-linejoin:round}
+.pino.junto .pf{right:-4px;top:-4px}.pino.sel .pf{right:-3px;top:0}.lg-fav{border-color:transparent;background:#0d0c1a}
