@@ -30,7 +30,7 @@
 
     function desenha() {
       if (!o.naTela()) return; const st = raiz.scrollTop, foca = raiz.contains(document.activeElement) && document.activeElement, k = foca && (foca.dataset.al ? `[data-al="${foca.dataset.al}"]${foca.dataset.id ? `[data-id="${foca.dataset.id}"]` : ''}` : '#al-t');
-      raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">‹ Cartas</button><h2 id="al-t" tabindex="-1">Minhas fotos</h2><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p>
+      raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">‹ Cartas</button><h2 id="al-t" tabindex="-1">Minhas fotos</h2><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p><p class="al-beta"><span class="beta">Beta</span> <span>O editor ainda está em teste e algo pode falhar. A foto original fica sempre guardada.</span></p>
 <button type="button" class="bt grande forte" data-al="mais"${trab ? ' disabled' : ''}>Adicionar fotos</button><p class="al-msg" role="status">${trab}</p></div>
 ${falha ? '<p class="alerta">Este navegador não deixou abrir o álbum. No modo privado as fotos não podem ser guardadas.</p>' : ''}
 ${fotos.length ? `<ul class="al-g">${fotos.map(f => `<li><button type="button" data-al="abre" data-id="${f.id}" aria-label="Abrir foto"><img src="${mini(f)}" alt="" decoding="async">${f.r ? '<span class="al-ed">Editada</span>' : ''}</button></li>`).join('')}</ul><p class="nota">Limpar os dados do navegador ou apagar o app apaga as fotos. Salve as que quiser manter.</p>`
@@ -63,7 +63,7 @@ ${fotos.length ? `<ul class="al-g">${fotos.map(f => `<li><button type="button" d
       if (!vis) {
         vis = document.createElement('dialog'); vis.id = 'visor'; vis.className = 'editor visor'; vis.setAttribute('aria-label', 'Foto');
         vis.innerHTML = `<div class="ed-topo"><div class="vz-tx"><b class="vz-d"></b><span class="vz-n"></span></div><button type="button" class="xis" data-al="fecha" aria-label="Fechar">×</button></div><div class="ed-palco"><button type="button" class="vz-s" data-al="ant" aria-label="Foto anterior">‹</button><img alt="Sua foto"><button type="button" class="vz-s" data-al="prox" aria-label="Próxima foto">›</button></div>
-<div class="vz-pe"><button type="button" class="bt forte" data-al="edita">Editar</button><button type="button" class="bt" data-al="baixa">Salvar no aparelho</button><button type="button" class="bt" data-al="apaga">Apagar</button></div><p class="ed-dica" role="status"></p>`;
+<div class="vz-pe"><button type="button" class="bt forte" data-al="edita">Editar <span class="beta">Beta</span></button><button type="button" class="bt" data-al="baixa">Salvar no aparelho</button><button type="button" class="bt" data-al="apaga">Apagar</button></div><p class="ed-dica" role="status"></p>`;
         document.body.appendChild(vis);
         vis.addEventListener('close', () => { const f = atual; vis.querySelector('img').removeAttribute('src'); if (urlG) URL.revokeObjectURL(urlG); urlG = null; atual = null; const e = f && raiz.querySelector(`[data-id="${f.id}"]`) || document.getElementById('al-t'); if (e && o.naTela()) e.focus({ preventScroll: true }); });
         let x0 = null; const pal = vis.querySelector('.ed-palco');
