@@ -2,6 +2,7 @@
    Os textos dos veículos ficam em dados/traducoes.json. O português continua escrito direto no código. */
 window.TEXTOS = {
   // favoritos
+  'Favorito': ['Favorite', 'Favori'], 'favorito': ['favorite', 'favori'], 'com favoritos': ['with favorites', 'avec des favoris'],
   'Favoritos': ['Favorites', 'Favoris'], 'Favoritar': ['Add to favorites', 'Ajouter aux favoris'], 'Nos favoritos': ['In favorites', 'Dans vos favoris'], 'Favorito: {}': ['Favorite: {}', 'Favori : {}'], 'Saiu dos favoritos': ['Removed from favorites', 'Retiré des favoris'],
   'Nenhum veículo favorito ainda.': ['No favorite vehicles yet.', 'Aucun véhicule favori pour le moment.'], 'Toque na estrela de um veículo para guardar aqui.': ['Tap the star on a vehicle to keep it here.', "Touchez l'étoile d'un véhicule pour le garder ici."],
   'Cartas favoritas': ['Favorite cards', 'Cartes favorites'], 'Ver as {} favoritas': ['Show all {} favorites', 'Voir les {} favorites'], 'Mostrar menos': ['Show less', 'Afficher moins'], '{} favorito': ['{} favorite', '{} favori'], '{} favoritos': ['{} favorites', '{} favoris'],

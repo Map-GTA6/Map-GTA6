@@ -1,6 +1,6 @@
 /* Gerado por build.mjs a partir de pwa-src/sw.js. */
 'use strict';
-const VERSAO = 'f6956225c7a2';
+const VERSAO = '7880173a4cb3';
 const ESCOPO = new URL('./', self.location).href;
 // o endereço entra no nome: outros apps do mesmo domínio não são afetados
 const PREFIXO = 'garagem-leonida|' + new URL(ESCOPO).pathname + '|';

@@ -246,9 +246,9 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
       o.poeOutra({
         pontos: () => pts, sel: () => v.sel ? ponto(v.sel) : null,
         enquadra: m => v.sel ? m.vaiPara(ponto(v.sel), true) : m.mostra(pts),
-        pino(p) { const k = POR.get(p.id), m = tem(k); return { cls: `carta ${k.cls}${m ? ' feito' : ''}`, html: m ? '<i>✓</i>' : `<i>${ico(k.a.tipo)}</i>`, rot: rot(k), acao: () => { v.sel = k.id; o.pinos(); } }; },
-        pinoSel(p) { const k = POR.get(p.id); return { cls: `sel carta ${k.cls}`, html: `<i>${ico(k.a.tipo)}</i>`, rot: IDIOMA.pronto(T('Carta selecionada') + ': ' + rot(k)), acao: () => abreK(k.id) }; },
-        grupo(l) { const n = l.filter(i => tem(POR.get(i))).length, q = l.length; return { cls: 'junto carta' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,${busca ? 'var(--accent)' : a.tinta[0]} 0)`, rot: IDIOMA.pronto(`${T(`${q} cartas próximas`)}, ${n}/${q}`) }; },
+        pino(p) { const k = POR.get(p.id), m = tem(k); return o.FAV.pino({ cls: `carta ${k.cls}${m ? ' feito' : ''}`, html: m ? '<i>✓</i>' : `<i>${ico(k.a.tipo)}</i>`, rot: rot(k), acao: () => { v.sel = k.id; o.pinos(); } }, k.id); },
+        pinoSel(p) { const k = POR.get(p.id); return o.FAV.pino({ cls: `sel carta ${k.cls}`, html: `<i>${ico(k.a.tipo)}</i>`, rot: IDIOMA.pronto(T('Carta selecionada') + ': ' + rot(k)), acao: () => abreK(k.id) }, k.id); },
+        grupo(l) { const n = l.filter(i => tem(POR.get(i))).length, q = l.length; return o.FAV.pino({ cls: 'junto carta' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,${busca ? 'var(--accent)' : a.tinta[0]} 0)`, rot: IDIOMA.pronto(`${T(`${q} cartas próximas`)}, ${n}/${q}`) }, ...l); },
         cartao(c) {
           const k = v.sel && POR.get(v.sel), f = o.topoFolha(), at = c.contains(document.activeElement) ? document.activeElement.dataset.c : null;
           c.hidden = !!k && o.larga() && o.folhaAberta() && !!f && f.id === k.id; if (c.hidden) return;
