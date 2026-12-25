@@ -506,7 +506,7 @@
 .busca:has(>.sugestoes:not([hidden])>.nota:first-child)~.mapa .vazio{display:none}
 /* ---- acabamento de Cartas, Guia, medalha e fotos ---- */
 @media (min-width:900px){.medalha{top:72px;left:auto;right:16px;transform:none}.medalha:has(~.folha[open]){right:416px}} /* fora das abas */
-.cartas.buscando>:is(.progresso,.cq-bt,.doa){display:none}.cartas.buscando{padding-top:4px}@media (min-width:900px){.cartas.buscando{padding-top:12px}}
+.cartas.buscando>:is(.progresso,.cq-bt,.al-bt,.doa){display:none}.cartas.buscando{padding-top:4px}@media (min-width:900px){.cartas.buscando{padding-top:12px}}
 /* a barra do álbum cabe em uma linha: "Ver no mapa" vira ícone */
 @media (max-width:430px){.ct-mapa{width:44px;padding:0!important;display:grid;place-items:center}.ct-mapa span{display:none}.ct-mapa svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}}
 /* foto: entra suave; o desenho pulsa só quando ela demora */
