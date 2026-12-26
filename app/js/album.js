@@ -25,7 +25,7 @@
     const solta = id => { if (minis.has(id)) { URL.revokeObjectURL(minis.get(id)); minis.delete(id); } };
     const dia = f => new Date(f.d).toLocaleDateString(IDIOMA.loc, { day: 'numeric', month: 'long', year: 'numeric' });
     async function le() { try { fotos = (await faz('readonly', s => s.getAll())).filter(f => f.g instanceof Blob && f.m instanceof Blob).sort((a, b) => b.d - a.d); falha = false; } catch { falha = true; } desenha(); o.mudou(); }
-    async function guarda(f) { await faz('readwrite', s => s.put(f)); solta(f.id); fotos = [f, ...fotos.filter(x => x.id !== f.id)].sort((a, b) => b.d - a.d); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); desenha(); o.mudou(); }
+    async function guarda(f) { await faz('readwrite', s => s.put(f)); solta(f.id); fotos = [f, ...fotos.filter(x => x.id !== f.id)].sort((a, b) => b.d - a.d); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); if (falha) await le(); else { desenha(); o.mudou(); } }
     const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
     function desenha() {
@@ -33,7 +33,7 @@
       raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">‹ Cartas</button><h2 id="al-t" tabindex="-1">Minhas fotos</h2><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p><p class="al-beta"><span class="beta">Beta</span> <span>O editor ainda está em teste e algo pode falhar. A foto original fica sempre guardada.</span></p>
 <button type="button" class="bt grande forte" data-al="mais"${trab ? ' disabled' : ''}>Adicionar fotos</button><p class="al-msg" role="status">${trab}</p></div>
 ${falha ? '<p class="alerta">Este navegador não deixou abrir o álbum. No modo privado as fotos não podem ser guardadas.</p>' : ''}
-${fotos.length ? `<ul class="al-g">${fotos.map(f => `<li><button type="button" data-al="abre" data-id="${f.id}" aria-label="Abrir foto"><img src="${mini(f)}" alt="" decoding="async">${f.r ? '<span class="al-ed">Editada</span>' : ''}</button></li>`).join('')}</ul><p class="nota">Limpar os dados do navegador ou apagar o app apaga as fotos. Salve as que quiser manter.</p>`
+${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="button" data-al="abre" data-id="${f.id}" aria-label="${IDIOMA.pronto(`${IDIOMA.t('Abrir foto')} ${i + 1}, ${dia(f)}${f.r ? ', ' + IDIOMA.t('Editada') : ''}`)}"><img src="${mini(f)}" alt="" decoding="async">${f.r ? '<span class="al-ed" aria-hidden="true">Editada</span>' : ''}</button></li>`).join('')}</ul><p class="nota">Limpar os dados do navegador ou apagar o app apaga as fotos. Salve as que quiser manter.</p>${window.PWA && PWA.limpaSozinho() ? '<p class="nota">No Safari, elas também podem sumir após 7 dias sem abrir o site, e não passam para o app instalado. Instale o app antes de guardar fotos.</p>' : ''}`
           : `<div class="gvazio">${SX(IC)}<p><b>Seu álbum está vazio</b></p><p>Escolha fotos do aparelho para começar.</p></div>`}`;
       raiz.scrollTop = st; if (k) (raiz.querySelector(k) || document.getElementById('al-t')).focus({ preventScroll: true });
     }
@@ -46,7 +46,7 @@ ${fotos.length ? `<ul class="al-g">${fotos.map(f => `<li><button type="button" d
         try { const g = await reduz(im, MAX), m = await reduz(im, MINI, true); await guarda({ id: id(), d: Date.now(), g, m }); n++; } catch { erro = 2; break; } finally { if (im.close) im.close(); }
       }
       trab = ''; desenha();
-      o.toast(erro === 2 ? 'Não deu para guardar. Pode faltar espaço no aparelho.' : erro ? 'Não foi possível abrir alguma imagem. Tente JPG ou PNG.' : n === 1 ? 'Foto guardada no álbum.' : `${n} fotos guardadas no álbum.`);
+      o.toast(erro === 2 ? 'Não deu para guardar. Pode faltar espaço ou ser uma aba privada.' : erro ? 'Não foi possível abrir alguma imagem. Tente JPG ou PNG.' : n === 1 ? 'Foto guardada no álbum.' : `${n} fotos guardadas no álbum.`);
     }
     arq.onchange = () => { const l = [...arq.files]; arq.value = ''; if (l.length) recebe(l); };
 
@@ -65,21 +65,21 @@ ${fotos.length ? `<ul class="al-g">${fotos.map(f => `<li><button type="button" d
         vis.innerHTML = `<div class="ed-topo"><div class="vz-tx"><b class="vz-d"></b><span class="vz-n"></span></div><button type="button" class="xis" data-al="fecha" aria-label="Fechar">×</button></div><div class="ed-palco"><button type="button" class="vz-s" data-al="ant" aria-label="Foto anterior">‹</button><img alt="Sua foto"><button type="button" class="vz-s" data-al="prox" aria-label="Próxima foto">›</button></div>
 <div class="vz-pe"><button type="button" class="bt forte" data-al="edita">Editar <span class="beta">Beta</span></button><button type="button" class="bt" data-al="baixa">Salvar no aparelho</button><button type="button" class="bt" data-al="apaga">Apagar</button></div><p class="ed-dica" role="status"></p>`;
         document.body.appendChild(vis);
-        vis.addEventListener('close', () => { const f = atual; vis.querySelector('img').removeAttribute('src'); if (urlG) URL.revokeObjectURL(urlG); urlG = null; atual = null; const e = f && raiz.querySelector(`[data-id="${f.id}"]`) || document.getElementById('al-t'); if (e && o.naTela()) e.focus({ preventScroll: true }); });
+        vis.addEventListener('close', () => { const f = atual; vis.querySelector('img').removeAttribute('src'); if (urlG) URL.revokeObjectURL(urlG); urlG = null; atual = null; const e = f && raiz.querySelector(`[data-id="${f.id}"]`) || document.getElementById('al-t'); if (e && o.naTela()) e.focus({ preventScroll: true }); dispatchEvent(new Event('camada')); });
         let x0 = null; const pal = vis.querySelector('.ed-palco');
         pal.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
         pal.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 60) passa(d < 0 ? 1 : -1); }, { passive: true });
         vis.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') passa(-1); if (e.key === 'ArrowRight') passa(1); });
       }
-      vis.querySelector('.ed-dica').textContent = ''; mostra(i); if (!vis.open) vis.showModal();
+      vis.querySelector('.ed-dica').textContent = ''; mostra(i); if (!vis.open) { vis.showModal(); dispatchEvent(new Event('camada')); }
     }
     const fechaVis = () => { if (vis && vis.open) vis.close(); };
     const passa = d => { const f = atual && fotos[fotos.indexOf(atual) + d]; if (f) mostra(f.id); };
     function baixa() {
       const f = atual, a = new File([f.g], `map-gta6-foto-${f.id}.jpg`, { type: 'image/jpeg' }), diz = t => { vis.querySelector('.ed-dica').textContent = t; };
-      const link = () => { const u = URL.createObjectURL(a), l = document.createElement('a'); l.href = u; l.download = a.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); diz('Foto salva nos downloads.'); };
+      const link = () => { const u = URL.createObjectURL(a), l = document.createElement('a'); l.href = u; l.download = a.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); diz(matchMedia('(pointer: coarse)').matches ? 'Se a foto não apareceu nos downloads, abra o app no Safari ou no Chrome.' : 'Foto salva nos downloads.'); };
       // no celular abre o menu de compartilhar, que tem Salvar imagem
-      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) navigator.share({ files: [a] }).then(() => { }, e => { if (e.name !== 'AbortError') link(); }); else link();
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) navigator.share({ files: [a] }).then(() => { }, e => { if (!['AbortError', 'InvalidStateError'].includes(e.name)) link(); }); else link();
     }
     async function edita() {
       const f = atual, orig = f.r && acha(f.de), vi = vis.querySelector('.ed-dica'); let im;

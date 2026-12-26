@@ -858,13 +858,17 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   /* ---- voltar do aparelho: cada camada aberta tem uma entrada no histórico, e só enquanto está aberta ----
      voltar fecha a de cima; fechar pelo × recua o histórico. O número da camada fica em history.state.gl */
   let histPronto = false, agendado = false, indo = 0, abas = []; // abas = as já visitadas, sem repetir; a última é a atual
+  const visor = () => { const v = $('visor'); return v && v.open ? v : null; };
+  addEventListener('camada', () => acerta()); // o álbum e o editor avisam quando abrem ou fecham
   function quantasCamadas() {
     if (!origem && abas[abas.length - 1] !== E.aba) abas = [...abas.filter(a => a !== E.aba), E.aba];
     return abas.length - 1 + (abas.includes('cartas') && cartas.album() ? 1 : 0) + (solo() ? 1 : 0) + ($('app').classList.contains('cheia') ? 1 : 0)
-      + ($('legenda').hidden ? 0 : 1) + (painel ? 1 : 0) + pilha.length + ($('confirma').open ? 1 : 0);
+      + ($('legenda').hidden ? 0 : 1) + (painel ? 1 : 0) + pilha.length + (visor() ? 1 : 0) + (Editor.volta ? 1 : 0) + ($('confirma').open ? 1 : 0);
   }
   function fechaCamada() {
     if ($('confirma').open) $('confirma').close();
+    else if (Editor.volta) Editor.volta(); // com mudanças, pergunta antes de sair
+    else if (visor()) visor().close();
     else if (pilha.length > 1) voltaFolha(); else if (pilha.length) fechaFolha();
     else if (painel) fechaPainel(true); else if (!$('legenda').hidden) { legenda(false); $('z-legenda').focus({ preventScroll: true }); }
     else if ($('app').classList.contains('cheia')) alternaCheia();

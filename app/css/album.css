@@ -21,7 +21,7 @@
 .pino.sel.segredo i{background:var(--accent)}.pino.sel.segredo .sg-ic{rotate:45deg;width:24px;height:24px}.pino.junto.segredo i{color:var(--text);background:radial-gradient(circle,#141b22 0 15px,#0000 16px),var(--anel)}
 /* cinco abas em telas estreitas */
 @media (max-width:359px){.abas button{font-size:11px;letter-spacing:-.01em}.abas svg{padding-inline:12px!important}}
-@media (min-width:900px){.abas{grid-auto-columns:104px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{grid-auto-columns:76px;translate:-24px}.sg-tipos{margin-inline:auto!important;padding-inline:0;max-width:1080px!important;flex-wrap:wrap}}
+@media (min-width:900px){.abas{grid-auto-columns:104px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{grid-auto-columns:88px;translate:-24px}.sg-tipos{margin-inline:auto!important;padding-inline:0;max-width:1080px!important;flex-wrap:wrap}}
 
 /* ---- minhas fotos ---- */
 .al-bt{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin:0 0 8px;padding:10px 16px 10px 14px;border-radius:var(--r);background:var(--surface);text-align:left}
@@ -39,7 +39,7 @@
 .ed-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}.ed-hist{display:flex}.ed-hist button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.ed-hist button:disabled{opacity:.3}
 :is(.ed-hist,.ed-ferr) svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .editor>.ed-palco{flex:1 1 0;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}.ed-palco canvas{touch-action:none;display:block;cursor:grab}
-.ed-dica{position:absolute;left:12px;right:12px;bottom:10px;text-align:center;font-size:13px;font-weight:600;pointer-events:none;text-shadow:0 1px 4px #000,0 0 2px #000}
+.ed-dica{position:absolute;left:12px;right:12px;bottom:10px;width:fit-content;margin:0 auto;padding:6px 12px;border-radius:14px;background:#0d0c1acc;text-align:center;font-size:13px;font-weight:600;pointer-events:none}.ed-dica:empty{display:none}
 .ed-painel{padding:10px 0 6px;background:var(--bg);min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px;border-radius:22px 22px 0 0}
 .ed-reg{display:flex;align-items:center;gap:12px;padding:0 16px;font-size:14px;font-weight:600;min-height:44px}.ed-reg span{min-width:86px}.ed-reg output{min-width:38px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.ed-nada{color:var(--muted);justify-content:center}.ed-nada span{min-width:0}
 .ed-reg input{flex:1;min-width:0;height:44px;appearance:none;background:none;cursor:pointer}.ed-reg input::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:#ffffff2e}.ed-reg input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10.5px;border-radius:50%;background:var(--accent);border:3px solid #fff}
@@ -51,11 +51,16 @@
 .ed-painel>.bt.grande{width:auto;margin:0 14px}.ed-painel>.nota{text-align:center}
 .ed-ferr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--bg);border-top:1px solid #ffffff0f;padding:0 4px}.ed-ferr button{display:grid;place-items:center;align-content:center;gap:3px;min-height:58px;color:var(--muted);font-size:11.5px;font-weight:600}.ed-ferr [aria-pressed=true]{color:var(--accent)}
 .visor .ed-palco img{max-width:100%;max-height:100%;object-fit:contain;grid-area:1/1}.visor .ed-palco{grid-template:minmax(0,1fr)/minmax(0,1fr)}.vz-s{position:absolute;z-index:1;top:50%;translate:0 -50%;width:44px;height:64px;font-size:34px;text-shadow:0 1px 6px #000}.vz-s:first-child{left:0}.vz-s:last-child{right:0}.vz-s:disabled{visibility:hidden}
-.vz-tx{display:grid;line-height:1.3}.vz-tx span{font-size:13px;color:var(--muted)}.vz-pe{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;padding:10px 12px}.vz-pe .bt{padding:0 6px;white-space:normal;line-height:1.15;min-height:50px}.visor>.ed-dica{position:static;padding:0 12px 10px;min-height:28px}
+.vz-tx{display:grid;line-height:1.3}.vz-tx span{font-size:13px;color:var(--muted)}.vz-pe{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;padding:10px 12px}.vz-pe .bt{padding:0 6px;white-space:normal;line-height:1.15;min-height:50px}.visor>.ed-dica{position:static;background:none;padding:0 12px 10px;min-height:28px}.visor>.ed-dica:empty{display:block}
 @media (max-width:380px){.ed-ferr{padding:0 2px}.ed-ferr button{font-size:10px;letter-spacing:-.01em}}
 @media (min-width:900px){.ed-painel>*{width:100%;max-width:760px;margin-inline:auto!important}.ed-tira{justify-content:safe center}.ed-ferr>*{max-width:140px;justify-self:center;width:100%}.vz-pe{max-width:560px;margin-inline:auto;width:100%}}
 @media (max-height:480px){.ed-painel{min-height:0;padding:4px 0}.ed-ferr button{min-height:44px}.ed-ferr span{display:none}.ed-filtros canvas{width:44px;height:44px}}
+@media (max-height:480px) and (min-width:560px){.editor[open]:not(.visor){display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(290px,46%)}.editor:not(.visor)>.ed-topo{grid-column:1/-1;padding-block:4px}.editor:not(.visor)>.ed-palco{grid-area:2/1/4/2}.editor:not(.visor)>.ed-painel{grid-area:2/2;border-radius:0;overflow-y:auto;justify-content:safe center}.editor:not(.visor)>.ed-ferr{grid-area:3/2}}
 .confirma{z-index:99}
 @media (prefers-reduced-motion:reduce){.sg-foto img{transition:none}}
 @media (max-width:359px){.ed-topo{padding-inline:8px;gap:4px}.ed-topo .bt{padding:0 11px;font-size:13px}.ed-hist button{width:40px}}
 .beta{display:inline-block;padding:3px 7px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:800;line-height:1;vertical-align:1px}.bt.forte .beta{background:var(--on-accent);color:#fff}.al-beta{margin-top:6px}
+#album .gvazio::before,#album .gvazio::after{display:none}
+@media (max-width:359px){.ed-cores{padding:0}}
+@media (min-width:900px){.sg-tipos .chip,.editor .chip{display:flex;min-height:44px;padding:0 14px;gap:7px;border-radius:999px}}
+#cartao[data-sg] .tx small{white-space:normal;overflow:visible}
