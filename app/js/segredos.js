@@ -100,7 +100,7 @@ ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">
         falta() { E.falta = v === '1'; salva(); desenha(); }, tipo() { E.tipo = v; salva(); desenha(); },
         abre: () => o.abreFolha({ tipo: 'segredo', id: k }), alterna: () => marca(s.id, !tem(s)), veiculo: () => o.abreFolha({ tipo: 'ficha', id: s.v }),
         mapa: () => noMapa([s], k), todos: () => noMapa(filtrados(), null),
-        zera: () => o.confirma(`Você vai desmarcar ${plural(quantos(S), 'segredo', 'segredos')}. O resto não muda.`, () => { const antes = [...achados]; salva(z => z.clear()); depois(); titulo().focus({ preventScroll: true }); o.toast('Segredos zerados', () => { salva(z => antes.forEach(i => z.add(i))); depois(); }); })
+        zera: () => o.confirma(`Você vai desmarcar ${plural(quantos(S), 'segredo', 'segredos')}. O resto não muda.`, () => { const antes = [...achados]; salva(z => z.clear()); depois(); titulo().focus({ preventScroll: true }); o.toast('Segredos zerados', () => { salva(z => antes.forEach(i => z.add(i))); depois(); }); }, 'Zerar segredos?', 'Zerar segredos')
       })[b.dataset.s]();
     });
     addEventListener('storage', e => {
