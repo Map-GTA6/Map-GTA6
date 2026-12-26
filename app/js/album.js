@@ -30,7 +30,7 @@
 
     function desenha() {
       if (!o.naTela()) return; const st = raiz.scrollTop, foca = raiz.contains(document.activeElement) && document.activeElement, k = foca && (foca.dataset.al ? `[data-al="${foca.dataset.al}"]${foca.dataset.id ? `[data-id="${foca.dataset.id}"]` : ''}` : '#al-t');
-      raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">‹ Cartas</button><h2 id="al-t" tabindex="-1">Minhas fotos</h2><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p><p class="al-beta"><span class="beta">Beta</span> <span>O editor ainda está em teste e algo pode falhar. A foto original fica sempre guardada.</span></p>
+      raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">‹ Cartas</button><h2 id="al-t" tabindex="-1">Minhas fotos</h2><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p><p class="al-beta"><span class="beta">Beta</span> <span>O editor ainda está em teste e algo pode falhar. A foto original do aparelho não muda.</span></p>
 <button type="button" class="bt grande forte" data-al="mais"${trab ? ' disabled' : ''}>Adicionar fotos</button><p class="al-msg" role="status">${trab}</p></div>
 ${falha ? '<p class="alerta">Este navegador não deixou abrir o álbum. No modo privado as fotos não podem ser guardadas.</p>' : ''}
 ${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="button" data-al="abre" data-id="${f.id}" aria-label="${IDIOMA.pronto(`${IDIOMA.t('Abrir foto')} ${i + 1}, ${dia(f)}${f.r ? ', ' + IDIOMA.t('Editada') : ''}`)}"><img src="${mini(f)}" alt="" decoding="async">${f.r ? '<span class="al-ed" aria-hidden="true">Editada</span>' : ''}</button></li>`).join('')}</ul><p class="nota">Limpar os dados do navegador ou apagar o app apaga as fotos. Salve as que quiser manter.</p>${window.PWA && PWA.limpaSozinho() ? '<p class="nota">No Safari, elas também podem sumir após 7 dias sem abrir o site, e não passam para o app instalado. Instale o app antes de guardar fotos.</p>' : ''}`
@@ -81,8 +81,12 @@ ${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="butt
       // no celular abre o menu de compartilhar, que tem Salvar imagem
       if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) navigator.share({ files: [a] }).then(() => { }, e => { if (!['AbortError', 'InvalidStateError'].includes(e.name)) link(); }); else link();
     }
+    let abrindo = false; // dois toques rápidos não abrem dois editores
     async function edita() {
-      const f = atual, orig = f.r && acha(f.de), vi = vis.querySelector('.ed-dica'); let im;
+      if (abrindo) return; abrindo = true; try { await abreEd(); } finally { abrindo = false; }
+    }
+    async function abreEd() {
+      const f = atual; if (!f) return; const orig = f.r && acha(f.de), vi = vis.querySelector('.ed-dica'); let im;
       try { im = await abre((orig || f).g); } catch { vi.textContent = 'Não deu para abrir esta foto.'; return; }
       Editor({
         img: im, st: orig ? f.r : null, confirma: o.confirma,

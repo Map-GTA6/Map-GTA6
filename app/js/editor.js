@@ -228,7 +228,7 @@
     const pede = () => { if (!quadro) quadro = requestAnimationFrame(pinta); };
     const mudado = () => hist[pos] !== hist[0];
     function botoes() { $('[data-e=desfaz]').disabled = !pos; $('[data-e=refaz]').disabled = pos >= hist.length - 1; }
-    function guarda() { const j = JSON.stringify(st); if (j === hist[pos]) return; hist.length = pos + 1; hist.push(j); if (hist.length > 60) hist.splice(1, 1); pos = hist.length - 1; botoes(); }
+    function guarda() { const j = JSON.stringify({ ...st, textos: st.textos.filter(t => t.t.trim()) }); if (j === hist[pos]) return; hist.length = pos + 1; hist.push(j); if (hist.length > 60) hist.splice(1, 1); pos = hist.length - 1; botoes(); }
     // texto digitado e ainda não confirmado entra no histórico; caixa vazia sai
     function fixa() { const t = st.textos[sel], vazia = t && !t.t.trim(); if (vazia) { st.textos.splice(sel, 1); sel = -1; } guarda(); if (vazia) painel(); return vazia; }
     function vai(d) { if (fixa() && d < 0) return; const n = pos + d; if (n < 0 || n >= hist.length) return; pos = n; st = JSON.parse(hist[pos]); if (sel >= st.textos.length) sel = -1; botoes(); painel(); pede(); }
@@ -267,7 +267,7 @@
       auto() { // liga e desliga; o que a pessoa mexeu em nitidez, vinheta etc. fica
         const s = sugere(img), on = autoOk(); for (const k of AUTO) delete st.aj[k]; if (!on) Object.assign(st.aj, s); guarda(); painel(); if (!Object.keys(s).length) $('.ed-dica').textContent = 'Esta foto já está equilibrada.';
       },
-      gira() { st.rot = (st.rot + 1) % 4; st.cx = st.cy = .5; vira((x, y) => [1 - y, x]); guarda(); painel(); }, espelha() { st.esp = !st.esp; st.cx = 1 - st.cx; vira((x, y) => [1 - x, y]); guarda(); pede(); },
+      gira() { st.rot = (st.rot + (st.esp ? 3 : 1)) % 4; [st.cx, st.cy] = [1 - st.cy, st.cx]; vira((x, y) => [1 - y, x]); guarda(); painel(); }, espelha() { st.esp = !st.esp; st.cx = 1 - st.cx; st.ang = -st.ang || 0; vira((x, y) => [1 - x, y]); guarda(); painel(); },
       maistxt() { st.textos.push({ t: '', x: .5, y: st.textos.length % 2 ? .2 : .8, tam: .11, cor: '#ffffff', est: 'forte' }); sel = st.textos.length - 1; painel(); $('[data-t]').focus(); },
       tiratxt() { st.textos.splice(sel, 1); sel = -1; guarda(); painel(); },
       tiraborra() { st.borra.pop(); guarda(); painel(); }, tiraborras() { st.borra = []; guarda(); painel(); },
