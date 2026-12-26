@@ -815,7 +815,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   function abreFolha(t) {
     if (!folha.open) { pilha = []; volta = document.activeElement; if (volta && volta.matches('input:not([type=checkbox],[type=radio])')) endireita(); else if (scrollX || scrollY) scrollTo(0, 0); const e = rolavel(); rolagem = e && { e, antes: e.scrollTop }; mostraFolha(); }
     const a = topoFolha();
-    if (a && ((a.tipo === 'grupo' && t.tipo === 'ficha') || (a.tipo === 'cartas' && t.tipo === 'carta'))) a.st = $('folha-c').scrollTop; else pilha = [];
+    if (a && ((a.tipo === 'grupo' && ['ficha', 'segredo'].includes(t.tipo)) || (a.tipo === 'segredo' && t.tipo === 'ficha') || (a.tipo === 'cartas' && t.tipo === 'carta'))) a.st = $('folha-c').scrollTop; else pilha = [];
     pilha.push(t); revelado = null; $('toast').hidden = true;
     if (t.tipo === 'ficha' && E.aba === 'mapa' && E.sel !== t.id) seleciona(POR.get(t.id)); // destaca o lugar
     desenhaFolha(true); mapa.medir(); cartao(); mantem();

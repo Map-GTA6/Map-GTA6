@@ -81,3 +81,27 @@
 /* 7 foco do cartão de segredo inteiro */
 .sg-i:has(.sg-abre:focus-visible){outline:2px solid var(--focus);outline-offset:2px}.sg-abre:focus-visible{outline:0}
 
+/* 1 ficha */
+.sg-g.heroi{margin:0 -16px 14px}.sg-g.heroi .sg-foto{border-radius:0;max-height:42dvh;width:100%}
+/* 2 achado como na Lista */
+.sg-i.achado{background:#261a30}.sg-i.achado strong{color:var(--text)}.sg-i.achado .sg-foto{filter:grayscale(1) brightness(.6)}
+/* 3 cartao geral 320 */
+#cartao[data-sg] .tx small{-webkit-line-clamp:none}
+/* 4 dica em cima em telas baixas */
+@media (max-height:600px){.editor:not(.visor) .ed-dica{top:8px;bottom:auto}}
+/* 5 editor estavel */
+@media (min-height:700px){.ed-painel{min-height:178px}}
+/* 6 album */
+.al-msg:empty{min-height:0;margin:0 0 14px}.al-cab .al-beta{font-size:13px;line-height:1.45;margin-top:8px}
+@media (max-width:899px){.al-cab :is(h2,p){padding-inline:4px}.al-cab .link{margin-left:-4px}.al-g+.nota,.al-g~.nota{padding-inline:4px}}
+/* 7 visor */
+@media (max-width:480px){.vz-pe{grid-template-columns:1.4fr 1.45fr 1fr}.vz-pe .bt{font-size:13.5px}.vz-pe .bt.forte{white-space:nowrap}}
+/* 8 topo dos segredos */
+.sg-topo>p{text-wrap:balance}
+/* 9 entrada do album igual a Conquistas */
+.al-bt{min-height:64px;padding-left:12px;gap:12px}
+/* 11 vazio */
+#album .gvazio svg{width:56px;height:56px;padding:14px;border-radius:50%;background:var(--sol);stroke:var(--on-accent);stroke-width:1.9}
+/* 12 */
+.ed-ferr button{font-size:11px;letter-spacing:-.01em}
+@media (max-width:380px){.ed-ferr button{font-size:10px}}

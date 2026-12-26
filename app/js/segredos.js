@@ -43,7 +43,7 @@
       const foco = !a ? null : li ? `[data-sg="${li.dataset.sg}"] ${a.matches('input') ? 'input' : '.sg-abre'}` : a.dataset.s ? `[data-s="${a.dataset.s}"]${'v' in a.dataset ? `[data-v="${a.dataset.v}"]` : ''}` : '#sg-t';
       const l = filtrados(), n = quantos(S);
       raiz.innerHTML = `<section class="sg-topo"><h2 id="sg-t" tabindex="-1">Segredos de Leonida</h2><p>Easter eggs que o mapa do jogo não marca.</p><div class="pt"><strong>${n === S.length ? 'Todos os segredos achados!' : `${n} de ${S.length} achados`}</strong></div><progress max="${S.length}" value="${n}" aria-label="Segredos achados"></progress>
-<button type="button" class="bt grande forte" data-s="todos"${l.length ? '' : ' disabled'}>${ico('misterio', 'sg-ic')}<span>Ver no mapa</span></button></section>
+<button type="button" class="bt grande forte" data-s="todos"${l.length ? '' : ' disabled'}><span>Ver no mapa</span></button></section>
 <div class="seg gseg" role="group" aria-label="Mostrar segredos"><button type="button" data-s="falta" data-v="0" aria-pressed="${!E.falta}">Todos</button><button type="button" data-s="falta" data-v="1" aria-pressed="${E.falta}">Faltando</button></div>
 <div class="sg-tipos" role="group" aria-label="Tipos de segredo"><button type="button" class="chip" data-s="tipo" data-v="" aria-pressed="${!E.tipo}">Todos os tipos</button>${Object.keys(TIPOS).map(t => `<button type="button" class="chip" data-s="tipo" data-v="${t}" aria-pressed="${E.tipo === t}">${ico(t)}<span>${TIPOS[t][0]}</span></button>`).join('')}</div>
 ${l.length ? `<ul class="sg-l">${l.map(cartao).join('')}</ul>` : '<div class="gvazio"><p><b>Nada faltando aqui</b></p><p>Você já achou todos deste tipo.</p></div>'}
@@ -58,7 +58,7 @@ ${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do PowerPyx 
     /* ---- ficha ---- */
     function hSegredo(k) {
       const s = POR.get(k), p = s.pag && o.url(s.pag);
-      return `<figure class="foto sg-g">${foto(s)}${p ? `<figcaption class="credito"><a class="verfoto" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer">${esc(IDIOMA.pronto(o.sitio(p)))}<span class="so-leitor"> (abre em outra aba)</span></a></figcaption>` : ''}</figure>
+      return `<figure class="foto sg-g heroi">${foto(s)}${p ? `<figcaption class="credito"><a class="verfoto" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer">${esc(IDIOMA.pronto(o.sitio(p)))}<span class="so-leitor"> (abre em outra aba)</span></a></figcaption>` : ''}</figure>
 <h2 id="folha-t" tabindex="-1">${x(s.n)}</h2><p class="sub sg-sub">${ico(s.tipo)}<span>${TIPOS[s.tipo][0]}</span></p>
 <div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-s="alterna">${tem(s) ? '✓ Achei' : 'Já achei'}</button><button type="button" class="bt" data-s="mapa">Ver no mapa</button></div>
 <h3>Onde está</h3><p>${x(s.l)}</p><p class="nota">${s.pts.length > 1 ? `São ${s.pts.length} pinos no mapa. ` : ''}Posição aproximada: vem do mapa do guia, não de uma medida nossa.</p>
