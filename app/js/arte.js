@@ -144,5 +144,10 @@ ${Object.entries(REGIOES).map(([n, r]) => `<path class="reg" data-r="${n}" d="${
 <path class="n3" d="${quadras}" fill="#dfe5ee" fill-opacity=".42"/>
 <circle id="area" r="60" fill="#f976b0" fill-opacity=".12" stroke="#f976b0" stroke-width="2" stroke-dasharray="7 6" vector-effect="non-scaling-stroke" style="display:none"/>
 </g>`;
-  window.ARTE = { icone, ilustra, mapa, REGIOES };
+  /* sinais comuns: Tabler Icons 3.62.0, licença MIT, Copyright (c) 2020-2026 Paweł Kuna (licencas/tabler-icons-MIT.txt) */
+  const II = { '×': 'M18 6L6 18M6 6l12 12', '✓': 'M5 12l5 5L20 7', '‹': 'M15 6l-6 6 6 6', '›': 'M9 6l6 6-6 6', '⌄': 'M6 9l6 6 6-6', '+': 'M12 5v14M5 12h14',
+    '⚠': 'M12 9v4M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87l-8.106-13.536a1.914 1.914 0 0 0-3.274 0M12 16h.01', '⚑': 'M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1-7 0a5 5 0 0 0-7 0v-9M5 21v-7' };
+  // sinal('×') = só o desenho; sinal('✓ Peguei') = desenho e o texto, traduzido pela frase inteira que está em textos.js
+  const sinal = s => `<svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><path d="${II[s[0]]}"/></svg>` + (s[1] ? `<span>${IDIOMA.pronto(IDIOMA.t(s).slice(2))}</span>` : '');
+  window.ARTE = { sinal, icone, ilustra, mapa, REGIOES };
 })();

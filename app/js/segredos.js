@@ -3,12 +3,13 @@
 (function () {
   'use strict';
   const CHAVE = 'garagem.segredos.v1', PRE = 'segredo:', L = { pt: 0, en: 1, fr: 2 }[IDIOMA.id] || 0;
+  // Mistérios e Curiosos: Tabler Icons, MIT (licencas/tabler-icons-MIT.txt)
   const TIPOS = {
     fantasma: ['Fantasmas', 'M5 21V11a7 7 0 0 1 14 0v10l-2.300-2-2.300 2-2.400-2-2.400 2-2.300-2zM9.500 11v.1M14.500 11v.1'],
     mito: ['Criaturas', 'M12 3c5 0 8 3.500 8 7.500 0 5-4.500 10.500-8 10.500S4 15.500 4 10.500C4 6.500 7 3 12 3zM7.500 10c2 0 3.300 1.200 3.300 3-2 0-3.300-1.200-3.300-3zM16.500 10c-2 0-3.300 1.200-3.300 3 2 0 3.300-1.200 3.300-3z'],
-    misterio: ['Mistérios', 'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],
+    misterio: ['Mistérios', 'M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-6-6M10 13v.01M10 10a1.5 1.5 0 1 0-1.14-2.474'],
     cultura: ['Filmes e jogos', 'M4 5h16v14H4zM4 9h16M4 15h16M8 5v4M8 15v4M16 5v4M16 15v4'],
-    curioso: ['Curiosos', 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21']
+    curioso: ['Curiosos', 'M3 12h1m8-9v1m8 8h1m-15.4-6.4l.7 .7m12.1-.7l-.7 .7M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3M9.7 17h4.6']
   };
   window.Segredos = function (o) {
     const { esc, plural, raiz } = o, S = o.dados.segredos, POR = new Map(S.map(s => [PRE + s.id, s]));
@@ -60,7 +61,7 @@ ${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do PowerPyx 
       const s = POR.get(k), p = s.pag && o.url(s.pag);
       return `<figure class="foto sg-g heroi">${foto(s)}${p ? `<figcaption class="credito"><a class="verfoto" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer">${esc(IDIOMA.pronto(o.sitio(p)))}<span class="so-leitor"> (abre em outra aba)</span></a></figcaption>` : ''}</figure>
 <h2 id="folha-t" tabindex="-1">${x(s.n)}</h2><p class="sub sg-sub">${ico(s.tipo)}<span>${TIPOS[s.tipo][0]}</span></p>
-<div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-s="alterna">${tem(s) ? '✓ Achei' : 'Já achei'}</button><button type="button" class="bt" data-s="mapa">Ver no mapa</button></div>
+<div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-s="alterna">${tem(s) ? ARTE.sinal('✓ Achei') : 'Já achei'}</button><button type="button" class="bt" data-s="mapa">Ver no mapa</button></div>
 <h3>Onde está</h3><p>${x(s.l)}</p><p class="nota">${s.pts.length > 1 ? `São ${s.pts.length} pinos no mapa. ` : ''}Posição aproximada: vem do mapa do guia, não de uma medida nossa.</p>
 <h3>Quando</h3><p>${x(s.q)}</p><h3>Como fazer</h3><p>${x(s.c)}</p>
 ${s.r ? `<h3>O que você ganha</h3><p>${x(s.r)}</p>` : ''}${s.dv ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> <span>${x(s.dv)}</span></p>` : ''}
@@ -75,14 +76,14 @@ ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">
       o.poeOutra({
         tipo: 'segredos', pontos: () => pts, sel: () => v.sel && POR.get(v.sel).pts.length === 1 ? POR.get(v.sel).pts[0] : null,
         enquadra: m => v.sel && POR.get(v.sel).pts.length === 1 ? m.vaiPara(POR.get(v.sel).pts[0], true) : m.mostra(v.sel ? POR.get(v.sel).pts : pts),
-        pino(p) { const s = dono(p.id), m = tem(s); return { cls: `segredo${m ? ' feito' : ''}${v.sel === s.k ? ' vez' : ''}`, html: m ? '<i>✓</i>' : `<i>${ico(s.tipo)}</i>`, rot: rot(s), acao: () => { v.sel = s.k; o.pinos(); } }; },
+        pino(p) { const s = dono(p.id), m = tem(s); return { cls: `segredo${m ? ' feito' : ''}${v.sel === s.k ? ' vez' : ''}`, html: m ? `<i>${ARTE.sinal('✓')}</i>` : `<i>${ico(s.tipo)}</i>`, rot: rot(s), acao: () => { v.sel = s.k; o.pinos(); } }; },
         pinoSel(p) { const s = dono(p.id); return { cls: 'sel segredo', html: `<i>${ico(s.tipo)}</i>`, rot: rot(s), acao: () => abre(s.k) }; },
         grupo(ids) { const q = ids.length, n = ids.filter(i => tem(dono(i))).length; return { cls: 'junto segredo' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,var(--focus) 0)`, rot: IDIOMA.pronto(o.T(`${q} segredos próximos`)) }; },
         cartao(c) {
           const s = v.sel && POR.get(v.sel), f = o.topoFolha(), at = c.contains(document.activeElement) ? document.activeElement.dataset.s : null;
           c.hidden = !!s && o.larga() && o.folhaAberta() && !!f && f.id === s.k; if (c.hidden) return;
           delete c.dataset.id; c.dataset.sg = s ? s.id : '';
-          c.innerHTML = s ? `<button type="button" class="sg-mini" data-s="abre" aria-label="Abrir segredo">${foto(s)}</button><div class="tx"><strong>${x(s.n)}</strong><span>${x(s.l)}</span><small>Posição aproximada</small></div><div class="cb"><button type="button" class="bt${tem(s) ? '' : ' forte'}" data-s="alterna">${tem(s) ? '✓ Achei' : 'Já achei'}</button><button type="button" class="bt" data-s="abre">Como fazer</button></div>`
+          c.innerHTML = s ? `<button type="button" class="sg-mini" data-s="abre" aria-label="Abrir segredo">${foto(s)}</button><div class="tx"><strong>${x(s.n)}</strong><span>${x(s.l)}</span><small>Posição aproximada</small></div><div class="cb"><button type="button" class="bt${tem(s) ? '' : ' forte'}" data-s="alterna">${tem(s) ? ARTE.sinal('✓ Achei') : 'Já achei'}</button><button type="button" class="bt" data-s="abre">Como fazer</button></div>`
             : `<span class="sg-mini">${ico('misterio')}</span><div class="tx"><strong>Segredos de Leonida</strong><span>${quantos(l)} de ${l.length}</span><small>Toque em um pino para ver o segredo</small></div>`;
           if (at) { const e = c.querySelector(`.cb [data-s="${at}"]`); if (e) e.focus({ preventScroll: true }); }
         },
@@ -110,7 +111,7 @@ ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">
     });
     return {
       desenha, foco, hSegredo, hGrupo, inicio() { raiz.scrollTop = 0; },
-      topo: () => `<span aria-hidden="true">✓ ${quantos(S)}/${S.length}</span><span class="so-leitor">${quantos(S)} de ${S.length} segredos achados</span>`,
+      topo: () => `<span aria-hidden="true">${ARTE.sinal('✓')} ${quantos(S)}/${S.length}</span><span class="so-leitor">${quantos(S)} de ${S.length} segredos achados</span>`,
       tidas: () => S.filter(tem).map(s => s.id), fotos: () => S.map(s => s.foto && o.url(s.foto)).filter(u => u && !FOTOS.bloqueia(u)).map(u => u.href),
       junta(ids) { let n = []; salva(z => { n = [...new Set(ids)].filter(i => POR.has(PRE + i) && !z.has(i)); n.forEach(i => z.add(i)); }); if (n.length) desenha(); return n; },
       tira(ids) { salva(z => ids.forEach(i => z.delete(i))); desenha(); }

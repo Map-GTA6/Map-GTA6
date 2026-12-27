@@ -30,7 +30,7 @@
 
     function desenha() {
       if (!o.naTela()) return; const st = raiz.scrollTop, foca = raiz.contains(document.activeElement) && document.activeElement, k = foca && (foca.dataset.al ? `[data-al="${foca.dataset.al}"]${foca.dataset.id ? `[data-id="${foca.dataset.id}"]` : ''}` : '#al-t');
-      raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">‹ Cartas</button><h2 id="al-t" tabindex="-1">Minhas fotos</h2><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p><p class="al-beta"><span class="beta">Beta</span> <span>O editor ainda está em teste e algo pode falhar. A foto original do aparelho não muda.</span></p>
+      raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">${ARTE.sinal('‹ Cartas')}</button><h2 id="al-t" tabindex="-1">Minhas fotos</h2><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p><p class="al-beta"><span class="beta">Beta</span> <span>O editor ainda está em teste e algo pode falhar. A foto original do aparelho não muda.</span></p>
 <button type="button" class="bt grande forte" data-al="mais"${trab ? ' disabled' : ''}>Adicionar fotos</button><p class="al-msg" role="status">${trab}</p></div>
 ${falha ? '<p class="alerta">Este navegador não deixou abrir o álbum. No modo privado as fotos não podem ser guardadas.</p>' : ''}
 ${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="button" data-al="abre" data-id="${f.id}" aria-label="${IDIOMA.pronto(`${IDIOMA.t('Abrir foto')} ${i + 1}, ${dia(f)}${f.r ? ', ' + IDIOMA.t('Editada') : ''}`)}"><img src="${mini(f)}" alt="" decoding="async">${f.r ? '<span class="al-ed" aria-hidden="true">Editada</span>' : ''}</button></li>`).join('')}</ul><p class="nota">Limpar os dados do navegador ou apagar o app apaga as fotos. Salve as que quiser manter.</p>${window.PWA && PWA.limpaSozinho() ? '<p class="nota">No Safari, elas também podem sumir após 7 dias sem abrir o site, e não passam para o app instalado. Instale o app antes de guardar fotos.</p>' : ''}`
@@ -62,7 +62,7 @@ ${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="butt
     function abreVis(i) {
       if (!vis) {
         vis = document.createElement('dialog'); vis.id = 'visor'; vis.className = 'editor visor'; vis.setAttribute('aria-label', 'Foto');
-        vis.innerHTML = `<div class="ed-topo"><div class="vz-tx"><b class="vz-d"></b><span class="vz-n"></span></div><button type="button" class="xis" data-al="fecha" aria-label="Fechar">×</button></div><div class="ed-palco"><button type="button" class="vz-s" data-al="ant" aria-label="Foto anterior">‹</button><img alt="Sua foto"><button type="button" class="vz-s" data-al="prox" aria-label="Próxima foto">›</button></div>
+        vis.innerHTML = `<div class="ed-topo"><div class="vz-tx"><b class="vz-d"></b><span class="vz-n"></span></div><button type="button" class="xis" data-al="fecha" aria-label="Fechar">${ARTE.sinal('×')}</button></div><div class="ed-palco"><button type="button" class="vz-s" data-al="ant" aria-label="Foto anterior">${ARTE.sinal('‹')}</button><img alt="Sua foto"><button type="button" class="vz-s" data-al="prox" aria-label="Próxima foto">${ARTE.sinal('›')}</button></div>
 <div class="vz-pe"><button type="button" class="bt forte" data-al="edita">Editar <span class="beta">Beta</span></button><button type="button" class="bt" data-al="baixa">Salvar no aparelho</button><button type="button" class="bt" data-al="apaga">Apagar</button></div><p class="ed-dica" role="status"></p>`;
         document.body.appendChild(vis);
         vis.addEventListener('close', () => { const f = atual; vis.querySelector('img').removeAttribute('src'); if (urlG) URL.revokeObjectURL(urlG); urlG = null; atual = null; const e = f && raiz.querySelector(`[data-id="${f.id}"]`) || document.getElementById('al-t'); if (e && o.naTela()) e.focus({ preventScroll: true }); dispatchEvent(new Event('camada')); });
@@ -111,7 +111,7 @@ ${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="butt
     le();
     return {
       desenha,
-      botao: () => `<button type="button" class="al-bt" id="al-bt" data-al="entra"><span class="al-pilha">${fotos.length ? fotos.slice(0, 3).map(f => `<img src="${mini(f)}" alt="">`).join('') : SX(IC)}</span><span class="al-tx"><b>Minhas fotos</b><small>${fotos.length ? plural(fotos.length, 'foto', 'fotos') : 'Guarde e edite as suas capturas'}</small></span><span class="al-vai" aria-hidden="true">›</span></button>`
+      botao: () => `<button type="button" class="al-bt" id="al-bt" data-al="entra"><span class="al-pilha">${fotos.length ? fotos.slice(0, 3).map(f => `<img src="${mini(f)}" alt="">`).join('') : SX(IC)}</span><span class="al-tx"><b>Minhas fotos</b><small>${fotos.length ? plural(fotos.length, 'foto', 'fotos') : 'Guarde e edite as suas capturas'}</small></span><span class="al-vai" aria-hidden="true">${ARTE.sinal('›')}</span></button>`
     };
   };
 })();

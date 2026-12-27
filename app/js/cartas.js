@@ -94,7 +94,7 @@
       const m = FOTOS.minhas.get(k.id), ar = !m && k.arte;
       return `<span class="fig ${k.cls} ${tem(k) ? 'cheia' : 'falta'} ${modo}${colando === k.id ? ' colou' : ''}" style="${tinta(k.a)}"><span class="fig-q">${desenho(k)}${m ? `<img class="ok" src="${m[modo === 'gr' ? 'g' : 'm']}" alt="">` : ar ? img(urlBoa(ar.u), ar.corte) + (modo === 'gr' ? img(urlBoa(ar.g), ar.corte) : '') : k.semarte ? tampa(k, modo) : ''}</span></span>`;
     }
-    const caixa = k => `<button type="button" class="ct-ok" data-c="alterna" aria-pressed="${tem(k)}" aria-label="${nome(T('Já tenho') + ': ' + rotulo(k))}"><span aria-hidden="true">✓</span></button>`;
+    const caixa = k => `<button type="button" class="ct-ok" data-c="alterna" aria-pressed="${tem(k)}" aria-label="${nome(T('Já tenho') + ': ' + rotulo(k))}"><span aria-hidden="true">${ARTE.sinal('✓')}</span></button>`;
     const numero = k => nome(T('Nº {}').replace('{}', k.n));
     const corH = k => `<span class="ct-sub"><i class="ct-cor ${k.cls}"></i><span>${nome(k.cor)}</span></span>`;
     const celula = k => `<li class="ct-cel${tem(k) ? ' tem' : ''}" data-id="${esc(k.id)}" style="--g:${((k.s % 7 - 3) * .35).toFixed(2)}deg"><button type="button" class="ct-fig" data-c="abre" aria-label="${nome(rotulo(k) + ', ' + T(tem(k) ? 'já tenho' : 'ainda falta'))}">${figura(k)}${k.n ? `<span class="ct-num">${numero(k)}</span>` : ''}<b>${nome(k.nome)}</b>${corH(k)}</button>${caixa(k)}</li>`;
@@ -131,7 +131,7 @@
       return l.length ? `${perto ? `<p class="nota perto">Nada com “${esc(E.q.trim())}”. Você quis dizer:</p>` : ''}<h2 class="ct-h">${plural(l.length, 'carta encontrada', 'cartas encontradas')}</h2>${pinos > 1 ? `<button type="button" class="bt ct-ver" data-c="mapa-busca">Ver as ${pinos} no mapa</button>` : ''}<ul class="ct-lins">${l.slice(0, LIMITE).map(linha).join('')}</ul>${l.length > LIMITE ? `<p class="nota">Aparecem as primeiras ${LIMITE}. Escreva mais para achar as outras.</p>` : ''}` : '<p class="nada">Nenhuma carta com esse nome, cor ou lugar.</p>';
     }
     const inicioH = () => `<section class="progresso" aria-label="Progresso das cartas"><div id="ct-res">${resumo()}</div></section><button type="button" class="cq-bt" data-acao="conquistas">${o.conquistas()}</button>${o.album()}<a class="doa" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9.5 1.8c0 3.4-2.5 6.9-9.5 11.9z"/></svg><span>Gostou do app?</span> <b>Apoiar no Ko-fi</b><span class="so-leitor"> (abre em outra aba)</span></a>
-<div class="busca ct-busca" role="search"><label class="so-leitor" for="ct-q">Buscar carta, cor ou lugar</label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="ct-q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar carta, cor ou lugar" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(E.q)}"><button type="button" class="ct-limpa" data-c="limpa" aria-label="Limpar busca" ${E.q ? '' : 'hidden'}>×</button></div>
+<div class="busca ct-busca" role="search"><label class="so-leitor" for="ct-q">Buscar carta, cor ou lugar</label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="ct-q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar carta, cor ou lugar" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(E.q)}"><button type="button" class="ct-limpa" data-c="limpa" aria-label="Limpar busca" ${E.q ? '' : 'hidden'}>${ARTE.sinal('×')}</button></div>
 <div id="ct-miolo">${miolo()}</div><div data-cartas-off></div><footer class="rodape">Os lugares vêm de guias e podem ter erros. <button type="button" class="link" data-acao="sobre">Sobre os dados</button></footer>`;
     const doFiltro = a => a.l.filter(k => E.filtro === 'todas' || (E.filtro === 'tenho') === tem(k));
     const cabeca = a => { const n = quantas(a.l), t = a.l.length; return `<strong>${n === t ? 'Álbum completo!' : `${n} de ${t}`}</strong>${barra(n, t, 'Progresso do álbum')}`; };
@@ -140,7 +140,7 @@
       const l = doFiltro(a);
       return l.length ? `<ul class="ct-grade">${l.map(celula).join('')}</ul>` : `<p class="nada">${E.filtro === 'tenho' ? 'Nenhuma figurinha colada ainda. Toque no círculo de uma carta quando pegar.' : 'Não falta nenhuma!'}</p>`;
     }
-    const albumH = a => `<div class="ct-album${quantas(a.l) === a.l.length ? ' cheio' : ''}" style="${tinta(a)}"><header class="ct-cab"><button type="button" class="bt" data-c="inicio">‹ Álbuns</button>${ico(a.tipo)}<h2 id="ct-t" tabindex="-1">${nome(a.nome)}</h2><div id="ct-pn" class="ct-pn">${cabeca(a)}</div></header>
+    const albumH = a => `<div class="ct-album${quantas(a.l) === a.l.length ? ' cheio' : ''}" style="${tinta(a)}"><header class="ct-cab"><button type="button" class="bt" data-c="inicio">${ARTE.sinal('‹ Álbuns')}</button>${ico(a.tipo)}<h2 id="ct-t" tabindex="-1">${nome(a.nome)}</h2><div id="ct-pn" class="ct-pn">${cabeca(a)}</div></header>
 <div class="ct-bar"><div class="seg" role="group" aria-label="Mostrar">${[['todas', 'Todas'], ['faltando', 'Faltam'], ['tenho', 'Tenho']].map(([v, n]) => `<button type="button" data-c="filtro" data-v="${v}" aria-pressed="${E.filtro === v}">${n}</button>`).join('')}</div>${a.l.some(k => k.p) ? '<button type="button" class="bt ct-mapa" data-c="mapa-album" aria-label="Ver coleção no mapa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Ver no mapa</span></button>' : ''}</div>
 <div id="ct-pag" class="ct-pag">${pagina(a)}</div><div id="ct-pe" class="ct-pe">${pe(a)}</div>${a.l.some(k => k.arte) ? '<p class="nota ct-cred">Imagens das cartas: GTA Wiki. O link de cada uma está na ficha.</p>' : ''}</div>`;
 
@@ -221,9 +221,9 @@
     }
     function hCarta(id) {
       const k = POR.get(id), m = tem(k), l = k.a.l, so = o.noMapa() && ver && ver.ids.length === 1 ? ' disabled style="visibility:hidden"' : '';
-      return `<div class="ct-palco" style="${tinta(k.a)}"><button type="button" class="ct-seta"${so} data-c="ant" aria-label="Carta anterior">‹</button>${figura(k, 'gr')}<button type="button" class="ct-seta"${so} data-c="prox" aria-label="Próxima carta">›</button></div>${creditoArte(k)}
+      return `<div class="ct-palco" style="${tinta(k.a)}"><button type="button" class="ct-seta"${so} data-c="ant" aria-label="Carta anterior">${ARTE.sinal('‹')}</button>${figura(k, 'gr')}<button type="button" class="ct-seta"${so} data-c="prox" aria-label="Próxima carta">${ARTE.sinal('›')}</button></div>${creditoArte(k)}
 <h2 id="folha-t" tabindex="-1">${nome(k.nome)}</h2><p>${corH(k)}</p><p class="sub"><span>${nome(k.a.nome)}</span> ${k.n ? `· <span class="ct-pos">${numero(k)}</span>` : ''}</p>
-<button type="button" class="bt grande${m ? ' feito' : ' forte'}" data-c="alterna"${m ? ' aria-label="Tenho (toque para desmarcar)"' : ''}>${m ? '✓ Tenho' : 'Já tenho'}</button>${quantas(l) === l.length ? '<p class="ct-cheio" role="status">Álbum completo!</p>' : ''}${o.hEnvia(k.id)}
+<button type="button" class="bt grande${m ? ' feito' : ' forte'}" data-c="alterna"${m ? ' aria-label="Tenho (toque para desmarcar)"' : ''}>${m ? ARTE.sinal('✓ Tenho') : 'Já tenho'}</button>${quantas(l) === l.length ? '<p class="ct-cheio" role="status">Álbum completo!</p>' : ''}${o.hEnvia(k.id)}
 <h3>Onde está</h3><p><strong>${nome(k.area)}</strong></p><p>${nome(k.onde)}</p>${k.outro ? `<p class="alerta neutro"><strong>Outro guia indica outro lugar:</strong> <span>${nome(k.outro)}</span></p>` : ''}
 ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p class="nota">${k.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : 'Posição aproximada: vem do mapa do guia, não de uma medida nossa.'}</p>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}${fotoLugar(k)}
 <h3>Sua foto desta carta</h3>${o.hMinhaFoto(k)}
@@ -246,7 +246,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
       o.poeOutra({
         pontos: () => pts, sel: () => v.sel ? ponto(v.sel) : null,
         enquadra: m => v.sel ? m.vaiPara(ponto(v.sel), true) : m.mostra(pts),
-        pino(p) { const k = POR.get(p.id), m = tem(k); return o.FAV.pino({ cls: `carta ${k.cls}${m ? ' feito' : ''}`, html: m ? '<i>✓</i>' : `<i>${ico(k.a.tipo)}</i>`, rot: rot(k), acao: () => { v.sel = k.id; o.pinos(); } }, k.id); },
+        pino(p) { const k = POR.get(p.id), m = tem(k); return o.FAV.pino({ cls: `carta ${k.cls}${m ? ' feito' : ''}`, html: m ? `<i>${ARTE.sinal('✓')}</i>` : `<i>${ico(k.a.tipo)}</i>`, rot: rot(k), acao: () => { v.sel = k.id; o.pinos(); } }, k.id); },
         pinoSel(p) { const k = POR.get(p.id); return o.FAV.pino({ cls: `sel carta ${k.cls}`, html: `<i>${ico(k.a.tipo)}</i>`, rot: IDIOMA.pronto(T('Carta selecionada') + ': ' + rot(k)), acao: () => abreK(k.id) }, k.id); },
         grupo(l) { const n = l.filter(i => tem(POR.get(i))).length, q = l.length; return o.FAV.pino({ cls: 'junto carta' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,${busca ? 'var(--accent)' : a.tinta[0]} 0)`, rot: IDIOMA.pronto(`${T(`${q} cartas próximas`)}, ${n}/${q}`) }, ...l); },
         cartao(c) {
@@ -260,7 +260,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
           }
           c.dataset.id = k.id;
           c.innerHTML = `<button type="button" class="ct-bmini" data-c="abre" aria-label="Abrir figurinha">${figura(k, 'mi')}</button><div class="tx"><strong>${nome(k.nome)}</strong>${corH(k)}<span>${nome(k.area)}</span><small>${k.exato ? 'Local medido no mapa do jogo' : 'Posição aproximada'}</small></div>
-<div class="cb"><button type="button" class="bt${tem(k) ? '' : ' forte'}" data-c="alterna">${tem(k) ? '✓ Tenho' : 'Já tenho'}</button><button type="button" class="bt" data-c="abre">Abrir figurinha</button></div>`;
+<div class="cb"><button type="button" class="bt${tem(k) ? '' : ' forte'}" data-c="alterna">${tem(k) ? ARTE.sinal('✓ Tenho') : 'Já tenho'}</button><button type="button" class="bt" data-c="abre">Abrir figurinha</button></div>`;
           if (at) { const e = c.querySelector(`.cb [data-c="${at}"]`); if (e) e.focus({ preventScroll: true }); }
         },
         volta() { ver = null; desenha(); foco(v.foco).focus({ preventScroll: true }); }
@@ -296,7 +296,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
       desenha, foco, naTela: id => !!acha(id), hCarta, hGrupo, eh: id => POR.has(id), idDe: i => PRE + i, // id do arquivo de dados -> id usado no app
      
       inicio() { if (E.album) { ultimo = E.album; abre(null); } else raiz.scrollTop = 0; },
-      album: () => E.album, topo: () => { const n = quantas(C); return `<span aria-hidden="true">✓ ${n}/${C.length}</span><span class="so-leitor">${n} de ${C.length} cartas</span>`; },
+      album: () => E.album, topo: () => { const n = quantas(C); return `<span aria-hidden="true">${ARTE.sinal('✓')} ${n}/${C.length}</span><span class="so-leitor">${n} de ${C.length} cartas</span>`; },
       tidas: () => C.filter(tem).map(k => chave(k.id)),
       // da cópia do progresso: põe só as que faltam e diz quais foram; tira: desfaz
       junta(ids) { const l = [...new Set(ids)].filter(i => POR.has(PRE + i)); let novas = []; salva(s => { novas = l.filter(i => !s.has(i)); novas.forEach(i => s.add(i)); }); depois(); return novas; },

@@ -20,7 +20,7 @@
     const d = document.createElement('div'), p = document.createElement('p'), x = document.createElement('button');
     d.id = id; d.className = 'aviso pwa-barra'; d.hidden = true; p.textContent = texto; d.append(p);
     if (acao) { const b = document.createElement('button'); b.type = 'button'; b.className = 'bt forte'; b.textContent = nome; b.onclick = acao; d.append(b); }
-    x.type = 'button'; x.className = 'xis'; x.textContent = '×'; x.setAttribute('aria-label', 'Fechar aviso');
+    x.type = 'button'; x.className = 'xis'; x.innerHTML = ARTE.sinal('×'); x.setAttribute('aria-label', 'Fechar aviso');
     x.onclick = () => { d.hidden = true; if (aoFechar) aoFechar(); };
     d.append(x);
     return d;

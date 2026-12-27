@@ -98,7 +98,9 @@ const js = 'window.DADOS=' + JSON.stringify(dados)
   .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + ';\n';
 const dadosJs = '// Gerado por build.mjs. Não editar.\n' + js;
 if (!soPwa) writeFileSync(join(app, 'js/dados.js'), dadosJs);
-const le = f => f === 'js/dados.js' ? dadosJs : readFileSync(join(app, f), 'utf8');
+// nas folhas de estilo, comentário e linha vazia ficam só no código; os de licença vão junto. Nenhum endereço embutido contém "/*"
+const enxuga = c => c.replace(/\/\*(?![^*]*licen)[^*]*\*+(?:[^/*][^*]*\*+)*\//gi, '').replace(/^\s+/gm, '');
+const le = f => f === 'js/dados.js' ? dadosJs : f.endsWith('.css') ? enxuga(readFileSync(join(app, f), 'utf8')) : readFileSync(join(app, f), 'utf8');
 
 let html = readFileSync(join(app, 'index.html'), 'utf8');
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, f) =>
