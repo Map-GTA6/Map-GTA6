@@ -13,7 +13,6 @@
 .ct-pn progress{background:none}.ct-pn progress::-webkit-progress-bar{background:#ffffff26}
 .legenda .seg.largo,.aba-mapa .legenda .seg.largo{background:var(--bg)}
 .fig.falta{padding:4px}.fig.mi.falta{padding:2px}.fig.gr.falta{padding:7px}
-.pino.junto.tres i{font-size:13.5px;letter-spacing:0}
 .item .mini~.verfoto{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
 .folha-c{position:relative}.folha-c>.bt.grande~.minhafoto{margin-top:10px}
 .ct-ok[aria-pressed=true] span{background:var(--accent);color:var(--on-accent)}
@@ -120,66 +119,7 @@
 .copia>.link{color:var(--muted)}
 @media (max-width:899px){.lista>#progresso.cheio{background:var(--sol);color:var(--on-accent)}.lista>#progresso.cheio>progress{display:none}}
 
-/* ==== mapa ==== */
-/* o mar até a borda, a cor dele e o arquivo próprio sem recorte vêm do bloco "computador e conjunto" */
-/* Camadas: título com ×, escolha do mapa e duas gavetas */
-.ctrl .texto{display:flex;align-items:center;gap:8px}
-.legenda{padding:4px 16px 12px}.legenda .seg.largo{margin-bottom:4px}
-.legenda summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}.legenda summary::-webkit-details-marker{display:none}
-.legenda summary::after{content:"";width:8px;height:8px;margin-right:5px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.legenda [open]>summary::after{transform:rotate(225deg)}
-.legenda details+details{border-top:1px solid var(--line)}.legenda [open]{padding-bottom:10px}
 .aviso h2{display:none}
-.faixa::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--accent);vertical-align:1px}
-/* o cartão sobe, Camadas só aparece (a altura dela é medida ao abrir) e o pino escolhido dá um salto curto */
-.cartao{animation:sobe-mapa .24s cubic-bezier(.2,.8,.3,1)}@keyframes sobe-mapa{from{transform:translateY(18px);opacity:0}}
-.legenda{animation:surge-mapa .2s}@keyframes surge-mapa{from{opacity:0}}
-.pino.sel i{animation:brota .26s cubic-bezier(.2,1.5,.4,1)}@keyframes brota{from{scale:.6}}
-@media (max-width:899px){
- /* região escolhida: aperta a segunda linha para "Vice City" caber sem cortar; nome maior ainda quebra a linha */
- .aba-mapa .linha2:has(#b-regiao.on) .seg button{padding:0 8px}
- /* sem desfoque por cima do mapa em movimento: com fundo quase opaco ele não aparecia e pesava no zoom */
- :is(.ctrl,.faixa,.credito-mapa,.solo-x),.aba-mapa :is(.chip:not([aria-pressed=true]),.linha2>.seg,.linha2>.bt:not(.on)){background:#1a182bf2}
- :is(.ctrl,.faixa,.credito-mapa,.solo-x),.aba-mapa :is(.chip,.linha2>.seg,.linha2>.bt){-webkit-backdrop-filter:none;backdrop-filter:none}
- .legenda .bt{white-space:normal;line-height:1.25;text-align:left}
- /* controles em coluna à direita, sobre o mar */
- .base{align-items:flex-start;gap:6px}.base>:is(.cartao,.legenda,.mapa-aviso){align-self:center;width:min(440px,100%)}
- .ctrl{position:absolute;right:0;bottom:0;flex-direction:column;padding:4px 0;border-radius:24px}
- .ctrl .texto{padding:0;justify-content:center}.ctrl .texto span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .credito-mapa{margin:0}
- .base:has(.cartao:not([hidden]),.mapa-aviso:not([hidden])) .ctrl{bottom:calc(100% + 8px)}
- .base:has(.cartao:not([hidden])) .faixa,.base:has(.legenda:not([hidden])) .ctrl{display:none}
- /* primeira visita: o mapa aparece inteiro e o aviso legal vira um cartão embaixo */
- .aba-mapa #aviso{grid-area:corpo;align-self:end;justify-self:center;z-index:5;width:min(480px,100% - 20px);margin:0 10px 10px;padding:16px;border-radius:24px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 10px 34px #0007}
- .aba-mapa #aviso h2{display:block;font-size:21px;line-height:1.15;letter-spacing:-.02em}.aba-mapa #aviso h2 b{font:400 30px/1 Numeros,var(--font);color:var(--accent)}
- .aba-mapa #aviso p{margin:6px 0 12px;flex:none}
- .aba-mapa #aviso .bt{background:var(--sol);border:0;color:var(--on-accent);min-height:48px;font-size:16px;font-weight:700}
- .aba-mapa #aviso:not([hidden])~.filtros{display:none}
- .aba-mapa #aviso:not([hidden])~.mapa :is(.ctrl,.faixa){display:none}
- .aba-mapa #aviso:not([hidden])~.mapa .base{top:8px;bottom:auto}
-}
-/* tela sem altura para coluna e cartão: enquanto ele está aberto ficam só zoom e recentralizar, embaixo, ao lado do crédito */
-@media (max-height:800px) and (max-width:899px){
- .aba-mapa:not(.solo) .cartao{margin-bottom:52px}
- .aba-mapa:not(.solo) .base:has(.cartao:not([hidden])) .credito-mapa{position:absolute;left:0;bottom:11px}
- .aba-mapa:not(.solo) .base:has(.cartao:not([hidden])) .ctrl{bottom:0;flex-direction:row;padding:0 4px}
- .base:has(.cartao:not([hidden])) .ctrl button:nth-child(n+4){display:none}
-}
-@media (max-height:700px) and (max-width:899px){.base:has(.mapa-aviso:not([hidden])) .faixa{display:none}}
-@media (max-height:640px) and (max-width:899px){
- .ctrl button{height:44px;min-width:44px}
- .base:not(:has(.cartao:not([hidden]))) .ctrl{flex-flow:row wrap;width:96px;padding:4px}
- .cartao .tx>*{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.cartao .tx>:is(strong,span){-webkit-line-clamp:2}
- .aba-mapa #aviso{padding:12px 14px}.aba-mapa #aviso h2{font-size:18px}.aba-mapa #aviso h2 b{font-size:25px}.aba-mapa #aviso p{font-size:12px;margin:2px 0 8px}.aba-mapa #aviso .bt{min-height:44px;font-size:15px}
-}
-@media (max-width:359px){.cartao .cb{grid-template-columns:1fr auto;gap:6px}.cartao .cb .bt{padding:0 9px;font-size:12.5px}}
-/* celular deitado: controles sempre em linha; o aviso fica à direita e a ilha à esquerda; o cartão ocupa o lugar dos filtros */
-@media (max-height:520px) and (max-width:899px){
- .base:not(:has(.cartao:not([hidden]))) .ctrl{flex-flow:row;width:auto;padding:0 4px}
- .aba-mapa #aviso{justify-self:end;width:380px}
- .aba-mapa:has(.cartao:not([hidden])) .filtros{visibility:hidden}
-}
-@media (min-width:360px) and (max-width:379px){.aba-mapa .seg button{padding:0 7px}.aba-mapa .linha2>.bt{padding:0 9px}.aba-mapa .linha2:has(#b-regiao.on){gap:4px}.aba-mapa .linha2:has(#b-regiao.on) .seg button{padding:0 6px}}
-
 /* ==== computador e conjunto ==== */
 /* 1. mapa oficial: o mar vai até a borda. A cor é a mediana medida na beira da imagem; só a margem branca do pôster (3,3% e 2,4%) sai,
    e nada é desenhado por cima da imagem. Com arquivo da própria pessoa fica tudo como era */
@@ -542,11 +482,7 @@ img[data-foto]:not(.ja){transition:opacity .2s}
  .item,.folha-c .item{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:4px}.item .col{grid-row:auto}.item .mini{width:100%}.item .pe{grid-column:1}
  .cartas>.cq-bt{gap:8px;padding-inline:10px}.cartas>.cq-bt .cq-m{width:36px;height:36px}.cq-px{flex-direction:column;align-items:flex-start}
  .guia:has(>.gaviso){grid-template-columns:minmax(0,1fr)}
- /* mapa: filtros em duas linhas que rolam de lado, controles em 3 × 2 acima do crédito, painel por cima dos filtros */
- .aba-mapa .filtros{gap:4px;padding-top:4px}.linha2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg{flex:none}
- .aba-mapa .painel{top:4px;max-height:calc(100dvh - 210px)}
- .base:not(:has(.cartao:not([hidden]))) .ctrl{flex-flow:row wrap;width:140px;padding:4px;height:auto;bottom:28px}.aba-mapa .faixa{display:none}
- .cartao .mini{width:56px;height:56px}
+ .linha2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg{flex:none}
 }
 @media (max-height:520px) and (max-width:399px){.aba-mapa :is(#aviso,.aviso){justify-self:center;width:calc(100% - 20px);max-height:calc(100% - 20px);overflow-y:auto}}
 /* tela baixa e estreita (computador a 400%): o topo da Lista rola para fora e as abas ficam */
@@ -577,6 +513,5 @@ img[data-foto]:not(.ja){transition:opacity .2s}
 }
 .ct-favs .ct-h span{color:var(--muted);font:400 14px/1 Numeros,var(--font)}.ct-fb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 @media (forced-colors:active){.fav svg,.chip-fav svg{forced-color-adjust:none}}
-.pf{position:absolute;right:-1px;top:-1px;width:19px;height:19px;border-radius:50%;background:#0d0c1a;display:grid;place-items:center;pointer-events:none}
 .pf svg,.lg-fav svg{width:14px;height:14px;fill:var(--maybe);stroke:var(--maybe);stroke-width:1.5;stroke-linejoin:round}
-.pino.junto .pf{right:-4px;top:-4px}.pino.sel .pf{right:-3px;top:0}.lg-fav{border-color:transparent;background:#0d0c1a}
+.lg-fav{border-color:transparent;background:#0d0c1a}

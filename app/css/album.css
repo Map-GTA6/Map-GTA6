@@ -16,8 +16,6 @@
 .sg-ok input:checked::before{box-shadow:none;background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23210a18' stroke-width='3'/%3E%3C/svg%3E")}.sg-gr{margin-top:14px}.sg-gr .sg-i{background:var(--surface-2)}
 .sg-g .sg-foto{border-radius:var(--r)}.sg-g{margin-bottom:14px}.sg-sub{display:flex;align-items:center;gap:7px}
 .sg-mini{width:92px;border-radius:12px;overflow:hidden;display:grid;place-items:center;align-self:center;color:var(--focus)}.sg-mini .sg-foto{width:100%}span.sg-mini{width:52px;height:52px;background:var(--surface-2)}
-.pino.segredo i{background:#89f5e3;border-color:#fff;color:#0d0c1a}.pino.segredo.feito i{background:var(--ok);color:#07351f}.pino.segredo.vez{z-index:4}.pino.segredo.vez i{background:var(--accent);scale:1.2}
-.pino.sel.segredo i{background:var(--accent)}.pino.sel.segredo .sg-ic{rotate:45deg;width:24px;height:24px}.pino.junto.segredo i{color:var(--text);background:radial-gradient(circle,#141b22 0 15px,#0000 16px),var(--anel)}
 /* cinco abas em telas estreitas */
 @media (max-width:359px){.abas button{font-size:11px;letter-spacing:-.01em}.abas svg{padding-inline:12px!important}}
 @media (min-width:900px){.abas{grid-auto-columns:104px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{grid-auto-columns:88px;translate:-24px}.sg-tipos{margin-inline:auto!important;padding-inline:0;max-width:1080px!important;flex-wrap:wrap}}

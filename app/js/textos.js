@@ -504,5 +504,7 @@ window.TEXTOS = {
   'Salve uma cópia e recupere no app instalado.': ['Save a backup and restore it in the installed app.', 'Enregistrez une copie de votre progression, puis restaurez-la dans l’appli installée.'], 'Salvar uma cópia': ['Save a backup', 'Enregistrer une copie'],
   'No iPhone e no iPad, o Safari pode apagar tudo se você passar 7 dias sem abrir o site.': ['On iPhone and iPad, Safari may delete everything if you go 7 days without opening the site.', 'Sur iPhone et iPad, Safari peut tout effacer si vous n’ouvrez pas le site pendant 7 jours.'], 'Instale o app ou salve uma cópia.': ['Install the app or save a backup.', 'Installez l’appli ou enregistrez une copie.'],
   // tela vazia só por causa da busca; observação da venda na ficha
-  'Nenhum resultado para “{}”.': ['No results for “{}”.', 'Aucun résultat pour « {} ».'], 'Venda: estado do veículo não informado pela fonte.': ['Sale: vehicle condition not stated by the source.', 'Vente : état du véhicule non précisé par la source.']
+  'Nenhum resultado para “{}”.': ['No results for “{}”.', 'Aucun résultat pour « {} ».'], 'Venda: estado do veículo não informado pela fonte.': ['Sale: vehicle condition not stated by the source.', 'Vente : état du véhicule non précisé par la source.'],
+  // mapa
+  'Filtros, {} em uso': ['Filters, {} in use', 'Filtres, actifs : {}']
 };
