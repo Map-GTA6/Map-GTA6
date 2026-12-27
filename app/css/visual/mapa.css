@@ -1,5 +1,4 @@
 /* Mapa: pinos, busca flutuante, controles, cartão, Camadas */
-
 /* ---- pinos: miolo escuro e a cor no traço. O contorno tem dois fios, escuro e claro: um deles sempre aparece,
    no mar turquesa e na terra escura ---- */
 .pino{position:absolute;left:-22px;top:-22px;width:44px;height:44px;display:grid;place-items:center;touch-action:none}
@@ -23,7 +22,6 @@
 /* estrela do favorito, no canto do desenho */
 .pf{position:absolute;right:-1px;top:-1px;width:19px;height:19px;border-radius:50%;background:#0d0c1a;display:grid;place-items:center;pointer-events:none}
 .pino.feito .pf{right:2px;top:2px}.pino:is(.g2,.g3) .pf{right:-4px;top:-4px}.pino.g1 .pf{right:-1px;top:-1px}.pino.sel .pf{right:-3px;top:0}
-
 /* ---- Camadas: título com ×, escolha do mapa, duas ações e duas gavetas ---- */
 #b-filtros,.leg-ac{display:none}
 .ctrl{box-shadow:0 4px 16px #0005}.ctrl .texto{display:flex;align-items:center;gap:8px}
@@ -38,7 +36,6 @@
 .cartao{border-radius:24px;animation:sobe-mapa var(--m-medio) var(--entra)}@keyframes sobe-mapa{from{transform:translateY(18px);opacity:0}}
 .cartao .tx strong{font-size:var(--t-item);letter-spacing:-.01em}.cartao small:empty{display:none}
 .cartao .cb{grid-template-columns:1fr auto}.cartao .cb .bt{padding:0 12px;font-size:var(--t-ctrl)}
-
 @media (max-width:899px){
  /* a busca flutua sobre o mapa, que sobe até ela */
  .aba-mapa .mapa{grid-row:busca/corpo;grid-column:1}
@@ -83,10 +80,6 @@
  .aba-mapa~.toast{top:calc(168px + env(safe-area-inset-top))}.f-abre.aba-mapa~.toast{top:calc(216px + env(safe-area-inset-top))}
  .cheia.cheia~.toast{top:calc(108px + env(safe-area-inset-top))}
  /* primeira visita: cartão de boas-vindas embaixo */
- .aba-mapa #aviso{grid-area:corpo;align-self:end;justify-self:center;z-index:5;width:min(480px,100% - 20px);margin:0 10px 10px;padding:16px;border-radius:24px;flex-direction:column;align-items:stretch;gap:0;box-shadow:var(--sombra)}
- .aba-mapa #aviso h2{display:block;font-size:21px;line-height:1.15;letter-spacing:-.02em}.aba-mapa #aviso h2 b{font:400 30px/1 Numeros,var(--font);color:var(--accent)}
- .aba-mapa #aviso p{margin:6px 0 12px;flex:none}
- .aba-mapa #aviso .bt{background:var(--sol);border:0;color:var(--on-accent);min-height:48px;font-size:16px;font-weight:700}
  .aba-mapa #aviso:not([hidden])~.filtros,.aba-mapa #aviso:not([hidden])~.busca #b-filtros,.aba-mapa #aviso:not([hidden])~.mapa :is(.ctrl,.faixa){display:none}
  .aba-mapa #aviso:not([hidden])~.busca{padding-right:0}
  .aba-mapa #aviso:not([hidden])~.mapa .base{top:60px;bottom:auto}
@@ -100,13 +93,11 @@
  .aba-mapa:not(.solo) .base:has(.cartao:not([hidden])) .ctrl{bottom:0;flex-direction:row;padding:0 4px}
  .base:has(.cartao:not([hidden])) .ctrl #z-legenda{display:none}
  .cartao .tx>*{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.cartao .tx>:is(strong,span){-webkit-line-clamp:2}
- .aba-mapa #aviso{padding:12px 14px}.aba-mapa #aviso h2{font-size:18px}.aba-mapa #aviso h2 b{font-size:25px}.aba-mapa #aviso p{font-size:12px;margin:2px 0 8px}.aba-mapa #aviso .bt{min-height:44px;font-size:15px}
 }
 @media (max-width:359px){.base{gap:4px}.faixa{padding:0 10px}.credito-mapa{margin-right:48px;padding:0 5px;font-size:11px}.cartao .cb{gap:6px}.cartao .cb .bt{padding:0 9px;font-size:12.5px}}
 /* deitado: controles em linha; o aviso à direita e a ilha à esquerda */
 @media (max-height:520px) and (max-width:899px){
  .ctrl{flex-direction:row;padding:0 4px}
- .aba-mapa #aviso{justify-self:end;width:380px}
 }
 @media (max-height:520px) and (max-width:599px){.aba-mapa:has(.cartao:not([hidden])) .filtros{visibility:hidden}}
 @media (max-height:520px) and (min-width:600px) and (max-width:899px){
