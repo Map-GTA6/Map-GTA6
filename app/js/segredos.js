@@ -18,20 +18,22 @@
     const le = () => { try { const d = JSON.parse(localStorage.getItem(CHAVE)); return d && typeof d === 'object' ? d : {}; } catch { return {}; } };
     const lista = d => Array.isArray(d.achados) ? d.achados.filter(i => i && typeof i === 'string') : null;
     const ini = le(), E = { falta: ini.falta === true, tipo: Object.hasOwn(TIPOS, ini.tipo || '') ? ini.tipo : '', visto: ini.visto === true };
+    const lp = d => Array.isArray(d.passos) ? d.passos.filter(i => typeof i === 'string' && valePasso(i)) : [], valePasso = i => { const m = /^([a-z-]+):(\d+)$/.exec(i), s = m && POR.get(PRE + m[1]); return !!s && +m[2] < s.c.length; };
+    let passos = new Set(lp(ini)); // passo feito: "ovni:0"
     let achados = new Set(lista(ini)), semDisco = false, ver = null;
     function salva(muda) {
-      if (muda) { if (!semDisco) { const d = le(), l = lista(d); if (l) achados = new Set(l); if (d.visto === true) E.visto = true; } muda(achados); }
-      try { localStorage.setItem(CHAVE, JSON.stringify({ achados: [...achados], falta: E.falta, tipo: E.tipo, visto: E.visto })); semDisco = false; } catch { if (!semDisco) { semDisco = true; o.toast('O progresso não será salvo neste navegador.'); } }
+      if (muda) { if (!semDisco) { const d = le(), l = lista(d); if (l) { achados = new Set(l); passos = new Set(lp(d)); } if (d.visto === true) E.visto = true; } muda(achados, passos); }
+      try { localStorage.setItem(CHAVE, JSON.stringify({ achados: [...achados], passos: [...passos], falta: E.falta, tipo: E.tipo, visto: E.visto })); semDisco = false; } catch { if (!semDisco) { semDisco = true; o.toast('O progresso não será salvo neste navegador.'); } }
     }
     const x = l => { const s = l[L].replace(/ (?=[:;?!%»])/g, '\u00a0').replace(/« /g, '«\u00a0'); IDIOMA.pronto(s); return esc(s); };
-    const tem = s => achados.has(s.id), quantos = l => l.filter(tem).length;
+    const tem = s => achados.has(s.id), quantos = l => l.filter(tem).length, feitos = s => s.c.filter((_, i) => passos.has(s.id + ':' + i)).length;
     const ico = (t, c = 'sg-ic') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${TIPOS[t][1]}"/></svg>`;
     function foto(s) {
       const u = s.foto && o.url(s.foto), off = u && o.naoBaixada(u);
       return `<div class="sg-foto t-${s.tipo}">${ico(s.tipo, 'sg-fundo')}${u && !off && !FOTOS.ruim(u.href) ? `<img data-src="${esc(u.href)}" alt="" decoding="async" referrerpolicy="no-referrer" data-foto>` : ''}</div>`;
     }
     const filtrados = () => S.filter(s => (!E.tipo || s.tipo === E.tipo) && (!E.falta || !tem(s)));
-    const cartao = s => `<li class="sg-i${tem(s) ? ' achado' : ''}" data-sg="${s.id}"><button type="button" class="sg-abre" data-s="abre">${foto(s)}<span class="sg-tx"><strong>${x(s.n)}</strong><span>${x(s.l)}</span></span></button>
+    const cartao = s => `<li class="sg-i${tem(s) ? ' achado' : ''}" data-sg="${s.id}"><button type="button" class="sg-abre" data-s="abre">${foto(s)}<span class="sg-tx"><strong>${x(s.n)}</strong><span>${x(s.l)}</span>${!tem(s) && feitos(s) ? `<span class="sg-and">Passos: ${feitos(s)} de ${s.c.length}</span>` : ''}</span></button>
 <label class="sg-ok"><input type="checkbox" data-smarca="${s.id}" ${tem(s) ? 'checked' : ''}><span class="so-leitor">Já achei:</span> <span class="so-leitor">${x(s.n)}</span></label></li>`;
     const titulo = () => document.getElementById('sg-t');
     function desenha(topo) {
@@ -47,13 +49,21 @@
 <button type="button" class="bt grande forte" data-s="todos"${l.length ? '' : ' disabled'}><span>Ver no mapa</span></button></section>
 <div class="sg-tipos" role="group" aria-label="Tipos de segredo"><button type="button" class="chip" data-s="tipo" data-v="" aria-pressed="${!E.tipo}">Todos os tipos</button>${Object.keys(TIPOS).map(t => `<button type="button" class="chip" data-s="tipo" data-v="${t}" aria-pressed="${E.tipo === t}">${ico(t)}<span>${TIPOS[t][0]}</span></button>`).join('')}</div>
 ${l.length ? `<ul class="sg-l">${l.map(cartao).join('')}</ul>` : '<div class="gvazio"><p><b>Nada faltando aqui</b></p><p>Você já achou todos deste tipo.</p></div>'}
-${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do PowerPyx e do GTA Boss, lidas em 24/12/2026. Não conferimos dentro do jogo e pode haver erro. As fotos são desses sites, com imagens do jogo da Rockstar Games.</p>${n ? '<button type="button" class="link gzera" data-s="zera">Zerar segredos</button>' : ''}`;
+${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do PowerPyx e do GTA Boss, lidas em 24/12/2026. Não conferimos dentro do jogo e pode haver erro. As fotos são desses sites, com imagens do jogo da Rockstar Games.</p>${n || passos.size ? '<button type="button" class="link gzera" data-s="zera">Zerar segredos</button>' : ''}`;
       raiz.scrollTop = topo ? 0 : st; const ch = raiz.querySelector('.sg-tipos [aria-pressed=true]'); if (ch && E.tipo) ch.parentNode.scrollLeft = ch.offsetLeft - 60;
       FOTOS.observa(raiz);
       if (foco) (raiz.querySelector(foco) || titulo()).focus({ preventScroll: true });
     }
     const depois = () => { desenha(); if (o.folhaAberta()) o.desenhaFolha(); o.mudou(); };
     function marca(id, sim) { salva(s => sim ? s.add(id) : s.delete(id)); depois(); if (sim && quantos(S) === S.length) o.toast('Todos os segredos achados!'); }
+
+    function passo(cx) { // muda só o que precisa: a ficha não pula nem perde o foco
+      const id = cx.dataset.passo, s = POR.get(PRE + id.split(':')[0]), sim = cx.checked; salva((z, p) => sim ? p.add(id) : p.delete(id));
+      const n = feitos(s), e = document.getElementById('sg-pn'); if (e) e.textContent = `${n}/${s.c.length}`;
+      // o último passo marca o segredo; desmarcar um passo do completo desfaz
+      if (sim ? n === s.c.length && !tem(s) : n === s.c.length - 1 && tem(s)) marca(s.id, sim); else { desenha(); o.mudou(); }
+    }
+    const hPassos = s => `<h3 class="sg-h">Como fazer <span id="sg-pn">${feitos(s)}/${s.c.length}</span></h3><ol class="sg-ps">${s.c.map((c, i) => `<li><label><input type="checkbox" data-passo="${s.id}:${i}" ${passos.has(s.id + ':' + i) ? 'checked' : ''}><i aria-hidden="true">${i + 1}</i><span>${x(c)}</span></label></li>`).join('')}</ol><p class="sg-fim" role="status">${tem(s) && feitos(s) === s.c.length ? `${ARTE.sinal('✓')} <span>Segredo achado!</span>` : ''}</p>${s.h ? `<p class="sg-dica"><strong>Dica:</strong> <span>${x(s.h)}</span></p>` : ''}`;
 
     /* ---- ficha ---- */
     function hSegredo(k) {
@@ -62,7 +72,7 @@ ${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do PowerPyx 
 <h2 id="folha-t" tabindex="-1">${x(s.n)}</h2><p class="sub sg-sub">${ico(s.tipo)}<span>${TIPOS[s.tipo][0]}</span></p>
 <div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-s="alterna">${tem(s) ? ARTE.sinal('✓ Achei') : 'Já achei'}</button><button type="button" class="bt" data-s="mapa">Ver no mapa</button></div>
 <h3>Onde está</h3><p>${x(s.l)}</p><p class="nota">${s.pts.length > 1 ? `São ${s.pts.length} pinos no mapa. ` : ''}Posição aproximada: vem do mapa do guia, não de uma medida nossa.</p>
-<h3>Quando</h3><p>${x(s.q)}</p><h3>Como fazer</h3><p>${x(s.c)}</p>
+<h3>Quando</h3><p>${x(s.q)}</p>${hPassos(s)}
 ${s.r ? `<h3>O que você ganha</h3><p>${x(s.r)}</p>` : ''}${s.dv ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> <span>${x(s.dv)}</span></p>` : ''}
 ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">Ver veículo</button>' : ''}<h3>Fontes</h3>${o.fontes(s.f, 'Sem fonte')}`;
     }
@@ -91,7 +101,7 @@ ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">
     }
     function foco(k) { const s = k && POR.get(k), e = s && raiz.querySelector(`[data-sg="${s.id}"] .sg-abre`); return e || titulo(); }
 
-    document.addEventListener('change', e => { const id = e.target.dataset.smarca; if (id) marca(id, e.target.checked); });
+    document.addEventListener('change', e => { const id = e.target.dataset.smarca; if (id) marca(id, e.target.checked); if (e.target.dataset.passo) passo(e.target); });
     document.addEventListener('click', e => {
       const b = e.target.closest('button[data-s]'); if (!b) return;
       const li = b.closest('[data-sg]'), t = o.topoFolha(), k = li && li.dataset.sg ? PRE + li.dataset.sg : t && t.id, s = POR.get(k), v = b.dataset.v;
@@ -100,20 +110,23 @@ ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">
         falta() { E.falta = v === '1'; salva(); desenha(); }, tipo() { E.tipo = v; salva(); desenha(); },
         abre: () => o.abreFolha({ tipo: 'segredo', id: k }), alterna: () => marca(s.id, !tem(s)), veiculo: () => o.abreFolha({ tipo: 'ficha', id: s.v }),
         mapa: () => noMapa([s], k), todos: () => noMapa(filtrados(), null),
-        zera: () => o.confirma(`Você vai desmarcar ${plural(quantos(S), 'segredo', 'segredos')}. O resto não muda.`, () => { const antes = [...achados]; salva(z => z.clear()); depois(); titulo().focus({ preventScroll: true }); o.toast('Segredos zerados', () => { salva(z => antes.forEach(i => z.add(i))); depois(); }); }, 'Zerar segredos?', 'Zerar segredos')
+        zera: () => o.confirma('Você vai desmarcar os segredos achados e os passos feitos. O resto não muda.', () => { const antes = [...achados], ap = [...passos]; salva((z, p) => { z.clear(); p.clear(); }); depois(); titulo().focus({ preventScroll: true }); o.toast('Segredos zerados', () => { salva((z, p) => { antes.forEach(i => z.add(i)); ap.forEach(i => p.add(i)); }); depois(); }); }, 'Zerar segredos?', 'Zerar segredos')
       })[b.dataset.s]();
     });
     addEventListener('storage', e => {
       if (e.key !== CHAVE && e.key !== null) return;
       const l = e.key === null || !e.newValue ? [] : lista(le()); if (!l) return;
-      if (le().visto === true) E.visto = true; achados = new Set(semDisco ? [...l, ...achados] : l); if (raiz.offsetParent) desenha(); if (ver) o.pinos(); o.mudou();
+      if (le().visto === true) E.visto = true; achados = new Set(semDisco ? [...l, ...achados] : l); passos = new Set([...lp(le()), ...(semDisco ? passos : [])]); if (raiz.offsetParent) desenha(); if (ver) o.pinos(); o.mudou();
     });
     return {
       desenha, foco, hSegredo, hGrupo, inicio() { raiz.scrollTop = 0; },
       topo: () => `<span aria-hidden="true">${ARTE.sinal('✓')} ${quantos(S)}/${S.length}</span><span class="so-leitor">${quantos(S)} de ${S.length} segredos achados</span>`,
       tidas: () => S.filter(tem).map(s => s.id), fotos: () => S.map(s => s.foto && o.url(s.foto)).filter(u => u && !FOTOS.bloqueia(u)).map(u => u.href),
       junta(ids) { let n = []; salva(z => { n = [...new Set(ids)].filter(i => POR.has(PRE + i) && !z.has(i)); n.forEach(i => z.add(i)); }); if (n.length) desenha(); return n; },
-      tira(ids) { salva(z => ids.forEach(i => z.delete(i))); desenha(); }
+      tira(ids) { salva(z => ids.forEach(i => z.delete(i))); desenha(); },
+      passos: () => [...passos],
+      juntaPassos(ids) { let n = []; salva((z, p) => { n = [...new Set(ids)].filter(i => valePasso(i) && !p.has(i)); n.forEach(i => p.add(i)); }); if (n.length) desenha(); return n; },
+      tiraPassos(ids) { salva((z, p) => ids.forEach(i => p.delete(i))); desenha(); }
     };
   };
 })();

@@ -25,9 +25,26 @@
     "Tard dans la nuit, en solo, dès le chapitre 2"
    ],
    "c": [
-    "Procure um carro parado com as portas abertas e as luzes piscando. Siga a trilha de roupas pela mata até a luz e fale com a mulher. Depois volte ao carro dela: o óvni leva você. Se o carro não estiver lá, afaste-se e volte.",
-    "Look for a parked car with open doors and blinking lights. Follow the trail of clothes through the woods to the light and talk to the woman. Then go back to her car: the UFO takes you. If the car is not there, drive away and come back.",
-    "Cherchez une voiture arrêtée, portes ouvertes et feux clignotants. Suivez la piste de vêtements dans les bois jusqu’à la lumière et parlez à la femme. Retournez ensuite à sa voiture : l’ovni vous emporte. Si la voiture n’y est pas, éloignez-vous et revenez."
+    [
+     "Procure um carro parado com as portas abertas e as luzes piscando.",
+     "Look for a parked car with open doors and blinking lights.",
+     "Cherchez une voiture arrêtée, portes ouvertes et feux clignotants."
+    ],
+    [
+     "Siga a trilha de roupas pela mata até a luz.",
+     "Follow the trail of clothes through the woods to the light.",
+     "Suivez la piste de vêtements dans les bois jusqu’à la lumière."
+    ],
+    [
+     "Fale com a mulher.",
+     "Talk to the woman.",
+     "Parlez à la femme."
+    ],
+    [
+     "Volte ao carro dela: o óvni leva você.",
+     "Go back to her car: the UFO takes you.",
+     "Retournez à sa voiture : l’ovni vous emporte."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/ufo/",
@@ -45,6 +62,11 @@
     "O GTA Playbook diz depois das 2h; o GTA Boss, depois da meia-noite.",
     "GTA Playbook says after 2:00; GTA Boss says after midnight.",
     "GTA Playbook indique après 2 h ; GTA Boss, après minuit."
+   ],
+   "h": [
+    "Se o carro não estiver lá, afaste-se e volte.",
+    "If the car is not there, drive away and come back.",
+    "Si la voiture n’y est pas, éloignez-vous et revenez."
    ]
   },
   {
@@ -84,9 +106,26 @@
     "Avec Jason ; les effigies sont visibles aussi le jour"
    ],
    "c": [
-    "Os pinos mostram quatro figuras de galhos e musgo amarradas em árvores. Procure a névoa verde e examine uma delas com o Jason: ele desmaia e vê os pés do bicho. Para a missão completa, ligue para o número do cartaz do Kirk: 461-555-0139.",
-    "The pins show four figures of branches and moss tied to trees. Look for the green mist and inspect one as Jason: he blacks out and sees the creature’s feet. For the full quest, call the number on Kirk’s poster: 461-555-0139.",
-    "Les épingles montrent quatre figures de branches et de mousse attachées à des arbres. Cherchez la brume verte et examinez-en une avec Jason : il s’évanouit et voit les pieds de la bête. Pour la quête complète, appelez le numéro de l’affiche de Kirk : 461-555-0139."
+    [
+     "Vá a um dos pinos: cada um tem uma figura de galhos e musgo amarrada em uma árvore.",
+     "Go to one of the pins: each has a figure of branches and moss tied to a tree.",
+     "Allez à l’une des épingles : chacune a une figure de branches et de mousse attachée à un arbre."
+    ],
+    [
+     "Procure a névoa verde.",
+     "Look for the green mist.",
+     "Cherchez la brume verte."
+    ],
+    [
+     "Examine a figura com o Jason: ele desmaia e vê os pés do bicho.",
+     "Inspect the figure as Jason: he blacks out and sees the creature’s feet.",
+     "Examinez la figure avec Jason : il s’évanouit et voit les pieds de la bête."
+    ],
+    [
+     "Para a missão completa, ligue para o número do cartaz do Kirk: 461-555-0139.",
+     "For the full quest, call the number on Kirk’s poster: 461-555-0139.",
+     "Pour la quête complète, appelez le numéro de l’affiche de Kirk : 461-555-0139."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/bigfoot/",
@@ -140,9 +179,31 @@
     "De 21 h à 5 h, en solo, en voiture"
    ],
    "c": [
-    "Comece pela Sassafrass Rd, onde ela passa por baixo da ponte do trem. A névoa verde aparece, o motor morre e ela sobe no capô. Saia, chame por ela e volte ao carro: ele fica assombrado. Quando pegar fogo, quebre um vidro com um tiro para soltá-la.",
-    "Start with Sassafrass Rd, where it goes under the railway bridge. Green fog rolls in, the engine dies and she climbs on the hood. Get out, call out to her and get back in: the car is now haunted. When it catches fire, shoot out a window to free her.",
-    "Commencez par Sassafrass Rd, là où elle passe sous le pont ferroviaire. Une brume verte arrive, le moteur cale et elle grimpe sur le capot. Sortez, appelez-la et remontez : la voiture est hantée. Quand elle prend feu, brisez une vitre d’un tir pour la libérer."
+    [
+     "Comece pela Sassafrass Rd, onde ela passa por baixo da ponte do trem.",
+     "Start with Sassafrass Rd, where it goes under the railway bridge.",
+     "Commencez par Sassafrass Rd, là où elle passe sous le pont ferroviaire."
+    ],
+    [
+     "Espere a névoa verde: o motor morre e ela sobe no capô.",
+     "Wait for the green fog: the engine dies and she climbs on the hood.",
+     "Attendez la brume verte : le moteur cale et elle grimpe sur le capot."
+    ],
+    [
+     "Saia do carro e chame por ela.",
+     "Get out of the car and call out to her.",
+     "Sortez de la voiture et appelez-la."
+    ],
+    [
+     "Volte ao carro: ele fica assombrado.",
+     "Get back in: the car is now haunted.",
+     "Remontez : la voiture est hantée."
+    ],
+    [
+     "Quando pegar fogo, quebre um vidro com um tiro para soltá-la.",
+     "When it catches fire, shoot out a window to free her.",
+     "Quand elle prend feu, brisez une vitre d’un tir pour la libérer."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/la-llorona/"
@@ -179,9 +240,41 @@
     "La nuit, vers minuit"
    ],
    "c": [
-    "Vá de barco ou helicóptero: não há estrada. Suba a escada de fora e veja os dois faroleiros fantasmas brigando. Pegue a foto ao pé da escada e o diário na casa de pedra, depois o equipamento de mergulho no barco do píer. A faca está com um esqueleto, no naufrágio do pino a leste do farol. Volte ao topo e procure o navio com o binóculo.",
-    "Go by boat or helicopter: there is no road. Climb the outside ladder and watch the two ghost keepers fight. Take the photo at the foot of the stairs and the logbook in the stone house, then the scuba gear from the boat at the jetty. The knife lies with a skeleton in the wreck at the pin east of the lighthouse. Go back up and look for the ship with your binoculars.",
-    "Allez-y en bateau ou en hélicoptère : aucune route n’y mène. Montez par l’échelle extérieure et regardez les deux gardiens fantômes se battre. Prenez la photo au pied de l’escalier et le journal dans la maison en pierre, puis l’équipement de plongée dans le bateau du ponton. Le couteau est près d’un squelette, dans l’épave, à l’épingle à l’est du phare. Remontez et cherchez le navire aux jumelles."
+    [
+     "Vá de barco ou helicóptero: não há estrada.",
+     "Go by boat or helicopter: there is no road.",
+     "Allez-y en bateau ou en hélicoptère : aucune route n’y mène."
+    ],
+    [
+     "Suba a escada de fora e veja os dois faroleiros fantasmas brigando.",
+     "Climb the outside ladder and watch the two ghost keepers fight.",
+     "Montez par l’échelle extérieure et regardez les deux gardiens fantômes se battre."
+    ],
+    [
+     "Pegue a foto ao pé da escada.",
+     "Take the photo at the foot of the stairs.",
+     "Prenez la photo au pied de l’escalier."
+    ],
+    [
+     "Pegue o diário na casa de pedra.",
+     "Take the logbook in the stone house.",
+     "Prenez le journal dans la maison en pierre."
+    ],
+    [
+     "Pegue o equipamento de mergulho no barco do píer.",
+     "Take the scuba gear from the boat at the jetty.",
+     "Prenez l’équipement de plongée dans le bateau du ponton."
+    ],
+    [
+     "Mergulhe no naufrágio do pino a leste do farol: a faca está com um esqueleto.",
+     "Dive to the wreck at the pin east of the lighthouse: the knife lies with a skeleton.",
+     "Plongez jusqu’à l’épave, à l’épingle à l’est du phare : le couteau est près d’un squelette."
+    ],
+    [
+     "Volte ao topo e procure o navio com o binóculo.",
+     "Go back up and look for the ship with your binoculars.",
+     "Remontez et cherchez le navire aux jumelles."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/haunted-lighthouse/"
@@ -219,9 +312,31 @@
     "La nuit, en solo, dès le chapitre 2"
    ],
    "c": [
-    "Procure a garagem aberta com luz vermelha e entre a pé. Estacione longe da porta. Beba com os dois metaleiros, responda bem e aceite a carona na van. No acampamento, espere o grupo juntar e olhe para a fogueira. Se morrer, coma de novo junto ao trono de tronco para tentar outra vez.",
-    "Look for the open garage with red light and walk in. Park away from the door. Drink with the two metalheads, keep it friendly and take the ride in the van. At the camp, wait for the group to gather and look into the fire. If you die, eat again at the tree-stump throne to retry.",
-    "Cherchez le garage ouvert à la lumière rouge et entrez à pied. Garez-vous loin de la porte. Buvez avec les deux métalleux, restez aimable et montez dans le van. Au campement, attendez que le groupe se rassemble et regardez dans le feu. Si vous mourez, mangez de nouveau près du trône en souche pour réessayer."
+    [
+     "Procure a garagem aberta com luz vermelha e estacione longe da porta.",
+     "Look for the open garage with red light and park away from the door.",
+     "Cherchez le garage ouvert à la lumière rouge et garez-vous loin de la porte."
+    ],
+    [
+     "Entre a pé.",
+     "Walk in.",
+     "Entrez à pied."
+    ],
+    [
+     "Beba com os dois metaleiros e responda bem.",
+     "Drink with the two metalheads and keep it friendly.",
+     "Buvez avec les deux métalleux et restez aimable."
+    ],
+    [
+     "Aceite a carona na van.",
+     "Take the ride in the van.",
+     "Montez dans le van."
+    ],
+    [
+     "No acampamento, espere o grupo juntar e olhe para a fogueira.",
+     "At the camp, wait for the group to gather and look into the fire.",
+     "Au campement, attendez que le groupe se rassemble et regardez dans le feu."
+    ]
    ],
    "f": [
     "https://www.gtaboss.gg/gta-6/guides/gta-6-circles-of-hell",
@@ -239,6 +354,11 @@
     "O GTA Boss diz a partir do Capítulo 2; o PowerPyx, qualquer capítulo.",
     "GTA Boss says from Chapter 2; PowerPyx says any chapter.",
     "GTA Boss indique dès le chapitre 2 ; PowerPyx, n’importe quel chapitre."
+   ],
+   "h": [
+    "Se morrer, coma de novo junto ao trono de tronco para tentar outra vez.",
+    "If you die, eat again at the tree-stump throne to retry.",
+    "Si vous mourez, mangez de nouveau près du trône en souche pour réessayer."
    ]
   },
   {
@@ -270,9 +390,41 @@
     "Chat : le jour. Incendies et cimetière : la nuit"
    ],
    "c": [
-    "Desligue o rádio e siga o miado pela cidade. O gato preto some em fumaça azul: veja isso duas vezes e durma uma noite depois de cada uma. Na terceira visita a Benson Rentals está aberta: escaneie a revista com o WAiNK (tatuagem) e siga o gato até o Pet Cemetery. À noite, acenda a última vela e faça carinho nele (Foco). Perto de Fairy Lane, por volta das 22h30, um celeiro pega fogo sozinho.",
-    "Turn the radio off and follow the meow around town. The black cat vanishes in blue smoke: see it twice and sleep a night after each. On the third visit Benson Rentals is open: scan the magazine with WAiNK (tattoo) and follow the cat to the Pet Cemetery. At night, light the last candle and pet him (Focus). Near Fairy Lane, around 22:30, a barn catches fire by itself.",
-    "Coupez la radio et suivez le miaulement en ville. Le chat noir disparaît dans une fumée bleue : il faut le voir deux fois et dormir une nuit après chacune. À la troisième visite, Benson Rentals est ouvert : scannez le magazine avec WAiNK (tatouage) et suivez le chat jusqu’au Pet Cemetery. La nuit, allumez la dernière bougie et caressez-le (Concentration). Près de Fairy Lane, vers 22 h 30, une grange prend feu toute seule."
+    [
+     "Desligue o rádio e siga o miado pela cidade.",
+     "Turn the radio off and follow the meow around town.",
+     "Coupez la radio et suivez le miaulement en ville."
+    ],
+    [
+     "Veja o gato preto sumir em fumaça azul e durma uma noite.",
+     "See the black cat vanish in blue smoke and sleep a night.",
+     "Voyez le chat noir disparaître dans une fumée bleue et dormez une nuit."
+    ],
+    [
+     "Veja o gato sumir pela segunda vez e durma outra noite.",
+     "See the cat vanish a second time and sleep another night.",
+     "Voyez le chat disparaître une deuxième fois et dormez une autre nuit."
+    ],
+    [
+     "Na terceira visita, entre na Benson Rentals, que está aberta, e escaneie a revista com o WAiNK (tatuagem).",
+     "On the third visit, enter Benson Rentals, now open, and scan the magazine with WAiNK (tattoo).",
+     "À la troisième visite, entrez chez Benson Rentals, désormais ouvert, et scannez le magazine avec WAiNK (tatouage)."
+    ],
+    [
+     "Siga o gato até o Pet Cemetery.",
+     "Follow the cat to the Pet Cemetery.",
+     "Suivez le chat jusqu’au Pet Cemetery."
+    ],
+    [
+     "À noite, acenda a última vela e faça carinho nele (Foco).",
+     "At night, light the last candle and pet him (Focus).",
+     "La nuit, allumez la dernière bougie et caressez-le (Concentration)."
+    ],
+    [
+     "Veja o celeiro que pega fogo sozinho perto de Fairy Lane, por volta das 22h30.",
+     "See the barn that catches fire by itself near Fairy Lane, around 22:30.",
+     "Voyez la grange qui prend feu toute seule près de Fairy Lane, vers 22 h 30."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/grayson-mystery/"
@@ -310,9 +462,21 @@
     "À toute heure"
    ],
    "c": [
-    "Entre pelos fundos e suba até o telhado: a caderneta de lá termina com o código 955214. O cofre cinza fica no térreo, em cima do arquivo.",
-    "Go in round the back and climb to the roof: the notepad there ends with the code 955214. The grey safe is on the ground floor, on top of the filing cabinet.",
-    "Entrez par l’arrière et montez jusqu’au toit : le carnet s’y termine par le code 955214. Le coffre gris est au rez-de-chaussée, sur le meuble à dossiers."
+    [
+     "Entre pelos fundos.",
+     "Go in round the back.",
+     "Entrez par l’arrière."
+    ],
+    [
+     "Suba até o telhado e leia a caderneta: ela termina com o código 955214.",
+     "Climb to the roof and read the notepad: it ends with the code 955214.",
+     "Montez jusqu’au toit et lisez le carnet : il se termine par le code 955214."
+    ],
+    [
+     "Abra o cofre cinza no térreo, em cima do arquivo.",
+     "Open the grey safe on the ground floor, on top of the filing cabinet.",
+     "Ouvrez le coffre gris au rez-de-chaussée, sur le meuble à dossiers."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/secret-houses/"
@@ -353,15 +517,37 @@
     "Rita : dès 21 h. Scarlet Sun : à toute heure"
    ],
    "c": [
-    "Rita, na casa roxa, comenta o que você já fez no jogo ($ 50 por leitura, cinco visitas). Com a Scarlet Sun, faça a leitura de $ 10, espere a mensagem dela e volte em solo: ela olha direto para você, a pessoa que joga. Se a banca dela não estiver em Grayson, procure no posto fechado a leste do Lake Tallaloko.",
-    "Rita, in the purple house, talks about what you have done in the game ($50 per reading, five visits). With Scarlet Sun, take the $10 reading, wait for her text and go back alone: she looks straight at you, the player. If her stand isn’t in Grayson, try the closed gas station east of Lake Tallaloko.",
-    "Rita, dans la maison violette, parle de ce que vous avez fait dans le jeu (50 $ la séance, cinq visites). Avec Scarlet Sun, prenez la séance à 10 $, attendez son message et revenez en solo : elle vous regarde, vous qui jouez. Si son stand n’est pas à Grayson, essayez la station-service fermée à l’est du Lake Tallaloko."
+    [
+     "Visite a Rita, na casa roxa: ela comenta o que você já fez no jogo ($ 50 por leitura, cinco visitas).",
+     "Visit Rita, in the purple house: she talks about what you have done in the game ($50 per reading, five visits).",
+     "Allez voir Rita, dans la maison violette : elle parle de ce que vous avez fait dans le jeu (50 $ la séance, cinq visites)."
+    ],
+    [
+     "Faça a leitura de $ 10 com a Scarlet Sun.",
+     "Take the $10 reading with Scarlet Sun.",
+     "Prenez la séance à 10 $ avec Scarlet Sun."
+    ],
+    [
+     "Espere a mensagem dela.",
+     "Wait for her text.",
+     "Attendez son message."
+    ],
+    [
+     "Volte em solo: ela olha direto para você, a pessoa que joga.",
+     "Go back alone: she looks straight at you, the player.",
+     "Revenez en solo : elle vous regarde, vous qui jouez."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/psychic/"
    ],
    "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-psychic-player-porch-1c2c1aff.webp",
-   "pag": "https://gtaplaybook.com/gta6/answers/psychic/"
+   "pag": "https://gtaplaybook.com/gta6/answers/psychic/",
+   "h": [
+    "Se a banca da Scarlet Sun não estiver em Grayson, procure no posto fechado a leste do Lake Tallaloko.",
+    "If Scarlet Sun’s stand isn’t in Grayson, try the closed gas station east of Lake Tallaloko.",
+    "Si le stand de Scarlet Sun n’est pas à Grayson, essayez la station-service fermée à l’est du Lake Tallaloko."
+   ]
   },
   {
    "id": "hyde",
@@ -392,9 +578,36 @@
     "En solo"
    ],
    "c": [
-    "Pegue um barco no píer ao sul da ilha e ande pela ilha: um dardo derruba você. Você acorda com uma coleira explosiva e alguém na sua caça. Pegue a pistola, procure armas nos pontos com luz e derrube o caçador com tiros de espingarda nas pernas. Pegue o rifle dele antes de ir à casa de barcos buscar as suas coisas.",
-    "Take a boat from the dock south of the island and walk inland: a dart knocks you out. You wake with an explosive collar and someone hunting you. Grab the pistol, look for guns at the lit spots and knock the hunter down with shotgun blasts to the legs. Take his rifle before you go to the boathouse for your gear.",
-    "Prenez un bateau au ponton au sud de l’île et marchez sur l’île : une fléchette vous endort. Vous vous réveillez avec un collier explosif et quelqu’un à vos trousses. Prenez le pistolet, cherchez des armes aux endroits éclairés et faites tomber le chasseur au fusil à pompe, en visant les jambes. Prenez son fusil avant d’aller récupérer vos affaires au hangar à bateaux."
+    [
+     "Pegue um barco no píer ao sul da ilha.",
+     "Take a boat from the dock south of the island.",
+     "Prenez un bateau au ponton au sud de l’île."
+    ],
+    [
+     "Ande pela ilha: um dardo derruba você, e você acorda com uma coleira explosiva e alguém na sua caça.",
+     "Walk inland: a dart knocks you out, and you wake with an explosive collar and someone hunting you.",
+     "Marchez sur l’île : une fléchette vous endort, et vous vous réveillez avec un collier explosif et quelqu’un à vos trousses."
+    ],
+    [
+     "Pegue a pistola e procure armas nos pontos com luz.",
+     "Grab the pistol and look for guns at the lit spots.",
+     "Prenez le pistolet et cherchez des armes aux endroits éclairés."
+    ],
+    [
+     "Derrube o caçador com tiros de espingarda nas pernas.",
+     "Knock the hunter down with shotgun blasts to the legs.",
+     "Faites tomber le chasseur au fusil à pompe, en visant les jambes."
+    ],
+    [
+     "Pegue o rifle dele.",
+     "Take his rifle.",
+     "Prenez son fusil."
+    ],
+    [
+     "Vá à casa de barcos buscar as suas coisas.",
+     "Go to the boathouse for your gear.",
+     "Allez récupérer vos affaires au hangar à bateaux."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/hyde-island/",
@@ -438,9 +651,21 @@
     "À toute heure"
    ],
    "c": [
-    "Entre nos contêineres e mexa no pacote com um olho pintado. Salve antes: as portas trancam. É um percurso de obstáculos de uns 7 minutos, com corredores, plataformas e um túnel alagado.",
-    "Enter the shipping containers and use the package with an eye painted on it. Save first: the doors lock. It is an obstacle course of about 7 minutes, with corridors, platforms and a flooded tunnel.",
-    "Entrez dans les conteneurs et touchez au colis orné d’un œil. Sauvegardez avant : les portes se verrouillent. C’est un parcours d’environ 7 minutes, avec couloirs, plateformes et tunnel inondé."
+    [
+     "Salve o jogo antes: as portas trancam.",
+     "Save first: the doors lock.",
+     "Sauvegardez avant : les portes se verrouillent."
+    ],
+    [
+     "Entre nos contêineres e mexa no pacote com um olho pintado.",
+     "Enter the shipping containers and use the package with an eye painted on it.",
+     "Entrez dans les conteneurs et touchez au colis orné d’un œil."
+    ],
+    [
+     "Passe pelo percurso de obstáculos, de uns 7 minutos, com corredores, plataformas e um túnel alagado.",
+     "Get through the obstacle course of about 7 minutes, with corridors, platforms and a flooded tunnel.",
+     "Terminez le parcours d’environ 7 minutes, avec couloirs, plateformes et tunnel inondé."
+    ]
    ],
    "f": [
     "https://www.gtaboss.gg/gta-6/guides/gta-6-mushroom-trip"
@@ -478,9 +703,21 @@
     "Dès le chapitre 3"
    ],
    "c": [
-    "Fale com o José no memorial Russo, em Downtown Vice City. Porta do bunker: 010317. Cofre: 2975. A foto do cofre leva à base da IAA.",
-    "Talk to José at the Russo memorial in Downtown Vice City. Bunker door: 010317. Safe: 2975. The photo in the safe leads to the IAA site.",
-    "Parlez à José au mémorial Russo, à Downtown Vice City. Porte du bunker : 010317. Coffre : 2975. La photo du coffre mène à la base de l’IAA."
+    [
+     "Fale com o José no memorial Russo, em Downtown Vice City.",
+     "Talk to José at the Russo memorial in Downtown Vice City.",
+     "Parlez à José au mémorial Russo, à Downtown Vice City."
+    ],
+    [
+     "Abra a porta do bunker com 010317.",
+     "Open the bunker door with 010317.",
+     "Ouvrez la porte du bunker avec 010317."
+    ],
+    [
+     "Abra o cofre com 2975: a foto dentro leva à base da IAA.",
+     "Open the safe with 2975: the photo inside leads to the IAA site.",
+     "Ouvrez le coffre avec 2975 : la photo à l’intérieur mène à la base de l’IAA."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/secret-bunker/",
@@ -520,9 +757,26 @@
     "Dès le chapitre 3"
    ],
    "c": [
-    "A escotilha no chão abre com 085355. Dentro há um tanque e um rifle. Para o bônus de Foco, salve e sente na cadeira diante da TV. Na recepção, digite 090607; no computador, entre como President Russo 0612.",
-    "The hatch in the ground opens with 085355. There is a tank and a rifle inside. For the Focus boost, save and sit in the chair facing the TV. At reception, enter 090607; on the computer, log in as President Russo 0612.",
-    "La trappe au sol s’ouvre avec 085355. Un char et un fusil sont à l’intérieur. Pour le bonus de Concentration, sauvegardez et asseyez-vous dans le fauteuil face à la télé. À la réception, tapez 090607 ; sur l’ordinateur, connectez-vous avec President Russo 0612."
+    [
+     "Abra a escotilha no chão com 085355. Dentro há um tanque e um rifle.",
+     "Open the hatch in the ground with 085355. There is a tank and a rifle inside.",
+     "Ouvrez la trappe au sol avec 085355. Un char et un fusil sont à l’intérieur."
+    ],
+    [
+     "Para o bônus de Foco, salve e sente na cadeira diante da TV.",
+     "For the Focus boost, save and sit in the chair facing the TV.",
+     "Pour le bonus de Concentration, sauvegardez et asseyez-vous dans le fauteuil face à la télé."
+    ],
+    [
+     "Na recepção, digite 090607.",
+     "At reception, enter 090607.",
+     "À la réception, tapez 090607."
+    ],
+    [
+     "No computador, entre como President Russo 0612.",
+     "On the computer, log in as President Russo 0612.",
+     "Sur l’ordinateur, connectez-vous avec President Russo 0612."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/secret-bunker/",
@@ -568,9 +822,26 @@
     "À tout moment de l’histoire"
    ],
    "c": [
-    "Invada o terreno com cercas verdes altas; leve um rifle ou espingarda para os drones e use o Foco para ver as minas no chão. Freddie manda você embora e depois escreve para testar as defesas de novo. Passe pela segunda vez e os furacões entram no clima do jogo.",
-    "Break into the compound with tall green fences; bring a rifle or shotgun for the drones and use Focus to see the landmines. Freddie sends you away and later texts you to test his defenses again. Get through the second time and hurricanes join the weather.",
-    "Entrez de force dans le terrain aux hautes clôtures vertes ; prenez un fusil pour les drones et utilisez la Concentration pour voir les mines. Freddie vous renvoie, puis vous écrit pour tester de nouveau ses défenses. Réussissez la seconde fois et les ouragans s’ajoutent à la météo."
+    [
+     "Leve um rifle ou espingarda para os drones.",
+     "Bring a rifle or shotgun for the drones.",
+     "Prenez un fusil pour les drones."
+    ],
+    [
+     "Invada o terreno com cercas verdes altas e use o Foco para ver as minas no chão.",
+     "Break into the compound with tall green fences and use Focus to see the landmines.",
+     "Entrez de force dans le terrain aux hautes clôtures vertes et utilisez la Concentration pour voir les mines."
+    ],
+    [
+     "Freddie manda você embora: espere ele escrever para testar as defesas de novo.",
+     "Freddie sends you away: wait for his text asking you to test his defenses again.",
+     "Freddie vous renvoie : attendez son message pour tester de nouveau ses défenses."
+    ],
+    [
+     "Passe pela segunda vez: os furacões entram no clima do jogo.",
+     "Get through the second time: hurricanes join the weather.",
+     "Réussissez la seconde fois : les ouragans s’ajoutent à la météo."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/hurricane/"
@@ -609,15 +880,27 @@
     "Après 22 h"
    ],
    "c": [
-    "Pule a grade da estrada e desça até a saída de esgoto com água verde. Entre devagar: quatro tartarugas e um rato ficam ao lado de duas caixas de pizza vazias. De dia só há as caixas.",
-    "Hop the guardrail and walk down to the sewer outlet with green water. Go in slowly: four turtles and a rat sit by two empty pizza boxes. By day there are only the boxes.",
-    "Enjambez la glissière et descendez jusqu’à la sortie d’égout à l’eau verte. Entrez lentement : quatre tortues et un rat sont près de deux boîtes de pizza vides. Le jour, il n’y a que les boîtes."
+    [
+     "Pule a grade da estrada e desça até a saída de esgoto com água verde.",
+     "Hop the guardrail and walk down to the sewer outlet with green water.",
+     "Enjambez la glissière et descendez jusqu’à la sortie d’égout à l’eau verte."
+    ],
+    [
+     "Entre devagar: quatro tartarugas e um rato ficam ao lado de duas caixas de pizza vazias.",
+     "Go in slowly: four turtles and a rat sit by two empty pizza boxes.",
+     "Entrez lentement : quatre tortues et un rat sont près de deux boîtes de pizza vides."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/easter-eggs/"
    ],
    "foto": "https://gtaplaybook.com/wp-content/uploads/2026/11/gtap-frame-beeld-easter-eggs-player-ninja-turtles-pizza-boxes-29a78882.webp",
-   "pag": "https://gtaplaybook.com/gta6/answers/easter-eggs/"
+   "pag": "https://gtaplaybook.com/gta6/answers/easter-eggs/",
+   "h": [
+    "De dia só há as caixas.",
+    "By day there are only the boxes.",
+    "Le jour, il n’y a que les boîtes."
+   ]
   },
   {
    "id": "caranguejo",
@@ -644,9 +927,26 @@
     "À toute heure"
    ],
    "c": [
-    "Ligue a energia no quadro atrás da casa principal. Entre no computador com CLEAVES e saia: o caranguejo se solta. Cofre: 0072. Barracão do píer: 0212.",
-    "Turn the power on at the box behind the main house. Log in to the computer with CLEAVES and log out: the crab breaks loose. Safe: 0072. Dock shack: 0212.",
-    "Remettez le courant au boîtier derrière la maison principale. Connectez-vous à l’ordinateur avec CLEAVES puis déconnectez-vous : le crabe se libère. Coffre : 0072. Cabane du ponton : 0212."
+    [
+     "Ligue a energia no quadro atrás da casa principal.",
+     "Turn the power on at the box behind the main house.",
+     "Remettez le courant au boîtier derrière la maison principale."
+    ],
+    [
+     "Entre no computador com CLEAVES e saia: o caranguejo se solta.",
+     "Log in to the computer with CLEAVES and log out: the crab breaks loose.",
+     "Connectez-vous à l’ordinateur avec CLEAVES puis déconnectez-vous : le crabe se libère."
+    ],
+    [
+     "Abra o cofre com 0072.",
+     "Open the safe with 0072.",
+     "Ouvrez le coffre avec 0072."
+    ],
+    [
+     "Abra o barracão do píer com 0212.",
+     "Open the dock shack with 0212.",
+     "Ouvrez la cabane du ponton avec 0212."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/easter-eggs/",
@@ -683,9 +983,16 @@
     "À toute heure"
    ],
    "c": [
-    "É o cargueiro azul. Dê a volta até a popa para ler Platypus IV, Liberty City e 290428.",
-    "It is the blue freighter. Go round to the stern to read Platypus IV, Liberty City and 290428.",
-    "C’est le cargo bleu. Faites le tour jusqu’à la poupe pour lire Platypus IV, Liberty City et 290428."
+    [
+     "Procure o cargueiro azul.",
+     "Look for the blue freighter.",
+     "Cherchez le cargo bleu."
+    ],
+    [
+     "Dê a volta até a popa para ler Platypus IV, Liberty City e 290428.",
+     "Go round to the stern to read Platypus IV, Liberty City and 290428.",
+     "Faites le tour jusqu’à la poupe pour lire Platypus IV, Liberty City et 290428."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/easter-eggs/"
@@ -718,9 +1025,16 @@
     "À toute heure"
    ],
    "c": [
-    "Suba no barco e olhe o GPS no leme: a costa desenhada parece a de Los Santos.",
-    "Step on the boat and look at the GPS at the helm: the coastline looks like Los Santos.",
-    "Montez à bord et regardez le GPS à la barre : la côte ressemble à celle de Los Santos."
+    [
+     "Suba no barco.",
+     "Step on the boat.",
+     "Montez à bord."
+    ],
+    [
+     "Olhe o GPS no leme: a costa desenhada parece a de Los Santos.",
+     "Look at the GPS at the helm: the coastline looks like Los Santos.",
+     "Regardez le GPS à la barre : la côte ressemble à celle de Los Santos."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/easter-eggs/"
@@ -755,9 +1069,11 @@
     "À toute heure"
    ],
    "c": [
-    "O chapéu de Red Dead Redemption 2 está de graça no telhado, ao lado do buraco 16. Também é vendido no Capítulo 2, na feira de quintal do pino ao sul de Port Gellhorn.",
-    "The hat from Red Dead Redemption 2 is free on the roof next to Hole 16. It is also sold in Chapter 2, at the yard sale south of Port Gellhorn.",
-    "Le chapeau de Red Dead Redemption 2 est gratuit sur le toit, à côté du trou 16. Il est aussi vendu au chapitre 2, au vide-grenier au sud de Port Gellhorn."
+    [
+     "Pegue o chapéu de Red Dead Redemption 2 no telhado, ao lado do buraco 16. É de graça.",
+     "Take the hat from Red Dead Redemption 2 on the roof next to Hole 16. It is free.",
+     "Prenez le chapeau de Red Dead Redemption 2 sur le toit, à côté du trou 16. Il est gratuit."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/easter-eggs/"
@@ -768,6 +1084,11 @@
     "Genuine Cowboy Hat",
     "Genuine Cowboy Hat",
     "Genuine Cowboy Hat"
+   ],
+   "h": [
+    "Também é vendido no Capítulo 2, na feira de quintal do pino ao sul de Port Gellhorn.",
+    "It is also sold in Chapter 2, at the yard sale at the pin south of Port Gellhorn.",
+    "Il est aussi vendu au chapitre 2, au vide-grenier de l’épingle au sud de Port Gellhorn."
    ]
   },
   {
@@ -803,15 +1124,32 @@
     "À toute heure"
    ],
    "c": [
-    "A pizza está no telhado de uma casa verde perto da Magnolia Rd. Em Capri, as duas casas cobertas de lona também são homenagem à série; dentro há gás venenoso. A de lona laranja e roxa guarda uma carta colecionável.",
-    "The pizza is on the roof of a green house near Magnolia Rd. In Capri, the two houses under fumigation tents are also a nod to the show; there is poison gas inside. The orange and purple one hides a collectible card.",
-    "La pizza est sur le toit d’une maison verte près de Magnolia Rd. À Capri, les deux maisons bâchées sont aussi un clin d’œil à la série ; du gaz toxique s’y trouve. Celle à bâche orange et violette cache une carte à collectionner."
+    [
+     "Veja a pizza no telhado de uma casa verde perto da Magnolia Rd.",
+     "See the pizza on the roof of a green house near Magnolia Rd.",
+     "Voyez la pizza sur le toit d’une maison verte près de Magnolia Rd."
+    ],
+    [
+     "Em Capri, veja as duas casas cobertas de lona, também em homenagem à série.",
+     "In Capri, see the two houses under fumigation tents, also a nod to the show.",
+     "À Capri, voyez les deux maisons bâchées, aussi un clin d’œil à la série."
+    ],
+    [
+     "Pegue a carta colecionável na casa de lona laranja e roxa.",
+     "Take the collectible card in the orange and purple house.",
+     "Prenez la carte à collectionner dans la maison à bâche orange et violette."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/breaking-bad/"
    ],
    "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-breaking-bad-player-pizza-roof-90be4bf0.webp",
-   "pag": "https://gtaplaybook.com/gta6/answers/breaking-bad/"
+   "pag": "https://gtaplaybook.com/gta6/answers/breaking-bad/",
+   "h": [
+    "Dentro das casas de lona há gás venenoso.",
+    "There is poison gas inside the tented houses.",
+    "Du gaz toxique se trouve dans les maisons bâchées."
+   ]
   },
   {
    "id": "walker",
@@ -838,9 +1176,21 @@
     "À toute heure"
    ],
    "c": [
-    "Arrombe a porta da garagem e desligue o alarme no painel à direita do carro antes de entrar nele. Refazer a pintura apaga o visual do filme.",
-    "Break in at the garage door and disarm the alarm on the panel to the right of the car before getting in. A respray removes the movie look.",
-    "Forcez la porte du garage et coupez l’alarme sur le panneau à droite de la voiture avant d’y monter. Une nouvelle peinture efface le look du film."
+    [
+     "Arrombe a porta da garagem.",
+     "Break in at the garage door.",
+     "Forcez la porte du garage."
+    ],
+    [
+     "Desligue o alarme no painel à direita do carro.",
+     "Disarm the alarm on the panel to the right of the car.",
+     "Coupez l’alarme sur le panneau à droite de la voiture."
+    ],
+    [
+     "Entre no carro.",
+     "Get in the car.",
+     "Montez dans la voiture."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/paul-walker-car/"
@@ -852,7 +1202,12 @@
     "Maibatsu ’97 Penumbra FF",
     "Maibatsu ’97 Penumbra FF"
    ],
-   "v": "maibatsu-97-penumbra-ff-homenagem-velozes-e-furiosos"
+   "v": "maibatsu-97-penumbra-ff-homenagem-velozes-e-furiosos",
+   "h": [
+    "Refazer a pintura apaga o visual do filme.",
+    "A respray removes the movie look.",
+    "Une nouvelle peinture efface le look du film."
+   ]
   },
   {
    "id": "gatos",
@@ -883,9 +1238,16 @@
     "À toute heure"
    ],
    "c": [
-    "Empurre a porta amarela da casa de fazenda: há gatos por todo lado e o dono morto na poltrona. No pino de Capri, levante o portão branco da garagem.",
-    "Push the yellow door of the farmhouse: there are cats everywhere and the owner lies dead in a chair. At the Capri pin, lift the white garage door.",
-    "Poussez la porte jaune de la ferme : des chats partout et le propriétaire mort dans son fauteuil. À l’épingle de Capri, ouvrez la porte blanche du garage."
+    [
+     "Empurre a porta amarela da casa de fazenda: há gatos por todo lado e o dono morto na poltrona.",
+     "Push the yellow door of the farmhouse: there are cats everywhere and the owner lies dead in a chair.",
+     "Poussez la porte jaune de la ferme : des chats partout et le propriétaire mort dans son fauteuil."
+    ],
+    [
+     "No pino de Capri, levante o portão branco da garagem.",
+     "At the Capri pin, lift the white garage door.",
+     "À l’épingle de Capri, ouvrez la porte blanche du garage."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/secret-houses/"
@@ -935,9 +1297,31 @@
     "Dès le chapitre 2"
    ],
    "c": [
-    "Leia os cartazes no escritório do Starlet Motel. Depois entre pela fresta dos fundos no depósito em frente à oficina do Moses, o pino mais ao sul, e veja as fotos nos armários. Os outros pinos são as três pessoas. Avise a linha de denúncias em cada lugar e espere a ligação.",
-    "Read the posters in the Starlet Motel office. Then crawl through the gap at the back of the warehouse by Moses’ garage, the southernmost pin, and look at the photos in the lockers. The other pins are the three people. Report each one to the tip line and wait for the call.",
-    "Lisez les affiches dans le bureau du Starlet Motel. Passez ensuite par la brèche à l’arrière de l’entrepôt près du garage de Moses, l’épingle la plus au sud, et regardez les photos dans les casiers. Les autres épingles sont les trois personnes. Prévenez la ligne de signalement à chaque endroit et attendez l’appel."
+    [
+     "Leia os cartazes no escritório do Starlet Motel.",
+     "Read the posters in the Starlet Motel office.",
+     "Lisez les affiches dans le bureau du Starlet Motel."
+    ],
+    [
+     "Entre pela fresta dos fundos no depósito em frente à oficina do Moses, o pino mais ao sul.",
+     "Crawl through the gap at the back of the warehouse by Moses’ garage, the southernmost pin.",
+     "Passez par la brèche à l’arrière de l’entrepôt près du garage de Moses, l’épingle la plus au sud."
+    ],
+    [
+     "Veja as fotos nos armários.",
+     "Look at the photos in the lockers.",
+     "Regardez les photos dans les casiers."
+    ],
+    [
+     "Vá aos outros pinos, que são as três pessoas, e avise a linha de denúncias em cada lugar.",
+     "Go to the other pins, which are the three people, and report each one to the tip line.",
+     "Allez aux autres épingles, qui sont les trois personnes, et prévenez la ligne de signalement à chaque endroit."
+    ],
+    [
+     "Espere a ligação.",
+     "Wait for the call.",
+     "Attendez l’appel."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/missing-persons/"
@@ -970,9 +1354,26 @@
     "Le jour, avec Jason"
    ],
    "c": [
-    "Se ouvir música, o lutador está em casa. Bata na porta do trailer, jogue uma garrafa nele e bata de novo para começar a luta. Vença e pegue a máscara dentro do trailer.",
-    "If you hear music, the wrestler is home. Knock on the trailer, throw a bottle at it and knock again to start the fight. Win and take the mask from inside the trailer.",
-    "Si vous entendez de la musique, le catcheur est là. Frappez à la caravane, lancez une bouteille dessus et frappez de nouveau pour lancer le combat. Gagnez et prenez le masque dans la caravane."
+    [
+     "Bata na porta do trailer.",
+     "Knock on the trailer.",
+     "Frappez à la caravane."
+    ],
+    [
+     "Jogue uma garrafa nele.",
+     "Throw a bottle at it.",
+     "Lancez une bouteille dessus."
+    ],
+    [
+     "Bata de novo para começar a luta.",
+     "Knock again to start the fight.",
+     "Frappez de nouveau pour lancer le combat."
+    ],
+    [
+     "Vença e pegue a máscara dentro do trailer.",
+     "Win and take the mask from inside the trailer.",
+     "Gagnez et prenez le masque dans la caravane."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/backyard-wrestling/"
@@ -983,6 +1384,11 @@
     "Luchador Mask",
     "Luchador Mask",
     "Luchador Mask"
+   ],
+   "h": [
+    "Se ouvir música, o lutador está em casa.",
+    "If you hear music, the wrestler is home.",
+    "Si vous entendez de la musique, le catcheur est là."
    ]
   },
   {
@@ -1010,9 +1416,16 @@
     "À toute heure"
    ],
    "c": [
-    "Cuidado com os contrabandistas armados no pátio. Mire no papagaio e pergunte pelo dinheiro duas vezes: ele grita “Generator!”. O dinheiro está na ventilação ao lado do gerador amarelo.",
-    "Watch out for armed smugglers in the yard. Lock on to the parrot and ask about the cash twice: it squawks “Generator!”. The money is behind the vent next to the yellow generator.",
-    "Attention aux contrebandiers armés dans la cour. Visez le perroquet et demandez-lui deux fois où est l’argent : il crie « Generator ! ». L’argent est derrière la grille à côté du générateur jaune."
+    [
+     "Mire no papagaio e pergunte pelo dinheiro duas vezes: ele grita “Generator!”.",
+     "Lock on to the parrot and ask about the cash twice: it squawks “Generator!”.",
+     "Visez le perroquet et demandez-lui deux fois où est l’argent : il crie « Generator ! »."
+    ],
+    [
+     "Pegue o dinheiro na ventilação ao lado do gerador amarelo.",
+     "Take the money behind the vent next to the yellow generator.",
+     "Prenez l’argent derrière la grille à côté du générateur jaune."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/talking-parrot/"
@@ -1023,6 +1436,11 @@
     "$ 1.359 na ventilação e $ 940 no cofre, no teste do guia",
     "$1,359 in the vent and $940 in the safe, in the guide’s run",
     "1 359 $ derrière la grille et 940 $ dans le coffre, lors du test du guide"
+   ],
+   "h": [
+    "Cuidado com os contrabandistas armados no pátio.",
+    "Watch out for armed smugglers in the yard.",
+    "Attention aux contrebandiers armés dans la cour."
    ]
   },
   {
@@ -1050,9 +1468,16 @@
     "La nuit, quand les lumières sont allumées"
    ],
    "c": [
-    "Fica enfeitada o ano todo. Na frente há uma lancha de Natal e, no quintal, um poodle fantasiado. Não dá para entrar na casa.",
-    "It is decorated all year. There is a Christmas speedboat out front and a dressed-up poodle in the back yard. You can’t go inside.",
-    "Elle est décorée toute l’année. Un bateau de Noël est devant et un caniche costumé se trouve dans le jardin. On ne peut pas entrer."
+    [
+     "Veja a lancha de Natal na frente da casa.",
+     "See the Christmas speedboat in front of the house.",
+     "Voyez le bateau de Noël devant la maison."
+    ],
+    [
+     "Veja o poodle fantasiado no quintal.",
+     "See the dressed-up poodle in the back yard.",
+     "Voyez le caniche costumé dans le jardin."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/christmas/"
@@ -1064,7 +1489,12 @@
     "Rudolph Tao speedboat",
     "Bateau Rudolph Tao"
    ],
-   "v": "rudolph-tao-nagasaki"
+   "v": "rudolph-tao-nagasaki",
+   "h": [
+    "Fica enfeitada o ano todo. Não dá para entrar na casa.",
+    "It is decorated all year. You can’t go inside.",
+    "Elle est décorée toute l’année. On ne peut pas entrer."
+   ]
   },
   {
    "id": "aviao",
@@ -1095,9 +1525,21 @@
     "À toute heure"
    ],
    "c": [
-    "A caderneta está junto ao nariz do avião laranja e branco. Ela leva ao iate UNDAUNTED, no pino do mar, a oeste de Bobcat Key: mergulhe logo abaixo dele.",
-    "The notepad is by the nose of the orange and white plane. It leads to the UNDAUNTED yacht at the pin out at sea, west of Bobcat Key: dive right below it.",
-    "Le carnet est près du nez de l’avion orange et blanc. Il mène au yacht UNDAUNTED, à l’épingle en mer, à l’ouest de Bobcat Key : plongez juste en dessous."
+    [
+     "Leia a caderneta junto ao nariz do avião laranja e branco.",
+     "Read the notepad by the nose of the orange and white plane.",
+     "Lisez le carnet près du nez de l’avion orange et blanc."
+    ],
+    [
+     "Vá ao iate UNDAUNTED, no pino do mar, a oeste de Bobcat Key.",
+     "Go to the UNDAUNTED yacht at the pin out at sea, west of Bobcat Key.",
+     "Allez au yacht UNDAUNTED, à l’épingle en mer, à l’ouest de Bobcat Key."
+    ],
+    [
+     "Mergulhe logo abaixo dele.",
+     "Dive right below it.",
+     "Plongez juste en dessous."
+    ]
    ],
    "f": [
     "https://gtaplaybook.com/gta6/answers/crashed-plane/"

@@ -506,6 +506,9 @@ window.TEXTOS = {
   // guia, segredos e sobre
   'Toque em um pino para ver onde está.': ['Tap a pin to see where it is.', 'Touchez une épingle pour voir où il est.'], 'Marque o que você já pegou.': ['Tick the ones you already have.', 'Cochez ceux que vous avez déjà.'],
   'Próxima etapa:': ['Next step:', 'Étape suivante :'],
+  // segredos: passo a passo
+  'Passos: {} de {}': ['Steps: {} of {}', 'Étapes : {} sur {}'], '{} passo': ['{} step', '{} étape'], '{} passos': ['{} steps', '{} étapes'], 'Dica:': ['Tip:', 'Astuce :'], 'Segredo achado!': ['Secret found!', 'Secret trouvé !'],
+  'Você vai desmarcar os segredos achados e os passos feitos. O resto não muda.': ['This will untick the secrets you found and the steps you did. Nothing else changes.', 'Vous allez décocher les secrets trouvés et les étapes faites. Le reste ne change pas.'],
   // mapa
   'Filtros, {} em uso': ['Filters, {} in use', 'Filtres, actifs : {}'],
   // CARTAS: em francês, 0 e 1 pedem singular (estas frases exatas vencem o modelo com {})
