@@ -1,26 +1,9 @@
 /* ---- segredos ---- */
-.sg-topo{padding:20px 18px 18px;border-radius:var(--r);background:none}
-.sg-topo h2{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1;outline:0}.sg-topo>p{color:var(--muted);margin:4px 0 14px;font-size:15px}
-.sg-topo .pt{min-height:0;margin-bottom:8px}.sg-topo .pt strong{font-size:17px!important}.sg-topo progress{width:100%}.sg-topo progress::-webkit-progress-value{background:var(--sol)}
-.sg-topo .bt{display:flex;align-items:center;justify-content:center;gap:9px}
-:is(.sg-ic,.sg-fundo,.gaviso>svg){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.sg-ic{width:20px;height:20px;flex:none}
-.sg-tipos{display:flex;gap:8px;overflow-x:auto;margin:10px -12px 12px!important;padding:2px 12px;scrollbar-width:none;max-width:none!important}.sg-tipos::-webkit-scrollbar{display:none}
-.sg-l{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.sg-i{position:relative;border-radius:var(--r);background:var(--surface);overflow:hidden}.sg-abre{display:block;width:100%;text-align:left}.sg-abre:focus-visible{outline-offset:-3px;border-radius:var(--r)}
-.sg-foto{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(110% 120% at 80% 0,#8f6bff4d,transparent 70%),var(--surface-2);display:grid;place-items:center;color:#bdb1ff}
-.sg-foto.t-fantasma{color:#89f5e3}.sg-foto.t-mito{color:#a8ee7c}.sg-foto.t-cultura{color:#ffab84}.sg-foto.t-curioso{color:#ffd23f}
-.sg-fundo{width:26%;max-width:72px;opacity:.7}.sg-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.sg-foto img.ok{opacity:1}
-.sg-tx{display:block;padding:12px 64px 14px 16px}.sg-tx strong{display:block;font-size:17px;line-height:1.25}.sg-tx>span{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:3px}
-.sg-ok{position:absolute;right:8px;bottom:12px;cursor:pointer}.sg-ok input{appearance:none;display:block;width:48px;height:48px;border-radius:50%;position:relative;cursor:pointer}
-.sg-ok input::before{content:"";position:absolute;inset:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--linef);background:center/17px no-repeat}
-.sg-ok input:checked::before{box-shadow:none;background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23210a18' stroke-width='3'/%3E%3C/svg%3E")}.sg-gr{margin-top:14px}.sg-gr .sg-i{background:var(--surface-2)}
-.sg-g .sg-foto{border-radius:var(--r)}.sg-g{margin-bottom:14px}.sg-sub{display:flex;align-items:center;gap:7px}
-.sg-mini{width:92px;border-radius:12px;overflow:hidden;display:grid;place-items:center;align-self:center;color:var(--focus)}.sg-mini .sg-foto{width:100%}span.sg-mini{width:52px;height:52px;background:var(--surface-2)}
 .pino.segredo i{background:#89f5e3;border-color:#fff;color:#0d0c1a}.pino.segredo.feito i{background:var(--ok);color:#07351f}.pino.segredo.vez{z-index:4}.pino.segredo.vez i{background:var(--accent);scale:1.2}
 .pino.sel.segredo i{background:var(--accent)}.pino.sel.segredo .sg-ic{rotate:45deg;width:24px;height:24px}.pino.junto.segredo i{color:var(--text);background:radial-gradient(circle,#141b22 0 15px,#0000 16px),var(--anel)}
 /* cinco abas em telas estreitas */
 @media (max-width:359px){.abas button{font-size:11px;letter-spacing:-.01em}.abas svg{padding-inline:12px!important}}
-@media (min-width:900px){.abas{grid-auto-columns:104px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{grid-auto-columns:88px;translate:-24px}.sg-tipos{margin-inline:auto!important;padding-inline:0;max-width:1080px!important;flex-wrap:wrap}}
+@media (min-width:900px){.abas{grid-auto-columns:104px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{grid-auto-columns:88px;translate:-24px}}
 
 /* ---- minhas fotos ---- */
 .al-bt{display:flex;align-items:center;width:100%;margin:0 0 8px;padding:10px 16px 10px 14px;border-radius:var(--r);background:var(--surface);text-align:left}
@@ -29,7 +12,6 @@
 .al-tx{flex:1;min-width:0;display:grid;line-height:1.3}.al-tx b{font-size:16px}.al-tx small{font-size:13px;color:var(--muted)}.al-vai{font-size:24px;color:var(--muted)}
 
 .confirma{z-index:99}
-@media (prefers-reduced-motion:reduce){.sg-foto img{transition:none}}
 @media (min-width:900px){.sg-tipos .chip{display:flex;min-height:44px;padding:0 14px;gap:7px;border-radius:999px}}
 #cartao[data-sg] .tx small{white-space:normal;overflow:visible}
 /* 1 abas x marca com a ficha aberta, 1024–1199 */
@@ -39,19 +21,10 @@
 @media (min-width:900px){.cartas>.cq-bt{grid-row:2}.cartas>.doa{grid-row:2}.cartas>.al-bt{grid-row:3}}
 @media (min-width:900px) and (max-width:1023px){.aba-cartas:has(~.folha[open])>.cartas>:is(.cq-bt,.doa,.al-bt){grid-row:auto}}
 /* 5 tablet: filtros de segredos alinhados aos cartões */
-@media (min-width:785px) and (max-width:899px){.sg-tipos{margin-inline:calc((100% - 760px)/2) -12px!important;padding-inline:0;gap:6px}}
 /* 6 mouse */
-@media (hover:hover){.sg-i:not(.achado):has(.sg-abre:hover),.al-bt:hover{background:var(--surface-2)}.sg-i,.al-bt{transition:background-color .15s}.sg-gr .sg-i:not(.achado):has(.sg-abre:hover){background:#3a3655}.sg-ok input:not(:checked):hover::before{box-shadow:inset 0 0 0 2px var(--accent)}}
-/* 7 foco do cartão de segredo inteiro */
-.sg-i:has(.sg-abre:focus-visible){outline:2px solid var(--focus);outline-offset:2px}.sg-abre:focus-visible{outline:0}
+@media (hover:hover){.al-bt:hover{background:var(--surface-2)}.al-bt{transition:background-color .15s}}
 
-/* 1 ficha */
-.sg-g.heroi{margin:0 -16px 14px}.sg-g.heroi .sg-foto{border-radius:0;max-height:42dvh;width:100%}
-/* 2 achado como na Lista */
-.sg-i.achado{background:#231a2e}.sg-i.achado strong{color:var(--text)}.sg-i.achado .sg-foto{filter:grayscale(1) brightness(.6)}
 /* 3 cartao geral 320 */
 #cartao[data-sg] .tx small{-webkit-line-clamp:none}
-/* 8 topo dos segredos */
-.sg-topo>p{text-wrap:balance}
 /* 9 entrada do album igual a Conquistas */
 .al-bt{min-height:64px;padding-left:12px;gap:12px}

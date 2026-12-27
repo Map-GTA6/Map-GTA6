@@ -772,13 +772,12 @@ ${hMinhaFoto(v)}
   $('folha-c').addEventListener('scroll', e => folha.classList.toggle('rolou', e.target.scrollTop > 260), { passive: true }); // na carta, o topo ganha fundo quando o texto chega nele
   function hSobre() {
     const n = f => V.filter(f).length, d = /^(\d{4})-(\d\d)-(\d\d)/.exec(D.atualizado_em || '');
-    return `<h2 id="folha-t" tabindex="-1">Sobre os dados</h2><p class="nota sb-data"><span>Atualizado em</span> <span>${d ? IDIOMA.id === 'en' ? new Date(d[0]).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : `${d[3]}/${d[2]}/${d[1]}` : 'não informado'}</span></p>
-<p class="alerta neutro">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.</p>
+    return `<h2 id="folha-t" tabindex="-1">Sobre</h2><p class="nota sb-data"><span>Atualizado em</span> <span>${d ? IDIOMA.id === 'en' ? new Date(d[0]).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : `${d[3]}/${d[2]}/${d[1]}` : 'não informado'}</span></p>
+<p class="nota sb-nof">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.</p>
 <section class="sb-cx sb-doa"><h3>Apoie o projeto</h3><p>O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.</p><p><a class="bt grande forte apoio" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><span>Apoiar no Ko-fi</span><span class="so-leitor"> (abre em outra aba)</span></a></p></section>
 <section class="sb-cx"><h3>Seu progresso</h3><p>Fica só neste aparelho e neste navegador. Limpar os dados do navegador apaga tudo, inclusive as suas fotos.</p>${window.PWA && PWA.limpaSozinho() ? '<p class="sb-7">No iPhone e no iPad, o Safari pode apagar tudo se você passar 7 dias sem abrir o site. Instale o app ou salve uma cópia.</p>' : ''}${hCopia()}</section>
-<div data-instala></div><div data-versao></div>
-<label class="op"><input type="checkbox" data-spoiler ${E.spoiler ? 'checked' : ''}> <span>Mostrar sempre os nomes de missão</span></label>
-${dob('De onde vêm', `<p>${esc(D.aviso || 'De resumos de busca de guias publicados na internet.')}</p><p>Nem tudo foi conferido nas páginas originais e nada foi conferido dentro do jogo. Pode haver erro.</p>
+<div class="sb-gr"><div data-instala></div><div data-versao></div><label class="op"><input type="checkbox" data-spoiler ${E.spoiler ? 'checked' : ''}> <span>Mostrar sempre os nomes de missão</span></label></div>
+<h3 class="sb-gt">Sobre os dados</h3><div class="sb-gr">${dob('De onde vêm', `<p>${esc(D.aviso || 'De resumos de busca de guias publicados na internet.')}</p><p>Nem tudo foi conferido nas páginas originais e nada foi conferido dentro do jogo. Pode haver erro.</p>
 <p>A lista pode estar incompleta: aqui há ${V.length} veículos, e os guias divergem sobre o total.</p>`)}
 ${dob('O que falta', `<ul class="pontos"><li>${n(v => !tem(v))} sem posição no mapa e ${n(v => v.reg === SEM)} sem região conhecida.</li><li>${n(v => v.registro == null)} sem preço de registro e ${n(v => v.venda == null)} sem preço de venda.</li><li>${n(v => (v.missao_status || 'desconhecido') === 'desconhecido')} sem informação sobre missão.</li><li>${n(v => !v.seguranca)} sem informação de segurança.</li><li>${n(semFoto)} sem foto; no lugar aparece uma ilustração da categoria.</li></ul><p>Quando não sabemos, aparece “não informado” ou “local desconhecido”.</p>`)}
 ${dob('Selos', `<dl class="selos"><dt>${selo('confirmado')}</dt><dd>Mais de uma fonte diz o mesmo. Uma pode ter copiado a outra; não quer dizer conferido no jogo.</dd><dt>${selo('provavel')}</dt><dd>Uma fonte só, ou fontes com alguma diferença.</dd><dt>${selo('nao_verificado')}</dt><dd>Sem local claro ou com informação em conflito.</dd></dl>`)}
@@ -787,7 +786,7 @@ ${cartas ? dob('Cartas colecionáveis', cartas.hSobre()) : ''}
 ${dob('Preços', `<p>“Venda (tela do jogo)” é o valor lido no painel de escaneamento, no lugar onde o veículo aparece. Não é o valor em estado perfeito, e guias às vezes dão outro bem maior; quando há, ele aparece como “guia”. “Venda (perfeito)” só aparece quando a fonte diz que o valor é do veículo sem danos. Nos outros casos fica “Venda”, com o aviso de que o estado não foi informado. Danos reduzem o valor.</p>`)}
 ${window.MAPA_OFF ? dob('Visitas', '<p>O site conta as visitas com o Cloudflare Web Analytics, sem cookies. Ele recebe dados técnicos, como país e tipo de navegador. O que você marca e as suas fotos não são enviados.</p>') : ''}
 ${dob('Fotos', `<p>As fotos vêm dos sites citados embaixo de cada uma e ${window.FOTOS_OFF ? 'ficam guardadas só neste aparelho depois de vistas ou baixadas; antes disso precisam de internet' : 'precisam de internet'}. As que você adiciona ficam só neste aparelho, funcionam sem internet e aparecem no lugar das do site.</p><div data-fotos-off></div>`)}
-${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
+${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
   }
   function desenhaFolha(topo) {
     const t = topoFolha(); if (!t) return;
@@ -795,8 +794,8 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
     const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.matches('.dob>summary') ? `[data-dob="${at.parentNode.dataset.dob}"]>summary` : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : at.dataset.s ? `[data-s="${at.dataset.s}"]` : at.dataset.smarca ? `[data-smarca="${at.dataset.smarca}"]` : '';
     c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'conquistas' ? conq.folha() + '<h3>Cópia do progresso</h3>' + hCopia() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids) : t.tipo === 'segredo' ? segredos.hSegredo(t.id) : t.tipo === 'segredos' ? segredos.hGrupo(t.ids)
       : `<h2 id="folha-t" tabindex="-1">${plural(t.ids.length, 'veículo', 'veículos')} nesta área</h2><p class="nota">Estes veículos ficam no mesmo lugar ou muito perto uns dos outros.</p><ul class="itens">${t.ids.map(i => POR.get(i)).sort(porNome).map(linha).join('')}</ul>`;
-    c.querySelectorAll('.dob').forEach(e => { e.open = abertas.includes(e.dataset.dob); });
     FOTOS.observa(c); if (window.FOTOS_OFF) FOTOS_OFF.desenha(); if (window.INSTALA) INSTALA.desenha();
+    if (!topo) c.querySelectorAll('.dob').forEach(e => { e.open = abertas.includes(e.dataset.dob); }); // depois de INSTALA, que põe as gavetas dela e já abre a que importa
     $('folha-volta').hidden = pilha.length < 2; marcaAberto();
     c.scrollTop = topo ? t.st || 0 : st;
     if (topo) $('folha-t').focus({ preventScroll: true });

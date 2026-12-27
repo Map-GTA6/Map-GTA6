@@ -209,7 +209,6 @@ window.TEXTOS = {
   "Capítulos": ["Chapters", "Chapitres"],
   "Capítulo {}": ["Chapter {}", "Chapitre {}"],
   "Capítulo {}: {} de {} feitas": ["Chapter {}: {} of {} done", "Chapitre {} : {} sur {} faites"],
-  "Escolha o seu capítulo": ["Pick your chapter", "Choisissez votre chapitre"],
   "Você vê o que some quando ele acaba e o que vale a pena fazer.": ["You see what goes away when it ends and what is worth doing.", "Vous voyez ce qui disparaît à la fin et ce qui vaut le coup."],
   "Os outros ficam escondidos, para não dar spoiler.": ["The others stay hidden, so nothing is spoiled.", "Les autres restent cachés, pour éviter les spoilers."],
   "Acaba na missão": ["Ends with the mission", "Se termine avec la mission"],
@@ -503,5 +502,8 @@ window.TEXTOS = {
   'Salve uma cópia e recupere no app instalado.': ['Save a backup and restore it in the installed app.', 'Enregistrez une copie de votre progression, puis restaurez-la dans l’appli installée.'], 'Salvar uma cópia': ['Save a backup', 'Enregistrer une copie'],
   'No iPhone e no iPad, o Safari pode apagar tudo se você passar 7 dias sem abrir o site.': ['On iPhone and iPad, Safari may delete everything if you go 7 days without opening the site.', 'Sur iPhone et iPad, Safari peut tout effacer si vous n’ouvrez pas le site pendant 7 jours.'], 'Instale o app ou salve uma cópia.': ['Install the app or save a backup.', 'Installez l’appli ou enregistrez une copie.'],
   // tela vazia só por causa da busca; observação da venda na ficha
-  'Nenhum resultado para “{}”.': ['No results for “{}”.', 'Aucun résultat pour « {} ».'], 'Venda: estado do veículo não informado pela fonte.': ['Sale: vehicle condition not stated by the source.', 'Vente : état du véhicule non précisé par la source.']
+  'Nenhum resultado para “{}”.': ['No results for “{}”.', 'Aucun résultat pour « {} ».'], 'Venda: estado do veículo não informado pela fonte.': ['Sale: vehicle condition not stated by the source.', 'Vente : état du véhicule non précisé par la source.'],
+  // guia, segredos e sobre
+  'Toque em um pino para ver onde está.': ['Tap a pin to see where it is.', 'Touchez une épingle pour voir où il est.'], 'Marque o que você já pegou.': ['Tick the ones you already have.', 'Cochez ceux que vous avez déjà.'],
+  'Próxima:': ['Next:', 'Suivante :']
 };
