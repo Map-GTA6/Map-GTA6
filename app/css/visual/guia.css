@@ -148,3 +148,10 @@
 }
 @media (hover:hover){.gcaps button:not([aria-pressed=true]):hover{background:var(--surface-3)}.gi label:hover input:not(:checked)::before,.sg-ok input:not(:checked):hover::before{box-shadow:inset 0 0 0 2px var(--accent)}.gi-pe a:hover{color:var(--text)}.sg-abre:hover img{scale:1.03}}
 @media (prefers-reduced-motion:reduce){.gi.agora,.gi.agora input::before,.guia{animation:none!important}.sg-foto img{transition:none}.sg-abre:hover img{scale:none}}
+
+/* a próxima diz o nome; o cartão do segredo mostra mais foto e tem borda */
+.vez label{flex-wrap:wrap;row-gap:0}.vez label .so-leitor{position:static;width:auto;height:auto;margin:0 0 0 32px;clip-path:none;overflow:visible;flex:0 0 calc(100% - 32px);color:var(--accent);font-size:var(--t-nota);font-weight:700;line-height:18px}.vez>p:not(.gi-ate){color:var(--text)}
+.vez label .so-leitor~strong{flex-basis:0}
+.sg-abre::before{padding-top:75%}.sg-i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f;pointer-events:none}
+@media (min-width:320px){.guia .pt{flex-wrap:nowrap}.guia .pt strong{flex:1;min-width:0;line-height:1.2}.guia .pt .gseg{flex:none}}
+.gi label{padding-block:4px}.gcomo{margin-top:var(--e4);padding-left:0}

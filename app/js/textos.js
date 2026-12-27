@@ -499,13 +499,13 @@ window.TEXTOS = {
   'Copie o link e abra no Chrome para guardar o que marcar e usar sem internet.': ['Copy the link and open it in Chrome to keep what you tick and use it offline.', 'Copiez le lien et ouvrez-le dans Chrome pour garder votre progression et l’utiliser hors ligne.'],
   'Copiar link': ['Copy link', 'Copier le lien'],
   'Instalar app: toque em Compartilhar e depois em “Adicionar à Tela de Início”.': ['Install app: tap Share, then “Add to Home Screen”.', 'Installer l’appli : touchez Partager, puis « Sur l’écran d’accueil ».'],
-  'Salve uma cópia e recupere no app instalado.': ['Save a backup and restore it in the installed app.', 'Enregistrez une copie de votre progression, puis restaurez-la dans l’appli installée.'], 'Salvar uma cópia': ['Save a backup', 'Enregistrer une copie'],
+  'Salve uma cópia e recupere no app instalado.': ['Save a backup and restore it in the installed app.', 'Enregistrez une copie de votre progression, puis restaurez‑la dans l’appli installée.'], 'Salvar uma cópia': ['Save a backup', 'Enregistrer une copie'],
   'No iPhone e no iPad, o Safari pode apagar tudo se você passar 7 dias sem abrir o site.': ['On iPhone and iPad, Safari may delete everything if you go 7 days without opening the site.', 'Sur iPhone et iPad, Safari peut tout effacer si vous n’ouvrez pas le site pendant 7 jours.'], 'Instale o app ou salve uma cópia.': ['Install the app or save a backup.', 'Installez l’appli ou enregistrez une copie.'],
   // tela vazia só por causa da busca; observação da venda na ficha
   'Nenhum resultado para “{}”.': ['No results for “{}”.', 'Aucun résultat pour « {} ».'], 'Venda: estado do veículo não informado pela fonte.': ['Sale: vehicle condition not stated by the source.', 'Vente : état du véhicule non précisé par la source.'],
   // guia, segredos e sobre
   'Toque em um pino para ver onde está.': ['Tap a pin to see where it is.', 'Touchez une épingle pour voir où il est.'], 'Marque o que você já pegou.': ['Tick the ones you already have.', 'Cochez ceux que vous avez déjà.'],
-  'Próxima:': ['Next:', 'Suivante :'],
+  'Próxima etapa:': ['Next step:', 'Étape suivante :'],
   // mapa
   'Filtros, {} em uso': ['Filters, {} in use', 'Filtres, actifs : {}'],
   // CARTAS: em francês, 0 e 1 pedem singular (estas frases exatas vencem o modelo com {})

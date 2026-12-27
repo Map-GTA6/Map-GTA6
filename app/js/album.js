@@ -82,7 +82,7 @@ ${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="butt
       vis.querySelector('.ed-dica').textContent = ''; mostra(i); if (!vis.open) { vis.showModal(); dispatchEvent(new Event('camada')); }
     }
     const fechaVis = () => { if (vis && vis.open) vis.close(); };
-    const passa = d => { const f = atual && fotos[fotos.indexOf(atual) + d]; if (f) mostra(f.id); };
+    const passa = d => { const f = atual && fotos[fotos.indexOf(atual) + d]; if (f) { vis.querySelector('.ed-dica').textContent = ''; mostra(f.id); } };
     function baixa() {
       const f = atual, a = new File([f.g], `map-gta6-foto-${f.id}.jpg`, { type: 'image/jpeg' }), diz = t => { vis.querySelector('.ed-dica').textContent = t; };
       const link = () => { const u = URL.createObjectURL(a), l = document.createElement('a'); l.href = u; l.download = a.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); diz(matchMedia('(pointer: coarse)').matches ? 'Se a foto não apareceu nos downloads, abra o app no Safari ou no Chrome.' : 'Foto salva nos downloads.'); };

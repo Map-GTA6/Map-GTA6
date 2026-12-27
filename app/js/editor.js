@@ -279,7 +279,7 @@
         q.width = q.height = 1;
       }
       if (fk) { const e = p.querySelector(fk); if (e) e.focus({ preventScroll: true }); }
-      $('.ed-dica').textContent = !usou.has(ferr) && DICA[ferr] || ''; pede();
+      $('.ed-dica').textContent = !usou.has(ferr) && (ferr !== 'texto' || st.textos.some(t => t.t.trim())) && DICA[ferr] || ''; pede();
     }
     const fecha = () => { cancelAnimationFrame(quadro); removeEventListener('resize', pede); dlg.close(); dlg.remove(); dlg = null; window.Editor.volta = null; clearTimeout(somePonta); for (const c of [base, cort, foto, area && area.c, ...[...minis.values()].map(m => m.c)]) if (c) c.width = c.height = 1; if (img.close) img.close(); dispatchEvent(new Event('camada')); };
     const sai = () => { if (ocupado) return; fixa(); mudado() ? confirma('As mudanças desta foto serão perdidas.', fecha, 'Sair sem salvar?', 'Sair') : fecha(); };
