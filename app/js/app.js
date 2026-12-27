@@ -1092,7 +1092,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
   function trocaAba(a) {
     const volta = a === 'mapa' && E.aba !== 'mapa' && F.pos === 'sem';
     const deInicio = pronto && E.aba === 'inicio' && a !== 'inicio' && !E.avisoVisto;
-    poeSolo(false); E.aba = a; if (a !== 'inicio') ultima = a; fechaPainel();
+    poeSolo(false); E.aba = a; if (a !== 'inicio') ultima = a; fechaPainel(); a === 'inicio' ? $('b-inicio').setAttribute('aria-current', 'page') : $('b-inicio').removeAttribute('aria-current');
     if (deInicio) { E.avisoVisto = true; $('aviso').hidden = true; } /* o aviso legal já estava na tela de entrada */ sugere(false); legenda(false); escondeMedalha();
     if (volta) F.pos = 'todas'; // esse filtro esvaziaria o mapa
     if (a !== 'mapa' && $('app').classList.contains('cheia')) alternaCheia();
