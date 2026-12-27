@@ -11,6 +11,7 @@
   "guia": "https://www.rockstargames.com/VI/_next/static/media/mediaDesktop.11iioep6d3wsf.jpg?akim=1&imdensity=1&imwidth=640"
  },
  "temas": [
+  {"id": "filmes", "t": ["3 carros de filmes", "3 movie cars", "3 voitures de films"], "d": ["Jurassic Park, Velozes e Furiosos e Caça-Fantasmas.", "Jurassic Park, Fast & Furious and Ghostbusters.", "Jurassic Park, Fast & Furious et Ghostbusters."], "v": ["montagne-xl-homenagem-jurassic-park", "maibatsu-97-penumbra-ff-homenagem-velozes-e-furiosos", "declasse-ghosts-exposed-parkland-homenagem-ecto-1"]},
   {"id": "tanque", "t": ["Tanque grátis: 3 códigos", "Free tank: 3 codes", "Tank gratuit : 3 codes"], "d": ["Primeiro o bunker, depois a base com o tanque.", "The bunker first, then the site with the tank.", "D’abord le bunker, puis la base avec le tank."], "s": ["bunker", "iaa"], "f": "tanque-ridgway-hauners"},
   {"id": "carros", "t": ["3 carros destrancados", "3 unlocked cars", "3 voitures déverrouillées"], "d": ["Sem alarme e sem rastreador.", "No alarm and no tracker.", "Sans alarme ni traceur."], "v": ["devil-s-rope-gauntlet", "black-widow-emerus", "andrew-node-s-thrax"]},
   {"id": "navio", "t": ["O navio de 1h30 da manhã", "The 1:30 AM ship", "Le navire de 1 h 30"], "s": ["farol"]},
