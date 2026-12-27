@@ -107,3 +107,21 @@
  .acao2 .bt.grande{white-space:normal}.precos em{white-space:normal}
  .segs{grid-template-columns:minmax(0,1fr)}.segs>div+div{box-shadow:inset 0 1px var(--fio)}.heroi~.envia{flex-direction:column}.heroi~.envia .link{flex:none}
 }
+@media (max-width:899px){
+ .filtros:has(>.painel:not([hidden]))::before{z-index:1}.filtros>.painel{z-index:2}
+ .lista:not(.por-reg) .lista-topo{flex-wrap:wrap;gap:0 10px;margin-bottom:8px}.lista:not(.por-reg) .lista-topo>div{display:contents}
+ .lista:not(.por-reg) .lista-topo label{margin-left:auto}.lista:not(.por-reg) .nota-ast{order:2;flex-basis:100%}
+ #linhas>.nota{margin-inline:0;padding-inline:0}.lista .rodape{padding-inline:0}
+}
+@media (min-width:360px) and (max-width:899px){
+ .por-reg .lista-topo,.por-reg:not(.filtrando) .lista-topo{min-height:36px;margin:-6px 0 0}
+ .por-reg .lista-topo label{top:-4px}.por-reg .lista-topo select{padding-top:0}.por-reg .lista-topo label::after{margin-top:-6px}
+ .por-reg .nota-ast{position:absolute;right:0;top:100%;line-height:36px}
+ .por-reg #linhas>.grupo:first-child{padding-right:186px}
+}
+@media (min-width:301px){
+ .item:has(.sinais:empty) .col{grid-row:1/3}.item:has(.sinais:empty) .pe{grid-column:2}
+}
+.folha-c div.heroi~.dob summary{padding-inline:0}.folha-c div.heroi~.dob>div{padding-inline:0}
+.folha-c div.heroi~.minhafoto{margin-bottom:10px}.folha-c div.heroi~.minhafoto .bt{flex:1 1 auto}
+.item .refoto{position:relative;z-index:2}
