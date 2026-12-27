@@ -35,7 +35,7 @@
       try { ok = document.execCommand('copy'); } catch { /* sem suporte */ }
       c.remove(); b.focus({ preventScroll: true });
     }
-    if (ok) b.textContent = 'Link copiado'; else { p.textContent = u; p.style.cssText = 'user-select:text;-webkit-user-select:text;overflow-wrap:anywhere'; b.hidden = true; } // sem cópia: mostra o endereço para copiar à mão
+    if (ok) b.textContent = 'Link copiado'; else { p.parentNode.classList.remove('curto'); p.textContent = u; p.style.cssText = 'user-select:text;-webkit-user-select:text;overflow-wrap:anywhere'; b.hidden = true; } // sem cópia: mostra o endereço para copiar à mão
   }
   const instala = app ? barra('pwa-instala', `Você está no navegador ${app}. Copie o link e abra no ${ios ? 'Safari' : 'Chrome'} para guardar o que marcar e usar sem internet.`,
     e => copiaLink(e.currentTarget, instala.querySelector('p')), 'Copiar link', dispensa) : barra('pwa-instala', ios
@@ -43,6 +43,7 @@
     : 'Instale no celular ou computador para abrir como app, até sem internet.',
   ios ? () => GARAGEM.copia() : pede, ios ? 'Salvar uma cópia' : 'Instalar app', dispensa, true);
   function dispensa() { dispensou = true; try { localStorage.setItem(CHAVE, 'dispensou'); } catch { /* sem acesso */ } }
+  if (app) instala.classList.add('curto'); // nas outras abas o aviso encolhe; no Mapa e no Sobre está inteiro
   const SEM_COPIA = instala.querySelector('p').textContent;
   function ofereceCopia() { // iPhone: o app instalado começa vazio; quem já marcou algo leva por uma cópia
     if (!ios || app) return;

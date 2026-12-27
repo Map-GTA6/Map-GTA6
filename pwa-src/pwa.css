@@ -9,4 +9,8 @@
 /* aviso de instalar com botão: texto e × em cima, botão embaixo */
 @media (max-width:899px){#app #pwa-instala{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:10px 6px 10px 16px;align-items:start}#pwa-instala p{margin:4px 0;align-self:center}#pwa-instala .bt{grid-row:2;grid-column:1/-1;margin:2px 0 0;justify-self:start}#pwa-instala .xis{grid-column:2;margin:-4px 0 0}
 #app.cheia #pwa-instala,#app #aviso:not([hidden])~#pwa-instala,#app #pwa-nova:not([hidden])~#pwa-instala{display:none}}
+/* dentro do TikTok e parecidos: inteiro no Mapa, em uma linha com o botão nas outras abas */
+@media (min-width:360px) and (max-width:899px){#app:not(.aba-mapa) #pwa-instala.curto{grid-template-columns:minmax(0,1fr) auto auto;gap:0 4px;padding:6px 4px 6px 14px;align-items:center}
+#app:not(.aba-mapa) #pwa-instala.curto p{margin:0;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#app:not(.aba-mapa) #pwa-instala.curto .bt{grid-row:1;grid-column:2;margin:0;padding:0 12px;font-size:13px}#app:not(.aba-mapa) #pwa-instala.curto .xis{grid-column:3;margin:0}}
 @media (max-width:300px){#app #pwa-instala{min-height:92px;max-height:32vh;overflow-y:auto}} /* letra muito ampliada: as abas continuam à vista */

@@ -202,3 +202,6 @@
 .cartas.buscando [data-cartas-off]{display:none}[data-cartas-off] .bt{height:auto;padding:12px 20px;line-height:1.3}.cartas>.rodape{padding-inline:0}
 .folha .ct-palco~.envia{justify-content:center}
 @media (max-width:359px){.ct-selo{top:10px;left:10px;padding:0 8px;line-height:20px}.ct-capa.completo .ct-arte{right:-24px}}
+
+/* mesma altura de título e de barra das outras abas */
+@media (max-width:899px) and (min-height:481px){.cartas>.progresso{padding-top:18px}}#ct-res progress{height:6px}
