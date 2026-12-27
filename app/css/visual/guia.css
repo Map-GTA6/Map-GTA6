@@ -133,7 +133,7 @@
 /* ---- medidas ---- */
 @media (max-width:899px){.gcap-n{display:none}}
 @media (max-width:359px){.gaviso{padding:24px 4px 16px}.gvazio{padding:16px 16px 18px}.gvazio::before{margin-bottom:8px}.gvazio::after{top:16px}.gcaps{gap:6px}.gcaps button{min-height:46px}.sem .gcaps button{min-height:68px}.gi>p,.gi-dv,.gi-pe{margin-inline:0}.sg-tx{padding-inline:12px 60px}.guia .pt strong{font-size:16px}}
-@media (max-width:300px){.sg-tx strong{font-size:16px}}
+@media (max-width:300px){.sg-tx strong{font-size:16px}.aba-mapa #aviso .bt{position:sticky;bottom:0;flex:none;box-shadow:0 0 0 12px var(--surface)}}
 @media (min-width:900px){
  .guia{padding-top:24px}.guia>*,.sg-tipos{max-width:1080px}:is(.aba-guia,.aba-segredos,.aba-album)>.guia{animation:troca-aba .2s ease-out}
  .gaviso{max-width:480px;padding:40px 12px 32px}

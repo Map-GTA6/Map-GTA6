@@ -9,4 +9,4 @@
 /* aviso de instalar com botão: texto e × em cima, botão embaixo */
 @media (max-width:899px){#app #pwa-instala{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:10px 6px 10px 16px;align-items:start}#pwa-instala p{margin:4px 0;align-self:center}#pwa-instala .bt{grid-row:2;grid-column:1/-1;margin:2px 0 0;justify-self:start}#pwa-instala .xis{grid-column:2;margin:-4px 0 0}
 #app.cheia #pwa-instala,#app #aviso:not([hidden])~#pwa-instala,#app #pwa-nova:not([hidden])~#pwa-instala{display:none}}
-@media (max-width:300px){#app #pwa-instala{max-height:32vh;overflow-y:auto}} /* letra muito ampliada: as abas continuam à vista */
+@media (max-width:300px){#app #pwa-instala{min-height:92px;max-height:32vh;overflow-y:auto}} /* letra muito ampliada: as abas continuam à vista */
