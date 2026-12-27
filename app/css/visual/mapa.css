@@ -102,7 +102,7 @@
  .cartao .tx>*{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.cartao .tx>:is(strong,span){-webkit-line-clamp:2}
  .aba-mapa #aviso{padding:12px 14px}.aba-mapa #aviso h2{font-size:18px}.aba-mapa #aviso h2 b{font-size:25px}.aba-mapa #aviso p{font-size:12px;margin:2px 0 8px}.aba-mapa #aviso .bt{min-height:44px;font-size:15px}
 }
-@media (max-width:359px){.cartao .cb{gap:6px}.cartao .cb .bt{padding:0 9px;font-size:12.5px}}
+@media (max-width:359px){.base{gap:4px}.faixa{padding:0 10px}.credito-mapa{margin-right:48px;padding:0 5px;font-size:11px}.cartao .cb{gap:6px}.cartao .cb .bt{padding:0 9px;font-size:12.5px}}
 /* deitado: controles em linha; o aviso à direita e a ilha à esquerda */
 @media (max-height:520px) and (max-width:899px){
  .ctrl{flex-direction:row;padding:0 4px}

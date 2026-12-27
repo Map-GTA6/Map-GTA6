@@ -37,7 +37,7 @@
       if (!r.width || !r.height) return false;
       const mudou = r.width !== W || r.height !== H;
       W = r.width; H = r.height;
-      const m = margens(), ant = kMin;
+      const m = margens('zoom'), ant = kMin; // o limite do zoom não encolhe com a segunda fileira de filtros aberta
       kMin = Math.max(.12, Math.min((W - m.l - m.r) / (VIS[2] - VIS[0]), Math.max(120, H - m.t - m.b) / (VIS[3] - VIS[1])));
       if (suave === true && k && geral) { voa(visao(), 450); geral = true; return true; }
       if (!k || geral) { const v = visao(); x = v.x; y = v.y; k = v.k; }

@@ -425,7 +425,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
 <ul><li><i class="lg b-confirmado"></i>Borda cheia: fontes concordam</li><li><i class="lg b-provavel"></i>Tracejada: provável</li><li><i class="lg b-nao_verificado"></i>Pontilhada: não verificado</li><li><i class="lg feito">${ARTE.sinal('✓')}</i>Já peguei</li><li><i class="lg lg-fav">${FAV.ESTRELA}</i>Favorito</li><li><i class="lg num">12</i>Vários veículos juntos</li><li><i class="lg bandeira">${ARTE.sinal('⚑')}</i>Meu marcador</li></ul>
 <p>${E.modo === 'oficial' ? 'A maioria dos pinos foi medida em capturas do mapa do jogo. Os outros são aproximados, e a ficha avisa. Quando só se sabe o quadrado, ele aparece contornado e os pinos ficam em fileiras dentro dele, sem indicar o ponto exato. Ao filtrar por região, ficam claros os quadrados dela; a divisão em regiões é nossa.' : 'Toda posição é aproximada: os guias só dão um quadrado ou uma área. O desenho é nosso e não segue o mapa do jogo.'}</p></details>`;
   // no celular a busca e os filtros ficam por cima do mapa: onde ele começa a aparecer
-  const topoLivre = () => Math.max(0, $('filtros').getBoundingClientRect().bottom, $('b-filtros').getBoundingClientRect().bottom) - $('tela').getBoundingClientRect().top;
+  const fim = e => e.offsetTop + e.offsetHeight - $('mapa').offsetTop, topoLivre = () => Math.max(fim($('q').parentNode), fim($('filtros')));
   function iniciaMapa() {
     mapa = Mapa({
       margens(pino) {
@@ -436,16 +436,17 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
           if (!a.hidden && innerHeight <= 520) return { t: 8, r: a.offsetWidth + 20, b: 8, l: 170 };
           if (!a.hidden) return { t: Math.max(0, topoLivre()) + (baixa ? 10 : 24), r: 10, b: a.offsetHeight + 18, l: 10 };
           const k = $('cartao'); // pino: entre o fim dos filtros e o alto do cartão, contando a altura do desenho
-          if (pino && !k.hidden && innerHeight <= 520 && innerWidth >= 600) return { t: topoLivre() + 58, r: 10, b: 24, l: k.offsetWidth + 20 }; // deitado: o cartão fica à esquerda
-          if (pino && !k.hidden && innerHeight > 520) return { t: topoLivre() + 66, r: 56, b: $('tela').getBoundingClientRect().bottom - k.getBoundingClientRect().top, l: 4 };
-          return { t: topoLivre() + 2, r: innerHeight <= 520 ? 4 : 56, b: innerHeight <= 520 ? 10 : 48, l: 4 };
+          if (pino === true && !k.hidden && innerHeight <= 520 && innerWidth >= 600) return { t: topoLivre() + 58, r: 10, b: 24, l: k.offsetWidth + 20 }; // deitado: o cartão fica à esquerda
+          if (pino === true && !k.hidden && innerHeight > 520) return { t: topoLivre() + 66, r: 56, b: $('tela').getBoundingClientRect().bottom - k.getBoundingClientRect().top, l: 4 };
+          const h2 = $('seg').parentNode.offsetHeight; // a segunda fileira e o vão
+          return { t: (pino === 'zoom' ? fim($('filtros')) - (h2 && h2 + 4) : topoLivre()) + 2, r: innerHeight <= 520 ? 4 : 56, b: innerHeight <= 520 ? 10 : 48, l: 4 };
         }
         return { t: 14, r: folha.open ? folha.offsetWidth : 14, b: E.modo === 'oficial' ? 92 : 66, l: 14 };
       },
       imagem: estadoImagem,
       quadrosDe: rs => { const m = new Map(); for (const v of V) if (v.quad && rs.includes(v.reg)) m.set(v.quad.g, v.quad); return [...m.values()]; },
       mudouVista() { salvaLogo(); veFora(150); },
-      pino(p) { if (outra) return outra.pino(p); const v = POR.get(p.id), f = peguei.has(v.id); return FAV.pino({ cls: `cor-${v.categoria} b-${v.confianca}${f ? ' feito' : ''}`, html: f ? `<i>${ARTE.sinal('✓')}</i>` : `<i>${ARTE.icone(v.categoria)}</i>`, rot: rotulo(v), acao: () => { if (larga.matches) { seleciona(v); abreFicha(v.id); } else { tocado = v.id; seleciona(v); mapa.focaPino(ponto(v)); } } }, v.id); }, // no celular o toque mostra o cartão; no pino já escolhido, abre a ficha
+      pino(p) { if (outra) return outra.pino(p); const v = POR.get(p.id), f = peguei.has(v.id); return FAV.pino({ cls: `cor-${v.categoria} b-${v.confianca}${f ? ' feito' : ''}`, html: f ? `<i>${ARTE.sinal('✓')}</i>` : `<i>${ARTE.icone(v.categoria)}</i>`, rot: rotulo(v), acao: () => { if (larga.matches) { seleciona(v); abreFicha(v.id); } else { if (innerHeight <= 640 && $('app').classList.contains('f-abre')) $('b-filtros').click(); /* tela baixa: a segunda fileira dá lugar ao pino */ tocado = v.id; seleciona(v); mapa.focaPino(ponto(v)); } } }, v.id); }, // no celular o toque mostra o cartão; no pino já escolhido, abre a ficha
       pinoSel(p) { if (outra) return outra.pinoSel(p); const v = POR.get(p.id); return FAV.pino({ cls: `sel cor-${v.categoria}`, html: `<i>${ARTE.icone(v.categoria)}</i>`, rot: 'Selecionado: ' + rotulo(v), acao: () => abreFicha(v.id) }, v.id); },
       grupo(ids) {
         if (outra) return outra.grupo(ids);
@@ -619,7 +620,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   function cabeLegenda() {
     const l = $('legenda'), abre = !l.hidden; document.body.classList.toggle('com-legenda', abre);
     if (!abre) { document.body.classList.remove('sem-filtros'); return; }
-    const fundo = l.getBoundingClientRect().bottom, topo = $('tela').getBoundingClientRect().top, fil = larga.matches ? topo : $('filtros').getBoundingClientRect().bottom;
+    const fundo = l.getBoundingClientRect().bottom, tela = $('tela').getBoundingClientRect().top, topo = larga.matches ? tela : Math.max(tela, $('q').parentNode.getBoundingClientRect().bottom + 4), fil = larga.matches ? topo : $('filtros').getBoundingClientRect().bottom;
     const aperta = fundo - fil - 8 < 320 && !larga.matches; document.body.classList.toggle('sem-filtros', aperta);
     l.style.maxHeight = Math.max(90, Math.min(440, fundo - (aperta ? topo : fil) - 8)) + 'px';
   }
