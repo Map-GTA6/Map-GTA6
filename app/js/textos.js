@@ -506,6 +506,12 @@ window.TEXTOS = {
   // guia, segredos e sobre
   'Toque em um pino para ver onde está.': ['Tap a pin to see where it is.', 'Touchez une épingle pour voir où il est.'], 'Marque o que você já pegou.': ['Tick the ones you already have.', 'Cochez ceux que vous avez déjà.'],
   'Próxima etapa:': ['Next step:', 'Étape suivante :'],
+  // tela de entrada
+  'Início': ['Home', 'Accueil'], 'Ache tudo no GTA 6': ['Find everything in GTA 6', 'Trouvez tout dans GTA 6'], 'Grátis, sem anúncios e sem conta.': ['Free, no ads, no account.', 'Gratuit, sans pub et sans compte.'], 'Abrir o mapa': ['Open the map', 'Ouvrir la carte'],
+  'Continue de onde parou': ['Pick up where you left off', 'Reprenez où vous en étiez'], 'Continuar no Mapa': ['Back to the Map', 'Reprendre la Carte'], 'Continuar na Lista': ['Back to the List', 'Reprendre la Liste'], 'Continuar nas Cartas': ['Back to Cards', 'Reprendre l’Album'], 'Continuar no Guia': ['Back to the Guide', 'Reprendre le Guide'], 'Continuar nos Segredos': ['Back to Secrets', 'Reprendre les Secrets'],
+  'Visto no TikTok': ['As seen on TikTok', 'Vu sur TikTok'], 'Tudo no app': ['Everything in the app', 'Tout dans l’appli'], 'Onde estão e quanto valem': ['Where they are, what they sell for', 'Où ils sont, combien ils valent'], 'Passo a passo': ['Step by step', 'Étape par étape'], 'O lugar de cada uma': ['Where to find each one', 'Où trouver chacune'],
+  'Guia da história': ['Story guide', 'Guide de l’histoire'], 'O que fazer em cada capítulo': ['What to do in each chapter', 'Quoi faire à chaque chapitre'], 'Achado do dia': ['Find of the day', 'Trouvaille du jour'], 'Um veículo diferente a cada dia.': ['A different vehicle every day.', 'Un véhicule différent chaque jour.'], 'Você já tem este': ['You already have this one', 'Vous l’avez déjà'],
+  'Pular esta tela ao abrir o app': ['Skip this screen when opening the app', 'Passer cet écran à l’ouverture'], 'Imagem: Rockstar Games': ['Image: Rockstar Games', 'Image : Rockstar Games'], 'Fotos:': ['Photos:', 'Photos :'], 'Veículos favoritos': ['Favorite vehicles', 'Véhicules favoris'], 'Segredos favoritos': ['Favorite secrets', 'Secrets favoris'],
   // segredos: passo a passo
   'Em progresso': ['In progress', 'En cours'], 'Em progresso: {} de {}': ['In progress: {} of {}', 'En cours : {} sur {}'],
   'Passos: {} de {}': ['Steps: {} of {}', 'Étapes : {} sur {}'], '{} passo': ['{} step', '{} étape'], '{} passos': ['{} steps', '{} étapes'], 'Dica:': ['Tip:', 'Astuce :'], 'Segredo achado!': ['Secret found!', 'Secret trouvé !'],

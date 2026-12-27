@@ -102,6 +102,7 @@ ${cheio ? '' : prox}`)
       desenha, inicio() { raiz.scrollTop = 0; },
       // onde deixar o foco ao fechar a ficha de um veículo ou carta, ou ao voltar do mapa
       foco: id => (id && [...raiz.querySelectorAll('[data-guia-v],[data-guia-k]')].find(b => b.dataset.guiaV === id || (b.dataset.guiaK && o.idCarta(b.dataset.guiaK) === id))) || titulo(), tidas: () => T.filter(t => feitas.has(t.id)).map(t => t.id),
+      onde: () => { const c = capAtual(), [f, t] = total(); return c ? { n: c.n, f, t } : null; }, total: () => [quantas(T), T.length],
       topo: () => { const [n, t] = total(); return `<span aria-hidden="true">${ARTE.sinal('✓')} ${n}/${t}</span><span class="so-leitor">${n} de ${t} tarefas feitas</span>`; },
       junta(ids) { let n = []; salva(s => { n = [...new Set(ids)].filter(i => IDS.has(i) && !s.has(i)); n.forEach(i => s.add(i)); }); if (n.length) desenha(); return n; },
       tira(ids) { salva(s => ids.forEach(i => s.delete(i))); desenha(); }
