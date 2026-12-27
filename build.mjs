@@ -85,6 +85,13 @@ dados.segredos = JSON.parse(readFileSync(join(raiz, 'dados/segredos.json'), 'utf
     if (s.v && !ids.has(s.v)) erros.push(`segredo ${s.id}: veículo inexistente`);
   }
 }
+// tela de entrada: fotos por endereço, assuntos dos vídeos com itens que existem
+dados.inicio = JSON.parse(readFileSync(join(raiz, 'dados/inicio.json'), 'utf8'));
+{
+  const tres = t => Array.isArray(t) && t.length === 3 && t.every(x => typeof x === 'string' && x.trim()), http = u => /^https:\/\//.test(u), sg = new Set(dados.segredos.segredos.map(s => s.id)), vistos = new Set(), I = dados.inicio;
+  if (![...Object.values(I.capa), ...Object.values(I.atalhos)].every(http)) erros.push('início: endereço inválido');
+  for (const t of I.temas) if (!/^[a-z0-9]+$/.test(t.id) || vistos.has(t.id) || !tres(t.t) || (t.d && !tres(t.d)) || (t.f && !ids.has(t.f)) || !!t.s === !!t.v || !(t.s || t.v).length || !(t.s ? t.s.every(i => sg.has(i)) : t.v.every(i => ids.has(i)))) erros.push(`início: assunto ${t.id} inválido`); else vistos.add(t.id);
+}
 avisos.forEach(a => console.warn('aviso:', a));
 const BLOQUEIA = /^https?:\/\/([^/]+\.)?gtabase\.com\//i; // esse site impede que outros exibam as imagens
 const semFoto = (dados.veiculos ?? []).filter(v => !v.foto_url || BLOQUEIA.test(v.foto_url));

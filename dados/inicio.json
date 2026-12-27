@@ -1,0 +1,22 @@
+{
+ "capa": {
+  "foto": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_27.0d2e~w_r93hmh.jpg?akim=1&imdensity=1&imwidth=1080",
+  "mini": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_27.0d2e~w_r93hmh.jpg?akim=1&imdensity=1&imwidth=828",
+  "pag": "https://www.rockstargames.com/VI/media"
+ },
+ "atalhos": {
+  "lista": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_GROTTI_CHEETAH_02.0rkrlsu_dg~ww.jpg?akim=1&imdensity=1&imwidth=640",
+  "segredos": "https://img.gtaboss.gg/articles/gta-6-ufo-abduction-p1-beam.webp",
+  "cartas": "https://www.powerpyx.com/wp-content/uploads/gta-6-panic-3.jpg",
+  "guia": "https://www.rockstargames.com/VI/_next/static/media/mediaDesktop.11iioep6d3wsf.jpg?akim=1&imdensity=1&imwidth=640"
+ },
+ "temas": [
+  {"id": "tanque", "t": ["Tanque grátis: 3 códigos", "Free tank: 3 codes", "Tank gratuit : 3 codes"], "d": ["Primeiro o bunker, depois a base com o tanque.", "The bunker first, then the site with the tank.", "D’abord le bunker, puis la base avec le tank."], "s": ["bunker", "iaa"], "f": "tanque-ridgway-hauners"},
+  {"id": "carros", "t": ["3 carros destrancados", "3 unlocked cars", "3 voitures déverrouillées"], "d": ["Sem alarme e sem rastreador.", "No alarm and no tracker.", "Sans alarme ni traceur."], "v": ["devil-s-rope-gauntlet", "black-widow-emerus", "andrew-node-s-thrax"]},
+  {"id": "navio", "t": ["O navio de 1h30 da manhã", "The 1:30 AM ship", "Le navire de 1 h 30"], "s": ["farol"]},
+  {"id": "estrada", "t": ["A mulher na estrada, à noite", "The woman on the road at night", "La femme sur la route, la nuit"], "s": ["llorona"]},
+  {"id": "voto", "t": ["Terra, ar ou água?", "Land, air or water?", "Terre, air ou eau ?"], "d": ["Os três veículos do voto A, B, C.", "The three vehicles from the A, B, C vote.", "Les trois véhicules du vote A, B, C."], "v": ["1010-cheetah", "black-dragon-maverick", "westbound-azure"]},
+  {"id": "gta4", "t": ["Um navio de outro GTA", "A ship from another GTA", "Un navire d’un autre GTA"], "s": ["niko"]},
+  {"id": "ceu", "t": ["A luz no céu", "The light in the sky", "La lumière dans le ciel"], "s": ["ovni"]}
+ ]
+}

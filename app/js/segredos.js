@@ -128,6 +128,9 @@ ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">
       tidas: () => S.filter(tem).map(s => s.id), fotos: () => S.map(s => s.foto && o.url(s.foto)).filter(u => u && !FOTOS.bloqueia(u)).map(u => u.href),
       junta(ids) { let n = []; salva(z => { n = [...new Set(ids)].filter(i => POR.has(PRE + i) && !z.has(i)); n.forEach(i => z.add(i)); }); if (n.length) desenha(); return n; },
       tira(ids) { salva(z => ids.forEach(i => z.delete(i))); desenha(); },
+      // para a tela de entrada
+      chave: i => PRE + i, visto: () => E.visto, cartao: i => cartao(POR.get(PRE + i)), fotoDe: i => POR.get(PRE + i).foto, total: () => [quantos(S), S.length],
+      andamento: () => S.filter(vai).map(s => ({ k: s.k, n: s.n[L], f: feitos(s), t: s.c.length })), favoritos: () => S.filter(fav).length, soFavoritos() { E.tipo = '*fav'; E.falta = false; salva(); },
       eh: k => POR.has(k), passos: () => [...passos],
       juntaPassos(ids) { let n = []; salva((z, p) => { n = [...new Set(ids)].filter(i => valePasso(i) && !p.has(i)); n.forEach(i => p.add(i)); }); if (n.length) desenha(); return n; },
       tiraPassos(ids) { salva((z, p) => ids.forEach(i => p.delete(i))); desenha(); }
