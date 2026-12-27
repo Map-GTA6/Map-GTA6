@@ -1,0 +1,26 @@
+/* ---- segredos ---- */
+/* cinco abas em telas estreitas */
+@media (max-width:359px){.abas button{font-size:11px;letter-spacing:-.01em}.abas svg{padding-inline:12px!important}}
+@media (min-width:900px){.abas{grid-auto-columns:104px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{grid-auto-columns:88px;translate:-24px}}
+
+/* ---- minhas fotos ---- */
+.al-bt{display:flex;align-items:center;width:100%;margin:0 0 8px;padding:10px 16px 10px 14px;border-radius:var(--r);background:var(--surface);text-align:left}
+.al-pilha{display:flex;flex:none;min-width:44px}.al-pilha svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--sol);color:var(--on-accent);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.al-pilha img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:2px solid var(--surface)}.al-pilha img+img{margin-left:-22px}
+.al-tx{flex:1;min-width:0;display:grid;line-height:1.3}.al-tx b{font-size:16px}.al-tx small{font-size:13px;color:var(--muted)}.al-vai{font-size:24px;color:var(--muted)}
+
+.confirma{z-index:99}
+@media (min-width:900px){.sg-tipos .chip{display:flex;min-height:44px;padding:0 14px;gap:7px;border-radius:999px}}
+#cartao[data-sg] .tx small{white-space:normal;overflow:visible}
+/* 1 abas x marca com a ficha aberta, 1024–1199 */
+@media (min-width:1024px) and (max-width:1199px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{justify-self:start;margin-left:164px;translate:none;grid-auto-columns:auto}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas button{padding-inline:9px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas svg{display:none}}
+@media (min-width:1024px) and (max-width:1099px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .prog-topo{visibility:hidden}}
+
+/* 5 tablet: filtros de segredos alinhados aos cartões */
+/* 6 mouse */
+@media (hover:hover){.al-bt:hover{background:var(--surface-2)}.al-bt{transition:background-color .15s}}
+
+/* 3 cartao geral 320 */
+#cartao[data-sg] .tx small{-webkit-line-clamp:none}
+/* 9 entrada do album igual a Conquistas */
+.al-bt{min-height:64px;padding-left:12px;gap:12px}

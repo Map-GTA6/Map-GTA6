@@ -61,8 +61,8 @@
         const l = lista(), f = l.filter(c => c.ok).length, p = proxima(l);
         return `<h2 id="folha-t" tabindex="-1">Conquistas</h2><div class="cq-topo${p ? '' : ' tudo'}"><strong>${f} de ${l.length}</strong><progress max="${l.length}" value="${f}" aria-label="Progresso das conquistas"></progress></div><p class="nota">São conquistas deste app, não os troféus do jogo.</p>
 ${p ? `<div class="cq-px"><span class="cq-m"${anel(p)}>${p.ic}</span><div><span>Próxima:</span><strong>${esc(p.nome)}</strong><small>${esc(p.desc)}</small><em>${conta(p)}</em></div></div>` : '<p class="nota">Você ganhou todas!</p>'}
-<div class="cq-leg"><p>A forma do selo mostra quantos veículos ou cartas a conquista pede:</p><span><i class="cq-s1"></i>até 10</span><span><i class="cq-s2"></i>11 a 99</span><span><i class="cq-s3"></i>100 ou mais</span></div>
-${[...new Set(l.map(c => c.g))].map(g => `<h3 class="cq-g"><span>${g}</span><b>${l.filter(c => c.g === g && c.ok).length}/${l.filter(c => c.g === g).length}</b></h3><ul class="cqs">${l.filter(c => c.g === g).map(item).join('')}</ul>`).join('')}`;
+${[...new Set(l.map(c => c.g))].map(g => `<h3 class="cq-g"><span>${g}</span><b>${l.filter(c => c.g === g && c.ok).length}/${l.filter(c => c.g === g).length}</b></h3><ul class="cqs">${l.filter(c => c.g === g).map(item).join('')}</ul>`).join('')}
+<div class="cq-leg"><p>A forma do selo mostra quantos veículos ou cartas a conquista pede:</p><span><i class="cq-s1"></i>até 10</span><span><i class="cq-s2"></i>11 a 99</span><span><i class="cq-s3"></i>100 ou mais</span></div>`;
       }
     };
   };

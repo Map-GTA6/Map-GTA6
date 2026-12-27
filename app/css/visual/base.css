@@ -1,0 +1,145 @@
+/* BASE do visual "Horizonte": peças comuns a todas as telas. As áreas entram depois (mapa, lista, cartas, guia, editor, grandes)
+   e mudam só o que é delas. Valores em :root (estilo.css): usar os tokens, não números soltos. */
+
+/* ---- sinais (ARTE.sinal em arte.js): acompanham a letra; o traço engrossa no que é pequeno ---- */
+.ii{display:inline-block;flex:none;width:1.25em;height:1.25em;vertical-align:-.28em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ii+span{margin-left:.35em}
+.bt .ii{stroke-width:2.4}
+.bt:has(>.ii){display:inline-flex;align-items:center;justify-content:center}
+.prog-topo .ii{width:1.05em;height:1.05em;vertical-align:-.12em;stroke-width:3;color:var(--accent)}
+.selo .ii{width:1.1em;height:1.1em;vertical-align:-.2em;stroke-width:2.6}
+.alerta .ii{color:var(--maybe);margin-right:2px}
+.xis,.solo-x,#q-limpar,.ct-limpa{display:grid;place-items:center;font-size:19px}
+.xis{width:44px;height:44px;color:var(--muted);border-radius:var(--r-pil);flex:none}
+.solo-x{font-size:20px}:is(.xis,.solo-x) .ii{stroke-width:2.1}
+#q-limpar[hidden],.ct-limpa[hidden]{display:none}
+.pino i .ii{width:18px;height:18px;stroke-width:3}.pino.bandeira i .ii{stroke-width:2.2}
+.lg .ii{width:14px;height:14px;stroke-width:3}
+.ct-ok .ii{width:16px;height:16px;stroke-width:3.2}
+.al-vai{display:grid;color:var(--muted)}.al-vai .ii{width:20px;height:20px}
+
+/* ---- cabeçalho: nome, progresso, idioma, sobre; sem círculos ---- */
+.topo{gap:0;padding:var(--e2) var(--e2) var(--e2) var(--borda)}
+.marca h1{font-size:21px;letter-spacing:-.04em;line-height:1.1}
+.marca small{margin-top:2px}
+.prog-topo{padding:0 var(--e2);font-size:17px}
+.lingua,#b-sobre{background:none;color:var(--muted)}
+.lingua{display:flex;align-items:center;justify-content:center;gap:5px;width:48px}
+.lingua::after,.linha2>.bt:not(.on)::after{content:"";flex:none;width:6px;height:6px;margin-top:-3px;border:solid var(--muted);border-width:0 1.8px 1.8px 0;rotate:45deg}
+
+/* ---- abas: a linha do horizonte marca onde a pessoa está ---- */
+.abas{border-top-color:var(--fio)}
+.abas button{position:relative}
+.abas [aria-current]{font-weight:700}
+@media (max-width:899px){
+ .abas [aria-current] svg{background:none}
+ .abas [aria-current]::before{content:"";position:absolute;top:-1px;left:50%;width:32px;height:3px;margin-left:-16px;border-radius:0 0 3px 3px;background:var(--sol);animation:horizonte var(--m-medio) var(--entra)}
+}
+@keyframes horizonte{from{transform:scaleX(0)}}
+
+/* ---- botões: principal (degradê, um por tela), secundário (superfície), de texto (.link) ---- */
+.bt{font-size:var(--t-corpo)}
+.bt.forte,.bt.grande,.bt.perigo{font-weight:700}
+.bt.perigo{border-color:transparent}
+.bt.grande{letter-spacing:-.01em}
+.bt.grande.feito{background:var(--rosa-suave)}
+
+/* ---- busca, chips e segmento ---- */
+.busca{margin:0 var(--borda) var(--e2)}
+.chips,.linha2{padding-inline:var(--borda)}
+.linha2>.bt{display:inline-flex;align-items:center;gap:6px;padding:0 11px;font-size:var(--t-ctrl)}
+@media (max-width:899px){.linha2{gap:var(--e1)}.seg button{padding:0 7px}.linha2>.bt{gap:4px;padding:0 10px}}
+@media (max-width:389px),(max-height:520px){.linha2>.bt:not(.on)::after{display:none}} /* em francês a seta não cabe */
+
+/* ---- painel de filtros: sobe de baixo, ao alcance do polegar ---- */
+.painel,.legenda,.sugestoes,.cartao{box-shadow:var(--sombra)}
+.painel .op:has(input:is([value=todas],[value=todos]):checked){background:none;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--linef)}
+.painel legend{font-size:var(--t-ctrl);color:var(--text)}
+.painel>[data-f=l]{position:sticky;bottom:0;width:100%;box-shadow:0 0 0 10px var(--surface),0 40px 0 16px var(--surface)}
+@media (max-width:899px) and (min-height:521px){
+ .filtros:has(>.painel:not([hidden])){z-index:60}
+ .filtros:has(>.painel:not([hidden]))::before{content:"";position:fixed;inset:0;background:#05040cb8;pointer-events:auto}
+ .painel,.aba-mapa .painel{position:fixed;inset:auto 0 0;max-height:78dvh;padding:0 16px calc(16px + env(safe-area-inset-bottom));border-radius:var(--r-folha) var(--r-folha) 0 0;box-shadow:none;overscroll-behavior:contain;animation:sobe-painel var(--m-medio) var(--entra)}
+ .painel .pcab{margin:0 -16px;padding:8px 8px 4px 16px}
+}
+@media (max-height:520px){.painel>[data-f=l]{position:static}}
+@keyframes sobe-painel{from{translate:0 40px;opacity:0}}
+
+/* ---- progresso: número e um fio de luz ---- */
+progress,progress::-webkit-progress-bar{background:var(--trilho)}
+.progresso{padding-inline:0}
+.cq-bt .cq-m,.al-pilha svg{background:var(--rosa-suave);color:var(--accent)}
+
+/* ---- doação: uma linha, sem caixa; frase e botão como sempre ---- */
+.doa,.cartas>.doa{min-height:52px;padding:0;border-radius:0;background:none}
+.doa b{padding:8px 14px}
+
+/* ---- páginas: 16 de borda, título grande, seções iguais ---- */
+.lista,.cartas,.guia{padding-inline:var(--borda)}
+.lista .grupo,.ct-h,.gg h3,.gtopo :is(h2,.gspoiler),.gg>.nota,.gfim,.gzera,.ct-cred,[data-cartas-off],.cartas>#ct-miolo>:is(.nota,.nada){padding-inline:0}
+.grupo,.ct-h,.gg h3{font-size:var(--t-secao);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+:is(.sg-topo,.gaviso,.al-cab,.ct-cab) h2,.folha-c>h2,.gcap-t{font-size:var(--t-tela);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.sg-topo{padding:var(--e2) 0 0}
+.gg h3{margin-inline:0}
+.ct-busca{margin:0 0 var(--e1);width:100%}
+.sg-tipos{margin-inline:calc(var(--borda)*-1)!important;padding-inline:var(--borda)}
+.ct-cab,.ct-bar{margin-inline:calc(var(--borda)*-1);padding-inline:var(--borda)}
+
+/* ---- folha: entra e sai deslizando; o dedo na alça a leva junto ---- */
+dialog::backdrop{background:#05040cb8}
+.folha{border-radius:var(--r-folha) var(--r-folha) 0 0}
+@supports (transition-behavior:allow-discrete){
+ .folha{z-index:50;transform:translateY(100%);transition:transform var(--m-sai) var(--sai),display var(--m-sai) allow-discrete,overlay var(--m-sai) allow-discrete}
+ .folha:not([open]){pointer-events:none}
+ .folha[open]{animation:none;transform:none;transition:transform var(--m-folha) var(--entra),display var(--m-folha) allow-discrete,overlay var(--m-folha) allow-discrete}
+ @starting-style{.folha[open]{transform:translateY(100%)}}
+ .folha[open][style*=translateY]{transition:none}
+ .folha::backdrop{background:#05040c00;transition:background-color var(--m-sai),display var(--m-sai) allow-discrete,overlay var(--m-sai) allow-discrete}
+ .folha[open]::backdrop{background:#05040cb8}
+ @starting-style{.folha[open]::backdrop{background:#05040c00}}
+}
+
+/* ---- confirmação, aviso curto, medalha ---- */
+.confirma{padding:var(--e5) var(--e4) var(--e4);border:0;border-radius:var(--r-folha);background:var(--surface-2);text-align:center;box-shadow:var(--sombra)}
+.confirma[open]{animation:chega var(--m-medio) var(--entra)}
+.confirma h2{font-size:var(--t-secao);letter-spacing:-.025em}
+.confirma p{font-size:var(--t-corpo);text-wrap:balance}
+.confirma div{flex-wrap:wrap}
+.confirma .bt{flex:1 1 auto;min-height:48px}
+.confirma .bt:not(.perigo){background:var(--surface-3)}
+.toast{min-height:48px;padding:0 8px 0 20px;border-radius:24px;box-shadow:var(--sombra);animation:chega var(--m-medio) var(--entra)}
+.toast button{text-decoration:none;color:#a3125a}
+.medalha button{background:var(--surface-2);box-shadow:var(--sombra)}
+.aviso{border-radius:var(--r)}
+@keyframes chega{from{opacity:0;translate:0 8px}}
+
+/* ---- toque: resposta curta, sem apagar o botão ---- */
+:is(.bt,.chip,.xis,.solo-x,.doa b,.ctrl button,.gcaps button,.cq-bt,.al-bt,.ct-capa){transition:scale var(--m-toque) var(--entra),background-color var(--m-toque),color var(--m-toque)}
+:is(.bt,.chip,.xis,.solo-x,.ctrl button,.gcaps button,.cq-bt,.al-bt,.ct-capa):active,.doa:active b{scale:.97;opacity:1}
+.doa:active{opacity:1}
+
+@media (max-width:359px){
+ :root{--borda:12px;--t-tela:24px}
+ .marca h1{font-size:18px}.prog-topo{padding:0 4px;font-size:15px}.lingua{width:44px}
+ .seg button{padding:0 5px}.linha2>.bt{padding:0 8px;font-size:12.5px}
+ .folha-c .bt{white-space:normal}
+}
+@media (min-width:900px){
+ .topo{padding-inline:16px 8px}
+ .linha2{gap:var(--e1)}.seg button{padding:0 9px}
+ .busca,.aba-mapa .busca{margin-inline:12px}.chips,.linha2{padding-inline:12px}
+ .aba-mapa .lista{padding-inline:12px}
+ .aba-lista .busca{margin:0 0 0 max(12px,calc((100% - var(--larg))/2));width:calc(min(var(--larg),100% - 24px) - 392px)}
+ .cartas>.doa,.aba-lista .lista>.doa{padding-inline:16px}
+ .aba-lista .lista,.cartas{padding-inline:max(12px,calc((100% - var(--larg))/2))}
+ .ct-cab{margin-inline:0;padding-inline:20px}.ct-bar{margin-inline:0;padding-inline:0}
+ .sg-tipos{margin-inline:auto!important;padding-inline:0}
+ .folha,.painel{border-radius:0}.painel{border-radius:var(--r)}
+ @supports (transition-behavior:allow-discrete){
+  .folha{transform:translateX(100%)}
+  @starting-style{.folha[open]{transform:translateX(100%)}}
+ }
+}
+@media (max-width:259px){.topo{padding-block:var(--e1) 2px}}
+@media (forced-colors:active){.abas [aria-current]::before{display:none}}
+@media (min-width:785px) and (max-width:899px){.sg-tipos{margin-inline:calc((100% - 760px)/2) calc(var(--borda)*-1)!important;padding-inline:0}}

@@ -71,6 +71,19 @@ dados.guia = JSON.parse(readFileSync(join(raiz, 'dados/guia.json'), 'utf8'));
     if (t.v && !ids.has(t.v)) erros.push(`guia ${t.id}: veículo inexistente`); if (t.k && !cartas.has(t.k)) erros.push(`guia ${t.id}: carta inexistente`);
   }
 }
+// segredos: textos prontos nos três idiomas, cada um com posição e fonte
+dados.segredos = JSON.parse(readFileSync(join(raiz, 'dados/segredos.json'), 'utf8'));
+{
+  const tres = t => Array.isArray(t) && t.length === 3 && t.every(x => typeof x === 'string' && x.trim()), http = u => /^https:\/\//.test(u), vistos = new Set();
+  for (const s of dados.segredos.segredos) {
+    if (!s.id || vistos.has(s.id)) erros.push(`segredo ${s.id}: sem id ou repetido`); vistos.add(s.id);
+    if (!['fantasma', 'mito', 'misterio', 'cultura', 'curioso'].includes(s.tipo)) erros.push(`segredo ${s.id}: tipo inválido`);
+    for (const k of ['n', 'l', 'q', 'c', 'r', 'dv']) if ((s[k] || 'nlqc'.includes(k)) && !tres(s[k])) erros.push(`segredo ${s.id}: "${k}" precisa de 3 textos`);
+    if (!s.p?.length || !s.p.every(([x, y]) => x >= 0 && x <= 100 && y >= 0 && y <= 100)) erros.push(`segredo ${s.id}: sem posição`);
+    if (!s.f?.length || !s.f.every(http) || (s.foto && !(http(s.foto) && http(s.pag)))) erros.push(`segredo ${s.id}: sem fonte ou foto sem página`);
+    if (s.v && !ids.has(s.v)) erros.push(`segredo ${s.id}: veículo inexistente`);
+  }
+}
 avisos.forEach(a => console.warn('aviso:', a));
 const BLOQUEIA = /^https?:\/\/([^/]+\.)?gtabase\.com\//i; // esse site impede que outros exibam as imagens
 const semFoto = (dados.veiculos ?? []).filter(v => !v.foto_url || BLOQUEIA.test(v.foto_url));
@@ -85,7 +98,9 @@ const js = 'window.DADOS=' + JSON.stringify(dados)
   .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + ';\n';
 const dadosJs = '// Gerado por build.mjs. Não editar.\n' + js;
 if (!soPwa) writeFileSync(join(app, 'js/dados.js'), dadosJs);
-const le = f => f === 'js/dados.js' ? dadosJs : readFileSync(join(app, f), 'utf8');
+// nas folhas de estilo, comentário e linha vazia ficam só no código; os de licença vão junto. Nenhum endereço embutido contém "/*"
+const enxuga = c => c.replace(/\/\*(?![^*]*licen)[^*]*\*+(?:[^/*][^*]*\*+)*\//gi, '').replace(/^\s+/gm, '');
+const le = f => f === 'js/dados.js' ? dadosJs : f.endsWith('.css') ? enxuga(readFileSync(join(app, f), 'utf8')) : readFileSync(join(app, f), 'utf8');
 
 let html = readFileSync(join(app, 'index.html'), 'utf8');
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, f) =>

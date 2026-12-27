@@ -8,7 +8,7 @@
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
   const CATS = { carro: ['Carros', 'Carro'], moto: ['Motos', 'Moto'], barco: ['Barcos', 'Barco'], aviao: ['Aviões', 'Avião'], helicoptero: ['Helicópteros', 'Helicóptero'], outro: ['Outros', 'Outro'] };
-  const CONF = { confirmado: ['✔', 'Fontes concordam'], provavel: ['≈', 'Provável'], nao_verificado: ['?', 'Não verificado'] };
+  const CONF = { confirmado: [ARTE.sinal('✓'), 'Fontes concordam'], provavel: ['≈', 'Provável'], nao_verificado: ['?', 'Não verificado'] };
   // só define a ordem; a lista de regiões vem dos dados
   const ORDEM_REG = ['Vice City', 'Port Gellhorn', 'Ambrosia', 'Grassrivers', 'Leonida Keys', 'Mount Kalaga'];
   const SEM = '?'; // chave interna de "Região desconhecida"
@@ -67,7 +67,7 @@
   const pedida = (/[?&]aba=(mapa|lista|cartas|guia)(?=&|$)/.exec(location.search) || [])[1], abaIni = pedida || salvo.aba;
   if (pedida) try { history.replaceState(history.state, '', location.pathname + location.hash); } catch { /* sem histórico (iframe) */ }
   const E = {
-    aba: abaIni === 'lista' || (abaIni === 'cartas' && temCartas) || (abaIni === 'guia' && D.guia) ? abaIni : 'mapa', avisoVisto: !!salvo.avisoVisto, spoiler: !!salvo.spoiler,
+    aba: abaIni === 'lista' || (abaIni === 'cartas' && temCartas) || (abaIni === 'guia' && D.guia) || (abaIni === 'segredos' && D.segredos) || (abaIni === 'album' && temCartas) ? abaIni : 'mapa', avisoVisto: !!salvo.avisoVisto, spoiler: !!salvo.spoiler,
     marca: salvo.marca && Number.isFinite(salvo.marca.x) && Number.isFinite(salvo.marca.y) ? { x: salvo.marca.x, y: salvo.marca.y } : null, sel: null,
     base: ['oficial', 'esquema'].includes(salvo.base) ? salvo.base : V.some(v => v.quad || v.oficial) ? 'oficial' : 'esquema', modo: 'esquema',
     outro: salvo.outro && typeof salvo.outro === 'object' ? salvo.outro : {}
@@ -239,10 +239,10 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
     return `<li class="item${p ? ' pego' : ''}" data-id="${esc(v.id)}">
 <div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}<i class="tp cor-${v.categoria}">${ARTE.icone(v.categoria)}</i></button>${hEstrela(v.id, n)}${credito(v)}</div>
 <label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${onde}</span>
-<span class="precos"><span><em>Registro</em> ${pRegistro(v)}</span><span><em>${rVenda(v)}</em> ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span>${segLinha(v)}</span>
+<span class="precos"><span><em>Registro</em> ${pRegistro(v)}</span><span><em>${rVenda(v)}</em> ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
-<div class="pe">${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${perde(v) ? '<span class="selo s-perde">Dá para perder</span>' : ''}
-<span class="acoes"><button type="button" class="link" data-acao="ficha" aria-label="Ficha: ${n}">Ficha</button>${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver no mapa: ${n}">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
+<div class="pe"><span class="sinais">${segLinha(v)}${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${perde(v) ? '<span class="selo s-perde">Dá para perder</span>' : ''}</span>
+<span class="acoes"><button type="button" class="link" data-acao="ficha" aria-label="Ficha: ${n}">Ficha</button>${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver no mapa: ${n}">Mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
   }
   const porNome = (a, b) => a.nn < b.nn ? -1 : a.nn > b.nn ? 1 : 0;
   function ordena(l) {
@@ -313,6 +313,7 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
     semReg = false;
     if (l.length && avisoPerto()) b.unshift(bloco('perto', avisoPerto()));
     poeFilhos(alvo, b); FOTOS.observa($('lista')); completa();
+    $('lista').classList.toggle('por-reg', !!b[0] && b[0].matches('.grupo')); // no celular, a ordem divide a linha com o primeiro título
     if (foco && document.activeElement !== foco) {
       const its = alvo.querySelectorAll('.item'), it = (fid && acha(alvo, fid.dataset.id)) || its[Math.min(idx, its.length - 1)];
       ((foco.isConnected && foco) || (it && it.querySelector('input')) || alvo.querySelector('.nada .bt') || $('n-lista')).focus({ preventScroll: true });
@@ -320,7 +321,7 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
   }
   function desenhaProgresso() {
     const n = V.filter(v => peguei.has(v.id)).length;
-    $('prog-topo').innerHTML = E.aba === 'cartas' ? cartas.topo() : E.aba === 'guia' ? roteiro.topo() : `<span aria-hidden="true">✓ ${n}/${V.length}</span><span class="so-leitor">${n} de ${V.length} veículos pegos</span>`;
+    $('prog-topo').innerHTML = E.aba === 'cartas' ? cartas.topo() : E.aba === 'guia' ? roteiro.topo() : E.aba === 'segredos' ? segredos.topo() : E.aba === 'album' ? cartas.topo() : `<span aria-hidden="true">${ARTE.sinal('✓')} ${n}/${V.length}</span><span class="so-leitor">${n} de ${V.length} veículos pegos</span>`;
     $('progresso').innerHTML = `<div class="pt"><strong>${n === V.length ? 'Garagem completa!' : `<span class="pg" aria-hidden="true"><small>Pegos</small> <span>${n}/${V.length}</span></span><span class="so-leitor">${n} de ${V.length} pegos</span>`}</strong><button type="button" class="link" data-acao="zerar" ${n ? '' : 'disabled'}>Zerar progresso</button></div>
 <progress max="${V.length}" value="${n}" aria-label="Progresso total"></progress>
 ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data-acao="semfoto" aria-pressed="${F.foto === 'sem'}">${F.foto === 'sem' ? 'Mostrar todos de novo' : `${plural(V.filter(semFoto).length, 'veículo', 'veículos')} sem foto: ver quais`}</button>` : ''}<div data-fotos-off></div>
@@ -346,6 +347,8 @@ ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data
     const m = (F.missao !== 'todas') + SEGS.filter(k => F[k] !== 'todos').length + (F.pos !== 'todas') + (F.foto !== 'todas');
     $('b-mais').textContent = m ? `Mais (${m})` : 'Mais'; $('b-mais').classList.toggle('on', m > 0);
     $('b-mais').setAttribute('aria-label', 'Mais filtros: missão, segurança, posição e foto' + (m ? `, ${m} em uso` : ''));
+    const t = (F.status !== 'todos') + (r > 0) + m, bf = $('b-filtros'); // no celular a segunda fileira fica atrás deste botão: ele diz quantos estão ligados ali
+    bf.setAttribute('aria-label', t ? `Filtros, ${t} em uso` : 'Filtros'); bf.lastElementChild.textContent = t || '';
     $('ordem').value = F.ordem;
     if ($('q').value !== F.q) $('q').value = F.q;
     $('q-limpar').hidden = !F.q;
@@ -358,13 +361,13 @@ ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data
     const p = $('painel'), st = p.scrollTop, fa = document.activeElement, fc = p.contains(fa) ? fa.dataset.f : null;
     if (painel === 'regiao') {
       const b = filtrados('regs');
-      p.innerHTML = `<div class="pcab"><h2>Regiões</h2><button type="button" class="xis" data-f="x" aria-label="Fechar painel">×</button></div>
+      p.innerHTML = `<div class="pcab"><h2>Regiões</h2><button type="button" class="xis" data-f="x" aria-label="Fechar painel">${ARTE.sinal('×')}</button></div>
 <label class="op"><input type="checkbox" data-reg="" data-f="r" ${F.regs.length ? '' : 'checked'}> <span>Todas</span><b>${b.length}</b></label>
 ${REGS.map((r, i) => `<label class="op"><input type="checkbox" data-reg="${esc(r)}" data-f="r${i}" ${F.regs.includes(r) ? 'checked' : ''}> <span>${esc(nomeReg(r))}</span><b>${b.filter(v => v.reg === r).length}</b></label>`).join('')}
 ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para saber a região pelas fontes. Alguns têm pino aproximado; os outros aparecem só na Lista.</p>' : ''}`;
     } else {
       const g = (t, c, o) => `<fieldset><legend>${t}</legend>${o.map(([v, n]) => `<label class="op"><input type="radio" name="${c}" value="${v}" data-f="${c + v}" ${F[c] === v ? 'checked' : ''}> <span>${n}</span></label>`).join('')}</fieldset>`;
-      p.innerHTML = `<div class="pcab"><h2>Mais filtros</h2><button type="button" class="xis" data-f="x" aria-label="Fechar painel">×</button></div>`
+      p.innerHTML = `<div class="pcab"><h2>Mais filtros</h2><button type="button" class="xis" data-f="x" aria-label="Fechar painel">${ARTE.sinal('×')}</button></div>`
         + g('Missão', 'missao', [['todas', 'Todas'], ['necessaria', 'Precisa de missão'], ['nao_precisa', 'Não precisa de missão'], ['desconhecido', 'Não informado']])
         + g('Como abrir', 'acesso', [['todos', 'Todos'], ['destrancado', 'Destrancado'], ['trancado', 'Trancado'], ['clonador', 'Chave clonada'], ['ni', 'Não informado']])
         + g('Alarme', 'alarme', [['todos', 'Todos'], ['nao', 'Sem alarme'], ['sim', 'Com alarme'], ['ni', 'Não informado']])
@@ -386,9 +389,11 @@ ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para sabe
     acerta();
   }
   const fechaPainel = v => painel && abrePainel(painel, v);
+  $('b-filtros').onclick = () => { const b = $('app').classList.toggle('f-abre'); $('b-filtros').setAttribute('aria-expanded', b); sugere(false); if (!b) fechaPainel(); };
   $('b-regiao').onclick = () => abrePainel('regiao', true);
   $('b-mais').onclick = () => abrePainel('mais', true);
   $('painel').addEventListener('click', e => { if (e.target.closest('[data-f="x"]')) fechaPainel(true); });
+  $('filtros').addEventListener('click', e => { if (e.target.id === 'filtros') fechaPainel(true); }); // fundo escuro do celular: fecha no clique, para o toque não passar ao que está atrás
   $('painel').addEventListener('change', e => {
     const r = e.target.dataset.reg;
     if (r != null) {
@@ -397,7 +402,7 @@ ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para sabe
     } else { F[e.target.name] = e.target.value; mudou(); }
   });
   document.addEventListener('pointerdown', e => {
-    if (painel && !e.target.closest('#painel,#b-regiao,#b-mais')) fechaPainel();
+    if (painel && e.target.id !== 'filtros' && !e.target.closest('#painel,#b-regiao,#b-mais')) fechaPainel();
     if (!e.target.closest('.busca')) sugere(false);
     if (!e.target.closest('#legenda,#z-legenda')) legenda(false);
   });
@@ -414,12 +419,14 @@ ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para sabe
   const ponto = v => E.modo === 'oficial' ? pontoOf(v) : ({ id: v.id, x: v.mapa.x * 10, y: v.mapa.y * 10, r: RAIO[v.mapa_precisao] || 80 });
   const rotulo = v => `${v.nome}, ${T(CATS[v.categoria][1])}, ${oculta(v.local_nome, v, E.spoiler) || T('local desconhecido')}, ${T(CONF[v.confianca][1])}${peguei.has(v.id) ? ', ' + T('já peguei') : ''}`;
   const aberta = q => { const e = $('legenda').querySelector(q); return e && e.open ? ' open' : ''; };
-  const legendaH = () => `<div class="pcab"><h2>Camadas</h2><button type="button" class="xis" id="leg-x" aria-label="Fechar">×</button></div><div class="seg largo" role="group" aria-label="Mapa de fundo">${[['oficial', 'Mapa oficial'], ['esquema', 'Esquema']].map(([b, n]) => `<button type="button" data-base="${b}" aria-pressed="${E.base === b}">${n}</button>`).join('')}</div>
+  const legendaH = () => `<div class="pcab"><h2>Camadas</h2><button type="button" class="xis" id="leg-x" aria-label="Fechar">${ARTE.sinal('×')}</button></div><div class="seg largo" role="group" aria-label="Mapa de fundo">${[['oficial', 'Mapa oficial'], ['esquema', 'Esquema']].map(([b, n]) => `<button type="button" data-base="${b}" aria-pressed="${E.base === b}">${n}</button>`).join('')}</div><div class="leg-ac">${[['z-cheia', 'Tela cheia'], ['z-marca', 'Meu marcador']].map(([i, n]) => `<button type="button" data-leva="${i}" aria-pressed="${$(i).getAttribute('aria-pressed')}">${$(i).innerHTML}<span>${n}</span></button>`).join('')}</div>
 ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summary>Alta resolução e offline</summary>` + (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, guardado só neste aparelho.</p><button type="button" class="bt" id="arq-tira">Remover meu arquivo</button>'
     : `<p>A imagem vem do site da Rockstar Games${window.MAPA_OFF ? '.</p><div id="mapa-off"></div><p>Você também pode usar uma cópia sua:</p>' : ' e precisa de internet. Se você baixou o mapa de lá, use o seu arquivo: funciona offline.</p>'}<button type="button" class="bt" id="arq-abre">Usar meu arquivo do mapa</button>`) + '<div id="mapa-hd"></div><p id="arq-msg" class="msg" role="status"></p></details>' : ''}
 <details class="leg-pinos"${aberta('.leg-pinos')}><summary>Como ler os pinos</summary><ul>${Object.keys(CATS).map(c => `<li><i class="lg cor-${c}">${ARTE.icone(c)}</i>${CATS[c][0]}</li>`).join('')}</ul>
-<ul><li><i class="lg b-confirmado"></i>Borda cheia: fontes concordam</li><li><i class="lg b-provavel"></i>Tracejada: provável</li><li><i class="lg b-nao_verificado"></i>Pontilhada: não verificado</li><li><i class="lg feito">✓</i>Já peguei</li><li><i class="lg lg-fav">${FAV.ESTRELA}</i>Favorito</li><li><i class="lg num">12</i>Vários veículos juntos</li><li><i class="lg bandeira">⚑</i>Meu marcador</li></ul>
+<ul><li><i class="lg b-confirmado"></i>Borda cheia: fontes concordam</li><li><i class="lg b-provavel"></i>Tracejada: provável</li><li><i class="lg b-nao_verificado"></i>Pontilhada: não verificado</li><li><i class="lg feito">${ARTE.sinal('✓')}</i>Já peguei</li><li><i class="lg lg-fav">${FAV.ESTRELA}</i>Favorito</li><li><i class="lg num">12</i>Vários veículos juntos</li><li><i class="lg bandeira">${ARTE.sinal('⚑')}</i>Meu marcador</li></ul>
 <p>${E.modo === 'oficial' ? 'A maioria dos pinos foi medida em capturas do mapa do jogo. Os outros são aproximados, e a ficha avisa. Quando só se sabe o quadrado, ele aparece contornado e os pinos ficam em fileiras dentro dele, sem indicar o ponto exato. Ao filtrar por região, ficam claros os quadrados dela; a divisão em regiões é nossa.' : 'Toda posição é aproximada: os guias só dão um quadrado ou uma área. O desenho é nosso e não segue o mapa do jogo.'}</p></details>`;
+  // no celular a busca e os filtros ficam por cima do mapa: onde ele começa a aparecer
+  const fim = e => e.offsetTop + e.offsetHeight - $('mapa').offsetTop, topoLivre = () => Math.max(fim($('q').parentNode), fim($('filtros')));
   function iniciaMapa() {
     mapa = Mapa({
       margens(pino) {
@@ -428,17 +435,19 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
         if (!larga.matches) {
           const a = $('aviso'), baixa = innerHeight <= 640;
           if (!a.hidden && innerHeight <= 520) return { t: 8, r: a.offsetWidth + 20, b: 8, l: 170 };
-          if (!a.hidden) return { t: baixa ? 14 : 34, r: 10, b: a.offsetHeight + 18, l: 10 };
+          if (!a.hidden) return { t: Math.max(0, topoLivre()) + (baixa ? 10 : 24), r: 10, b: a.offsetHeight + 18, l: 10 };
           const k = $('cartao'); // pino: entre o fim dos filtros e o alto do cartão, contando a altura do desenho
-          if (pino && !k.hidden && innerHeight > 520) return { t: $('filtros').getBoundingClientRect().bottom - $('tela').getBoundingClientRect().top + 66, r: 56, b: $('tela').getBoundingClientRect().bottom - k.getBoundingClientRect().top, l: 4 };
-          return { t: $('filtros').offsetHeight + 2, r: innerHeight <= 520 ? 4 : baixa ? 100 : 56, b: baixa ? 48 : 76, l: 4 };
+          if (pino === true && !k.hidden && innerHeight <= 520 && innerWidth >= 600) return { t: topoLivre() + 58, r: 10, b: 24, l: k.offsetWidth + 20 }; // deitado: o cartão fica à esquerda
+          if (pino === true && !k.hidden && innerHeight > 520) return { t: topoLivre() + 66, r: 56, b: $('tela').getBoundingClientRect().bottom - k.getBoundingClientRect().top, l: 4 };
+          const h2 = $('seg').parentNode.offsetHeight; // a segunda fileira e o vão
+          return { t: (pino === 'zoom' ? fim($('filtros')) - (h2 && h2 + 4) : topoLivre()) + 2, r: innerHeight <= 520 ? 4 : 56, b: innerHeight <= 520 ? 10 : 48, l: 4 };
         }
         return { t: 14, r: folha.open ? folha.offsetWidth : 14, b: E.modo === 'oficial' ? 92 : 66, l: 14 };
       },
       imagem: estadoImagem,
       quadrosDe: rs => { const m = new Map(); for (const v of V) if (v.quad && rs.includes(v.reg)) m.set(v.quad.g, v.quad); return [...m.values()]; },
       mudouVista() { salvaLogo(); veFora(150); },
-      pino(p) { if (outra) return outra.pino(p); const v = POR.get(p.id), f = peguei.has(v.id); return FAV.pino({ cls: `cor-${v.categoria} b-${v.confianca}${f ? ' feito' : ''}`, html: f ? '<i>✓</i>' : `<i>${ARTE.icone(v.categoria)}</i>`, rot: rotulo(v), acao: () => { seleciona(v); abreFicha(v.id); } }, v.id); },
+      pino(p) { if (outra) return outra.pino(p); const v = POR.get(p.id), f = peguei.has(v.id); return FAV.pino({ cls: `cor-${v.categoria} b-${v.confianca}${f ? ' feito' : ''}`, html: f ? `<i>${ARTE.sinal('✓')}</i>` : `<i>${ARTE.icone(v.categoria)}</i>`, rot: rotulo(v), acao: () => { if (larga.matches) { seleciona(v); abreFicha(v.id); } else { if (innerHeight <= 640 && $('app').classList.contains('f-abre')) $('b-filtros').click(); /* tela baixa: a segunda fileira dá lugar ao pino */ tocado = v.id; seleciona(v); mapa.focaPino(ponto(v)); } } }, v.id); }, // no celular o toque mostra o cartão; no pino já escolhido, abre a ficha
       pinoSel(p) { if (outra) return outra.pinoSel(p); const v = POR.get(p.id); return FAV.pino({ cls: `sel cor-${v.categoria}`, html: `<i>${ARTE.icone(v.categoria)}</i>`, rot: 'Selecionado: ' + rotulo(v), acao: () => abreFicha(v.id) }, v.id); },
       grupo(ids) {
         if (outra) return outra.grupo(ids);
@@ -447,9 +456,9 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
         for (const c of Object.keys(CATS)) { const q = vs.filter(v => v.categoria === c).length; if (q) ps.push(`var(--${c}) ${a / t * 360}deg ${(a += q) / t * 360}deg`); }
         return FAV.pino({ cls: 'junto' + (t > 99 ? ' tres' : '') + (n === t ? ' feito' : ''), html: `<i>${t}</i>`, anel: `conic-gradient(${ps.join()})`, rot: `${t} veículos próximos, ${plural(n, 'já pego', 'já pegos')}` }, ...ids);
       },
-      marca: () => ({ cls: 'bandeira', html: '<i>⚑</i>', rot: 'Meu marcador. Ativar para remover', acao() { const m = E.marca; poeMarca(null); toast('Marcador removido', () => poeMarca(m)); } }),
+      marca: () => ({ cls: 'bandeira', html: `<i>${ARTE.sinal('⚑')}</i>`, rot: 'Meu marcador. Ativar para remover', acao() { const m = E.marca; poeMarca(null); toast('Marcador removido', () => poeMarca(m)); } }),
       poeMarca(p) { poeMarca(p); $('z-marca').setAttribute('aria-pressed', 'false'); toast('Marcador salvo. Toque nele para remover.'); },
-      abreGrupo: ids => abreFolha({ tipo: outra ? 'cartas' : 'grupo', ids })
+      abreGrupo: ids => abreFolha({ tipo: outra ? outra.tipo || 'cartas' : 'grupo', ids })
     });
     const rs = Object.entries(ARTE.REGIOES).map(([t, r]) => ({ t, x: r.rot[0], y: r.rot[1], cls: 'rr', r: t }));
     // nomes de lugares: na coordenada mais comum dos veículos que os citam
@@ -475,7 +484,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     if (s === 'hdfalhou') { HD.descarta(); return; } // quadros ilegíveis: volta ao mapa normal
     if (s !== 'falhou') return;
     falhou = true;
-    if (outra) { saiOutra(); toast('O mapa oficial não carregou. As cartas só têm posição nele.'); return; }
+    if (outra) { saiOutra(); toast(E.aba === 'segredos' ? 'O mapa oficial não carregou. Os segredos só têm posição nele.' : 'O mapa oficial não carregou. As cartas só têm posição nele.'); return; }
     trocaMapa(); // sem trocar a preferência: na próxima abertura tenta de novo
   }
   function trocaMapa() {
@@ -501,6 +510,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   $('legenda').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'leg-x') { legenda(false); $('z-legenda').focus(); }
+    if (b.dataset.leva) { const i = b.dataset.leva; legenda(false); $(i).click(); (i === 'z-marca' ? $('tela') : $('z-legenda')).focus({ preventScroll: true }); return; } // com o foco no mapa, Enter põe o marcador
     if (b.dataset.base) { E.base = b.dataset.base; falhou = false; trocaMapa(); $('legenda').querySelector(`[data-base="${b.dataset.base}"]`).focus(); }
     if (b.id === 'arq-abre') $('arq').click();
     if (b.id === 'arq-tira') {
@@ -534,7 +544,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   let noMapa = [], tFora = 0;
   function nenhumAVista() {
     if (outra || solo() || E.aba !== 'mapa' || !noMapa.length || !temFiltro()) return false;
-    const m = mapa.estado(), topo = larga.matches ? 0 : $('filtros').offsetHeight, x0 = m.x - m.W / 2 / m.k, x1 = m.x + m.W / 2 / m.k, y0 = m.y - (m.H / 2 - topo) / m.k, y1 = m.y + m.H / 2 / m.k;
+    const m = mapa.estado(), topo = larga.matches ? 0 : topoLivre(), x0 = m.x - m.W / 2 / m.k, x1 = m.x + m.W / 2 / m.k, y0 = m.y - (m.H / 2 - topo) / m.k, y1 = m.y + m.H / 2 / m.k;
     return m.W > 0 && !noMapa.map(ponto).some(p => p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1);
   }
   function veFora(ms) {
@@ -547,21 +557,26 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   $('fora').onclick = () => { mostraAchados(); $('tela').focus({ preventScroll: true }); };
   function poeMarca(m) { mexi[E.modo] = true; E.marca = m; mapa.marca(m); desenhaPinos(); salva(); }
   function seleciona(v) { E.sel = v ? v.id : null; desenhaPinos(); }
+  let tocado = null; // cartão aberto por um toque no pino: o voltar do aparelho o fecha
+  const cartaoAberto = () => !!tocado && tocado === E.sel && !larga.matches;
   function cartao() {
+    acerta();
     if (outra) { outra.cartao($('cartao')); FOTOS.observa($('cartao')); return; }
     const v = E.sel && POR.get(E.sel), c = $('cartao'), t = topoFolha();
     c.hidden = !v || (larga.matches && folha.open && !!t && t.id === v.id);
     if (c.hidden) return;
     const p = peguei.has(v.id), fa = c.contains(document.activeElement) ? document.activeElement.dataset.acao : null;
     c.dataset.id = v.id;
-    c.innerHTML = `<button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${esc(v.nome)}">${foto(v)}</button><div class="tx"><strong>${esc(v.nome)}</strong><span>${local(v)}</span><small>${E.modo === 'oficial' && !v.oficial && v.quad ? `Só se sabe o quadrado ${v.quad.g}` : tem(v) ? (E.modo === 'oficial' && v.exato ? 'Local medido no mapa do jogo' : 'Posição aproximada') : 'Sem posição neste mapa'}</small></div><button type="button" class="xis" data-acao="dessel" aria-label="Fechar cartão">×</button>
-<div class="cb"><button type="button" class="bt${p ? '' : ' forte'}" data-acao="alterna">${p ? '✓ Peguei' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button><button type="button" class="bt" data-acao="ficha">Abrir ficha</button></div>`;
+    c.innerHTML = `<button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${esc(v.nome)}">${foto(v)}</button><div class="tx"><strong>${esc(v.nome)}</strong><span>${local(v)}</span><small>${E.modo === 'oficial' && !v.oficial && v.quad ? `Só se sabe o quadrado ${v.quad.g}` : tem(v) ? (E.modo === 'oficial' && v.exato ? '' : 'Posição aproximada') : 'Sem posição neste mapa'}</small></div><button type="button" class="xis" data-acao="dessel" aria-label="Fechar cartão">${ARTE.sinal('×')}</button>
+<div class="cb"><button type="button" class="bt${p ? '' : ' forte'}" data-acao="alterna">${p ? ARTE.sinal('✓ Peguei') : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button><button type="button" class="bt" data-acao="ficha">Abrir ficha</button></div>`;
     FOTOS.observa(c);
     if (fa) { const e = c.querySelector(`.cb [data-acao="${fa}"]`); if (e) e.focus({ preventScroll: true }); }
   }
   // "Ver no mapa" no celular: só o mapa, o veículo e um botão de fechar
+  function fechaCartao() { seleciona(null); $('tela').focus({ preventScroll: true }); }
   function solo() { return $('app').classList.contains('solo'); }
   function poeSolo(b) {
+    tocado = null;
     if (solo() === b) return;
     $('app').classList.toggle('solo', b); $('solo-x').hidden = !b; if (!b) origem = null; acerta();
     if (b) { endireita(); fechaPainel(); sugere(false); legenda(false); if ($('z-marca').getAttribute('aria-pressed') === 'true') $('z-marca').click(); }
@@ -583,7 +598,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     desenhaPinos(true); // tira as cartas do mapa antes de qualquer outro desenho
     if (E.modo !== (E.base === 'oficial' && !falhou ? 'oficial' : 'esquema')) { montado = false; trocaMapa(); }
     else { mapa.marca(E.marca); mapa.regioes(F.regs); mapa.repoe(lugar[E.modo].vista); }
-    poeSolo(false); mostraAba(E.aba); o.volta(); if (E.aba === 'guia') roteiro.foco(deOnde).focus({ preventScroll: true });
+    poeSolo(false); mostraAba(E.aba); o.volta(); if (E.aba === 'guia') roteiro.foco(deOnde).focus({ preventScroll: true }); if (E.aba === 'segredos') segredos.foco(deOnde).focus({ preventScroll: true });
   }
   let origem = null; // de que aba veio o "Ver no mapa": fechar volta para lá, no mesmo ponto
   function saiSolo() { if (outra) return saiOutra(); const o = origem; poeSolo(false); soltaSel(); desenhaPinos(); const v = E.sel && POR.get(E.sel); if (v && tem(v)) mapa.vaiPara(ponto(v), false); if (o) voltaOrigem(o); else $('tela').focus({ preventScroll: true }); } // os filtros voltaram: o pino vai para o espaço livre
@@ -601,12 +616,12 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     mapa.vaiPara(ponto(v), solo());
     if (solo()) $('solo-x').focus({ preventScroll: true }); else if (!folha.open) $('tela').focus({ preventScroll: true });
   }
-  function legenda(b) { $('legenda').hidden = !b; $('z-legenda').setAttribute('aria-expanded', b); cabeLegenda(); acerta(); }
+  function legenda(b) { $('legenda').hidden = !b; if (b) for (const e of $('legenda').querySelectorAll('[data-leva]')) e.setAttribute('aria-pressed', $(e.dataset.leva).getAttribute('aria-pressed')); $('z-legenda').setAttribute('aria-expanded', b); cabeLegenda(); acerta(); }
   // Camadas fica entre os filtros e os controles; se não couber direito, os filtros saem enquanto ela está aberta
   function cabeLegenda() {
     const l = $('legenda'), abre = !l.hidden; document.body.classList.toggle('com-legenda', abre);
     if (!abre) { document.body.classList.remove('sem-filtros'); return; }
-    const fundo = l.getBoundingClientRect().bottom, topo = $('tela').getBoundingClientRect().top, fil = larga.matches ? topo : $('filtros').getBoundingClientRect().bottom;
+    const fundo = l.getBoundingClientRect().bottom, tela = $('tela').getBoundingClientRect().top, topo = larga.matches ? tela : Math.max(tela, $('q').parentNode.getBoundingClientRect().bottom + 4), fil = larga.matches ? topo : $('filtros').getBoundingClientRect().bottom;
     const aperta = fundo - fil - 8 < 320 && !larga.matches; document.body.classList.toggle('sem-filtros', aperta);
     l.style.maxHeight = Math.max(90, Math.min(440, fundo - (aperta ? topo : fil) - 8)) + 'px';
   }
@@ -618,7 +633,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   $('z-marca').onclick = e => {
     const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
     e.currentTarget.setAttribute('aria-pressed', on); mapa.modoMarca(on);
-    if (on) toast('Toque no mapa para pôr seu marcador.');
+    if (on) toast('Toque no mapa para pôr seu marcador.'); else someToast();
   };
   function cheia(b) {
     $('app').classList.toggle('cheia', b);
@@ -632,9 +647,10 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   $('solo-x').onclick = saiSolo;
   document.querySelector('[data-pula]').onclick = () => $('tela').focus({ preventScroll: true });
   { // no iPhone o clique do × pode se perder: fecha quando o dedo solta, pela posição do toque
+    // só vale o × da janela tocada: o de uma janela que está atrás não rouba o toque dos botões da frente
     let t0 = null;
-    const botao = (x, y) => { const m = [...document.querySelectorAll('dialog[open]')].filter(d => d.matches('.confirma,[aria-modal=true]')).pop() || document; return [...m.querySelectorAll('.xis,.solo-x')].find(b => { const r = b.getBoundingClientRect(); return r.width && x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; }); };
-    addEventListener('touchstart', e => { const t = e.touches.length === 1 ? e.touches[0] : null, b = t && botao(t.clientX, t.clientY); t0 = b ? { b, x: t.clientX, y: t.clientY } : null; }, { capture: true, passive: true });
+    const botao = (x, y, alvo) => { const m = alvo.closest && alvo.closest('dialog') || [...document.querySelectorAll('dialog[open]')].filter(d => d.matches('.confirma,[aria-modal=true]')).pop() || document; return [...m.querySelectorAll('.xis,.solo-x')].find(b => { const r = b.getBoundingClientRect(); return r.width && x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; }); };
+    addEventListener('touchstart', e => { const t = e.touches.length === 1 ? e.touches[0] : null, b = t && botao(t.clientX, t.clientY, e.target); t0 = b ? { b, x: t.clientX, y: t.clientY } : null; }, { capture: true, passive: true });
     addEventListener('touchcancel', () => { t0 = null; }, true);
     addEventListener('touchend', e => {
       if (!t0) return; const { b, x, y } = t0, t = e.changedTouches[0]; t0 = null;
@@ -675,7 +691,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     return s;
   }
   function hMissao(v, mostra) {
-    const m = v.missao, aviso = perde(v) ? '<p class="alerta">⚠ Dá para perder: depois de certo ponto não é mais possível conseguir.</p>' : '';
+    const m = v.missao, aviso = perde(v) ? '<p class="alerta">' + ARTE.sinal('⚠ Dá para perder: depois de certo ponto não é mais possível conseguir.') + '</p>' : '';
     if (v.missao_status === 'nao_precisa') return aviso + '<p>Não precisa de missão.</p>';
     if (v.missao_status !== 'necessaria') return aviso + '<p class="ni">não informado</p>';
     if (!m) return aviso + '<p>Precisa de missão; qual, não informado.</p>';
@@ -710,20 +726,20 @@ ${mostra ? '<h4>Fontes da missão</h4>' + fontes(m.fontes, 'Sem fonte') : ''}`;
     const p = peguei.has(v.id), mostra = E.spoiler || revelado === v.id, ni = '<span class="ni">não informado</span>';
     return `<div class="heroi cor-${v.categoria}"><figure class="foto"><div class="quadro">${foto(v, true)}</div><figcaption class="credito">${credito(v, true)}</figcaption></figure>
 <div class="heroi-t"><h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub"><span class="cor-${v.categoria}">${ARTE.icone(v.categoria)}</span><span>${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</span>${selo(v.confianca)}</p></div></div>
-<dl class="valores"><div><dt>Registro</dt><dd>${pRegistro(v)}</dd></div><div><dt>${rVenda(v)}</dt><dd>${pVenda(v)}${nGuia(v) ? `<small>${nVenda(v)}</small>` : ''}</dd></div></dl>${nVenda(v) && !nGuia(v) ? '<p class="nota">Venda: estado do veículo não informado pela fonte.</p>' : ''}
-<div class="acao2"><button type="button" class="bt grande${p ? ' feito' : ' forte'}" data-acao="alterna"${p ? ' aria-label="Peguei (toque para desmarcar)"' : ''}>${p ? '✓ Peguei' : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>${tem(v) ? '<button type="button" class="bt" data-acao="ver">Ver no mapa</button>' : ''}</div>
-${hEnvia(v.id)}${hSeg(v)}
-<h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
+<dl class="valores"><div><dt>Registro</dt><dd>${pRegistro(v)}</dd></div><div><dt>${rVenda(v)}</dt><dd>${pVenda(v)}${nGuia(v) ? `<small>${nVenda(v)}</small>` : ''}</dd></div>${v.compra != null ? `<div><dt>Compra</dt><dd>${preco(v.compra)}</dd></div>` : ''}</dl>${nVenda(v) && !nGuia(v) ? '<p class="nota">Venda: estado do veículo não informado pela fonte.</p>' : ''}
+<div class="acao2"><button type="button" class="bt grande${p ? ' feito' : ' forte'}" data-acao="alterna"${p ? ' aria-label="Peguei (toque para desmarcar)"' : ''}>${p ? ARTE.sinal('✓ Peguei') : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button></div>
+${hEnvia(v.id, tem(v) ? '<button type="button" class="link" data-acao="ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.700 7-12a7 7 0 0 0-14 0c0 5.300 7 12 7 12zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg>Ver no mapa</button>' : '')}
 <h3>Local</h3><p>${local(v)}</p>${v.local_divergencia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${semSpoiler(v.local_divergencia, v, mostra)}</p>` : ''}${tem(v) ? `<p class="nota">${E.modo === 'oficial' ? (v.oficial && v.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : v.oficial ? 'Posição aproximada: marcada no nome do lugar no mapa. O ponto exato não é conhecido.' : `Só se sabe o quadrado ${v.quad.g} do mapa oficial. O lugar do pino dentro dele não indica o ponto exato.`) : v.mapa_precisao === 'quadrado' ? 'Pino aproximado: os guias indicam só o quadrado do mapa.' : v.mapa_precisao === 'area' ? 'Pino bem aproximado: só se sabe a área.' : 'Pino aproximado.'}</p>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}
+<h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
+${hSeg(v)}
 <h3>Missão</h3>${hMissao(v, mostra)}
 <h3>Requisitos</h3><p>${semSpoiler(v.requisitos, v, mostra) || ni}</p>
-${v.compra != null || CONF[v.precos_confianca] || v.precos_obs || (v.precos_fontes || []).length ? '<h3>Preços</h3>' : ''}${v.compra != null ? `<dl class="tab"><div><dt>Compra</dt><dd>${preco(v.compra)}</dd></div></dl>` : ''}
-${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${semRast(v) ? `<p class="nota">${esc(semRast(v))}</p>` : ''}${(v.precos_fontes || []).length ? '<h4>Fontes dos preços</h4>' + fontes(v.precos_fontes, 'Sem fonte') : ''}
 ${hMinhaFoto(v)}
-<h3>Fontes</h3>${fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg(v).fonte] : [])])], 'Sem fonte')}`;
+${CONF[v.precos_confianca] || semRast(v) || (v.precos_fontes || []).length ? dob('Preços', `${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${semRast(v) ? `<p class="nota">${esc(semRast(v))}</p>` : ''}${(v.precos_fontes || []).length ? '<h4>Fontes dos preços</h4>' + fontes(v.precos_fontes, 'Sem fonte') : ''}`) : ''}
+${dob('Fontes', fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg(v).fonte] : [])])], 'Sem fonte'))}`;
   }
   /* ---- mandar o link de um veículo ou de uma carta: só o endereço, nada do que está marcado ---- */
-  const hEnvia = id => `<p class="envia"><button type="button" class="link fav-f${FAV.tem(id) ? ' on' : ''}" data-acao="fav">${FAV.ESTRELA}${FAV.tem(id) ? 'Nos favoritos' : 'Favoritar'}</button>` + (/^https?:$/.test(location.protocol) ? '<button type="button" class="link" data-acao="compartilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.500 8 12 3.500 16.500 8M6 12H5v8.500h14V12h-1"/></svg>Compartilhar</button><span class="nota" role="status"></span>' : '') + '</p>';
+  const hEnvia = (id, antes = '') => `<p class="envia">${antes}<button type="button" class="link fav-f${FAV.tem(id) ? ' on' : ''}" data-acao="fav">${FAV.ESTRELA}${FAV.tem(id) ? 'Nos favoritos' : 'Favoritar'}</button>` + (/^https?:$/.test(location.protocol) ? '<button type="button" class="link" data-acao="compartilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.500 8 12 3.500 16.500 8M6 12H5v8.500h14V12h-1"/></svg>Compartilhar</button><span class="nota" role="status"></span>' : '') + '</p>';
   async function compartilha(b) {
     const t = topoFolha(); if (!t) return;
     const u = location.origin + location.pathname + endereco(t);
@@ -741,13 +757,13 @@ ${hMinhaFoto(v)}
   let msgCopia = '', desfazCopia = null;
   const hCopia = () => `<p>Salve um arquivo com tudo o que você marcou e recupere depois, neste ou em outro aparelho. As suas fotos não vão no arquivo.</p><div class="copia"><button type="button" class="bt" data-acao="copia">Salvar cópia</button><button type="button" class="bt" data-acao="recupera">Recuperar cópia</button><button type="button" class="link" data-acao="zerar" ${V.some(v => peguei.has(v.id)) ? '' : 'disabled'}>Zerar progresso</button></div><div class="copia-msg" role="status">${msgCopia ? `<p>${msgCopia}</p>${desfazCopia ? '<button type="button" class="link" data-acao="descopia">Desfazer</button>' : ''}` : ''}</div>`;
   function avisaCopia(m, desfaz) { msgCopia = m; desfazCopia = desfaz || null; if (folha.open) { desenhaFolha(); const e = document.querySelector('.copia-msg'); if (e) requestAnimationFrame(() => e.scrollIntoView({ block: 'nearest' })); } else toast(m, desfaz); }
-  const contas = (v, c, g, f = []) => { const l = [T(plural(v.length, 'veículo', 'veículos')), T(plural(c.length, 'carta', 'cartas'))]; if (g.length) l.push(T(plural(g.length, 'tarefa', 'tarefas'))); if (f.length) l.push(T(plural(f.length, 'favorito', 'favoritos'))); const u = l.pop(); return `${l.join(', ')} ${T('e')} ${u}`; };
+  const contas = (v, c, g, s = [], f = []) => { const l = [T(plural(v.length, 'veículo', 'veículos')), T(plural(c.length, 'carta', 'cartas'))]; if (g.length) l.push(T(plural(g.length, 'tarefa', 'tarefas'))); if (s.length) l.push(T(plural(s.length, 'segredo', 'segredos'))); if (f.length) l.push(T(plural(f.length, 'favorito', 'favoritos'))); const u = l.pop(); return `${l.join(', ')} ${T('e')} ${u}`; };
   function salvaCopia() {
-    const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [], g = roteiro ? roteiro.tidas() : [], f = FAV.lista();
-    if (!v.length && !c.length && !g.length && !f.length) { avisaCopia('Ainda não há nada marcado para salvar.'); return; }
+    const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [], g = roteiro ? roteiro.tidas() : [], s = segredos ? segredos.tidas() : [], f = FAV.lista();
+    if (!v.length && !c.length && !g.length && !s.length && !f.length) { avisaCopia('Ainda não há nada marcado para salvar.'); return; }
     const d = new Date(), dia = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
-    const a = new File([JSON.stringify({ app: 'map-gta6', versao: 1, data: dia, veiculos: v, cartas: c, guia: g, favoritos: f })], `map-gta6-progresso-${dia}.json`, { type: 'application/json' });
-    const feito = () => avisaCopia(IDIOMA.pronto(`${contas(v, c, g, f)} ${T('no arquivo.')}`));
+    const a = new File([JSON.stringify({ app: 'map-gta6', versao: 1, data: dia, veiculos: v, cartas: c, guia: g, segredos: s, favoritos: f })], `map-gta6-progresso-${dia}.json`, { type: 'application/json' });
+    const feito = () => avisaCopia(IDIOMA.pronto(`${contas(v, c, g, s, f)} ${T('no arquivo.')}`));
     const baixa = () => { const u = URL.createObjectURL(a), l = document.createElement('a'); l.href = u; l.download = a.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); feito(); };
     // no celular abre o menu de compartilhar, onde dá para guardar em Arquivos ou mandar para si
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) navigator.share({ files: [a] }).then(feito, e => { if (e.name !== 'AbortError') baixa(); });
@@ -759,10 +775,10 @@ ${hMinhaFoto(v)}
     if (!d || d.app !== 'map-gta6' || !Array.isArray(d.veiculos) || !Array.isArray(d.cartas)) { avisaCopia('Este arquivo não é uma cópia do progresso deste app.'); return; }
     const so = l => l.filter(i => typeof i === 'string'), antes = ganhas(), l = [...new Set(so(d.veiculos))].filter(i => POR.has(i)); let nv = [];
     salva(p => { nv = l.filter(i => !p.has(i)); nv.forEach(i => p.add(i)); }); // só soma: nada do que já está marcado sai
-    const nc = cartas ? cartas.junta(so(d.cartas)) : [], ng = roteiro && Array.isArray(d.guia) ? roteiro.junta(so(d.guia)) : [], nf = Array.isArray(d.favoritos) ? FAV.junta(so(d.favoritos).filter(i => POR.has(i) || (cartas && cartas.eh(i)))) : [];
+    const nc = cartas ? cartas.junta(so(d.cartas)) : [], ng = roteiro && Array.isArray(d.guia) ? roteiro.junta(so(d.guia)) : [], ns = segredos && Array.isArray(d.segredos) ? segredos.junta(so(d.segredos)) : [], nf = Array.isArray(d.favoritos) ? FAV.junta(so(d.favoritos).filter(i => POR.has(i) || (cartas && cartas.eh(i)))) : [];
     guardadas.clear(); tudo(); ganhasCartas = ganhas();
-    if (!nv.length && !nc.length && !ng.length && !nf.length) { avisaCopia('Tudo o que está na cópia já estava marcado aqui.'); return; }
-    avisaCopia(IDIOMA.pronto(`${T('Recuperado:')} ${contas(nv, nc, ng, nf)}. ${semDisco ? T('O progresso não será salvo neste navegador.') : T('O que já estava marcado continua.')}`), () => { salva(p => nv.forEach(i => p.delete(i))); if (cartas) cartas.tira(nc); if (roteiro) roteiro.tira(ng); FAV.tira(nf); guardadas.clear(); tudo(); ganhasCartas = ganhas(); escondeMedalha(); avisaCopia('Recuperação desfeita.'); });
+    if (!nv.length && !nc.length && !ng.length && !ns.length && !nf.length) { avisaCopia('Tudo o que está na cópia já estava marcado aqui.'); return; }
+    avisaCopia(IDIOMA.pronto(`${T('Recuperado:')} ${contas(nv, nc, ng, ns, nf)}. ${semDisco ? T('O progresso não será salvo neste navegador.') : T('O que já estava marcado continua.')}`), () => { salva(p => nv.forEach(i => p.delete(i))); if (cartas) cartas.tira(nc); if (roteiro) roteiro.tira(ng); if (segredos) segredos.tira(ns); FAV.tira(nf); guardadas.clear(); tudo(); ganhasCartas = ganhas(); escondeMedalha(); avisaCopia('Recuperação desfeita.'); });
     premia(antes);
   }
   $('arq-copia').onchange = e => { const a = e.target.files[0]; e.target.value = ''; if (a) leCopia(a); };
@@ -770,13 +786,12 @@ ${hMinhaFoto(v)}
   $('folha-c').addEventListener('scroll', e => folha.classList.toggle('rolou', e.target.scrollTop > 260), { passive: true }); // na carta, o topo ganha fundo quando o texto chega nele
   function hSobre() {
     const n = f => V.filter(f).length, d = /^(\d{4})-(\d\d)-(\d\d)/.exec(D.atualizado_em || '');
-    return `<h2 id="folha-t" tabindex="-1">Sobre os dados</h2><p class="nota sb-data"><span>Atualizado em</span> <span>${d ? IDIOMA.id === 'en' ? new Date(d[0]).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : `${d[3]}/${d[2]}/${d[1]}` : 'não informado'}</span></p>
-<p class="alerta neutro">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.</p>
+    return `<h2 id="folha-t" tabindex="-1">Sobre</h2><p class="nota sb-data"><span>Atualizado em</span> <span>${d ? IDIOMA.id === 'en' ? new Date(d[0]).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : `${d[3]}/${d[2]}/${d[1]}` : 'não informado'}</span></p>
+<p class="nota sb-nof">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.</p>
 <section class="sb-cx sb-doa"><h3>Apoie o projeto</h3><p>O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.</p><p><a class="bt grande forte apoio" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><span>Apoiar no Ko-fi</span><span class="so-leitor"> (abre em outra aba)</span></a></p></section>
 <section class="sb-cx"><h3>Seu progresso</h3><p>Fica só neste aparelho e neste navegador. Limpar os dados do navegador apaga tudo, inclusive as suas fotos.</p>${window.PWA && PWA.limpaSozinho() ? '<p class="sb-7">No iPhone e no iPad, o Safari pode apagar tudo se você passar 7 dias sem abrir o site. Instale o app ou salve uma cópia.</p>' : ''}${hCopia()}</section>
-<div data-instala></div><div data-versao></div>
-<label class="op"><input type="checkbox" data-spoiler ${E.spoiler ? 'checked' : ''}> <span>Mostrar sempre os nomes de missão</span></label>
-${dob('De onde vêm', `<p>${esc(D.aviso || 'De resumos de busca de guias publicados na internet.')}</p><p>Nem tudo foi conferido nas páginas originais e nada foi conferido dentro do jogo. Pode haver erro.</p>
+<div class="sb-gr"><div data-instala></div><div data-versao></div><label class="op"><input type="checkbox" data-spoiler ${E.spoiler ? 'checked' : ''}> <span>Mostrar sempre os nomes de missão</span></label></div>
+<h3 class="sb-gt">Sobre os dados</h3><div class="sb-gr">${dob('De onde vêm', `<p>${esc(D.aviso || 'De resumos de busca de guias publicados na internet.')}</p><p>Nem tudo foi conferido nas páginas originais e nada foi conferido dentro do jogo. Pode haver erro.</p>
 <p>A lista pode estar incompleta: aqui há ${V.length} veículos, e os guias divergem sobre o total.</p>`)}
 ${dob('O que falta', `<ul class="pontos"><li>${n(v => !tem(v))} sem posição no mapa e ${n(v => v.reg === SEM)} sem região conhecida.</li><li>${n(v => v.registro == null)} sem preço de registro e ${n(v => v.venda == null)} sem preço de venda.</li><li>${n(v => (v.missao_status || 'desconhecido') === 'desconhecido')} sem informação sobre missão.</li><li>${n(v => !v.seguranca)} sem informação de segurança.</li><li>${n(semFoto)} sem foto; no lugar aparece uma ilustração da categoria.</li></ul><p>Quando não sabemos, aparece “não informado” ou “local desconhecido”.</p>`)}
 ${dob('Selos', `<dl class="selos"><dt>${selo('confirmado')}</dt><dd>Mais de uma fonte diz o mesmo. Uma pode ter copiado a outra; não quer dizer conferido no jogo.</dd><dt>${selo('provavel')}</dt><dd>Uma fonte só, ou fontes com alguma diferença.</dd><dt>${selo('nao_verificado')}</dt><dd>Sem local claro ou com informação em conflito.</dd></dl>`)}
@@ -785,16 +800,16 @@ ${cartas ? dob('Cartas colecionáveis', cartas.hSobre()) : ''}
 ${dob('Preços', `<p>“Venda (tela do jogo)” é o valor lido no painel de escaneamento, no lugar onde o veículo aparece. Não é o valor em estado perfeito, e guias às vezes dão outro bem maior; quando há, ele aparece como “guia”. “Venda (perfeito)” só aparece quando a fonte diz que o valor é do veículo sem danos. Nos outros casos fica “Venda”, com o aviso de que o estado não foi informado. Danos reduzem o valor.</p>`)}
 ${window.MAPA_OFF ? dob('Visitas', '<p>O site conta as visitas com o Cloudflare Web Analytics, sem cookies. Ele recebe dados técnicos, como país e tipo de navegador. O que você marca e as suas fotos não são enviados.</p>') : ''}
 ${dob('Fotos', `<p>As fotos vêm dos sites citados embaixo de cada uma e ${window.FOTOS_OFF ? 'ficam guardadas só neste aparelho depois de vistas ou baixadas; antes disso precisam de internet' : 'precisam de internet'}. As que você adiciona ficam só neste aparelho, funcionam sem internet e aparecem no lugar das do site.</p><div data-fotos-off></div>`)}
-${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
+${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
   }
   function desenhaFolha(topo) {
     const t = topoFolha(); if (!t) return;
     const c = $('folha-c'), st = c.scrollTop, abertas = topo ? [] : [...c.querySelectorAll('.dob[open]')].map(e => e.dataset.dob), at = c.contains(document.activeElement) ? document.activeElement : null;
-    const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.matches('.dob>summary') ? `[data-dob="${at.parentNode.dataset.dob}"]>summary` : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : '';
-    c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'conquistas' ? conq.folha() + '<h3>Cópia do progresso</h3>' + hCopia() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids)
+    const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.matches('.dob>summary') ? `[data-dob="${at.parentNode.dataset.dob}"]>summary` : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : at.dataset.s ? `[data-s="${at.dataset.s}"]` : at.dataset.smarca ? `[data-smarca="${at.dataset.smarca}"]` : '';
+    c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'conquistas' ? conq.folha() + '<h3>Cópia do progresso</h3>' + hCopia() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids) : t.tipo === 'segredo' ? segredos.hSegredo(t.id) : t.tipo === 'segredos' ? segredos.hGrupo(t.ids)
       : `<h2 id="folha-t" tabindex="-1">${plural(t.ids.length, 'veículo', 'veículos')} nesta área</h2><p class="nota">Estes veículos ficam no mesmo lugar ou muito perto uns dos outros.</p><ul class="itens">${t.ids.map(i => POR.get(i)).sort(porNome).map(linha).join('')}</ul>`;
-    c.querySelectorAll('.dob').forEach(e => { e.open = abertas.includes(e.dataset.dob); });
     FOTOS.observa(c); if (window.FOTOS_OFF) FOTOS_OFF.desenha(); if (window.INSTALA) INSTALA.desenha();
+    if (!topo) c.querySelectorAll('.dob').forEach(e => { e.open = abertas.includes(e.dataset.dob); }); // depois de INSTALA, que põe as gavetas dela e já abre a que importa
     $('folha-volta').hidden = pilha.length < 2; marcaAberto();
     c.scrollTop = topo ? t.st || 0 : st;
     if (topo) $('folha-t').focus({ preventScroll: true });
@@ -814,7 +829,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   function abreFolha(t) {
     if (!folha.open) { pilha = []; volta = document.activeElement; if (volta && volta.matches('input:not([type=checkbox],[type=radio])')) endireita(); else if (scrollX || scrollY) scrollTo(0, 0); const e = rolavel(); rolagem = e && { e, antes: e.scrollTop }; mostraFolha(); }
     const a = topoFolha();
-    if (a && ((a.tipo === 'grupo' && t.tipo === 'ficha') || (a.tipo === 'cartas' && t.tipo === 'carta'))) a.st = $('folha-c').scrollTop; else pilha = [];
+    if (a && ((a.tipo === 'grupo' && ['ficha', 'segredo'].includes(t.tipo)) || (a.tipo === 'segredo' && t.tipo === 'ficha') || (a.tipo === 'cartas' && t.tipo === 'carta'))) a.st = $('folha-c').scrollTop; else pilha = [];
     pilha.push(t); revelado = null; $('toast').hidden = true;
     if (t.tipo === 'ficha' && E.aba === 'mapa' && E.sel !== t.id) seleciona(POR.get(t.id)); // destaca o lugar
     desenhaFolha(true); mapa.medir(); cartao(); mantem();
@@ -827,7 +842,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
     pilha = []; folha.close(); marcaAberto(); folha.style.transform = ''; acerta(); devolve(parada);
     mapa.medir(); cartao();
     if (!semFoco && era && era.passou && !outra && E.aba === 'cartas' && cartas.naTela(era.id)) cartas.foco(era.id).focus(); // depois das setas, para na última carta vista
-    else if (!semFoco) { const e = volta && volta.isConnected && volta !== document.body && volta.offsetParent ? volta : E.aba === 'mapa' || outra ? $('tela') : E.aba === 'cartas' ? cartas.foco(era && era.id) : E.aba === 'guia' ? roteiro.foco(era && era.id) : $('n-lista'); e.focus({ preventScroll: true }); }
+    else if (!semFoco) { const e = volta && volta.isConnected && volta !== document.body && volta.offsetParent ? volta : E.aba === 'mapa' || outra ? !$('cartao').hidden && $('cartao').querySelector('.cb [data-acao=ficha]') || $('tela') : E.aba === 'cartas' ? cartas.foco(era && era.id) : E.aba === 'guia' ? roteiro.foco(era && era.id) : E.aba === 'segredos' ? segredos.foco(era && era.id) : E.aba === 'album' ? $('al-t') : $('n-lista'); e.focus({ preventScroll: true }); }
     volta = null;
   }
   const abreFicha = id => { if (POR.has(id)) abreFolha({ tipo: 'ficha', id }); };
@@ -857,15 +872,20 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   /* ---- voltar do aparelho: cada camada aberta tem uma entrada no histórico, e só enquanto está aberta ----
      voltar fecha a de cima; fechar pelo × recua o histórico. O número da camada fica em history.state.gl */
   let histPronto = false, agendado = false, indo = 0, abas = []; // abas = as já visitadas, sem repetir; a última é a atual
+  const visor = () => { const v = $('visor'); return v && v.open ? v : null; };
+  addEventListener('camada', () => acerta()); // o álbum e o editor avisam quando abrem ou fecham
   function quantasCamadas() {
     if (!origem && abas[abas.length - 1] !== E.aba) abas = [...abas.filter(a => a !== E.aba), E.aba];
-    return abas.length - 1 + (abas.includes('cartas') && cartas.album() ? 1 : 0) + (solo() ? 1 : 0) + ($('app').classList.contains('cheia') ? 1 : 0)
-      + ($('legenda').hidden ? 0 : 1) + (painel ? 1 : 0) + pilha.length + ($('confirma').open ? 1 : 0);
+    return abas.length - 1 + (abas.includes('cartas') && cartas.album() ? 1 : 0) + (solo() ? 1 : 0) + (cartaoAberto() ? 1 : 0) + ($('app').classList.contains('cheia') ? 1 : 0)
+      + ($('legenda').hidden ? 0 : 1) + (painel ? 1 : 0) + pilha.length + (visor() ? 1 : 0) + (Editor.volta ? 1 : 0) + ($('confirma').open ? 1 : 0);
   }
   function fechaCamada() {
     if ($('confirma').open) $('confirma').close();
+    else if (Editor.volta) Editor.volta(); // com mudanças, pergunta antes de sair
+    else if (visor()) visor().close();
     else if (pilha.length > 1) voltaFolha(); else if (pilha.length) fechaFolha();
     else if (painel) fechaPainel(true); else if (!$('legenda').hidden) { legenda(false); $('z-legenda').focus({ preventScroll: true }); }
+    else if (cartaoAberto()) fechaCartao();
     else if ($('app').classList.contains('cheia')) alternaCheia();
     else if (solo()) saiSolo(); else if (E.aba === 'cartas' && cartas.album()) cartas.inicio();
     else if (abas.length > 1) { abas.pop(); const a = abas[abas.length - 1]; trocaAba(a); document.querySelector(`[data-aba=${a}]`).focus({ preventScroll: true }); }
@@ -898,13 +918,13 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   });
   function iniciaHistorico() {
     const s = history.state, l = s && s.gl > 0 && Array.isArray(s.abas) ? s.abas : [];
-    abas = l.length < 5 && l[l.length - 1] === E.aba && l.every(a => ['mapa', 'lista', 'cartas', 'guia'].includes(a)) ? [...l] : [E.aba]; // recarregou: as entradas continuam lá
+    abas = l.length < 7 && l[l.length - 1] === E.aba && l.every(a => ['mapa', 'lista', 'cartas', 'guia', 'segredos', 'album'].includes(a)) ? [...l] : [E.aba]; // recarregou: as entradas continuam lá
     if (!s || s.gl == null) try { history.replaceState({ gl: 0, abas }, '', semHash()); } catch { /* sem histórico */ }
     histPronto = true; historico(); // já, para o endereço da ficha não sumir na partida
   }
   function leHash() {
     const [k, id] = alvoHash() || [], t = topoFolha();
-    if (k === 'c') { if (!t || t.id !== id) { if (!outra && E.aba !== 'cartas' && E.aba !== 'guia') trocaAba('cartas'); abreFolha({ tipo: 'carta', id }); } }
+    if (k === 'c') { if (!t || t.id !== id) { if (!outra && !['cartas', 'guia', 'segredos'].includes(E.aba)) trocaAba('cartas'); abreFolha({ tipo: 'carta', id }); } }
     else if (k === 'v') { if (outra) saiOutra(); if (!t || t.id !== id) abreFicha(id); } else if (folha.open && t && (t.tipo === 'ficha' || t.tipo === 'carta')) fechaFolha();
   }
 
@@ -971,7 +991,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
       fav: () => favorita(id),
       camera: () => escolheFoto(id, true), galeria: () => escolheFoto(id), tirafoto: () => tiraFoto(id, b),
       semfoto: () => { F.foto = F.foto === 'sem' ? 'todas' : 'sem'; mudou(); const x = document.querySelector('[data-acao=semfoto]'); if (x) x.focus({ preventScroll: true }); },
-      revela: () => { revelado = id; desenhaFolha(); }, dessel: () => { seleciona(null); $('tela').focus({ preventScroll: true }); },
+      revela: () => { revelado = id; desenhaFolha(); }, dessel: fechaCartao,
       limpar: () => { const r = F.regs.length > 0; Object.assign(F, PADRAO, { cats: [], regs: [], ordem: F.ordem }); fechaPainel(true); mudou(r); },
       compartilha: () => compartilha(b), copia: salvaCopia, recupera: () => $('arq-copia').click(), descopia: () => desfazCopia(),
       sobre: () => { msgCopia = ''; abreFolha({ tipo: 'sobre' }); }, conquistas: () => { escondeMedalha(); msgCopia = ''; abreFolha({ tipo: 'conquistas' }); },
@@ -980,7 +1000,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   });
   $('conf-nao').onclick = () => $('confirma').close();
   let aoConfirmar = null;
-  function confirma(texto, sim) { $('conf-p').textContent = texto; aoConfirmar = sim; $('confirma').showModal(); $('conf-nao').focus(); acerta(); }
+  function confirma(texto, sim, titulo = 'Zerar o progresso?', botao = 'Zerar tudo') { $('conf-t').textContent = titulo; $('conf-sim').textContent = botao; $('conf-p').textContent = texto; aoConfirmar = sim; $('confirma').showModal(); $('conf-nao').focus(); acerta(); }
   $('confirma').addEventListener('close', () => acerta());
   $('conf-sim').onclick = () => { $('confirma').close(); aoConfirmar(); };
   function zera() {
@@ -1053,28 +1073,28 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
     if (e.key !== 'Escape' || $('confirma').open) return;
     if ($('z-marca').getAttribute('aria-pressed') === 'true') { $('z-marca').click(); return; }
     if (painel) fechaPainel(true); else if (!$('legenda').hidden) { legenda(false); $('z-legenda').focus(); }
-    else if (folha.open && larga.matches) fechaFolha(); else if (solo() && !folha.open) saiSolo(); else if ($('app').classList.contains('cheia')) cheia(false);
+    else if (folha.open && larga.matches) fechaFolha(); else if (cartaoAberto() && !folha.open) fechaCartao(); else if (solo() && !folha.open) saiSolo(); else if ($('app').classList.contains('cheia')) cheia(false);
   });
 
   /* ---- abas e laço geral ---- */
   function mostraAba(a) {
-    for (const x of ['mapa', 'lista', 'cartas', 'guia']) $('app').classList.toggle('aba-' + x, a === x);
+    for (const x of ['mapa', 'lista', 'cartas', 'guia', 'segredos', 'album']) $('app').classList.toggle('aba-' + x, a === x);
     for (const x of ['mapa', 'lista']) $(x).setAttribute('role', a === x ? 'main' : 'region');
-    document.querySelectorAll('[data-aba]').forEach(b => b.dataset.aba === a ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    document.querySelectorAll('[data-aba]').forEach(b => b.dataset.aba === (a === 'album' ? 'cartas' : a) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   }
   function trocaAba(a) {
     const volta = a === 'mapa' && E.aba !== 'mapa' && F.pos === 'sem';
     poeSolo(false); E.aba = a; fechaPainel(); sugere(false); legenda(false); escondeMedalha();
     if (volta) F.pos = 'todas'; // esse filtro esvaziaria o mapa
     if (a !== 'mapa' && $('app').classList.contains('cheia')) alternaCheia();
-    mostraAba(a); if (a !== 'cartas' && a !== 'guia') poeLista(); if (a === 'mapa') { if (pinosVelhos) desenhaPinos(); mapa.medir(); }
-    desenhaProgresso(); if (a === 'cartas') cartas.desenha(); if (a === 'guia') roteiro.desenha();
+    mostraAba(a); if (a === 'mapa' || a === 'lista') poeLista(); if (a === 'mapa') { if (pinosVelhos) desenhaPinos(); mapa.medir(); }
+    desenhaProgresso(); if (a === 'cartas') cartas.desenha(); if (a === 'guia') roteiro.desenha(); if (a === 'segredos') segredos.desenha(); if (a === 'album') album.desenha();
     if (volta) tudo();
     salva(); acerta();
   }
   document.querySelectorAll('[data-aba]').forEach(b => { b.onclick = () => {
     fechaFolha(true);
-    if (b.dataset.aba === 'cartas' && E.aba === 'cartas') cartas.inicio(); else { const ja = E.aba === 'guia'; trocaAba(b.dataset.aba); if (ja && E.aba === 'guia') roteiro.inicio(); } // tocar de novo na aba volta ao começo
+    if (b.dataset.aba === 'cartas' && E.aba === 'cartas') cartas.inicio(); else { const ja = E.aba === b.dataset.aba && { guia: roteiro, segredos }[E.aba]; trocaAba(b.dataset.aba); if (ja) ja.inicio(); } // tocar de novo na aba volta ao começo
   }; });
   function tudo() { desenhaProgresso(); desenhaFiltros(); desenhaLista(); desenhaPinos(); }
   // o cartão não fica aberto com um veículo que os filtros esconderam
@@ -1089,12 +1109,17 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
     if (regiao) mapa.regioes(F.regs, true);
     salva();
   }
+  let album = null; // fotos da pessoa, dentro da aba Cartas
   let ganhasCartas = null; // como estavam na última mudança do álbum
   const cartas = temCartas ? Cartas({
     dados: D.cartas, raiz: $('cartas'), esc, norm, url, sitio, plural, fontes, T, naoBaixada, hMinhaFoto, hEnvia, FAV, abreFolha, fechaFolha, desenhaFolha, topoFolha, trocaEndereco: () => acerta(), mudouAlbum: () => acerta(), poeOutra, confirma, toast, diz,
-    larga: () => larga.matches, folhaAberta: () => folha.open, noMapa: () => !!outra, mudou() { const a = ganhasCartas; ganhasCartas = ganhas(); desenhaProgresso(); if (outra) desenhaPinos(); if (a) premia(a); }, conquistas: () => conq ? conq.botao() : '', pinos: () => { if (outra) desenhaPinos(); }
+    larga: () => larga.matches, folhaAberta: () => folha.open, noMapa: () => !!outra, mudou() { const a = ganhasCartas; ganhasCartas = ganhas(); desenhaProgresso(); if (outra) desenhaPinos(); if (a) premia(a); }, conquistas: () => conq ? conq.botao() : '', album: () => album ? album.botao() : '', pinos: () => { if (outra) desenhaPinos(); }
   }) : null;
   const roteiro = D.guia ? Guia({ dados: D.guia, raiz: $('guia'), esc, plural, abreFolha, confirma, toast, apoio: document.querySelector('#lista .doa').outerHTML, temVeiculo: i => POR.has(i), temCarta: i => !!cartas && cartas.eh(cartas.idDe(i)), idCarta: i => cartas.idDe(i), mudou: () => desenhaProgresso() }) : null;
+  const segredos = D.segredos ? Segredos({ dados: D.segredos, raiz: $('segredos'), esc, plural, url, sitio, fontes, T, naoBaixada, abreFolha, desenhaFolha, topoFolha, poeOutra, confirma, toast, apoio: document.querySelector('#lista .doa').outerHTML, temVeiculo: i => POR.has(i), larga: () => larga.matches, folhaAberta: () => folha.open, pinos: () => { if (outra) desenhaPinos(); }, mudou: () => { desenhaProgresso(); if (outra) desenhaPinos(); } }) : null;
+  if (segredos) $('segredos').hidden = false; else document.querySelector('[data-aba=segredos]').hidden = true;
+  album = cartas && window.Album ? Album({ raiz: $('album'), esc, plural, confirma, toast, abre: () => trocaAba('album'), volta: () => { trocaAba('cartas'); $('al-bt').focus({ preventScroll: true }); }, naTela: () => E.aba === 'album', mudou: () => { if (E.aba === 'cartas') cartas.desenha(); } }) : null;
+  if (album) $('album').hidden = false;
   if (roteiro) $('guia').hidden = false; else document.querySelector('[data-aba=guia]').hidden = true;
   if (cartas) $('cartas').hidden = false; else document.querySelector('[data-aba=cartas]').hidden = true;
   conq = Conquistas({ V, CATS, REGS, SEM, esc, tenho: id => peguei.has(id), cartas: () => cartas && cartas.numeros() }); ganhasCartas = ganhas();
@@ -1107,5 +1132,5 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}`;
   leHash(); iniciaHistorico(); larga.addEventListener('change', poeLista);
   $('app').classList.add('pronto');
   const deSites = [...new Set(V.map(v => fotoUtil(v)).filter(Boolean).map(u => u.href))];
-  window.GARAGEM = { camadas, copia: salvaCopia, marcou: () => peguei.size > 0 || !!(cartas && cartas.tidas().length) || !!(roteiro && roteiro.tidas().length) || FAV.lista().length > 0, fotosCartas: () => cartas ? cartas.fotos() : [], artes: () => cartas ? cartas.artes() : [], fotos: () => deSites, redesenha: () => { desenhaProgresso(); desenhaLista(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); }, estado: () => ({ ...mapa.estado(), filtros: { ...F }, peguei: [...peguei], aba: E.aba, sel: E.sel }) }; // leitura, para testes
+  window.GARAGEM = { camadas, copia: salvaCopia, marcou: () => peguei.size > 0 || !!(cartas && cartas.tidas().length) || !!(roteiro && roteiro.tidas().length) || !!(segredos && segredos.tidas().length) || FAV.lista().length > 0, fotosCartas: () => cartas ? cartas.fotos() : [], artes: () => cartas ? cartas.artes() : [], fotosSegredos: () => segredos ? segredos.fotos() : [], fotos: () => deSites, redesenha: () => { desenhaProgresso(); desenhaLista(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); }, estado: () => ({ ...mapa.estado(), filtros: { ...F }, peguei: [...peguei], aba: E.aba, sel: E.sel }) }; // leitura, para testes
 })();

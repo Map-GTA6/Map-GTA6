@@ -1,0 +1,135 @@
+/* Minhas fotos, visor e editor. A entrada do álbum em Cartas (.al-bt) está em album.css */
+.beta{display:inline-block;padding:3px 7px;border-radius:var(--r-pil);background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:800;line-height:1;vertical-align:1px}.bt.forte .beta{background:var(--on-accent);color:#fff}
+:is(.ed-ferr,.ed-hist,.ed-dial,.ed-nada,.vz-b,#album .bt,.al-leque) svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+
+/* ---- 1. Minhas fotos: título e ação na mesma linha, grade de ponta a ponta, avisos no fim ---- */
+.al-cab .link{margin-left:-8px;color:var(--muted)}
+.al-tit{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:44px}.al-cab h2{outline:0;font-size:26px}
+.al-n{color:var(--muted);font:400 18px/1 Numeros,var(--font);padding-top:4px}
+#album .bt.forte{display:inline-flex;align-items:center;justify-content:center;gap:7px}#album .bt svg{width:18px;height:18px;stroke-width:2.4}
+.al-tit .bt{margin-left:auto;padding:0 12px 0 10px;font-size:var(--t-ctrl)}
+.al-msg{min-height:24px;margin:6px 0;color:var(--muted);font-size:var(--t-ctrl)}.al-msg:empty{min-height:0;margin:0 0 var(--e3)}
+.al-g{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,170px),1fr));gap:3px}
+.al-g button{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden;background:var(--surface)}:is(.al-g,.vz-fita) img{width:100%;height:100%;object-fit:cover;display:block}
+.al-g button:focus-visible{outline-offset:-3px}
+.al-ed{position:absolute;left:5px;bottom:5px;padding:1px 8px;border-radius:var(--r-pil);background:#0d0c1ae0;font-size:11.5px;font-weight:600}
+.al-notas{margin-top:20px;display:grid;gap:10px}.al-notas,.al-beta{color:var(--muted);font-size:var(--t-nota);line-height:1.5}
+/* vazio: três fotos em leque, uma frase, um botão; o Beta logo abaixo dele, à vista sem rolar */
+.al-vazio{display:grid;justify-items:center;text-align:center;padding-block:6vh var(--e5)}
+.al-vazio h3{font-size:var(--t-secao);letter-spacing:-.025em}.al-vazio>p{max-width:320px;margin-top:6px;text-wrap:balance;color:var(--muted)}.al-vazio>p:not(.al-beta){font-size:var(--t-corpo)}
+.al-vazio .bt{min-height:52px;font-size:16px;padding:0 24px 0 18px;margin:20px 0 14px}
+.al-leque{display:grid;margin-bottom:26px}.al-leque i{grid-area:1/1;width:104px;height:128px;border-radius:var(--r);display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg)}
+.al-leque i:first-child{rotate:-13deg;translate:-46px 6px;background:#222f4a}.al-leque i:nth-child(2){rotate:13deg;translate:46px 6px;background:#3e254c}
+.al-leque i:last-child{z-index:1;background:var(--surface-3)}.al-leque svg{width:44px;height:44px}
+@media (max-width:899px){#album{padding-inline:0}#album>*{max-width:none}#album>:not(.al-g){padding-inline:var(--borda)}}
+@media (max-width:599px){.al-g{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:359px){.al-cab h2{font-size:23px}.al-n,.al-tit .bt svg{display:none}.al-tit .bt{padding:0 13px;font-size:var(--t-nota)}}
+@media (max-height:600px){.al-vazio{padding-top:0}.al-vazio .bt{margin:14px 0 12px}.al-leque{margin-bottom:16px}.al-leque i{width:80px;height:96px;border-radius:16px}}
+@media (max-height:480px){.al-leque{display:none}.al-vazio>p{max-width:560px}.al-vazio .bt{min-height:44px;margin:10px 0 8px}.al-cab{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}.al-cab .al-tit{flex:1}.al-cab h2{font-size:22px}.al-msg{flex-basis:100%}.al-msg:empty{margin:0 0 6px}}
+
+/* ---- 2. janela do editor e do visor: foto, painel e ferramentas na mesma noite, sem caixas ---- */
+.editor{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#07060d;color:var(--text);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+.editor[open]{display:flex;flex-direction:column;animation:ed-entra var(--m-sai) var(--entra)}@keyframes ed-entra{from{opacity:0}}
+.editor>*{flex:none}
+.ed-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;min-height:56px}
+.ed-topo .bt:not(.forte){background:none;border-color:transparent;padding:0 10px}.ed-topo .bt.forte{padding:0 18px}
+.ed-hist{display:flex}.ed-hist button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.ed-hist button:disabled{opacity:.3}
+:is(.ed-hist,.ed-ferr,.ed-dial) svg{width:23px;height:23px}
+.editor>.ed-palco{flex:1 1 0;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}.ed-palco canvas{touch-action:none;display:block;cursor:grab}
+.ed-dica{position:absolute;left:12px;right:12px;bottom:10px;width:fit-content;max-width:340px;margin:0 auto;padding:7px 16px;border-radius:var(--r);background:#0d0c1ae0;text-align:center;text-wrap:balance;font-size:var(--t-nota);font-weight:500;pointer-events:none}.ed-dica:empty{display:none}
+.ed-ponta{position:absolute;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #0008;opacity:0;pointer-events:none;transition:opacity var(--m-sai)}
+.ed-painel{padding:10px 0 6px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+@media (min-height:700px){.ed-painel{min-height:216px}}
+.ed-painel>.bt.grande{width:auto;margin:0 14px}.ed-painel>.nota{text-align:center}
+
+/* ---- 3. régua. A de baixo serve a qualquer navegador; com calc() em degradê, ganha trecho aceso, marcas e cursor fino ---- */
+.ed-reg{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:44px;font-size:var(--t-ctrl);font-weight:500;color:var(--muted)}.ed-reg span{min-width:86px}
+.ed-reg output{min-width:44px;text-align:right;color:var(--text);font:400 16px/1 Numeros,var(--font)}
+.ed-reg input{flex:1;min-width:0;height:44px;appearance:none;background:linear-gradient(#ffffff3d,#ffffff3d) center/100% 3px no-repeat;cursor:pointer;--cur:radial-gradient(circle,#fff 0 10.5px,#fff0 11.5px)}
+.ed-reg input::-webkit-slider-runnable-track{height:44px;background:none}.ed-reg input::-moz-range-track{height:44px;background:none}
+.ed-reg input::-webkit-slider-thumb{appearance:none;width:44px;height:44px;border:0;border-radius:0;background:var(--cur);transition:scale var(--m-toque)}
+.ed-reg input::-moz-range-thumb{width:44px;height:44px;border:0;border-radius:0;background:var(--cur)}
+.ed-reg input:active::-webkit-slider-thumb{scale:1.15}
+.ed-reg input:focus-visible{outline-offset:-7px;border-radius:14px}
+/* filtros e ajustes: nome e valor em cima, régua embaixo */
+.ed-gr{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding:0 24px}.ed-gr :is(span,output){grid-row:1;min-width:0;line-height:22px;text-align:left}.ed-gr span{text-align:right}.ed-gr output{font-size:18px}
+.ed-gr input{grid-area:2/1/3/3;justify-self:center;width:min(100%,460px);--cur:linear-gradient(#fff,#fff) center/4px 28px no-repeat}
+@supports (background:linear-gradient(90deg,red calc(22px + .5*(100% - 44px)),blue 0)){
+ .ed-reg input{--q:calc(22px + var(--a,0)*(100% - 44px));--z:calc(22px + var(--b,0)*(100% - 44px));--aceso:linear-gradient(90deg,#0000 var(--q),var(--accent) var(--q),var(--accent) var(--z),#0000 var(--z)) center/100% 3px no-repeat;
+  margin-inline:-14px;background:var(--aceso),linear-gradient(#ffffff3d,#ffffff3d) center/calc(100% - 44px) 3px no-repeat}
+ .ed-reg.ed-gr input{margin:0;background:var(--aceso),repeating-linear-gradient(90deg,#ffffff59 0 1.5px,#0000 1.5px 2.5%) center/calc(100% - 42.5px) 10px no-repeat}
+}
+@media (forced-colors:active){.ed-reg input{appearance:auto}.ed-reg input::-webkit-slider-thumb{appearance:auto}}
+
+/* ---- 4. ajustes: botões redondos; o que mudou mostra o número ---- */
+.ed-tira{display:flex;gap:8px;overflow-x:auto;padding:4px 14px;scroll-padding-inline:14px;scrollbar-width:none;--some:linear-gradient(90deg,#0000,#000 14px calc(100% - 28px),#0000);-webkit-mask:var(--some);mask:var(--some)}:is(.ed-tira,.vz-fita)::-webkit-scrollbar{display:none}
+:is(.ed-dial,.ed-filtros button){flex:none;width:72px;display:grid;justify-items:center;align-content:start;gap:7px;padding-top:4px;font-size:var(--t-mini);line-height:1.2;font-weight:500;color:var(--muted);text-align:center}
+.ed-dial i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;color:var(--text);transition:background-color var(--m-toque)}
+.ed-dial[data-aj=g] svg{stroke-width:2.6}.ed-dial b{display:none;font:400 17px/1 Numeros,var(--font);color:var(--accent)}
+.ed-dial.mexido svg{display:none}.ed-dial.mexido b{display:block}.ed-dial.mexido i{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ed-dial[aria-pressed=true]{color:var(--text)}.ed-dial[aria-pressed=true] i{background:var(--text);box-shadow:none}.ed-dial[aria-pressed=true] :is(i,b){color:var(--bg)}
+.ed-dial[data-e=auto][aria-pressed=true] i{background:var(--accent)}
+.ed-tira:has(.ed-dial){gap:0}
+.ed-nada{justify-content:center}.ed-nada .chip{padding:0 18px 0 14px}.ed-nada svg{width:20px;height:20px;display:block;color:var(--accent)}.ed-nada span{min-width:0}.ed-nada [aria-pressed=true] svg{color:inherit}
+
+/* ---- 5. filtros e molduras: miniatura em pé, escolha com anel solto ---- */
+.ed-filtros{gap:6px}
+.ed-filtros canvas{width:64px;height:80px;border-radius:var(--r-foto);background:#ffffff12;transition:scale var(--m-toque)}
+.ed-filtros [aria-pressed=true]{color:var(--text);font-weight:700}.ed-filtros [aria-pressed=true] canvas{outline:2.5px solid var(--accent);outline-offset:2px;scale:.94}
+
+/* ---- 6. chips: só o escolhido é cheio; formato e estilo se explicam pelo desenho ---- */
+.editor .chip{display:flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:var(--r-pil);background:#ffffff12;font-weight:500}
+.editor .chip:not(.ed-nada>*){padding:0 14px}
+.editor .chip[aria-pressed=true]{background:var(--text);color:var(--bg)}.editor .chip:disabled{background:none;color:var(--muted);opacity:.5}
+[data-op=prop]:not([data-v=orig])::before{content:"";width:var(--l,13px);aspect-ratio:var(--f);border:1.6px solid;border-radius:3px;opacity:.75}
+[data-v="1:1"]{--f:1}[data-v="4:5"]{--f:4/5}[data-v="9:16"]{--f:9/16;--l:10px}[data-v="16:9"]{--f:16/9;--l:18px}[data-v="3:2"]{--f:3/2;--l:18px}
+.editor .chip[data-op=est]{font-size:var(--t-corpo);font-weight:900}.chip[data-v=contorno]{-webkit-text-stroke:.6px var(--accent)}
+.chip[data-v=neon]:not([aria-pressed=true]){text-shadow:0 0 6px var(--accent),0 0 14px var(--accent)}.editor .chip[data-v=serifa]{font:italic 700 15px Georgia,"Times New Roman",serif}
+.editor .chip[data-v=faixa]{background-image:linear-gradient(var(--accent),var(--accent));background-position:center;background-size:calc(100% - 18px) 25px;background-repeat:no-repeat;color:var(--bg)}
+
+/* ---- 7. texto e cores ---- */
+.ed-txt{display:flex;gap:8px;padding:0 14px}.ed-txt textarea{flex:1;min-width:0;min-height:44px;max-height:88px;resize:none;border:0;border-radius:22px;padding:10px 16px;background:#ffffff14;color:inherit;font:16px/1.4 var(--font)}
+.ed-txt .bt{min-width:44px;border:0;background:#ffffff12}
+.ed-cores{display:flex;justify-content:space-between;padding:0 12px;max-width:460px}.ed-cores button{width:44px;min-width:40px;flex:0 1 auto;height:44px;display:grid;place-items:center}.ed-cores button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #ffffff59}
+.ed-cores [aria-pressed=true]::before{box-shadow:0 0 0 2.5px #07060d,0 0 0 4.5px #fff}
+
+/* ---- 8. ferramentas ---- */
+.ed-ferr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:2px 4px 4px}
+.ed-ferr button{display:grid;place-items:center;align-content:center;gap:4px;min-height:56px;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:-.01em}.ed-ferr svg{width:44px;height:28px;padding:3px 0;border-radius:var(--r-pil);transition:background-color var(--m-toque)}
+.ed-ferr [aria-pressed=true]{color:var(--text);font-weight:600}.ed-ferr [aria-pressed=true] svg{color:var(--accent);background:var(--rosa-suave)}
+
+/* ---- 9. visor: foto, setas discretas, fita de miniaturas e três ações; só Editar tem fundo ---- */
+.visor .ed-palco{grid-template:minmax(0,1fr)/minmax(0,1fr)}.visor .ed-palco img{max-width:100%;max-height:100%;grid-area:1/1}
+.vz-tx{display:grid;line-height:1.3}.vz-tx span{font-size:var(--t-nota);color:var(--muted)}
+.vz-s{position:absolute;z-index:1;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#0d0c1a99;font-size:20px}.vz-s:first-child{left:8px}.vz-s:last-child{right:8px}.vz-s:disabled{visibility:hidden}
+.vz-fita{position:relative;display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;padding:6px calc(50% - 22px)}
+.vz-fita button{flex:none;width:44px;height:52px;border-radius:8px;overflow:hidden;opacity:.55;transition:opacity var(--m-toque)}.vz-fita img{border-radius:8px}
+.vz-fita [aria-current]{opacity:1;margin-inline:5px}.vz-fita [aria-current] img{border:2px solid #fff}.vz-fita button:focus-visible{opacity:1;outline-offset:-2px}
+.vz-pe{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:8px 12px 10px}
+.vz-b{display:grid;justify-items:center;align-content:center;gap:4px;min-height:56px;font-size:var(--t-mini);line-height:1.2;font-weight:500;text-wrap:balance}.vz-b svg{width:24px;height:24px}
+.vz-pe .bt{min-width:150px;min-height:52px;padding:0 18px;font-size:16px}
+.visor>.ed-dica{position:static;max-width:none;padding:0 16px 10px;background:none;color:var(--muted)}
+
+/* ---- 10. telas estreitas, baixas e deitadas ---- */
+@media (max-width:380px){.ed-ferr{padding-inline:2px}.ed-ferr button{font-size:10px}.ed-ferr svg{width:38px}}
+@media (max-width:359px){.ed-topo{padding-inline:8px;gap:4px}.ed-topo .bt.forte{padding:0 13px}.ed-topo .bt{font-size:var(--t-nota)}.ed-cores{padding:0}.ed-cores button{width:40px}.vz-pe{padding-inline:8px}.vz-pe .bt{min-width:0;padding:0 14px}}
+@media (max-height:600px){#editor .ed-dica{top:8px;bottom:auto}}
+@media (max-height:480px){
+ .ed-topo{min-height:48px;padding-block:2px}.ed-painel{min-height:0;padding:4px 0}
+ .ed-filtros canvas{width:46px;height:57px}.ed-filtros button{width:64px;font-size:11.5px}.ed-dial i{width:44px;height:44px}
+ .ed-ferr button{min-height:44px}.ed-ferr span{display:none}.ed-ferr svg{height:32px;padding:5px 0}
+ .visor .vz-fita{display:none}.vz-pe{padding-block:4px}.vz-pe .bt{min-height:44px}.vz-b{grid-auto-flow:column;justify-content:center;align-items:center;gap:8px;min-height:44px;font-size:var(--t-ctrl)}
+}
+@media (max-height:480px) and (min-width:560px){#editor[open]{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(290px,46%)}#editor>.ed-topo{grid-column:1/-1}#editor>.ed-palco{grid-area:2/1/4/2}#editor>.ed-painel{grid-area:2/2;min-width:0;overflow-y:auto;justify-content:safe center;gap:10px}#editor>.ed-ferr{grid-area:3/2}}
+
+/* ---- 11. computador ---- */
+@media (min-width:900px){.ed-painel>*{width:100%;max-width:760px;margin-inline:auto!important}.ed-tira{justify-content:safe center}.ed-ferr>*{max-width:140px;justify-self:center;width:100%}.vz-pe{max-width:560px;margin-inline:auto;width:100%}}
+@media (min-width:900px) and (min-height:481px){.ed-painel>.ed-tira{max-width:min(100%,1120px)}.ed-tira:not(.ed-filtros){flex-wrap:wrap}}
+@media (hover:hover){.al-g button:hover img{filter:brightness(1.08)}:is(.ed-ferr,.ed-filtros) button:not([aria-pressed=true]):hover{color:var(--text)}.ed-hist button:not(:disabled):hover,.ed-topo .bt:not(.forte):hover{background:#ffffff14}.ed-dial:not([aria-pressed=true]):hover i,.editor .chip:not([aria-pressed=true],:disabled):hover{background-color:#ffffff24}.vz-fita button:hover{opacity:1}.vz-b:hover{color:var(--accent)}}
+
+/* botão ao salvar, painel de altura fixa em tela baixa, nomes no celular deitado, dedo longo não seleciona */
+.ed-topo .bt.forte:disabled{padding:0 8px;font-size:var(--t-nota)}
+@media (max-width:359px){.ed-topo .bt.forte:disabled{padding:0 4px;font-size:12px}}
+@media (min-height:481px) and (max-height:699px){.ed-painel{min-height:194px}}
+@media (max-height:480px) and (min-width:560px){.ed-ferr button{min-height:50px;gap:1px}.ed-ferr span{display:block;font-size:10px}.ed-ferr svg{height:26px;padding:3px 0}}
+.editor{-webkit-user-select:none;user-select:none}.editor textarea{-webkit-user-select:text;user-select:text}
