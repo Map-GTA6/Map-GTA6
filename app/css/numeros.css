@@ -2,7 +2,7 @@
    Só para algarismos e cifrão: as letras continuam na fonte do aparelho. */
 @font-face{font-family:Numeros;font-weight:100 900;font-display:block;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+24,U+2C,U+2E-39}
 :is(.prog-topo,.cq-n,.cq-topo strong,.cq em,.pt strong,.progresso em,.precos b,.precos small b,.tab dd,.chip b,.grupo span,.op b,.ct-n,.ct-pn,.ct-num,.ct-comp,.lista-topo strong,.pino.junto i){font-family:Numeros,var(--font);letter-spacing:.015em}
-.pt strong{font-size:25px}.prog-topo{font-size:16px}.precos b{font-size:14.5px}.pino.junto i{font-size:17px;font-weight:400}.ct-n,.chip b{font-size:14px}.ct-pn{font-size:16px}
+.pt strong{font-size:25px}.prog-topo{font-size:16px}.pino.junto i{font-size:17px;font-weight:400}.ct-n,.chip b{font-size:14px}.ct-pn{font-size:16px}
 @media (max-width:359px){}
 :is(.precos b,.progresso em,.chip b){line-height:1}
 
@@ -13,7 +13,6 @@
 .ct-pn progress{background:none}.ct-pn progress::-webkit-progress-bar{background:#ffffff26}
 .legenda .seg.largo,.aba-mapa .legenda .seg.largo{background:var(--bg)}
 .fig.falta{padding:4px}.fig.mi.falta{padding:2px}.fig.gr.falta{padding:7px}
-.item .mini~.verfoto{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
 .folha-c{position:relative}.folha-c>.bt.grande~.minhafoto{margin-top:10px}
 .ct-ok[aria-pressed=true] span{background:var(--accent);color:var(--on-accent)}
 .op input[type=checkbox]{appearance:none;border:1.5px solid var(--linef);border-radius:8px;width:24px;height:24px;background:center/15px no-repeat;cursor:pointer}
@@ -29,42 +28,14 @@
 /* 0. sem isto os textos .so-leitor escapam da lista e a página de trás fica com 49 mil px */
 .lista{position:relative}
 
-/* 1. topo leve no celular: progresso e conquistas lado a lado */
-@media (max-width:899px){
- .aba-lista .lista:not(.filtrando){display:grid;grid-auto-rows:max-content;gap:0 8px;align-content:start}
- .aba-lista .lista>*{grid-column:1/-1}
- .aba-lista .lista:not(.filtrando)>#progresso{grid-column:1;padding:12px 14px 12px 0;display:grid;align-content:center;gap:9px;min-height:64px}
- #progresso .pt .link,#progresso>.link[aria-pressed=false],#progresso>[data-fotos-off]:not(:has(progress)){display:none}
- .lista>#progresso .pt strong{font-size:17px;white-space:nowrap}
- .aba-lista .lista:not(.filtrando)>.cq-bt{grid-column:2;display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 10px;align-content:center;padding:8px 12px 8px 10px;min-height:64px}
- .lista>.cq-bt .cq-m{grid-row:1/3;width:36px;height:36px}.lista>.cq-bt .cq-m .ic{width:20px;height:20px}
- .lista>.cq-bt .cq-tx{min-width:0;display:grid}.lista>.cq-bt .cq-tx b{font-size:13px;font-weight:600;color:var(--muted);line-height:1.2}.lista>.cq-bt .cq-tx small{display:none}
- .lista>.cq-bt .cq-n{grid-column:2;margin:0;font-size:17px;line-height:1.1;text-align:left}
- /* download de fotos em andamento (versão instalada) ou filtro "sem foto": os dois cartões ocupam a linha toda */
- .aba-lista .lista:not(.filtrando):has(>#progresso>[data-fotos-off]>progress,>#progresso>.link[aria-pressed=true])>:is(#progresso,.cq-bt){grid-column:1/-1}
-}
-.lista-topo{margin-top:4px;min-height:48px;gap:10px}.lista-topo>div{line-height:1.3;min-width:0}.lista-topo strong{white-space:nowrap}.lista-topo label{flex:none}.lista-topo select{margin-left:0}
-.nota-ast{padding:0}
 .lista .grupo{padding:10px 2px 8px}
-@media (max-width:359px){.lista>#progresso .pt strong{font-size:14px;letter-spacing:-.03em}.lista>.cq-bt .cq-n{font-size:16px}}
 
-/* 2. cartão: rótulo em cima, número embaixo; "Ver no mapa" continua escrito */
-.item,.folha-c .item{padding:12px 12px 2px}
-.item .mini{height:88px;display:block}
 .tp{position:absolute;left:6px;top:6px;width:26px;height:26px;border-radius:50%;background:#0d0c1ad9;display:grid;place-items:center}.mini .tp svg{width:16px;height:16px;filter:none;opacity:1}.mini:not(:has(img.ok)) .tp{display:none}
-.item .corpo{position:relative;gap:0}.item .corpo .tx{padding-right:0}
-.item .nome{font-size:16.5px;letter-spacing:-.015em;line-height:1.2}.item .loc{margin-top:2px}.item :is(.nome,.loc){margin-right:42px}
-.item .precos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;margin-top:9px;font-size:12px;line-height:1.35}
-.item .precos em{font-style:normal;display:block;color:var(--muted);white-space:nowrap}.item .precos b{font-size:16px;line-height:1.25}
-.item .precos small:not(.so-leitor){display:block}.item .precos small b{font-size:13px}
-.item .precos:has(.ni){display:block}.item .precos:has(.ni)>span+span{margin-top:3px}.item .precos:has(.ni)>span>:is(em,.ni){display:inline;white-space:normal}.item .precos:has(.ni)>span>em{margin-right:3px}
 .item .corpo input{position:absolute;right:-6px;top:-6px;margin:0;width:44px;height:44px;border:0;background:none}
 .item .corpo input::before{content:"";position:absolute;inset:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--linef);background:center/17px no-repeat}
 .item .corpo input:checked::before{box-shadow:none;background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23210a18' stroke-width='3'/%3E%3C/svg%3E")}
 .item .acoes [data-acao=ver]{display:inline-flex;align-items:center;gap:5px}
 .item .acoes [data-acao=ver]::before{content:"";flex:none;width:15px;height:15px;background:var(--accent);-webkit-mask:var(--pin) center/contain no-repeat;mask:var(--pin) center/contain no-repeat;--pin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.200a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400z'/%3E%3C/svg%3E")}
-@media (max-width:389px){.item .precos{display:block;margin-top:7px}.item .precos>span>:is(em,.ni){display:inline}.item .precos>span>em{margin-right:3px}.item .precos b{font-size:15px}}
-@media (max-width:359px){.item .precos{font-size:11.5px}.item .precos b{font-size:14.5px}.item .nome{font-size:16px}}
 
 /* 3. retorno ao marcar (a regra geral de prefers-reduced-motion já desliga) */
 @keyframes marcou{0%{transform:scale(.6)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
@@ -72,8 +43,6 @@
 @keyframes brilho-linha{from{background-color:#5b2c50}}
 .item.agora{animation:brilho-linha .7s ease-out}
 .item.agora .corpo input::before{animation:marcou .38s cubic-bezier(.2,1.4,.4,1),onda-veiculo .6s ease-out}
-.item.pego:has(.corpo:hover),.folha-c .item.pego:has(.corpo:hover){background:#2b2038}
-@media (hover:none){.item:not(.pego):has(.corpo:hover){background:var(--surface)}.folha-c .item:not(.pego):has(.corpo:hover){background:var(--bg)}}
 
 /* 4. ficha: foto de ponta a ponta; a foto fica nos 85% de cima e o nome já cai na parte escura */
 .folha:has(.heroi) .folha-topo{position:absolute;left:0;right:0;top:0;z-index:3;min-height:60px;transition:background .18s}
@@ -93,14 +62,10 @@
 .heroi-t{position:relative;z-index:1;margin-top:-60px;padding:0 16px}
 .heroi-t h2{font-size:30px;line-height:1.08;letter-spacing:-.035em;font-weight:800;color:var(--text);text-shadow:0 1px 12px #0d0c1acc;overflow-wrap:anywhere}
 .heroi-t .sub{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:6px 0 0;font-size:14px}.heroi-t .sub .ic{width:18px;height:18px}
-.valores{display:grid;gap:8px;margin:14px 0 0}.valores>div{background:var(--surface-2);border-radius:16px;padding:10px 14px 11px;min-width:0}
-.valores dt{font-size:12.5px;line-height:1.35;color:var(--muted)}.valores dd{font-size:14px;line-height:1.35}.valores dd b{font:400 23px/1.25 Numeros,var(--font);letter-spacing:.015em;white-space:nowrap}
-.valores dd small{display:block;font-size:12px;color:var(--muted)}.valores dd small b{font-size:14px}
-.acao2{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.acao2 .bt{margin:0;min-height:52px}.acao2 .bt.grande{line-height:1.2}.acao2>:only-child{grid-column:1/-1}
 .bt.grande.feito{background:#f976b024;color:var(--accent)}
 .folha-c .heroi~h3{font-size:15px;margin-top:22px}.folha-c .heroi~.minhafoto{margin-top:22px}
 .folha-c .heroi~h3:has(+p.ni),.folha-c .heroi~h3:has(+p>.ni:only-child){float:left;clear:both;margin-top:18px}.folha-c .heroi~h3+p.ni,.folha-c .heroi~h3+p:has(>.ni:only-child){text-align:right;padding-top:18px;color:var(--muted)}
-@media (max-width:359px){.heroi-t h2{font-size:26px}.valores>div{padding:9px 12px}.valores dd b{font-size:20px}.acao2 .bt{padding:0 12px;font-size:14px}}
+@media (max-width:359px){.heroi-t h2{font-size:26px}}
 @media (min-width:900px){.heroi .quadro{max-height:300px}}
 @media (max-height:520px){.heroi-t{margin-top:-22px}.heroi .semfoto{bottom:32px}}
 
@@ -117,7 +82,6 @@
 .nada-i.cheio{background:var(--sol);color:var(--on-accent)}
 .chip:disabled{border-color:transparent}
 .copia>.link{color:var(--muted)}
-@media (max-width:899px){.lista>#progresso.cheio{background:var(--sol);color:var(--on-accent)}.lista>#progresso.cheio>progress{display:none}}
 
 /* ==== computador e conjunto ==== */
 /* 1. mapa oficial: o mar vai até a borda. A cor é a mediana medida na beira da imagem; só a margem branca do pôster (3,3% e 2,4%) sai,
@@ -159,7 +123,6 @@
  .aba-lista #progresso{grid-column:1;padding-block:6px 8px}.aba-lista #progresso>ul{display:none}.aba-lista #progresso>.link{min-height:28px}
  .aba-lista .lista>.cq-bt{grid-column:2}.aba-lista .lista>.doa{grid-column:3}
  .aba-lista .lista .itens{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
- .item .col{align-self:stretch}.item .mini~.verfoto{margin-top:auto;padding:12px 0 14px}
  .pt strong,.cq-topo strong{font-size:26px}:is(.aba-mapa,.aba-lista) .pt strong{font-size:20px}
  /* 5. o item cuja ficha está aberta ao lado (app.js põe --aberto nele) */
  :is(.item,.ct-lin){outline:var(--aberto,0);outline-offset:-2px}.ct-cel .fig{outline:var(--aberto,0);outline-offset:2px}
@@ -229,7 +192,6 @@
 /* o topo da carta fica sólido quando o texto chega nele */
 .folha:has(.ct-palco).rolou .folha-topo{background:var(--surface);box-shadow:0 1px 0 #ffffff12}
 
-.item .loc{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 @media (min-width:900px){.vazio.repete{display:none}}
 
 /* ---- × sempre ao alcance no celular ---- */
@@ -242,20 +204,15 @@
 .copia>.link{padding-left:0;margin-left:0}
 .rodape .link{display:block;padding:0;font-size:13px}
 
-/* segurança: abrir, alarme e rastreador */
-.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}.segs>div{background:var(--surface-2);border-radius:16px;padding:11px 10px;min-width:0;text-align:center}
-.segs svg{width:24px;height:24px;margin:0 auto 4px;display:block}:is(.segs,.segl) svg{fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
-.segs dt{font-size:12.5px;line-height:1.35;color:var(--muted)}.segs dd{font-size:14px;line-height:1.3;font-weight:650;overflow-wrap:break-word}
+:is(.segs,.segl) svg{fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
 .g-bom{color:var(--ok)}.g-medio{color:var(--maybe)}.g-alto{color:var(--perigo)}.g-ni{color:var(--muted)}
-.segl{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:5px;font-size:12.5px;line-height:1.4}.segl>span{display:inline-flex;align-items:center;gap:4px}.segl svg{width:15px;height:15px;flex:none}
-.segs~.pontos+.nota{margin-top:8px}
 
 /* mandar o link da ficha */
 .envia{display:flex;align-items:center;gap:4px;margin:4px 0 0;min-height:44px}.envia .link{display:inline-flex;align-items:center;gap:7px;padding:0 8px 0 0;color:var(--muted)}
 .envia svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.envia .nota{color:var(--ok)}
 /* lista: a linha que acaba de entrar só é calculada perto da tela, até o app marcá-la como real (app.js);
    quem não conhece a regra calcula todas. A tocada ou com foco sai antes: a regra cortaria a onda e o contorno */
-#linhas .item{content-visibility:auto;contain-intrinsic-height:auto 200px}
+#linhas .item{content-visibility:auto;contain-intrinsic-height:auto 168px}
 #linhas .item:is(.real,.agora,:focus-within){content-visibility:visible}
 /* Safari antigo: sem color-mix (antes do 16.2) os fundos das cartas sumiam; sem dvh (antes do 15.4) a ficha perdia a altura */
 @supports not (background:color-mix(in srgb,red,blue)){
@@ -279,16 +236,12 @@
 .sem-dialogo:not([open]){display:none}.sem-dialogo{z-index:60}.confirma.sem-dialogo{position:fixed;top:30%;left:0;right:0;z-index:61}
 @media (max-width:899px){.sem-dialogo[open]{box-shadow:0 0 0 100vmax #000a}}
 @supports not selector(:has(a)){@media (max-width:899px){#progresso .pt .link,#progresso>.link[aria-pressed=false],#progresso>[data-fotos-off]{display:none}}} /* Safari antes do 15.4: a lista de cima com :has é ignorada inteira */
-/* ações da lista: ficha e mapa lado a lado */
-.acoes{flex-wrap:wrap;justify-content:flex-end}
-@media (max-width:359px){.item .acoes{flex-wrap:nowrap;white-space:nowrap}.item .acoes .link{padding:0 5px}.item .acoes .link:last-child{margin-right:-5px}}
 /* convite de instalar: em tela baixa, cede o lugar ao aviso do mapa */
 @media (max-height:640px) and (max-width:899px){.aba-mapa#app:has(#mapa-aviso:not([hidden]))>#pwa-instala{display:none}}
 /* ---- acabamento da lista, da ficha e do painel ---- */
 /* progresso: rótulo pequeno e número embaixo, para caber em qualquer idioma */
 #progresso{min-width:0}#progresso .pt{min-height:44px}#progresso .pg{display:grid;gap:2px}
 #progresso .pg small{font:600 13px/1.2 var(--font);letter-spacing:0;color:var(--muted)}#progresso .pg span{line-height:1.1;white-space:nowrap}
-@media (max-width:899px){#progresso .pt{min-height:0}.aba-lista .lista:not(.filtrando){grid-template-columns:minmax(0,1fr) minmax(160px,1fr)}.lista>#progresso.cheio .pt strong{white-space:normal}}
 /* computador, aba Mapa: progresso e conquistas lado a lado, e a lista começa mais alto */
 @media (min-width:900px){
  .aba-mapa .lista:not(.filtrando){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;align-content:start}
@@ -299,12 +252,6 @@
  .aba-mapa .cq-bt .cq-m{grid-row:1/3;width:40px;height:40px}.aba-mapa .cq-bt .cq-tx b{font-size:13px;font-weight:600;color:var(--muted);line-height:1.2}.aba-mapa .cq-bt .cq-tx small{display:none}.aba-mapa .cq-bt .cq-n{grid-column:2;line-height:1.1}
  .aba-mapa .lista:not(.filtrando):has(>#progresso>[data-fotos-off]>progress,>#progresso>.link[aria-pressed=true])>:is(#progresso,.cq-bt){grid-column:1/-1}
 }
-/* segurança: nenhuma palavra partida em tela estreita */
-@media (max-width:389px){.segs{gap:6px}.segs>div{padding:11px 4px}.segs dd{font-size:12.5px}}
-/* botões da ficha: cada um em uma linha; se não couberem lado a lado, ficam empilhados */
-.acao2{display:flex;flex-wrap:wrap}.acao2 .bt{flex:1 1 auto;width:auto;padding:0 12px;font-size:13.5px}.acao2 .bt.grande{flex-grow:999;white-space:nowrap;font-size:15px}
-.valores+.nota{margin-top:8px;font-size:13px}
-@media (max-width:359px){.valores dt{font-size:11.5px;letter-spacing:-.02em}.valores>div{padding-inline:10px}}
 /* painel de filtros: título e × sempre à vista ao rolar */
 .painel{padding-top:0;scroll-padding-top:56px}.painel .pcab{position:sticky;top:0;z-index:1;margin:0 -14px;padding:4px 4px 0 14px;background:var(--surface)}
 /* sem resultado: o texto digitado quebra onde precisar; no mapa, a sugestão vazia já dá o recado */
@@ -325,8 +272,6 @@ img[data-foto]:not(.ja){transition:opacity .2s}
 /* foco sobre fundo claro (aviso e pinos no mar); o mapa em si já tem anel escuro */
 .toast button:focus-visible{outline:3px solid var(--bg);outline-offset:-3px;border-radius:12px}
 .pino:focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px var(--bg);border-radius:12px}
-/* texto muito ampliado: os dois preços viram uma coluna só quando não cabem lado a lado */
-.valores{grid-template-columns:repeat(auto-fill,minmax(max(50% - 4px,min(100%,8.5em)),1fr))}
 /* cores forçadas (alto contraste do sistema): o que está escolhido ou marcado continua diferente do resto */
 @media (forced-colors:active){
  :is([aria-pressed=true]:not(.ct-ok),.abas [aria-current],.op:has(input[type=radio]:checked)){forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}
@@ -345,10 +290,8 @@ img[data-foto]:not(.ja){transition:opacity .2s}
  .topo{flex-wrap:wrap;gap:0 8px;padding-block:4px}.marca{flex-basis:100%}.prog-topo{margin-right:auto}
  .abas svg{padding:3px 10px}
  .doa,.cartas>.doa{flex-wrap:wrap;justify-content:center;padding:10px 12px;text-align:center}.doa b{margin:0;white-space:normal}
- .valores,.segs,.acao2,.cqs,.cartao .cb{grid-template-columns:minmax(0,1fr)}
+ .cqs,.cartao .cb{grid-template-columns:minmax(0,1fr)}
  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.bt{white-space:normal;line-height:1.2}
- .aba-lista .lista:not(.filtrando)>:is(#progresso,.cq-bt){grid-column:1/-1}.lista-topo{flex-wrap:wrap;padding-bottom:4px}
- .item,.folha-c .item{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:4px}.item .col{grid-row:auto}.item .mini{width:100%}.item .pe{grid-column:1}
  .cartas>.cq-bt{gap:8px;padding-inline:10px}.cartas>.cq-bt .cq-m{width:36px;height:36px}.cq-px{flex-direction:column;align-items:flex-start}
  .linha2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg{flex:none}
 }
@@ -366,7 +309,6 @@ img[data-foto]:not(.ja){transition:opacity .2s}
  .aba-lista .aviso:not([hidden])~.filtros .painel{max-height:calc(100dvh - 200px)}
 }
 /* ==== favoritos ==== */
-.item .col{position:relative}
 .fav{position:absolute;right:-4px;top:-4px;width:44px;height:44px;display:grid;place-items:center;z-index:1}
 .fav svg{width:28px;height:28px;padding:5px;border-radius:50%;background:#0d0c1ad9;fill:none;stroke:#fff;stroke-width:1.9;stroke-linejoin:round}
 .fav[aria-pressed=true] svg,.fav-f.on svg{fill:var(--maybe);stroke:var(--maybe)}

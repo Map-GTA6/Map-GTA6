@@ -81,18 +81,11 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 select{height:44px;border:1px solid var(--line);margin-left:6px;color:var(--text)}
 .grupo{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 2px 8px}.grupo span{color:var(--muted)}
 .itens{display:grid}#linhas>.nota{margin:8px 2px}
-.item{display:grid;background:var(--surface);border-radius:var(--r);border:1px solid transparent}
 .mini{position:relative;width:92px;height:69px;border-radius:10px;overflow:hidden;background:var(--surface-2);flex:none}
 .ilustra{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mini img,.quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .semfoto{position:absolute;left:0;right:0;bottom:0;font-size:12px;line-height:18px;text-align:center;color:var(--text);background:#0d0c1acc}
-.corpo{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0}.corpo .tx{flex:1;min-width:0;display:block}
-.corpo input{margin:2px}
-.nome{display:block;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
-.loc{display:block;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
-.precos{line-height:1.45;color:var(--muted)}.precos>span{display:block}.precos b{color:var(--text)}.pego .mini svg{filter:grayscale(1);opacity:.6}
-.pe{display:flex;flex-wrap:wrap;align-items:center;align-self:end}
-.acoes{margin-left:auto;display:flex;align-items:center;font-size:13px}
+.pego .mini svg{filter:grayscale(1);opacity:.6}
 .selo{display:inline-block;font-size:12px;line-height:20px;border-radius:999px;white-space:nowrap}
 .s-confirmado{color:var(--ok)}.s-provavel{color:var(--maybe);border-style:dashed}.s-nao_verificado{color:var(--unknown);border-style:dotted}
 .s-missao{color:var(--bg);background:var(--barco);border-color:var(--barco)}.s-perde{color:#2b0905;background:var(--perigo);border-color:var(--perigo)}
@@ -170,9 +163,6 @@ dialog{color:var(--text);border:0;background:var(--surface)}dialog::backdrop{bac
  .cheia#app{grid-template-columns:0 minmax(0,1fr)}.cheia :is(.busca,.filtros,.lista,.topo,.abas,.aviso){display:none}.cheia .mapa{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* caixa "peguei" desenhada aqui para ter bom contraste nos dois estados */
-.corpo input{appearance:none;border:2px solid var(--linef);background:var(--bg) center/20px no-repeat;cursor:pointer}
-.corpo input:checked{background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23141a00' stroke-width='3'/%3E%3C/svg%3E")}
 
 /* mapa oficial */
 .oficial{position:absolute;left:0;top:0;width:1000px;height:1368.98px;transform-origin:0 0;display:none;background:#00a9ce}
@@ -190,14 +180,14 @@ dialog{color:var(--text);border:0;background:var(--surface)}dialog::backdrop{bac
 /* link para a foto no site de origem */
 .col{display:flex;flex-direction:column;gap:2px;min-width:0}
 .verfoto{color:var(--focus);font-size:12px;line-height:1.25;font-weight:600;padding:7px 0;overflow-wrap:anywhere}
-.precos small{font-size:12px}.tab dd{text-align:right}.tab dd small{display:block;color:var(--muted);font-size:13px}
+.tab dd{text-align:right}.tab dd small{display:block;color:var(--muted);font-size:13px}
 .base:has(.legenda:not([hidden])) .cartao{display:none}
 .reg.mar{opacity:0}.foco .reg.mar.on{opacity:1;fill:var(--accent);fill-opacity:.22}
 /* tela baixa na primeira visita: o aviso ocupa o lugar dos filtros */
 @media (max-height:640px) and (max-width:899px){.aba-mapa #aviso:not([hidden])~.filtros{display:none}}
 /* fotos */
 img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface-2)}
-.credito:empty{display:none}.credito .verfoto{font-size:13px;display:inline-block;padding:7px 0}.mini~.verfoto{max-width:92px}
+.credito:empty{display:none}.credito .verfoto{font-size:13px;display:inline-block;padding:7px 0}
 .minhafoto{display:flex;flex-wrap:wrap;gap:8px}.minhafoto+.nota{margin-top:6px}.minhafoto+.nota:empty{display:none}.minhafoto~h2{margin-top:14px}
 .progresso>.link{padding:0;margin-top:4px;text-align:left;display:block}
 #mapa-off{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#mapa-off p{flex-basis:100%;margin:0}
@@ -337,14 +327,10 @@ progress{height:6px}#progresso>progress,.cartas .progresso>progress{color:var(--
 /* apoio */
 .doa,.cartas>.doa{border:0;min-height:56px;padding:0 8px 0 16px;background:linear-gradient(100deg,#f976b026,#ffab8426);font-weight:600}
 .doa b{color:var(--on-accent);background:var(--sol);border-radius:999px;padding:9px 14px;font-size:13px;line-height:20px;text-decoration:none}
-/* lista */.nota-ast{font-size:12px;color:var(--muted)}
+/* lista */
 .grupo{font-size:18px;font-weight:700;letter-spacing:-.02em}.grupo span{font-size:14px;font-weight:500}
-.itens{gap:10px}.item,.folha-c .item{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;border-color:transparent}.item .col{grid-row:1/3}.item .mini{width:96px;border-radius:12px}
-.item:has(.corpo:hover){border-color:transparent;background:var(--surface-2)}.pego,.folha-c .item.pego,.ct-lin.tem{background:#231a2e}.pego .nome{color:var(--text)}
-.loc{font-size:13px}.precos{display:flex;flex-wrap:wrap;gap:0 12px;font-size:12.5px;margin-top:6px}.precos b{font-weight:600}.ast{font-style:normal;margin-left:1px}
-.pe{grid-column:2;gap:0 8px;min-height:44px}.acoes .link{color:var(--text);font-size:13px}.acoes .link:last-child{color:var(--muted);margin-right:-8px}
-.item .verfoto{color:var(--muted);font-size:12px;font-weight:500;padding:4px 0 8px;text-decoration:none}
-.corpo input{border-radius:50%;border-width:1.5px;width:28px;height:28px;background-color:transparent;background-size:16px}.corpo input:checked{border-color:transparent}
+.itens{gap:10px}
+.ct-lin.tem{background:#231a2e}
 .selo{border:0;padding:0;font-weight:500}.s-missao,.s-perde{padding:0 8px;font-weight:600}
 /* mapa */
 .ctrl,.faixa,.credito-mapa,.solo-x{border:0;background:var(--flutua)}

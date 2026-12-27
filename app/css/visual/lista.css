@@ -1,1 +1,109 @@
 /* Lista e ficha do veículo */
+
+/* ---- item: foto, nome, lugar e preços; embaixo, os sinais e dois atalhos ---- */
+.item,.folha-c .item{display:grid;grid-template:1fr auto/104px minmax(0,1fr);column-gap:14px;padding:12px 12px 0;border-radius:var(--r);background:var(--surface)}
+.folha-c .item{background:var(--bg)}
+.item:has(.corpo:hover){background:var(--surface-2)}
+.item.pego{background:#231a2e}.item.pego:has(.corpo:hover){background:#2b2038}
+.item .col{position:relative}
+.item .mini{display:block;width:104px;height:78px;border-radius:var(--r-foto)}
+.item.pego .mini{opacity:.6}
+/* o nome do site cabe numa linha; o toque alcança 44 px */
+.item .mini~.verfoto{max-width:104px;padding-top:3px;font-size:var(--t-mini);line-height:16px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
+.item .mini~.verfoto>*{display:block;overflow:hidden;text-overflow:ellipsis}
+.item .mini~a.verfoto::after{content:"";position:absolute;inset:78px 0 -25px;z-index:1}
+.corpo{position:relative;display:flex;align-items:flex-start;align-self:start;min-width:0;cursor:pointer}.corpo .tx{flex:1;min-width:0;display:block}
+.corpo input{appearance:none;cursor:pointer}
+.nome{display:block;margin-right:42px;font-size:var(--t-item);font-weight:700;letter-spacing:-.015em;line-height:1.2;overflow-wrap:anywhere}.pego .nome{color:var(--muted)}
+.loc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:2px 42px 0 0;font-size:var(--t-nota);line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.precos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;margin-top:8px;font-size:var(--t-mini);line-height:1.35;color:var(--muted)}
+.precos em{display:block;white-space:nowrap}.precos b{font-size:var(--t-item);font-weight:600;line-height:1.25;color:var(--text)}
+.precos small{font-size:var(--t-mini)}.precos small:not(.so-leitor){display:block}.precos small b{font-size:var(--t-nota);color:inherit}.ast{margin-left:1px}
+.precos:has(.ni){display:block}.precos:has(.ni)>span{display:block}.precos:has(.ni)>span+span{margin-top:3px}.precos:has(.ni)>span>:is(em,.ni){display:inline;white-space:normal}.precos:has(.ni)>span>em{margin-right:3px}
+.pe{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:44px;margin-top:-2px}
+.sinais{display:flex;padding:5px 0;flex-wrap:wrap;align-items:center;gap:2px 10px;min-width:0;font-size:var(--t-mini);line-height:18px}.sinais .selo{line-height:18px}
+.segl{display:contents}.segl>span{display:inline-flex;align-items:center;gap:4px}.segl svg{width:15px;height:15px;flex:none}
+.acoes{flex:none;margin-left:auto;display:flex;align-items:center;gap:4px;font-size:var(--t-nota)}
+.acoes .link{min-width:44px;color:var(--text)}.acoes .link:last-child{margin-right:-8px}
+
+/* ---- topo: contagem e ordem ---- */
+.lista-topo{gap:10px;min-height:48px;margin-top:4px}.lista-topo>div{min-width:0;line-height:1.3}.lista-topo strong{white-space:nowrap}
+.lista-topo label{flex:none}.lista-topo select{margin:0}
+.nota-ast{font-size:var(--t-mini);color:var(--muted)}
+
+@media (max-width:899px){
+ /* progresso e conquistas numa linha; durante o download das fotos ou no filtro "sem foto", cada um na sua */
+ .aba-lista .lista:not(.filtrando){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:max-content;gap:0 14px;align-content:start}
+ .aba-lista .lista>*{grid-column:1/-1;min-width:0}
+ .aba-lista .lista:not(.filtrando)>#progresso{grid-column:1;display:grid;align-content:center;gap:6px;min-height:44px;margin:0;padding:0}
+ #progresso .pt{min-height:0}#progresso .pt .link,#progresso>.link[aria-pressed=false],#progresso>[data-fotos-off]:not(:has(progress)){display:none}
+ .aba-lista #progresso .pg{display:flex;align-items:baseline;gap:7px}.lista>#progresso .pt strong{font-size:var(--t-item);line-height:1.2}
+ .aba-lista .lista:not(.filtrando)>.cq-bt{grid-column:2;display:flex;align-items:center;gap:7px;width:auto;min-height:44px;margin:0;padding:0 14px 0 10px;border-radius:var(--r-pil);background:var(--surface)}
+ .lista>.cq-bt .cq-m{flex:none;width:24px;height:24px;background:none;box-shadow:none}.lista>.cq-bt .cq-m .ic{width:20px;height:20px}
+ .lista>.cq-bt .cq-tx b{font-size:var(--t-nota);font-weight:600;color:var(--muted)}.lista>.cq-bt .cq-tx small{display:none}
+ .lista>.cq-bt .cq-n{margin:0;font-size:var(--t-corpo)}
+ .aba-lista .lista:not(.filtrando):has(>#progresso>[data-fotos-off]>progress,>#progresso>.link[aria-pressed=true])>:is(#progresso,.cq-bt){grid-column:1/-1}
+ .aba-lista .lista>#progresso.cheio{padding:0 16px;border-radius:var(--r-pil);background:var(--sol);color:var(--on-accent)}.lista>#progresso.cheio>progress{display:none}
+ .lista-topo label{position:relative;right:-6px}.lista-topo label::after{content:"";position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--muted);border-width:0 1.8px 1.8px 0;rotate:45deg;pointer-events:none}
+ .lista-topo select{appearance:none;padding:0 26px 0 8px;background:none;font-size:var(--t-ctrl);font-weight:600;text-align-last:right}
+ /* sem caixa: uma linha fina separa. Por dentro do item, que corta o que sai dele enquanto está longe da tela */
+ #linhas .itens{gap:0}
+ #linhas .item{padding:14px 0 2px;border-radius:0;background:none}
+ #linhas .item+.item{box-shadow:inset 0 1px var(--fio)}
+ #linhas .grupo+.itens>.item:first-child{padding-top:4px}
+ #linhas .grupo{padding:6px 0;line-height:26px}
+}
+/* a ordem divide a linha com o título da primeira região */
+@media (min-width:301px) and (max-width:899px){
+ .por-reg .lista-topo{position:relative;z-index:3;min-height:0;margin:0}.por-reg:not(.filtrando) .lista-topo{margin-top:-8px}
+ .por-reg .lista-topo>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;line-height:16px}.por-reg #n-lista{font-size:var(--t-nota)}
+ .por-reg .lista-topo label{position:absolute;right:-6px;top:calc(100% - 12px)}.por-reg .lista-topo select{padding-top:10px}.por-reg .lista-topo label::after{margin-top:3px}
+ .por-reg #linhas>.grupo:first-child{padding:4px 146px 2px 0}
+}
+@media (max-width:389px){.item .precos:not(:has(.ni)){column-gap:12px}
+ .aba-lista .lista:not(.filtrando)>#progresso{gap:4px}.aba-lista #progresso .pg{display:grid;gap:0}#progresso .pg small{font-size:var(--t-mini);line-height:14px}.lista>#progresso .pt strong{font-size:var(--t-corpo)}}
+@media (max-width:359px){
+ .item,.folha-c .item{grid-template-columns:84px minmax(0,1fr);column-gap:12px}.item .mini{width:84px;height:66px}.item .mini~.verfoto{max-width:84px}.item .mini~a.verfoto::after{top:66px}
+ .item .precos:not(:has(.ni)){display:block}.precos>span{display:block}.precos>span>em{display:inline;margin-right:3px}.precos b{font-size:var(--t-corpo)}
+ .aba-lista .lista>#progresso.cheio{padding:0 11px}.lista>#progresso.cheio .pt strong{white-space:normal;line-height:1.1}
+ .acoes .link{padding:0 5px}.acoes .link:last-child{margin-right:-5px}
+ .aba-lista .lista:not(.filtrando){column-gap:10px}
+ .aba-lista .lista:not(.filtrando)>.cq-bt{gap:5px;padding:0 10px 0 6px}.lista>.cq-bt .cq-n{font-size:var(--t-ctrl)}
+}
+/* celular deitado: "Plus" não cai para a segunda linha */
+@media (max-height:520px) and (min-width:600px) and (max-width:899px){.aba-lista .linha2{gap:4px;padding-right:4px}.aba-lista .seg button{padding:0 4px}.aba-lista .linha2>.bt{padding:0 8px}}
+
+/* ---- ficha: valores soltos, uma ação principal, três atalhos ---- */
+.valores{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(50% - 8px,min(100%,8.5em)),1fr));gap:10px 16px;margin-top:16px}.valores>div{min-width:0}
+.valores dt{font-size:var(--t-nota);line-height:1.35;color:var(--muted)}.valores dd{font-size:var(--t-ctrl);line-height:1.35}
+.valores dd b{font:400 24px/34px Numeros,var(--font);letter-spacing:.015em;white-space:nowrap}.valores>div:first-child dd b{font-size:28px}
+.valores dd small{display:block;font-size:var(--t-mini);color:var(--muted)}.valores dd small b,.valores>div:first-child dd small b{font-size:var(--t-ctrl);line-height:1.25}
+.valores+.nota{margin-top:6px;font-size:var(--t-nota)}
+.acao2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acao2 .bt{flex:1 1 auto;width:auto;min-height:52px;margin:0;padding:0 12px;font-size:13.5px}
+.acao2 .bt.grande{flex-grow:999;font-size:var(--t-corpo);line-height:1.2;white-space:nowrap}.acao2>.grande:only-child{font-size:16px}
+.heroi~.envia{align-items:stretch;gap:8px;margin-top:8px}
+.heroi~.envia .link{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;min-height:60px;margin:0;padding:6px 4px;border-radius:var(--r);background:var(--surface-2);color:var(--text);font-size:var(--t-mini);line-height:1.2;text-align:center}
+.heroi~.envia svg{width:20px;height:20px}
+.heroi~.envia .nota{flex-basis:100%;text-align:center}.heroi~.envia .nota:empty{margin-top:-8px}
+/* div.heroi é a ficha do veículo; figure.heroi, a do segredo */
+.folha-c div.heroi~h3{font-size:var(--t-item);font-weight:700;letter-spacing:-.015em;margin-top:26px}
+.folha-c div.heroi~h3+p{line-height:1.5}
+/* o que a fonte não informa: rótulo e resposta na mesma linha, sem peso */
+.folha-c div.heroi~h3:has(+p.ni),.folha-c div.heroi~h3:has(+p>.ni:only-child){margin:14px 0 0;font-size:var(--t-corpo);font-weight:600;line-height:24px;color:var(--muted)}
+.folha-c div.heroi~h3+p.ni,.folha-c div.heroi~h3+p:has(>.ni:only-child){padding-top:14px;line-height:24px}
+.folha-c div.heroi~.minhafoto{clear:both;margin-top:26px}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 10px;border-radius:var(--r);background:var(--surface-2)}.segs>div{min-width:0;padding:12px 6px;text-align:center}
+.segs>div+div{box-shadow:inset 1px 0 var(--fio)}
+.segs svg{display:block;width:20px;height:20px;margin:0 auto 4px}
+.segs dt{font-size:12.5px;line-height:1.35;color:var(--muted)}.segs dd{font-size:var(--t-ctrl);line-height:1.3;font-weight:650;overflow-wrap:break-word}.segs~.pontos{text-wrap:pretty}.segs~.pontos+.nota{margin-top:8px}
+@media (max-width:389px){.segs>div{padding:11px 4px}.segs dd{font-size:12.5px}}
+@media (max-width:359px){.valores{column-gap:12px}.valores dt{font-size:var(--t-mini);letter-spacing:-.02em}.valores dd b{font-size:20px}.valores>div:first-child dd b{font-size:24px}}
+
+/* letra muito ampliada (195 px): tudo em uma coluna */
+@media (max-width:300px){
+ .aba-lista .lista:not(.filtrando){grid-template-columns:minmax(0,1fr)}.aba-lista .lista:not(.filtrando)>:is(#progresso,.cq-bt){grid-column:1;margin-bottom:6px}.lista-topo{flex-wrap:wrap;padding-bottom:4px}
+ .item,.folha-c .item{grid-template:none/minmax(0,1fr);row-gap:4px}.item .mini{width:100%;height:112px}.item .mini~.verfoto{max-width:none}.item .mini~a.verfoto::after{top:112px;bottom:0}
+ .pe{flex-wrap:wrap}.acoes{flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}.acoes .link:last-child{margin-right:0}
+ .acao2 .bt.grande{white-space:normal}.precos em{white-space:normal}
+ .segs{grid-template-columns:minmax(0,1fr)}.segs>div+div{box-shadow:inset 0 1px var(--fio)}.heroi~.envia{flex-direction:column}.heroi~.envia .link{flex:none}
+}

@@ -239,10 +239,10 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
     return `<li class="item${p ? ' pego' : ''}" data-id="${esc(v.id)}">
 <div class="col"><button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${n}">${foto(v)}<i class="tp cor-${v.categoria}">${ARTE.icone(v.categoria)}</i></button>${hEstrela(v.id, n)}${credito(v)}</div>
 <label class="corpo"><span class="tx"><span class="nome">${n}</span><span class="loc"><span class="so-leitor">${CATS[v.categoria][1]}</span> ${onde}</span>
-<span class="precos"><span><em>Registro</em> ${pRegistro(v)}</span><span><em>${rVenda(v)}</em> ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span>${segLinha(v)}</span>
+<span class="precos"><span><em>Registro</em> ${pRegistro(v)}</span><span><em>${rVenda(v)}</em> ${pVenda(v)}${nVenda(v) ? (/^guia/.test(nVenda(v)) ? ` <small>${nVenda(v)}</small>` : `<i class="ast" aria-hidden="true"></i> <small class="so-leitor">${nVenda(v)}</small>`) : ''}</span></span></span>
 <input type="checkbox" data-pego ${p ? 'checked' : ''} aria-label="Peguei: ${n}"></label>
-<div class="pe">${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${perde(v) ? '<span class="selo s-perde">Dá para perder</span>' : ''}
-<span class="acoes"><button type="button" class="link" data-acao="ficha" aria-label="Ficha: ${n}">Ficha</button>${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver no mapa: ${n}">Ver no mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
+<div class="pe"><span class="sinais">${segLinha(v)}${v.missao_status === 'necessaria' ? '<span class="selo s-missao">Missão</span>' : ''}${perde(v) ? '<span class="selo s-perde">Dá para perder</span>' : ''}</span>
+<span class="acoes"><button type="button" class="link" data-acao="ficha" aria-label="Ficha: ${n}">Ficha</button>${tem(v) ? `<button type="button" class="link" data-acao="ver" aria-label="Ver no mapa: ${n}">Mapa</button>` : `<span class="ni">${v.local_nome ? 'Sem pino no mapa' : 'Local desconhecido'}</span>`}</span></div></li>`;
   }
   const porNome = (a, b) => a.nn < b.nn ? -1 : a.nn > b.nn ? 1 : 0;
   function ordena(l) {
@@ -313,6 +313,7 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
     semReg = false;
     if (l.length && avisoPerto()) b.unshift(bloco('perto', avisoPerto()));
     poeFilhos(alvo, b); FOTOS.observa($('lista')); completa();
+    $('lista').classList.toggle('por-reg', !!b[0] && b[0].matches('.grupo')); // no celular, a ordem divide a linha com o primeiro título
     if (foco && document.activeElement !== foco) {
       const its = alvo.querySelectorAll('.item'), it = (fid && acha(alvo, fid.dataset.id)) || its[Math.min(idx, its.length - 1)];
       ((foco.isConnected && foco) || (it && it.querySelector('input')) || alvo.querySelector('.nada .bt') || $('n-lista')).focus({ preventScroll: true });
@@ -725,20 +726,20 @@ ${mostra ? '<h4>Fontes da missão</h4>' + fontes(m.fontes, 'Sem fonte') : ''}`;
     const p = peguei.has(v.id), mostra = E.spoiler || revelado === v.id, ni = '<span class="ni">não informado</span>';
     return `<div class="heroi cor-${v.categoria}"><figure class="foto"><div class="quadro">${foto(v, true)}</div><figcaption class="credito">${credito(v, true)}</figcaption></figure>
 <div class="heroi-t"><h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub"><span class="cor-${v.categoria}">${ARTE.icone(v.categoria)}</span><span>${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</span>${selo(v.confianca)}</p></div></div>
-<dl class="valores"><div><dt>Registro</dt><dd>${pRegistro(v)}</dd></div><div><dt>${rVenda(v)}</dt><dd>${pVenda(v)}${nGuia(v) ? `<small>${nVenda(v)}</small>` : ''}</dd></div></dl>${nVenda(v) && !nGuia(v) ? '<p class="nota">Venda: estado do veículo não informado pela fonte.</p>' : ''}
-<div class="acao2"><button type="button" class="bt grande${p ? ' feito' : ' forte'}" data-acao="alterna"${p ? ' aria-label="Peguei (toque para desmarcar)"' : ''}>${p ? ARTE.sinal('✓ Peguei') : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>${tem(v) ? '<button type="button" class="bt" data-acao="ver">Ver no mapa</button>' : ''}</div>
-${hEnvia(v.id)}${hSeg(v)}
-<h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
+<dl class="valores"><div><dt>Registro</dt><dd>${pRegistro(v)}</dd></div><div><dt>${rVenda(v)}</dt><dd>${pVenda(v)}${nGuia(v) ? `<small>${nVenda(v)}</small>` : ''}</dd></div>${v.compra != null ? `<div><dt>Compra</dt><dd>${preco(v.compra)}</dd></div>` : ''}</dl>${nVenda(v) && !nGuia(v) ? '<p class="nota">Venda: estado do veículo não informado pela fonte.</p>' : ''}
+<div class="acao2"><button type="button" class="bt grande${p ? ' feito' : ' forte'}" data-acao="alterna"${p ? ' aria-label="Peguei (toque para desmarcar)"' : ''}>${p ? ARTE.sinal('✓ Peguei') : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button></div>
+${hEnvia(v.id, tem(v) ? '<button type="button" class="link" data-acao="ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.700 7-12a7 7 0 0 0-14 0c0 5.300 7 12 7 12zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg>Ver no mapa</button>' : '')}
 <h3>Local</h3><p>${local(v)}</p>${v.local_divergencia ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> ${semSpoiler(v.local_divergencia, v, mostra)}</p>` : ''}${tem(v) ? `<p class="nota">${E.modo === 'oficial' ? (v.oficial && v.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : v.oficial ? 'Posição aproximada: marcada no nome do lugar no mapa. O ponto exato não é conhecido.' : `Só se sabe o quadrado ${v.quad.g} do mapa oficial. O lugar do pino dentro dele não indica o ponto exato.`) : v.mapa_precisao === 'quadrado' ? 'Pino aproximado: os guias indicam só o quadrado do mapa.' : v.mapa_precisao === 'area' ? 'Pino bem aproximado: só se sabe a área.' : 'Pino aproximado.'}</p>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}
+<h3>Como conseguir</h3><p>${semSpoiler(v.como_obter, v, mostra) || ni}</p>
+${hSeg(v)}
 <h3>Missão</h3>${hMissao(v, mostra)}
 <h3>Requisitos</h3><p>${semSpoiler(v.requisitos, v, mostra) || ni}</p>
-${v.compra != null || CONF[v.precos_confianca] || v.precos_obs || (v.precos_fontes || []).length ? '<h3>Preços</h3>' : ''}${v.compra != null ? `<dl class="tab"><div><dt>Compra</dt><dd>${preco(v.compra)}</dd></div></dl>` : ''}
-${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${semRast(v) ? `<p class="nota">${esc(semRast(v))}</p>` : ''}${(v.precos_fontes || []).length ? '<h4>Fontes dos preços</h4>' + fontes(v.precos_fontes, 'Sem fonte') : ''}
 ${hMinhaFoto(v)}
-<h3>Fontes</h3>${fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg(v).fonte] : [])])], 'Sem fonte')}`;
+${CONF[v.precos_confianca] || semRast(v) || (v.precos_fontes || []).length ? dob('Preços', `${CONF[v.precos_confianca] ? `<p>${selo(v.precos_confianca)}</p>` : ''}${semRast(v) ? `<p class="nota">${esc(semRast(v))}</p>` : ''}${(v.precos_fontes || []).length ? '<h4>Fontes dos preços</h4>' + fontes(v.precos_fontes, 'Sem fonte') : ''}`) : ''}
+${dob('Fontes', fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg(v).fonte] : [])])], 'Sem fonte'))}`;
   }
   /* ---- mandar o link de um veículo ou de uma carta: só o endereço, nada do que está marcado ---- */
-  const hEnvia = id => `<p class="envia"><button type="button" class="link fav-f${FAV.tem(id) ? ' on' : ''}" data-acao="fav">${FAV.ESTRELA}${FAV.tem(id) ? 'Nos favoritos' : 'Favoritar'}</button>` + (/^https?:$/.test(location.protocol) ? '<button type="button" class="link" data-acao="compartilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.500 8 12 3.500 16.500 8M6 12H5v8.500h14V12h-1"/></svg>Compartilhar</button><span class="nota" role="status"></span>' : '') + '</p>';
+  const hEnvia = (id, antes = '') => `<p class="envia">${antes}<button type="button" class="link fav-f${FAV.tem(id) ? ' on' : ''}" data-acao="fav">${FAV.ESTRELA}${FAV.tem(id) ? 'Nos favoritos' : 'Favoritar'}</button>` + (/^https?:$/.test(location.protocol) ? '<button type="button" class="link" data-acao="compartilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.500 8 12 3.500 16.500 8M6 12H5v8.500h14V12h-1"/></svg>Compartilhar</button><span class="nota" role="status"></span>' : '') + '</p>';
   async function compartilha(b) {
     const t = topoFolha(); if (!t) return;
     const u = location.origin + location.pathname + endereco(t);
