@@ -9,7 +9,7 @@ window.TEXTOS = {
   'Se a foto não apareceu nos downloads, abra o app no Safari ou no Chrome.': ['If the photo is not in your downloads, open the app in Safari or Chrome.', 'Si la photo n’est pas dans vos téléchargements, ouvrez l’appli dans Safari ou Chrome.'],
   'No Safari, elas também podem sumir após 7 dias sem abrir o site, e não passam para o app instalado. Instale o app antes de guardar fotos.': ['In Safari they can also disappear after 7 days without opening the site, and they do not move to the installed app. Install the app before adding photos.', 'Dans Safari, elles peuvent aussi disparaître après 7 jours sans ouvrir le site, et elles ne passent pas dans l’appli installée. Installez l’appli avant d’ajouter des photos.'],
   'Zerar segredos?': ['Reset secrets?', 'Réinitialiser les secrets ?'],
-  'Automático': ['Auto', 'Auto'], 'Escolha um filtro ou': ['Choose a filter or', 'Choisissez un filtre ou'], 'Esta foto já está equilibrada.': ['This photo already looks balanced.', 'Cette photo est déjà équilibrée.'],
+  'Automático': ['Auto', 'Auto'], 'Esta foto já está equilibrada.': ['This photo already looks balanced.', 'Cette photo est déjà équilibrée.'],
   'Borrar': ['Blur', 'Flouter'], 'Desfocar': ['Blur', 'Flou'], 'Quadradinhos': ['Pixels', 'Pixels'], 'Apagar último': ['Delete last', 'Effacer le dernier'], 'Apagar todos': ['Delete all', 'Tout effacer'],
   'Passe o dedo no que quer esconder. A foto original continua no álbum sem o borrão.': ['Swipe over what you want to hide. The original photo stays in the album without the blur.', "Passez le doigt sur ce que vous voulez cacher. La photo d'origine reste dans l'album sans le flou."],
   // favoritos
@@ -404,7 +404,6 @@ window.TEXTOS = {
   "Limpar os dados do navegador ou apagar o app apaga as fotos.": ["Clearing browser data or deleting the app deletes the photos.", "Effacer les données du navigateur ou supprimer l’appli efface les photos."],
   "Salve as que quiser manter.": ["Save the ones you want to keep.", "Enregistrez celles que vous voulez garder."],
   "Seu álbum está vazio": ["Your album is empty", "Votre album est vide"],
-  "Escolha fotos do aparelho para começar.": ["Choose photos from your device to start.", "Choisissez des photos de votre appareil pour commencer."],
   "Guardando {} de {}…": ["Saving {} of {}…", "Enregistrement {} sur {}…"],
   "Foto guardada no álbum.": ["Photo saved to the album.", "Photo ajoutée à l’album."],
   "{} fotos guardadas no álbum.": ["{} photos saved to the album.", "{} photos ajoutées à l’album."],

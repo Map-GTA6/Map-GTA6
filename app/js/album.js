@@ -30,11 +30,11 @@
 
     function desenha() {
       if (!o.naTela()) return; const st = raiz.scrollTop, foca = raiz.contains(document.activeElement) && document.activeElement, k = foca && (foca.dataset.al ? `[data-al="${foca.dataset.al}"]${foca.dataset.id ? `[data-id="${foca.dataset.id}"]` : ''}` : '#al-t');
-      raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">${ARTE.sinal('‹ Cartas')}</button><h2 id="al-t" tabindex="-1">Minhas fotos</h2><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p><p class="al-beta"><span class="beta">Beta</span> <span>O editor ainda está em teste e algo pode falhar. A foto original do aparelho não muda.</span></p>
-<button type="button" class="bt grande forte" data-al="mais"${trab ? ' disabled' : ''}>Adicionar fotos</button><p class="al-msg" role="status">${trab}</p></div>
+      const mais = `<button type="button" class="bt forte" data-al="mais"${trab ? ' disabled' : ''}>${SX('M12 5v14M5 12h14')}<span>Adicionar fotos</span></button>`, beta = '<p class="al-beta"><span class="beta">Beta</span> <span>O editor ainda está em teste e algo pode falhar. A foto original do aparelho não muda.</span></p>';
+      raiz.innerHTML = `<div class="al-cab"><button type="button" class="link" data-al="volta">${ARTE.sinal('‹ Cartas')}</button><div class="al-tit"><h2 id="al-t" tabindex="-1">Minhas fotos</h2>${fotos.length ? `<b class="al-n">${fotos.length}</b>${mais}` : ''}</div><p class="al-msg" role="status">${trab}</p></div>
 ${falha ? '<p class="alerta">Este navegador não deixou abrir o álbum. No modo privado as fotos não podem ser guardadas.</p>' : ''}
-${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="button" data-al="abre" data-id="${f.id}" aria-label="${IDIOMA.pronto(`${IDIOMA.t('Abrir foto')} ${i + 1}, ${dia(f)}${f.r ? ', ' + IDIOMA.t('Editada') : ''}`)}"><img src="${mini(f)}" alt="" decoding="async">${f.r ? '<span class="al-ed" aria-hidden="true">Editada</span>' : ''}</button></li>`).join('')}</ul><p class="nota">Limpar os dados do navegador ou apagar o app apaga as fotos. Salve as que quiser manter.</p>${window.PWA && PWA.limpaSozinho() ? '<p class="nota">No Safari, elas também podem sumir após 7 dias sem abrir o site, e não passam para o app instalado. Instale o app antes de guardar fotos.</p>' : ''}`
-          : `<div class="gvazio">${SX(IC)}<p><b>Seu álbum está vazio</b></p><p>Escolha fotos do aparelho para começar.</p></div>`}`;
+${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="button" data-al="abre" data-id="${f.id}" aria-label="${IDIOMA.pronto(`${IDIOMA.t('Abrir foto')} ${i + 1}, ${dia(f)}${f.r ? ', ' + IDIOMA.t('Editada') : ''}`)}"><img src="${mini(f)}" alt="" decoding="async">${f.r ? '<span class="al-ed" aria-hidden="true">Editada</span>' : ''}</button></li>`).join('')}</ul><div class="al-notas"><p>As fotos ficam só neste aparelho. Limpar os dados do navegador ou apagar o app apaga as fotos. Salve as que quiser manter.</p>${window.PWA && PWA.limpaSozinho() ? '<p>No Safari, elas também podem sumir após 7 dias sem abrir o site, e não passam para o app instalado. Instale o app antes de guardar fotos.</p>' : ''}${beta}</div>`
+          : `<div class="al-vazio"><span class="al-leque" aria-hidden="true"><i></i><i></i><i>${SX(IC)}</i></span><h3>Seu álbum está vazio</h3><p>Guarde as suas capturas do jogo e edite aqui. As fotos ficam só neste aparelho.</p>${mais}${beta}</div>`}`;
       raiz.scrollTop = st; if (k) (raiz.querySelector(k) || document.getElementById('al-t')).focus({ preventScroll: true });
     }
     async function recebe(l) {
@@ -52,20 +52,28 @@ ${fotos.length ? `<ul class="al-g">${fotos.map((f, i) => `<li><button type="butt
 
     /* ---- ver uma foto ---- */
     const acha = i => fotos.find(f => f.id === i);
+    // fita: mesmos endereços do álbum, refeita só quando as fotos mudam. No teclado é uma parada só; as setas andam
+    function fita(f) {
+      const e = vis.querySelector('.vz-fita'), ch = fotos.map(mini).join(); e.hidden = fotos.length < 2;
+      if (e.dataset.fita !== ch) { e.dataset.fita = ch; e.innerHTML = fotos.map((x, i) => `<button type="button" data-al="abre" data-id="${x.id}" aria-label="${IDIOMA.pronto(`${IDIOMA.t('Abrir foto')} ${i + 1}`)}"><img src="${mini(x)}" alt="" loading="lazy" decoding="async"></button>`).join(''); }
+      const foca = e.contains(document.activeElement);
+      for (const b of e.children) { const a = b.dataset.id === f.id; b.tabIndex = a ? 0 : -1; if (a) { b.setAttribute('aria-current', 'true'); if (foca) b.focus({ preventScroll: true }); } else b.removeAttribute('aria-current'); }
+      requestAnimationFrame(() => { const b = e.querySelector('[aria-current]'); if (b) e.scrollLeft = b.offsetLeft + b.offsetWidth / 2 - e.clientWidth / 2; });
+    }
     function mostra(i) {
       const f = atual = acha(i); if (!f) { fechaVis(); return; }
       if (urlG) URL.revokeObjectURL(urlG); urlG = URL.createObjectURL(f.g);
       const n = fotos.indexOf(f);
       vis.querySelector('img').src = urlG; vis.querySelector('.vz-d').textContent = IDIOMA.pronto(dia(f)); vis.querySelector('.vz-n').textContent = `${n + 1}/${fotos.length}`;
-      vis.querySelector('[data-al=ant]').disabled = n === 0; vis.querySelector('[data-al=prox]').disabled = n === fotos.length - 1;
+      fita(f); vis.querySelector('[data-al=ant]').disabled = n === 0; vis.querySelector('[data-al=prox]').disabled = n === fotos.length - 1;
     }
     function abreVis(i) {
       if (!vis) {
         vis = document.createElement('dialog'); vis.id = 'visor'; vis.className = 'editor visor'; vis.setAttribute('aria-label', 'Foto');
         vis.innerHTML = `<div class="ed-topo"><div class="vz-tx"><b class="vz-d"></b><span class="vz-n"></span></div><button type="button" class="xis" data-al="fecha" aria-label="Fechar">${ARTE.sinal('×')}</button></div><div class="ed-palco"><button type="button" class="vz-s" data-al="ant" aria-label="Foto anterior">${ARTE.sinal('‹')}</button><img alt="Sua foto"><button type="button" class="vz-s" data-al="prox" aria-label="Próxima foto">${ARTE.sinal('›')}</button></div>
-<div class="vz-pe"><button type="button" class="bt forte" data-al="edita">Editar <span class="beta">Beta</span></button><button type="button" class="bt" data-al="baixa">Salvar no aparelho</button><button type="button" class="bt" data-al="apaga">Apagar</button></div><p class="ed-dica" role="status"></p>`;
+<div class="vz-fita" role="group" aria-label="Minhas fotos"></div><div class="vz-pe"><button type="button" class="vz-b" data-al="baixa">${SX('M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14')}<span>Salvar no aparelho</span></button><button type="button" class="bt forte" data-al="edita">Editar <span class="beta">Beta</span></button><button type="button" class="vz-b" data-al="apaga">${SX('M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.3 10.5V16M13.7 10.5V16')}<span>Apagar</span></button></div><p class="ed-dica" role="status"></p>`;
         document.body.appendChild(vis);
-        vis.addEventListener('close', () => { const f = atual; vis.querySelector('img').removeAttribute('src'); if (urlG) URL.revokeObjectURL(urlG); urlG = null; atual = null; const e = f && raiz.querySelector(`[data-id="${f.id}"]`) || document.getElementById('al-t'); if (e && o.naTela()) e.focus({ preventScroll: true }); dispatchEvent(new Event('camada')); });
+        vis.addEventListener('close', () => { const f = atual, l = vis.querySelector('.vz-fita'); l.innerHTML = l.dataset.fita = ''; vis.querySelector('img').removeAttribute('src'); if (urlG) URL.revokeObjectURL(urlG); urlG = null; atual = null; const e = f && raiz.querySelector(`[data-id="${f.id}"]`) || document.getElementById('al-t'); if (e && o.naTela()) e.focus({ preventScroll: true }); dispatchEvent(new Event('camada')); });
         let x0 = null; const pal = vis.querySelector('.ed-palco');
         pal.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
         pal.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 60) passa(d < 0 ? 1 : -1); }, { passive: true });

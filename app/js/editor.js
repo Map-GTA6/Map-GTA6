@@ -18,6 +18,8 @@
     noir: ['Noir', { c: .46, t: -1, s: -.2, v: .55, g: .3 }]
   };
   const AJUSTES = [['l', 'Luz'], ['c', 'Contraste'], ['h', 'Altas-luzes'], ['s', 'Sombras'], ['t', 'Saturação'], ['q', 'Calor'], ['n', 'Nitidez', 1], ['f', 'Desbotado', 1], ['v', 'Vinheta', 1], ['g', 'Granulação', 1]]; // 1 = só de zero para cima
+  const VARINHA = 'M10.5 4l1.900 5.600L18 11.5l-5.600 1.900L10.5 19l-1.900-5.600L3 11.5l5.600-1.900zM18.5 3.5v4M16.5 5.5h4',
+    ICO = { l: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400', c: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5v17M12 8h7M12 12h8.5M12 16h7', h: 'M3.5 17.5h17M7.5 17.5a4.5 4.5 0 0 1 9 0M12 6v3M4.5 9.5l2.200 1.800M19.5 9.5l-2.200 1.800', s: 'M19.800 14.5A8.300 8.300 0 0 1 9.5 4.200a8.300 8.300 0 1 0 10.300 10.300z', t: 'M3.5 18a8.5 8.5 0 0 1 17 0M7 18a5 5 0 0 1 10 0M10.5 18a1.5 1.5 0 0 1 3 0', q: 'M14 14.300V5.5a2 2 0 0 0-4 0v8.800a4 4 0 1 0 4 0zM12 9.5v7', n: 'M12 4l8.5 15.5h-17zM12 4v15.5', f: 'M4 7h16M4 12h11M4 17h6', v: 'M3.5 5h17v14h-17zM12 8.5a5 3.5 0 1 0 0 7 5 3.5 0 0 0 0-7z', g: 'M6 6h.01M12 6h.01M18 6h.01M9 10h.01M15 10h.01M6 14h.01M12 14h.01M18 14h.01M9 18h.01M15 18h.01' };
   const PROPS = [['orig', 'Original', 0], ['1:1', '1:1', 1], ['4:5', '4:5', .8], ['9:16', '9:16', 9 / 16], ['16:9', '16:9', 16 / 9], ['3:2', '3:2', 1.5]];
   const CORES = [['#ffffff', 'Branco'], ['#0d0c1a', 'Preto'], ['#f976b0', 'Rosa'], ['#ffab84', 'Laranja'], ['#ffd23f', 'Amarelo'], ['#89f5e3', 'Turquesa'], ['#8f6bff', 'Roxo'], ['#ff4d5e', 'Vermelho']];
   const ESTILOS = [['forte', 'Forte'], ['contorno', 'Contorno'], ['faixa', 'Faixa'], ['neon', 'Neon'], ['serifa', 'Clássico']];
@@ -75,9 +77,9 @@
   const medidas = new WeakMap(), so = v => lim(v, 0, 1);
   function mede(img) {
     let M = medidas.get(img); if (M) return M;
-    const [w, h] = dims(img); let k = Math.max(w, h), c = img, W = w, H = h; while (k > 96) { k = Math.max(96, k / 2); const n = tela(w * k / Math.max(w, h), h * k / Math.max(w, h)), x = n.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, W, H, 0, 0, n.width, n.height); c = n; W = n.width; H = n.height; }
+    const [w, h] = dims(img); let k = Math.max(w, h), c = img, W = w, H = h; while (k > 96) { k = Math.max(96, k / 2); const n = tela(w * k / Math.max(w, h), h * k / Math.max(w, h)), x = n.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, W, H, 0, 0, n.width, n.height); if (c !== img) c.width = 1; c = n; W = n.width; H = n.height; }
     if (c === img) { c = tela(w, h); c.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, w, h); }
-    const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data, L = [], n = d.length / 4; let cor = 0, peso = 0, tom = 0, neutros = 0, estouro = 0;
+    const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data, L = [], n = d.length / 4; c.width = 1; let cor = 0, peso = 0, tom = 0, neutros = 0, estouro = 0;
     for (let i = 0; i < d.length; i += 4) {
       const R = d[i] / 255, G = d[i + 1] / 255, B = d[i + 2] / 255, l = .3 * R + .59 * G + .11 * B, a = Math.max(R, G, B), z = a ? (a - Math.min(R, G, B)) / a : 0; L.push(l);
       cor += z * l; peso += l; if (l > .97) estouro++; if (z < .3 && l > .15 && l < .9) { tom += (R - B) / l; neutros++; }
@@ -205,7 +207,7 @@
     if (dlg) dlg.remove();
     dlg = document.createElement('dialog'); dlg.id = 'editor'; dlg.className = 'editor'; dlg.setAttribute('aria-label', 'Editar foto');
     dlg.innerHTML = `<div class="ed-topo"><button type="button" class="bt" data-e="sai">Cancelar</button><div class="ed-hist"><button type="button" data-e="desfaz" aria-label="Desfazer">${S('M9 6L4 11l5 5M4.500 11H15a5 5 0 0 1 0 10h-3')}</button><button type="button" data-e="refaz" aria-label="Refazer">${S('M15 6l5 5-5 5M19.500 11H9a5 5 0 0 0 0 10h3')}</button><button type="button" data-e="compara" aria-label="Segure para ver a original">${S('M3.500 4.500h17v15h-17zM12 3v18M7 9v6')}</button></div><button type="button" class="bt forte" data-e="salva">Salvar</button></div>
-<div class="ed-palco"><canvas role="img" aria-label="Prévia da foto"></canvas><p class="ed-dica" role="status"></p></div><div class="ed-painel"></div>
+<div class="ed-palco"><canvas role="img" aria-label="Prévia da foto"></canvas><i class="ed-ponta" aria-hidden="true"></i><p class="ed-dica" role="status"></p></div><div class="ed-painel"></div>
 <div class="ed-ferr" role="group" aria-label="Ferramentas">${FERR.map(([k, n, d]) => `<button type="button" data-ferr="${k}" aria-label="${n}">${S(d)}<span>${n}</span></button>`).join('')}</div>`;
     document.body.appendChild(dlg);
     const $ = s => dlg.querySelector(s), cv = $('canvas'), cx = cv.getContext('2d'), palco = $('.ed-palco');
@@ -222,7 +224,7 @@
       if (b !== kf) { larga(foto); foto = tela(cort.width, cort.height); foto.getContext('2d', { willReadFrequently: true }).drawImage(cort, 0, 0); colore(foto, receita(v, mede(img))); kf = b; }
       const velha = area && area.c; area = monta(foto, v, !compara && ferr === 'texto' ? st.textos[sel] : null);
       cv.width = area.c.width; cv.height = area.c.height; cx.drawImage(area.c, 0, 0); larga(velha);
-      const k = Math.min((palco.clientWidth - 16) / cv.width, (palco.clientHeight - 16) / cv.height); cv.style.width = cv.width * k + 'px'; cv.style.height = cv.height * k + 'px';
+      const fg = palco.clientWidth < 700 ? 0 : 48, k = Math.min((palco.clientWidth - fg) / cv.width, (palco.clientHeight - (fg || 16)) / cv.height); cv.style.width = cv.width * k + 'px'; cv.style.height = cv.height * k + 'px';
       if (ferr === 'cortar' && !compara) { cx.strokeStyle = '#ffffff80'; cx.lineWidth = Math.max(1, cv.width / 700); cx.beginPath(); for (const i of [1, 2]) { cx.moveTo(area.e + area.W * i / 3, area.a); cx.lineTo(area.e + area.W * i / 3, area.a + area.H); cx.moveTo(area.e, area.a + area.H * i / 3); cx.lineTo(area.e + area.W, area.a + area.H * i / 3); } cx.stroke(); }
     }
     const pede = () => { if (!quadro) quadro = requestAnimationFrame(pinta); };
@@ -232,12 +234,26 @@
     // texto digitado e ainda não confirmado entra no histórico; caixa vazia sai
     function fixa() { const t = st.textos[sel], vazia = t && !t.t.trim(); if (vazia) { st.textos.splice(sel, 1); sel = -1; } guarda(); if (vazia) painel(); return vazia; }
     function vai(d) { if (fixa() && d < 0) return; const n = pos + d; if (n < 0 || n >= hist.length) return; pos = n; st = JSON.parse(hist[pos]); if (sel >= st.textos.length) sel = -1; botoes(); painel(); pede(); }
-    const regua = (id, nome, v, min, max, passo, txt) => `<label class="ed-reg"><span>${nome}</span><input type="range" data-r="${id}" min="${min}" max="${max}" step="${passo}" value="${v}"><output>${txt}</output></label>`;
+    // --a e --b: trecho aceso da régua, do zero até o valor
+    const faixa = (v, min, max) => { const q = x => (x - min) / (max - min), z = min < 0 ? q(0) : 0, n = q(v); return `--a:${Math.min(z, n).toFixed(3)};--b:${Math.max(z, n).toFixed(3)}`; };
+    const regua = (id, nome, v, min, max, passo, txt) => `<label class="ed-reg${id === 'aj' || id === 'forca' ? ' ed-gr' : ''}" style="${faixa(v, min, max)}"><span>${nome}</span><input type="range" data-r="${id}" min="${min}" max="${max}" step="${passo}" value="${v}" aria-valuetext="${txt}"><output aria-hidden="true">${txt}</output></label>`;
     const cores = (v, id) => `<div class="ed-cores" role="group" aria-label="Cor">${CORES.map(([c, n]) => `<button type="button" data-cor="${id}" data-v="${c}" style="--c:${c}" aria-label="${n}" aria-pressed="${v === c}"></button>`).join('')}</div>`;
     const op = (k, v, n, ok) => `<button type="button" class="chip" data-op="${k}" data-v="${v}" aria-pressed="${ok}">${n}</button>`;
+    const figuras = (o, l) => Object.entries(l).map(([k, [n]]) => `<button type="button" data-op="${o}" data-v="${k}" aria-pressed="${st[o] === k}"><span>${n}</span></button>`).join('');
     const autoOk = () => { const s = sugere(img); return Object.keys(s).length > 0 && AUTO.every(k => (st.aj[k] || 0) === (s[k] || 0)); };
-    const botAuto = () => `<button type="button" class="chip" data-e="auto" aria-pressed="${autoOk()}">Automático</button>`;
+    const botAuto = () => `<button type="button" class="${ferr === 'ajustes' ? 'ed-dial' : 'chip'}" data-e="auto" aria-pressed="${autoOk()}"><i>${S(VARINHA)}</i><span>Automático</span></button>`;
     const pct = v => String(Math.round(v * 100));
+    let somePonta = 0;
+    const ponta = v => { // tamanho real do pincel
+      if (!area) return; const e = $('.ed-ponta'), d = v * Math.min(area.W, area.H) * cv.clientWidth / cv.width;
+      e.style.cssText = `width:${d}px;height:${d}px;opacity:1;--c:${ferr === 'desenho' ? pincel.cor : '#ffffff40'}`; clearTimeout(somePonta); somePonta = setTimeout(() => { e.style.opacity = 0; }, 700);
+    };
+    // miniaturas: feitas uma vez, reaproveitadas, devolvidas ao fechar
+    const minis = new Map(), miniatura = (b, chave, f) => {
+      const k = b.dataset.op + b.dataset.v; let m = minis.get(k); if (!m) minis.set(k, m = { c: tela(132, 164) }); b.prepend(m.c);
+      if (m.chave !== chave) { m.chave = chave; const x = m.c.getContext('2d', { willReadFrequently: true }); x.clearRect(0, 0, 132, 164); f(m.c, x, b.dataset.v); }
+    };
+    const cobre = (x, o, W, H) => { const k = Math.max(W / o.width, H / o.height); x.imageSmoothingQuality = 'high'; x.drawImage(o, (W - o.width * k) / 2, (H - o.height * k) / 2, o.width * k, o.height * k); };
     const usou = new Set(); // a dica some depois do primeiro toque na foto
     const DICA = { borrar: 'Passe o dedo no que quer esconder. A foto original continua no álbum sem o borrão.', cortar: 'Arraste a foto para enquadrar. Use dois dedos para aproximar.', desenho: 'Desenhe com o dedo na foto.', texto: 'Arraste o texto. Use dois dedos para mudar o tamanho.' };
     function painel() {
@@ -245,21 +261,27 @@
       dlg.querySelectorAll('[data-ferr]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ferr === ferr)); p.dataset.f = ferr;
       const t = st.textos[sel], A = AJUSTES.find(a => a[0] === aj);
       p.innerHTML = {
-        filtros: () => `${st.filtro === 'nenhum' ? `<div class="ed-reg ed-nada"><span>Escolha um filtro ou</span>${botAuto()}</div>` : regua('forca', 'Intensidade', st.forca, 0, 1.3, .01, pct(st.forca))}<div class="ed-tira ed-filtros">${Object.entries(FILTROS).map(([k, [n]]) => `<button type="button" data-op="filtro" data-v="${k}" aria-pressed="${st.filtro === k}"><canvas width="132" height="132"></canvas><span>${n}</span></button>`).join('')}</div>`,
-        ajustes: () => `${regua('aj', A[1], st.aj[aj] || 0, A[2] ? 0 : -1, 1, .01, pct(st.aj[aj] || 0))}<div class="ed-tira">${botAuto()}${AJUSTES.map(([k, n]) => `<button type="button" class="chip${st.aj[k] ? ' mexido' : ''}" data-aj="${k}" aria-pressed="${aj === k}">${n}</button>`).join('')}</div>`,
+        filtros: () => `${st.filtro === 'nenhum' ? `<div class="ed-reg ed-nada">${botAuto()}</div>` : regua('forca', 'Intensidade', st.forca, 0, 1.3, .01, pct(st.forca))}<div class="ed-tira ed-filtros">${figuras('filtro', FILTROS)}</div>`,
+        ajustes: () => `${regua('aj', A[1], st.aj[aj] || 0, A[2] ? 0 : -1, 1, .01, pct(st.aj[aj] || 0))}<div class="ed-tira">${botAuto()}${AJUSTES.map(([k, n]) => `<button type="button" class="ed-dial${st.aj[k] ? ' mexido' : ''}" data-aj="${k}" aria-pressed="${aj === k}"><i>${S(ICO[k])}<b>${pct(st.aj[k] || 0)}</b></i><span>${n}</span></button>`).join('')}</div>`,
         cortar: () => `${regua('ang', 'Endireitar', st.ang, -25, 25, .5, st.ang + '°')}${regua('zoom', 'Aproximar', st.zoom, 1, 4, .01, st.zoom.toFixed(1) + '×')}<div class="ed-tira"><button type="button" class="chip" data-e="gira">Girar</button><button type="button" class="chip" data-e="espelha">Espelhar</button>${PROPS.map(([k, n]) => op('prop', k, n, st.prop === k)).join('')}</div>`,
         texto: () => t ? `<div class="ed-txt"><textarea rows="1" maxlength="120" data-t aria-label="Texto" placeholder="Escreva aqui"></textarea><button type="button" class="bt" data-e="maistxt" aria-label="Adicionar outro texto">+</button><button type="button" class="bt" data-e="tiratxt">Apagar</button></div>${regua('tam', 'Tamanho', t.tam, .03, .4, .005, pct(t.tam))}${cores(t.cor, 'texto')}<div class="ed-tira">${ESTILOS.map(([k, n]) => op('est', k, n, t.est === k)).join('')}</div>` : `<button type="button" class="bt grande forte" data-e="maistxt">Adicionar texto</button>${st.textos.length ? '<p class="nota">Toque em um texto da foto para mudar.</p>' : ''}`,
         desenho: () => `${regua('esp', 'Espessura', pincel.esp, .004, .08, .002, pct(pincel.esp * 10))}${cores(pincel.cor, 'pincel')}<div class="ed-tira"><button type="button" class="chip" data-e="tirarisco"${st.tracos.length ? '' : ' disabled'}>Apagar último traço</button><button type="button" class="chip" data-e="tirariscos"${st.tracos.length ? '' : ' disabled'}>Apagar desenho</button></div>`,
         borrar: () => `${regua('borr', 'Tamanho', pincel.borr, .03, .3, .01, pct(pincel.borr))}<div class="ed-tira">${op('borm', 'd', 'Desfocar', pincel.m === 'd')}${op('borm', 'q', 'Quadradinhos', pincel.m === 'q')}<button type="button" class="chip" data-e="tiraborra"${st.borra.length ? '' : ' disabled'}>Apagar último</button><button type="button" class="chip" data-e="tiraborras"${st.borra.length ? '' : ' disabled'}>Apagar todos</button></div>`,
-        moldura: () => `<div class="ed-tira">${Object.entries(MOLD).map(([k, [n]]) => op('mold', k, n, st.mold === k)).join('')}</div>`
+        moldura: () => `<div class="ed-tira ed-filtros">${figuras('mold', MOLD)}</div>`
       }[ferr]();
       if (ferr === 'texto' && t) p.querySelector('[data-t]').value = t.t; // por valor: o texto da pessoa não passa pela tradução
       const tira = p.querySelector('.ed-tira'); if (tira) { if (mesmo) tira.scrollLeft = rol; else { const a = tira.querySelector('[aria-pressed=true]:not([data-e=auto])'); if (a) { const x = a.getBoundingClientRect().left - tira.getBoundingClientRect().left + tira.scrollLeft; tira.scrollLeft = x + a.offsetWidth > tira.clientWidth ? x - 80 : 0; } } }
-      if (ferr === 'filtros') { const k = 132 / Math.min(base.width, base.height); p.querySelectorAll('[data-op=filtro]').forEach(b => { const c = b.querySelector('canvas'); c.getContext('2d', { willReadFrequently: true }).drawImage(base, (132 - base.width * k) / 2, (132 - base.height * k) / 2, base.width * k, base.height * k); colore(c, receita({ ...novo(), filtro: b.dataset.v }, mede(img))); }); }
+      const figs = p.querySelectorAll('.ed-filtros button');
+      if (ferr === 'filtros') figs.forEach(b => miniatura(b, 'f', (c, x, v) => { cobre(x, base, 132, 164); colore(c, receita({ ...novo(), filtro: v }, mede(img))); }));
+      if (ferr === 'moldura') { // com o corte, as cores e os borrões de agora
+        cancelAnimationFrame(quadro); pinta(); const q = tela(104, 104); cobre(q.getContext('2d'), foto, 104, 104);
+        figs.forEach(b => miniatura(b, kf, (c, x, v) => { const m = monta(q, { ...novo(), mold: v }).c, k = Math.min(116 / m.width, 140 / m.height); x.drawImage(m, (132 - m.width * k) / 2, (164 - m.height * k) / 2, m.width * k, m.height * k); m.width = m.height = 1; }));
+        q.width = q.height = 1;
+      }
       if (fk) { const e = p.querySelector(fk); if (e) e.focus({ preventScroll: true }); }
       $('.ed-dica').textContent = !usou.has(ferr) && DICA[ferr] || ''; pede();
     }
-    const fecha = () => { cancelAnimationFrame(quadro); removeEventListener('resize', pede); dlg.close(); dlg.remove(); dlg = null; window.Editor.volta = null; for (const c of [base, cort, foto, area && area.c]) if (c) c.width = c.height = 1; if (img.close) img.close(); dispatchEvent(new Event('camada')); };
+    const fecha = () => { cancelAnimationFrame(quadro); removeEventListener('resize', pede); dlg.close(); dlg.remove(); dlg = null; window.Editor.volta = null; clearTimeout(somePonta); for (const c of [base, cort, foto, area && area.c, ...[...minis.values()].map(m => m.c)]) if (c) c.width = c.height = 1; if (img.close) img.close(); dispatchEvent(new Event('camada')); };
     const sai = () => { if (ocupado) return; fixa(); mudado() ? confirma('As mudanças desta foto serão perdidas.', fecha, 'Sair sem salvar?', 'Sair') : fecha(); };
     const vira = f => st.tracos.forEach(t => { for (let i = 0; i < t.p.length; i += 2) [t.p[i], t.p[i + 1]] = f(t.p[i], t.p[i + 1]).map(v => +v.toFixed(4)); }); // o desenho acompanha a foto
     const ACAO = {
@@ -289,10 +311,10 @@
     dlg.addEventListener('input', e => {
       const t = e.target, k = t.dataset.r;
       if ('t' in t.dataset) { st.textos[sel].t = t.value; $('[data-e=desfaz]').disabled = false; pede(); return; } if (!k) return;
-      let v = +t.value, s = pct(v); if (k === 'aj') { if (Math.abs(v) < .03) v = 0; st.aj[aj] = v; s = pct(v); } else if (k === 'tam') st.textos[sel].tam = v; else if (k === 'borr') pincel.borr = v; else if (k === 'esp') { pincel.esp = v; s = pct(v * 10); } else { if (k === 'ang' && Math.abs(v) < 1) v = 0; st[k] = v; if (k === 'ang') s = v + '°'; if (k === 'zoom') s = v.toFixed(1) + '×'; }
-      t.nextElementSibling.textContent = s; pede();
+      let v = +t.value, s = pct(v); if (k === 'aj') { if (Math.abs(v) < .03) v = 0; st.aj[aj] = v; s = pct(v); const c = $(`[data-aj="${aj}"]`); c.classList.toggle('mexido', !!v); c.querySelector('b').textContent = s; } else if (k === 'tam') st.textos[sel].tam = v; else if (k === 'borr') pincel.borr = v; else if (k === 'esp') { pincel.esp = v; s = pct(v * 10); } else { if (k === 'ang' && Math.abs(v) < 1) v = 0; st[k] = v; if (k === 'ang') s = v + '°'; if (k === 'zoom') s = v.toFixed(1) + '×'; }
+      t.nextElementSibling.textContent = s; t.setAttribute('aria-valuetext', s); t.parentNode.style.cssText = faixa(v, +t.min, +t.max); if (k === 'esp' || k === 'borr') ponta(v); pede();
     });
-    dlg.addEventListener('change', e => { if (!['esp', 'borr'].includes(e.target.dataset.r)) { guarda(); if (e.target.dataset.r === 'aj') { const c = $(`[data-aj="${aj}"]`); if (c) c.classList.toggle('mexido', !!st.aj[aj]); const u = $('[data-e=auto]'); if (u) u.setAttribute('aria-pressed', autoOk()); } } });
+    dlg.addEventListener('change', e => { if (!['esp', 'borr'].includes(e.target.dataset.r)) { guarda(); if (e.target.dataset.r === 'aj') { const u = $('[data-e=auto]'); if (u) u.setAttribute('aria-pressed', autoOk()); } } });
     dlg.addEventListener('cancel', e => { e.preventDefault(); if (!ocupado) sai(); });
     { const b = $('[data-e=compara]'), poe = v => () => { if (compara !== v) { compara = v; pede(); } }; b.addEventListener('pointerdown', poe(true)); for (const n of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) b.addEventListener(n, poe(false)); b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') poe(true)(); }); b.addEventListener('keyup', poe(false)); b.addEventListener('contextmenu', e => e.preventDefault()); }
     /* gestos na foto */
