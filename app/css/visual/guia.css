@@ -168,3 +168,7 @@
 .sg-tx>.sg-and{color:var(--accent);font-weight:700}
 @media (hover:hover){.sg-ps label:hover input:not(:checked)+i{box-shadow:inset 0 0 0 2px var(--accent)}}
 .folha-c .sg-fim{display:flex;align-items:center;gap:8px;margin:4px 0 0;color:var(--accent);font-weight:700}.sg-fim:empty{display:none!important}
+
+/* favorito e em progresso nos segredos */
+.sg-i>.fav{right:4px;top:4px}.sg-tipos .chip b{margin-left:2px}
+.folha-c .sg-op .link{flex-direction:row;gap:8px;min-height:48px;font-size:var(--t-nota)}.sg-op .link.on:not(.fav-f){background:var(--rosa-suave);color:var(--accent)}
