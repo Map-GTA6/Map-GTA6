@@ -60,12 +60,14 @@
  .por-reg .lista-topo label{position:absolute;right:-6px;top:calc(100% - 12px)}.por-reg .lista-topo select{padding-top:10px}.por-reg .lista-topo label::after{margin-top:3px}
  .por-reg #linhas>.grupo:first-child{padding:4px 146px 2px 0}
 }
-@media (max-width:389px){.item .precos:not(:has(.ni)){column-gap:12px}}
+@media (max-width:389px){.item .precos:not(:has(.ni)){column-gap:12px}
+ .aba-lista .lista:not(.filtrando)>#progresso{gap:4px}.aba-lista #progresso .pg{display:grid;gap:0}#progresso .pg small{font-size:var(--t-mini);line-height:14px}.lista>#progresso .pt strong{font-size:var(--t-corpo)}}
 @media (max-width:359px){
  .item,.folha-c .item{grid-template-columns:84px minmax(0,1fr);column-gap:12px}.item .mini{width:84px;height:66px}.item .mini~.verfoto{max-width:84px}.item .mini~a.verfoto::after{top:66px}
  .item .precos:not(:has(.ni)){display:block}.precos>span{display:block}.precos>span>em{display:inline;margin-right:3px}.precos b{font-size:var(--t-corpo)}
+ .aba-lista .lista>#progresso.cheio{padding:0 11px}.lista>#progresso.cheio .pt strong{white-space:normal;line-height:1.1}
  .acoes .link{padding:0 5px}.acoes .link:last-child{margin-right:-5px}
- .aba-lista .lista:not(.filtrando){column-gap:10px}.aba-lista #progresso .pg{gap:5px}.lista>#progresso .pt strong{font-size:var(--t-corpo)}
+ .aba-lista .lista:not(.filtrando){column-gap:10px}
  .aba-lista .lista:not(.filtrando)>.cq-bt{gap:5px;padding:0 10px 0 6px}.lista>.cq-bt .cq-n{font-size:var(--t-ctrl)}
 }
 /* celular deitado: "Plus" não cai para a segunda linha */
@@ -95,13 +97,13 @@
 .segs svg{display:block;width:20px;height:20px;margin:0 auto 4px}
 .segs dt{font-size:12.5px;line-height:1.35;color:var(--muted)}.segs dd{font-size:var(--t-ctrl);line-height:1.3;font-weight:650;overflow-wrap:break-word}.segs~.pontos{text-wrap:pretty}.segs~.pontos+.nota{margin-top:8px}
 @media (max-width:389px){.segs>div{padding:11px 4px}.segs dd{font-size:12.5px}}
-@media (max-width:359px){.valores dd b{font-size:20px}.valores>div:first-child dd b{font-size:24px}}
+@media (max-width:359px){.valores{column-gap:12px}.valores dt{font-size:var(--t-mini);letter-spacing:-.02em}.valores dd b{font-size:20px}.valores>div:first-child dd b{font-size:24px}}
 
 /* letra muito ampliada (195 px): tudo em uma coluna */
 @media (max-width:300px){
- .aba-lista .lista:not(.filtrando){grid-template-columns:minmax(0,1fr)}.aba-lista .lista:not(.filtrando)>:is(#progresso,.cq-bt){grid-column:1}.lista-topo{flex-wrap:wrap;padding-bottom:4px}
+ .aba-lista .lista:not(.filtrando){grid-template-columns:minmax(0,1fr)}.aba-lista .lista:not(.filtrando)>:is(#progresso,.cq-bt){grid-column:1;margin-bottom:6px}.lista-topo{flex-wrap:wrap;padding-bottom:4px}
  .item,.folha-c .item{grid-template:none/minmax(0,1fr);row-gap:4px}.item .mini{width:100%;height:112px}.item .mini~.verfoto{max-width:none}.item .mini~a.verfoto::after{top:112px;bottom:0}
- .pe{flex-wrap:wrap}.acoes{flex-wrap:wrap}.acoes .link:last-child{margin-right:0}
+ .pe{flex-wrap:wrap}.acoes{flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}.acoes .link:last-child{margin-right:0}
  .acao2 .bt.grande{white-space:normal}.precos em{white-space:normal}
  .segs{grid-template-columns:minmax(0,1fr)}.segs>div+div{box-shadow:inset 0 1px var(--fio)}.heroi~.envia{flex-direction:column}.heroi~.envia .link{flex:none}
 }
