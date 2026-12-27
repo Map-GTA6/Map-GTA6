@@ -235,9 +235,9 @@
     "St. Lucia Lighthouse, Little Hardin Island"
    ],
    "q": [
-    "À noite, perto da meia-noite",
-    "At night, around midnight",
-    "La nuit, vers minuit"
+    "Fantasmas: perto da meia-noite. Navio: por volta de 1h30",
+    "Ghosts: around midnight. Ship: around 1:30 AM",
+    "Fantômes : vers minuit. Vaisseau : vers 1 h 30"
    ],
    "c": [
     [
@@ -271,9 +271,9 @@
      "Plongez jusqu’à l’épave, à l’épingle à l’est du phare : le couteau est près d’un squelette."
     ],
     [
-     "Volte ao topo e procure o navio com o binóculo.",
-     "Go back up and look for the ship with your binoculars.",
-     "Remontez et cherchez le navire aux jumelles."
+     "Com a faca no bolso, volte ao topo por volta de 1h30 e procure o navio com o binóculo.",
+     "With the knife in your pocket, go back up around 1:30 AM and look for the ship with your binoculars.",
+     "Couteau en poche, remontez vers 1 h 30 et cherchez le navire aux jumelles."
     ]
    ],
    "f": [
@@ -285,6 +285,11 @@
     "Cursed Knife, uma faca única",
     "Cursed Knife, a unique knife",
     "Cursed Knife, un couteau unique"
+   ],
+   "h": [
+    "O navio some em segundos. Se perder, volte na noite seguinte.",
+    "The ship fades within seconds. If you miss it, come back the next night.",
+    "Le navire disparaît en quelques secondes. Si vous le ratez, revenez la nuit suivante."
    ]
   },
   {
