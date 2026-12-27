@@ -114,3 +114,8 @@
  .base:not(:has(.cartao:not([hidden]))) .ctrl{flex-flow:row wrap;width:96px;padding:4px;bottom:28px}.aba-mapa .faixa{display:none}
  .cartao .mini{width:56px;height:56px}.cartao .cb{grid-template-columns:minmax(0,1fr)}
 }
+
+/* recado fora dos resultados da busca; cartão estreito; crédito no canto com Camadas aberta */
+@media (max-width:899px){.aba-mapa:has(.sugestoes:not([hidden]))~.toast{top:auto;bottom:calc(74px + env(safe-area-inset-bottom))}}
+@media (max-width:359px){.cartao .mini,.cartao .mini .quadro{width:64px}}
+@media (max-height:520px) and (max-width:899px){.base:has(.legenda:not([hidden])) .credito-mapa{position:absolute;right:0;bottom:0;margin:0}}

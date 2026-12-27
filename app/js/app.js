@@ -633,7 +633,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   $('z-marca').onclick = e => {
     const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
     e.currentTarget.setAttribute('aria-pressed', on); mapa.modoMarca(on);
-    if (on) toast('Toque no mapa para pôr seu marcador.');
+    if (on) toast('Toque no mapa para pôr seu marcador.'); else someToast();
   };
   function cheia(b) {
     $('app').classList.toggle('cheia', b);
