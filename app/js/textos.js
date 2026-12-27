@@ -507,5 +507,8 @@ window.TEXTOS = {
   'Toque em um pino para ver onde está.': ['Tap a pin to see where it is.', 'Touchez une épingle pour voir où il est.'], 'Marque o que você já pegou.': ['Tick the ones you already have.', 'Cochez ceux que vous avez déjà.'],
   'Próxima:': ['Next:', 'Suivante :'],
   // mapa
-  'Filtros, {} em uso': ['Filters, {} in use', 'Filtres, actifs : {}']
+  'Filtros, {} em uso': ['Filters, {} in use', 'Filtres, actifs : {}'],
+  // CARTAS: em francês, 0 e 1 pedem singular (estas frases exatas vencem o modelo com {})
+  '0 de 18 coleções completas': ['0 of 18 sets complete', '0 collection complète sur 18'], '1 de 18 coleções completas': ['1 of 18 sets complete', '1 collection complète sur 18'],
+  '0 de 480 cartas': ['0 of 480 cards', '0 carte sur 480'], '1 de 480 cartas': ['1 of 480 cards', '1 carte sur 480']
 };
