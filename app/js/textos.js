@@ -504,5 +504,8 @@ window.TEXTOS = {
   'Salve uma cópia e recupere no app instalado.': ['Save a backup and restore it in the installed app.', 'Enregistrez une copie de votre progression, puis restaurez-la dans l’appli installée.'], 'Salvar uma cópia': ['Save a backup', 'Enregistrer une copie'],
   'No iPhone e no iPad, o Safari pode apagar tudo se você passar 7 dias sem abrir o site.': ['On iPhone and iPad, Safari may delete everything if you go 7 days without opening the site.', 'Sur iPhone et iPad, Safari peut tout effacer si vous n’ouvrez pas le site pendant 7 jours.'], 'Instale o app ou salve uma cópia.': ['Install the app or save a backup.', 'Installez l’appli ou enregistrez une copie.'],
   // tela vazia só por causa da busca; observação da venda na ficha
-  'Nenhum resultado para “{}”.': ['No results for “{}”.', 'Aucun résultat pour « {} ».'], 'Venda: estado do veículo não informado pela fonte.': ['Sale: vehicle condition not stated by the source.', 'Vente : état du véhicule non précisé par la source.']
+  'Nenhum resultado para “{}”.': ['No results for “{}”.', 'Aucun résultat pour « {} ».'], 'Venda: estado do veículo não informado pela fonte.': ['Sale: vehicle condition not stated by the source.', 'Vente : état du véhicule non précisé par la source.'],
+  // CARTAS: em francês, 0 e 1 pedem singular (estas frases exatas vencem o modelo com {})
+  '0 de 18 coleções completas': ['0 of 18 sets complete', '0 collection complète sur 18'], '1 de 18 coleções completas': ['1 of 18 sets complete', '1 collection complète sur 18'],
+  '0 de 480 cartas': ['0 of 480 cards', '0 carte sur 480'], '1 de 480 cartas': ['1 of 480 cards', '1 carte sur 480']
 };

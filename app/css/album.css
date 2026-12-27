@@ -66,9 +66,6 @@
 /* 1 abas x marca com a ficha aberta, 1024–1199 */
 @media (min-width:1024px) and (max-width:1199px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{justify-self:start;margin-left:164px;translate:none;grid-auto-columns:auto}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas button{padding-inline:9px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas svg{display:none}}
 @media (min-width:1024px) and (max-width:1099px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .prog-topo{visibility:hidden}}
-/* 2 buraco em Cartas */
-@media (min-width:900px){.cartas>.cq-bt{grid-row:2}.cartas>.doa{grid-row:2}.cartas>.al-bt{grid-row:3}}
-@media (min-width:900px) and (max-width:1023px){.aba-cartas:has(~.folha[open])>.cartas>:is(.cq-bt,.doa,.al-bt){grid-row:auto}}
 /* 3 filtros e ajustes cortados */
 @media (min-width:900px) and (min-height:481px){.ed-painel>.ed-tira{max-width:min(100%,1120px)}.ed-tira:not(.ed-filtros){flex-wrap:wrap}}
 /* 4 rótulo de duas linhas não sobe a miniatura */

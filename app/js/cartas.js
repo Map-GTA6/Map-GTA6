@@ -97,14 +97,15 @@
     const caixa = k => `<button type="button" class="ct-ok" data-c="alterna" aria-pressed="${tem(k)}" aria-label="${nome(T('Já tenho') + ': ' + rotulo(k))}"><span aria-hidden="true">${ARTE.sinal('✓')}</span></button>`;
     const numero = k => nome(T('Nº {}').replace('{}', k.n));
     const corH = k => `<span class="ct-sub"><i class="ct-cor ${k.cls}"></i><span>${nome(k.cor)}</span></span>`;
-    const celula = k => `<li class="ct-cel${tem(k) ? ' tem' : ''}" data-id="${esc(k.id)}" style="--g:${((k.s % 7 - 3) * .35).toFixed(2)}deg"><button type="button" class="ct-fig" data-c="abre" aria-label="${nome(rotulo(k) + ', ' + T(tem(k) ? 'já tenho' : 'ainda falta'))}">${figura(k)}${k.n ? `<span class="ct-num">${numero(k)}</span>` : ''}<b>${nome(k.nome)}</b>${corH(k)}</button>${caixa(k)}</li>`;
-    const linha = k => `<li class="ct-lin${tem(k) ? ' tem' : ''}" data-id="${esc(k.id)}"><button type="button" class="ct-ab" data-c="abre" aria-label="${nome(`${rotulo(k)}, ${k.a.nome}, ${k.area}`)}">${figura(k, 'mi')}<span class="tx"><strong>${nome(k.nome)}</strong>${corH(k)}<small>${nome(k.a.nome)}</small><small class="ct-onde"><b>${nome(k.area)}.</b> <span>${nome(k.onde)}</span></small></span></button>${caixa(k)}</li>`;
+    const celula = k => `<li class="ct-cel${tem(k) ? ' tem' : ''}" data-id="${esc(k.id)}" style="--g:${((k.s % 7 - 3) * .35).toFixed(2)}deg"><button type="button" class="ct-fig" data-c="abre" aria-label="${nome([k.semarte && T('Contém nudez'), k.nome, k.n && T('Nº {}').replace('{}', k.n), k.cor, T(tem(k) ? 'já tenho' : 'ainda falta')].filter(Boolean).join(', '))}">${figura(k)}<b>${nome(k.nome)}</b>${k.n ? `<span class="ct-num">${numero(k)}</span>` : ''}${corH(k)}</button>${caixa(k)}</li>`;
+    const linha = k => `<li class="ct-lin${tem(k) ? ' tem' : ''}" data-id="${esc(k.id)}"><button type="button" class="ct-ab" data-c="abre">${figura(k, 'mi')}<span class="tx"><strong>${nome(k.nome)}</strong>${corH(k)}<small>${nome(k.a.nome)}</small><small class="ct-onde"><b>${nome(k.area)}.</b> <span>${nome(k.onde)}</span></small></span></button>${caixa(k)}</li>`;
 
     /* ---- telas ---- */
     const barra = (n, t, r) => `<progress max="${t}" value="${n}" aria-label="${r}"></progress>`;
+    // sem aria-label: o nome para o leitor de tela é o próprio texto da capa (time, 9/24, Completo)
     function capa(a) {
       const n = quantas(a.l), t = a.l.length;
-      return `<li><button type="button" class="ct-capa${n === t ? ' completo' : ''}" data-c="album" data-album="${esc(a.id)}" style="${tinta(a)}" aria-label="${nome(`${a.nome}, ${T(`${n} de ${t}`)}`)}"><span class="ct-arte">${ico(a.tipo)}</span>${n === t ? '<span class="ct-selo">Completo</span>' : ''}<span class="ct-tit"><strong>${nome(a.nome)}</strong><span class="ct-n">${n}/${t}</span>${barra(n, t, 'Progresso')}</span></button></li>`;
+      return `<li><button type="button" class="ct-capa${n === t ? ' completo' : ''}" data-c="album" data-album="${esc(a.id)}" style="${tinta(a)}"><span class="ct-arte">${ico(a.tipo)}</span>${n === t ? '<span class="ct-selo">Completo</span>' : ''}<span class="ct-tit"><strong>${nome(a.nome)}</strong><span class="ct-n">${n}/${t}</span><progress max="${t}" value="${n}" aria-hidden="true"></progress></span></button></li>`;
     }
     // buscando: só o campo e os resultados, como na Lista
     const poeBuscando = () => raiz.classList.toggle('buscando', !E.album && !!norm(E.q).trim());
@@ -112,7 +113,7 @@
     const resumo = () => {
       const n = quantas(C), cheios = ALB.filter(a => a.l.length && quantas(a.l) === a.l.length).length;
       return `<div class="pt"><strong>${n === C.length ? 'Todas as cartas coladas!' : `${n} de ${C.length} cartas`}</strong></div>${barra(n, C.length, 'Progresso das cartas')}
-<p class="ct-comp">${cheios} de ${ALB.length} coleções completas</p><div class="ct-segs" aria-hidden="true">${ALB.map((a, i) => `<i class="${i < cheios ? 'ok' : ''}${i === 14 ? ' meta' : ''}"></i>`).join('')}</div><small class="ct-meta">Meta dos guias: 15</small>`;
+<p class="ct-comp">${cheios} de ${ALB.length} coleções completas</p><small class="ct-meta">Meta dos guias: 15</small>`;
     };
     function achadas() {
       const { tem: n } = BUSCADOR.procura(norm(E.q));
