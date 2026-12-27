@@ -16,8 +16,8 @@
     const { esc, raiz, url, V } = o, D = o.dados, TEMAS = new Map(D.temas.map(t => [t.id, t]));
     const x = l => esc(IDIOMA.pronto(IDIOMA.fino(l[L].replace(/ (?=[:;?!%»])/g, '\u00a0'))));
     // um veículo por dia, igual para todos: passa por todos antes de repetir. Os de missão ficam fora, pelo spoiler
-    const FILA = V.filter(v => v.missao_status !== 'necessaria' && v.local_nome && o.temFoto(v)).sort((a, b) => a.id < b.id ? -1 : 1);
-    const mdc = (a, b) => b ? mdc(b, a % b) : a; let PASSO = 97; while (mdc(PASSO, FILA.length) > 1) PASSO++;
+    const FILA = V.filter(v => v.missao_status !== 'necessaria' && v.local_nome && url(v.foto_url) && !FOTOS.bloqueia(url(v.foto_url))).sort((a, b) => a.id < b.id ? -1 : 1);
+    const mdc = (a, b) => b ? mdc(b, a % b) : a; let PASSO = 97; while (FILA.length && mdc(PASSO, FILA.length) > 1) PASSO++;
     const doDia = (d = new Date()) => FILA[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) * PASSO % FILA.length];
     const img = (u, c = '') => { const z = url(u); return z && !FOTOS.bloqueia(z) && !FOTOS.ruim(z.href) && !o.naoBaixada(z) ? `<img class="${c}" data-src="${esc(z.href)}" alt="" decoding="async" referrerpolicy="no-referrer" data-foto>` : ''; };
     const SETA = '<svg class="in-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';

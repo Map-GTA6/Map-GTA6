@@ -1093,7 +1093,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
     const volta = a === 'mapa' && E.aba !== 'mapa' && F.pos === 'sem';
     const deInicio = pronto && E.aba === 'inicio' && a !== 'inicio' && !E.avisoVisto;
     poeSolo(false); E.aba = a; if (a !== 'inicio') ultima = a; fechaPainel();
-    if (deInicio) { E.avisoVisto = true; $('aviso').hidden = true; } // o aviso legal já estava na tela de entrada sugere(false); legenda(false); escondeMedalha();
+    if (deInicio) { E.avisoVisto = true; $('aviso').hidden = true; } /* o aviso legal já estava na tela de entrada */ sugere(false); legenda(false); escondeMedalha();
     if (volta) F.pos = 'todas'; // esse filtro esvaziaria o mapa
     if (a !== 'mapa' && $('app').classList.contains('cheia')) alternaCheia();
     mostraAba(a); if (a === 'mapa' || a === 'lista') poeLista(); if (a === 'mapa') { if (pinosVelhos) desenhaPinos(); mapa.medir(); }
@@ -1136,7 +1136,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
   conq = Conquistas({ V, CATS, REGS, SEM, esc, tenho: id => peguei.has(id), cartas: () => cartas && cartas.numeros() }); ganhasCartas = ganhas();
   const marcou = () => peguei.size > 0 || !!(cartas && cartas.tidas().length) || !!(roteiro && roteiro.tidas().length) || !!(segredos && (segredos.tidas().length || segredos.passos().length)) || FAV.lista().length > 0;
   const inicio = window.Inicio && D.inicio && segredos ? Inicio({
-    dados: D.inicio, raiz: $('inicio'), esc, url, V, naoBaixada, abreFolha, segredos, guia: roteiro, foto, local, linhaV: i => linha(POR.get(i)), fotoV: i => POR.get(i).foto_url, temFoto: v => !!fotoUtil(v), tenho: i => peguei.has(i), apoio: document.querySelector('#lista .doa').outerHTML,
+    dados: D.inicio, raiz: $('inicio'), esc, url, V, naoBaixada, abreFolha, segredos, guia: roteiro, foto, local, linhaV: i => linha(POR.get(i)), fotoV: i => POR.get(i).foto_url, tenho: i => peguei.has(i), apoio: document.querySelector('#lista .doa').outerHTML,
     ultima: () => ultima, usa: () => jaUsou || marcou(), vai: a => { trocaAba(a); if (a === 'lista') $('n-lista').focus({ preventScroll: true }); else focaAba(); },
     favoritos: () => ({ v: nFav(), k: cartas ? FAV.lista().filter(i => cartas.eh(i)).length : 0, s: segredos.favoritos() }), favVeiculos: () => { Object.assign(F, PADRAO, { cats: [], regs: [], ordem: F.ordem, fav: true }); trocaAba('lista'); mudou(); $('n-lista').focus({ preventScroll: true }); },
     numeros: () => { const c = cartas && cartas.numeros(); return { v: [V.filter(v => peguei.has(v.id)).length, V.length], s: segredos.total(), k: c && [c.n, c.t], g: roteiro && roteiro.total() }; }
