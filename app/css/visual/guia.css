@@ -155,3 +155,20 @@
 .sg-abre::before{padding-top:75%}.sg-i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f;pointer-events:none}
 @media (min-width:320px){.guia .pt{flex-wrap:nowrap}.guia .pt strong{flex:1;min-width:0;line-height:1.2}.guia .pt .gseg{flex:none}}
 .gi label{padding-block:4px}.gcomo{margin-top:var(--e4);padding-left:0}
+
+/* segredo: passo a passo para marcar; o número vira o visto */
+.sg-h{display:flex;align-items:baseline;gap:8px}.sg-h span{font-family:var(--num,inherit);font-size:var(--t-nota);color:var(--text)}
+.sg-ps{list-style:none;margin:4px 0 0;padding:0}.sg-ps li+li{border-top:1px solid var(--fio)}
+.sg-ps label{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 14px;min-height:48px;padding:11px 0;cursor:pointer;font-size:var(--t-item);line-height:1.45}
+.sg-ps input{appearance:none;position:absolute;inset:0;margin:0;border-radius:12px;cursor:pointer}.sg-ps input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sg-ps i{display:grid;place-items:center;width:30px;height:30px;margin-top:-3px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--linef);font-style:normal;font-size:14px;font-weight:700;line-height:1;pointer-events:none}.sg-ps span{align-self:center;overflow-wrap:anywhere;pointer-events:none}
+.sg-ps input:checked+i{box-shadow:none;color:transparent;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.500 4.500L17 5' fill='none' stroke='%23210a18' stroke-width='3'/%3E%3C/svg%3E") center/15px no-repeat}
+.sg-ps input:checked~span{color:var(--muted)}
+.folha-c .sg-dica{margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-size:var(--t-corpo);line-height:1.45}
+.sg-tx>.sg-and{color:var(--accent);font-weight:700}
+@media (hover:hover){.sg-ps label:hover input:not(:checked)+i{box-shadow:inset 0 0 0 2px var(--accent)}}
+.folha-c .sg-fim{display:flex;align-items:center;gap:8px;margin:4px 0 0;color:var(--accent);font-weight:700}.sg-fim:empty{display:none!important}
+
+/* favorito e em progresso nos segredos */
+.sg-i>.fav{right:4px;top:4px}.sg-tipos .chip b{margin-left:2px}
+.folha-c .sg-op .link{flex-direction:row;gap:8px;min-height:48px;font-size:var(--t-nota)}.sg-op .link.on:not(.fav-f){background:var(--rosa-suave);color:var(--accent)}

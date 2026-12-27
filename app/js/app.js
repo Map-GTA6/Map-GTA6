@@ -150,7 +150,7 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
   }
 
   /* ---- favoritos ---- */
-  const FAV = Favoritos({ semDisco: () => toast('O progresso não será salvo neste navegador.'), mudou: () => { desenhaFiltros(); guardadas.clear(); listaVelha = true; if (pronto) { desenhaLista(); desenhaPinos(); } if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); } });
+  const FAV = Favoritos({ semDisco: () => toast('O progresso não será salvo neste navegador.'), mudou: () => { desenhaFiltros(); guardadas.clear(); listaVelha = true; if (pronto) { desenhaLista(); desenhaPinos(); } if (cartas) cartas.desenha(); if (segredos && E.aba === 'segredos') segredos.desenha(); if (folha.open) desenhaFolha(); } });
   const nFav = () => V.filter(v => FAV.tem(v.id)).length;
   // estrela no canto da foto: vazada = guardar, cheia = já é favorito
   const hEstrela = (id, n) => `<button type="button" class="fav" data-acao="fav" aria-pressed="${FAV.tem(id)}" aria-label="Favorito: ${n}">${FAV.ESTRELA}</button>`;
@@ -757,13 +757,13 @@ ${dob('Fontes', fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg
   let msgCopia = '', desfazCopia = null;
   const hCopia = () => `<p>Salve um arquivo com tudo o que você marcou e recupere depois, neste ou em outro aparelho. As suas fotos não vão no arquivo.</p><div class="copia"><button type="button" class="bt" data-acao="copia">Salvar cópia</button><button type="button" class="bt" data-acao="recupera">Recuperar cópia</button><button type="button" class="link" data-acao="zerar" ${V.some(v => peguei.has(v.id)) ? '' : 'disabled'}>Zerar progresso</button></div><div class="copia-msg" role="status">${msgCopia ? `<p>${msgCopia}</p>${desfazCopia ? '<button type="button" class="link" data-acao="descopia">Desfazer</button>' : ''}` : ''}</div>`;
   function avisaCopia(m, desfaz) { msgCopia = m; desfazCopia = desfaz || null; if (folha.open) { desenhaFolha(); const e = document.querySelector('.copia-msg'); if (e) requestAnimationFrame(() => e.scrollIntoView({ block: 'nearest' })); } else toast(m, desfaz); }
-  const contas = (v, c, g, s = [], f = []) => { const l = [T(plural(v.length, 'veículo', 'veículos')), T(plural(c.length, 'carta', 'cartas'))]; if (g.length) l.push(T(plural(g.length, 'tarefa', 'tarefas'))); if (s.length) l.push(T(plural(s.length, 'segredo', 'segredos'))); if (f.length) l.push(T(plural(f.length, 'favorito', 'favoritos'))); const u = l.pop(); return `${l.join(', ')} ${T('e')} ${u}`; };
+  const contas = (v, c, g, s = [], f = [], p = []) => { p = p.filter(i => !i.endsWith(':vai')); const l = [T(plural(v.length, 'veículo', 'veículos')), T(plural(c.length, 'carta', 'cartas'))]; if (g.length) l.push(T(plural(g.length, 'tarefa', 'tarefas'))); if (s.length) l.push(T(plural(s.length, 'segredo', 'segredos'))); if (p.length) l.push(T(plural(p.length, 'passo', 'passos'))); if (f.length) l.push(T(plural(f.length, 'favorito', 'favoritos'))); const u = l.pop(); return `${l.join(', ')} ${T('e')} ${u}`; };
   function salvaCopia() {
-    const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [], g = roteiro ? roteiro.tidas() : [], s = segredos ? segredos.tidas() : [], f = FAV.lista();
-    if (!v.length && !c.length && !g.length && !s.length && !f.length) { avisaCopia('Ainda não há nada marcado para salvar.'); return; }
+    const v = V.filter(x => peguei.has(x.id)).map(x => x.id), c = cartas ? cartas.tidas() : [], g = roteiro ? roteiro.tidas() : [], s = segredos ? segredos.tidas() : [], ps = segredos ? segredos.passos() : [], f = FAV.lista();
+    if (!v.length && !c.length && !g.length && !s.length && !ps.length && !f.length) { avisaCopia('Ainda não há nada marcado para salvar.'); return; }
     const d = new Date(), dia = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
-    const a = new File([JSON.stringify({ app: 'map-gta6', versao: 1, data: dia, veiculos: v, cartas: c, guia: g, segredos: s, favoritos: f })], `map-gta6-progresso-${dia}.json`, { type: 'application/json' });
-    const feito = () => avisaCopia(IDIOMA.pronto(`${contas(v, c, g, s, f)} ${T('no arquivo.')}`));
+    const a = new File([JSON.stringify({ app: 'map-gta6', versao: 1, data: dia, veiculos: v, cartas: c, guia: g, segredos: s, passos: ps, favoritos: f })], `map-gta6-progresso-${dia}.json`, { type: 'application/json' });
+    const feito = () => avisaCopia(IDIOMA.pronto(`${contas(v, c, g, s, f, ps)} ${T('no arquivo.')}`));
     const baixa = () => { const u = URL.createObjectURL(a), l = document.createElement('a'); l.href = u; l.download = a.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); feito(); };
     // no celular abre o menu de compartilhar, onde dá para guardar em Arquivos ou mandar para si
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) navigator.share({ files: [a] }).then(feito, e => { if (e.name !== 'AbortError') baixa(); });
@@ -775,10 +775,10 @@ ${dob('Fontes', fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg
     if (!d || d.app !== 'map-gta6' || !Array.isArray(d.veiculos) || !Array.isArray(d.cartas)) { avisaCopia('Este arquivo não é uma cópia do progresso deste app.'); return; }
     const so = l => l.filter(i => typeof i === 'string'), antes = ganhas(), l = [...new Set(so(d.veiculos))].filter(i => POR.has(i)); let nv = [];
     salva(p => { nv = l.filter(i => !p.has(i)); nv.forEach(i => p.add(i)); }); // só soma: nada do que já está marcado sai
-    const nc = cartas ? cartas.junta(so(d.cartas)) : [], ng = roteiro && Array.isArray(d.guia) ? roteiro.junta(so(d.guia)) : [], ns = segredos && Array.isArray(d.segredos) ? segredos.junta(so(d.segredos)) : [], nf = Array.isArray(d.favoritos) ? FAV.junta(so(d.favoritos).filter(i => POR.has(i) || (cartas && cartas.eh(i)))) : [];
+    const nc = cartas ? cartas.junta(so(d.cartas)) : [], ng = roteiro && Array.isArray(d.guia) ? roteiro.junta(so(d.guia)) : [], ns = segredos && Array.isArray(d.segredos) ? segredos.junta(so(d.segredos)) : [], np = segredos && Array.isArray(d.passos) ? segredos.juntaPassos(so(d.passos)) : [], nf = Array.isArray(d.favoritos) ? FAV.junta(so(d.favoritos).filter(i => POR.has(i) || (cartas && cartas.eh(i)) || (segredos && segredos.eh(i)))) : [];
     guardadas.clear(); tudo(); ganhasCartas = ganhas();
-    if (!nv.length && !nc.length && !ng.length && !ns.length && !nf.length) { avisaCopia('Tudo o que está na cópia já estava marcado aqui.'); return; }
-    avisaCopia(IDIOMA.pronto(`${T('Recuperado:')} ${contas(nv, nc, ng, ns, nf)}. ${semDisco ? T('O progresso não será salvo neste navegador.') : T('O que já estava marcado continua.')}`), () => { salva(p => nv.forEach(i => p.delete(i))); if (cartas) cartas.tira(nc); if (roteiro) roteiro.tira(ng); if (segredos) segredos.tira(ns); FAV.tira(nf); guardadas.clear(); tudo(); ganhasCartas = ganhas(); escondeMedalha(); avisaCopia('Recuperação desfeita.'); });
+    if (!nv.length && !nc.length && !ng.length && !ns.length && !np.length && !nf.length) { avisaCopia('Tudo o que está na cópia já estava marcado aqui.'); return; }
+    avisaCopia(IDIOMA.pronto(`${T('Recuperado:')} ${contas(nv, nc, ng, ns, nf, np)}. ${semDisco ? T('O progresso não será salvo neste navegador.') : T('O que já estava marcado continua.')}`), () => { salva(p => nv.forEach(i => p.delete(i))); if (cartas) cartas.tira(nc); if (roteiro) roteiro.tira(ng); if (segredos) { segredos.tira(ns); segredos.tiraPassos(np); } FAV.tira(nf); guardadas.clear(); tudo(); ganhasCartas = ganhas(); escondeMedalha(); avisaCopia('Recuperação desfeita.'); });
     premia(antes);
   }
   $('arq-copia').onchange = e => { const a = e.target.files[0]; e.target.value = ''; if (a) leCopia(a); };
@@ -805,7 +805,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
   function desenhaFolha(topo) {
     const t = topoFolha(); if (!t) return;
     const c = $('folha-c'), st = c.scrollTop, abertas = topo ? [] : [...c.querySelectorAll('.dob[open]')].map(e => e.dataset.dob), at = c.contains(document.activeElement) ? document.activeElement : null;
-    const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.matches('.dob>summary') ? `[data-dob="${at.parentNode.dataset.dob}"]>summary` : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : at.dataset.s ? `[data-s="${at.dataset.s}"]` : at.dataset.smarca ? `[data-smarca="${at.dataset.smarca}"]` : '';
+    const item = at && at.closest('[data-id]'), alvo = !at ? '' : at.matches('[data-pego]') ? '[data-pego]' : at.matches('[data-spoiler]') ? '[data-spoiler]' : at.matches('.dob>summary') ? `[data-dob="${at.parentNode.dataset.dob}"]>summary` : at.dataset.acao ? `[data-acao="${at.dataset.acao}"]` : at.dataset.c ? `[data-c="${at.dataset.c}"]` : at.dataset.s ? `[data-s="${at.dataset.s}"]` : at.dataset.smarca ? `[data-smarca="${at.dataset.smarca}"]` : at.dataset.passo ? `[data-passo="${at.dataset.passo}"]` : '';
     c.innerHTML = t.tipo === 'sobre' ? hSobre() : t.tipo === 'conquistas' ? conq.folha() + '<h3>Cópia do progresso</h3>' + hCopia() : t.tipo === 'ficha' ? hFicha(POR.get(t.id)) : t.tipo === 'carta' ? cartas.hCarta(t.id) : t.tipo === 'cartas' ? cartas.hGrupo(t.ids) : t.tipo === 'segredo' ? segredos.hSegredo(t.id) : t.tipo === 'segredos' ? segredos.hGrupo(t.ids)
       : `<h2 id="folha-t" tabindex="-1">${plural(t.ids.length, 'veículo', 'veículos')} nesta área</h2><p class="nota">Estes veículos ficam no mesmo lugar ou muito perto uns dos outros.</p><ul class="itens">${t.ids.map(i => POR.get(i)).sort(porNome).map(linha).join('')}</ul>`;
     FOTOS.observa(c); if (window.FOTOS_OFF) FOTOS_OFF.desenha(); if (window.INSTALA) INSTALA.desenha();
@@ -1096,7 +1096,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
     fechaFolha(true);
     if (b.dataset.aba === 'cartas' && E.aba === 'cartas') cartas.inicio(); else { const ja = E.aba === b.dataset.aba && { guia: roteiro, segredos }[E.aba]; trocaAba(b.dataset.aba); if (ja) ja.inicio(); } // tocar de novo na aba volta ao começo
   }; });
-  function tudo() { desenhaProgresso(); desenhaFiltros(); desenhaLista(); desenhaPinos(); }
+  function tudo() { if (segredos && E.aba === 'segredos') segredos.desenha(); desenhaProgresso(); desenhaFiltros(); desenhaLista(); desenhaPinos(); }
   // o cartão não fica aberto com um veículo que os filtros esconderam
   function soltaSel() {
     if (!E.sel || filtrados().some(v => v.id === E.sel)) return;
@@ -1116,7 +1116,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
     larga: () => larga.matches, folhaAberta: () => folha.open, noMapa: () => !!outra, mudou() { const a = ganhasCartas; ganhasCartas = ganhas(); desenhaProgresso(); if (outra) desenhaPinos(); if (a) premia(a); }, conquistas: () => conq ? conq.botao() : '', album: () => album ? album.botao() : '', pinos: () => { if (outra) desenhaPinos(); }
   }) : null;
   const roteiro = D.guia ? Guia({ dados: D.guia, raiz: $('guia'), esc, plural, abreFolha, confirma, toast, apoio: document.querySelector('#lista .doa').outerHTML, temVeiculo: i => POR.has(i), temCarta: i => !!cartas && cartas.eh(cartas.idDe(i)), idCarta: i => cartas.idDe(i), mudou: () => desenhaProgresso() }) : null;
-  const segredos = D.segredos ? Segredos({ dados: D.segredos, raiz: $('segredos'), esc, plural, url, sitio, fontes, T, naoBaixada, abreFolha, desenhaFolha, topoFolha, poeOutra, confirma, toast, apoio: document.querySelector('#lista .doa').outerHTML, temVeiculo: i => POR.has(i), larga: () => larga.matches, folhaAberta: () => folha.open, pinos: () => { if (outra) desenhaPinos(); }, mudou: () => { desenhaProgresso(); if (outra) desenhaPinos(); } }) : null;
+  const segredos = D.segredos ? Segredos({ dados: D.segredos, raiz: $('segredos'), esc, plural, url, sitio, fontes, T, naoBaixada, abreFolha, desenhaFolha, topoFolha, poeOutra, confirma, toast, FAV, apoio: document.querySelector('#lista .doa').outerHTML, temVeiculo: i => POR.has(i), larga: () => larga.matches, folhaAberta: () => folha.open, pinos: () => { if (outra) desenhaPinos(); }, mudou: () => { desenhaProgresso(); if (outra) desenhaPinos(); } }) : null;
   if (segredos) $('segredos').hidden = false; else document.querySelector('[data-aba=segredos]').hidden = true;
   album = cartas && window.Album ? Album({ raiz: $('album'), esc, plural, confirma, toast, abre: () => trocaAba('album'), volta: () => { trocaAba('cartas'); $('al-bt').focus({ preventScroll: true }); }, naTela: () => E.aba === 'album', mudou: () => { if (E.aba === 'cartas') cartas.desenha(); } }) : null;
   if (album) $('album').hidden = false;
@@ -1132,5 +1132,5 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
   leHash(); iniciaHistorico(); larga.addEventListener('change', poeLista);
   $('app').classList.add('pronto');
   const deSites = [...new Set(V.map(v => fotoUtil(v)).filter(Boolean).map(u => u.href))];
-  window.GARAGEM = { camadas, copia: salvaCopia, marcou: () => peguei.size > 0 || !!(cartas && cartas.tidas().length) || !!(roteiro && roteiro.tidas().length) || !!(segredos && segredos.tidas().length) || FAV.lista().length > 0, fotosCartas: () => cartas ? cartas.fotos() : [], artes: () => cartas ? cartas.artes() : [], fotosSegredos: () => segredos ? segredos.fotos() : [], fotos: () => deSites, redesenha: () => { desenhaProgresso(); desenhaLista(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); }, estado: () => ({ ...mapa.estado(), filtros: { ...F }, peguei: [...peguei], aba: E.aba, sel: E.sel }) }; // leitura, para testes
+  window.GARAGEM = { camadas, copia: salvaCopia, marcou: () => peguei.size > 0 || !!(cartas && cartas.tidas().length) || !!(roteiro && roteiro.tidas().length) || !!(segredos && (segredos.tidas().length || segredos.passos().length)) || FAV.lista().length > 0, fotosCartas: () => cartas ? cartas.fotos() : [], artes: () => cartas ? cartas.artes() : [], fotosSegredos: () => segredos ? segredos.fotos() : [], fotos: () => deSites, redesenha: () => { desenhaProgresso(); desenhaLista(); if (cartas) cartas.desenha(); if (folha.open) desenhaFolha(); }, estado: () => ({ ...mapa.estado(), filtros: { ...F }, peguei: [...peguei], aba: E.aba, sel: E.sel }) }; // leitura, para testes
 })();
