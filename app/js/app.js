@@ -346,6 +346,8 @@ ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data
     const m = (F.missao !== 'todas') + SEGS.filter(k => F[k] !== 'todos').length + (F.pos !== 'todas') + (F.foto !== 'todas');
     $('b-mais').textContent = m ? `Mais (${m})` : 'Mais'; $('b-mais').classList.toggle('on', m > 0);
     $('b-mais').setAttribute('aria-label', 'Mais filtros: missão, segurança, posição e foto' + (m ? `, ${m} em uso` : ''));
+    const t = (F.status !== 'todos') + (r > 0) + m, bf = $('b-filtros'); // no celular a segunda fileira fica atrás deste botão: ele diz quantos estão ligados ali
+    bf.setAttribute('aria-label', t ? `Filtros, ${t} em uso` : 'Filtros'); bf.lastElementChild.textContent = t || '';
     $('ordem').value = F.ordem;
     if ($('q').value !== F.q) $('q').value = F.q;
     $('q-limpar').hidden = !F.q;
@@ -386,6 +388,7 @@ ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para sabe
     acerta();
   }
   const fechaPainel = v => painel && abrePainel(painel, v);
+  $('b-filtros').onclick = () => { const b = $('app').classList.toggle('f-abre'); $('b-filtros').setAttribute('aria-expanded', b); sugere(false); if (!b) fechaPainel(); };
   $('b-regiao').onclick = () => abrePainel('regiao', true);
   $('b-mais').onclick = () => abrePainel('mais', true);
   $('painel').addEventListener('click', e => { if (e.target.closest('[data-f="x"]')) fechaPainel(true); });
@@ -415,12 +418,14 @@ ${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para sabe
   const ponto = v => E.modo === 'oficial' ? pontoOf(v) : ({ id: v.id, x: v.mapa.x * 10, y: v.mapa.y * 10, r: RAIO[v.mapa_precisao] || 80 });
   const rotulo = v => `${v.nome}, ${T(CATS[v.categoria][1])}, ${oculta(v.local_nome, v, E.spoiler) || T('local desconhecido')}, ${T(CONF[v.confianca][1])}${peguei.has(v.id) ? ', ' + T('já peguei') : ''}`;
   const aberta = q => { const e = $('legenda').querySelector(q); return e && e.open ? ' open' : ''; };
-  const legendaH = () => `<div class="pcab"><h2>Camadas</h2><button type="button" class="xis" id="leg-x" aria-label="Fechar">${ARTE.sinal('×')}</button></div><div class="seg largo" role="group" aria-label="Mapa de fundo">${[['oficial', 'Mapa oficial'], ['esquema', 'Esquema']].map(([b, n]) => `<button type="button" data-base="${b}" aria-pressed="${E.base === b}">${n}</button>`).join('')}</div>
+  const legendaH = () => `<div class="pcab"><h2>Camadas</h2><button type="button" class="xis" id="leg-x" aria-label="Fechar">${ARTE.sinal('×')}</button></div><div class="seg largo" role="group" aria-label="Mapa de fundo">${[['oficial', 'Mapa oficial'], ['esquema', 'Esquema']].map(([b, n]) => `<button type="button" data-base="${b}" aria-pressed="${E.base === b}">${n}</button>`).join('')}</div><div class="leg-ac">${[['z-cheia', 'Tela cheia'], ['z-marca', 'Meu marcador']].map(([i, n]) => `<button type="button" data-leva="${i}" aria-pressed="${$(i).getAttribute('aria-pressed')}">${$(i).innerHTML}<span>${n}</span></button>`).join('')}</div>
 ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summary>Alta resolução e offline</summary>` + (HD.tem() ? '' : arquivo ? '<p>Usando o seu arquivo, guardado só neste aparelho.</p><button type="button" class="bt" id="arq-tira">Remover meu arquivo</button>'
     : `<p>A imagem vem do site da Rockstar Games${window.MAPA_OFF ? '.</p><div id="mapa-off"></div><p>Você também pode usar uma cópia sua:</p>' : ' e precisa de internet. Se você baixou o mapa de lá, use o seu arquivo: funciona offline.</p>'}<button type="button" class="bt" id="arq-abre">Usar meu arquivo do mapa</button>`) + '<div id="mapa-hd"></div><p id="arq-msg" class="msg" role="status"></p></details>' : ''}
 <details class="leg-pinos"${aberta('.leg-pinos')}><summary>Como ler os pinos</summary><ul>${Object.keys(CATS).map(c => `<li><i class="lg cor-${c}">${ARTE.icone(c)}</i>${CATS[c][0]}</li>`).join('')}</ul>
 <ul><li><i class="lg b-confirmado"></i>Borda cheia: fontes concordam</li><li><i class="lg b-provavel"></i>Tracejada: provável</li><li><i class="lg b-nao_verificado"></i>Pontilhada: não verificado</li><li><i class="lg feito">${ARTE.sinal('✓')}</i>Já peguei</li><li><i class="lg lg-fav">${FAV.ESTRELA}</i>Favorito</li><li><i class="lg num">12</i>Vários veículos juntos</li><li><i class="lg bandeira">${ARTE.sinal('⚑')}</i>Meu marcador</li></ul>
 <p>${E.modo === 'oficial' ? 'A maioria dos pinos foi medida em capturas do mapa do jogo. Os outros são aproximados, e a ficha avisa. Quando só se sabe o quadrado, ele aparece contornado e os pinos ficam em fileiras dentro dele, sem indicar o ponto exato. Ao filtrar por região, ficam claros os quadrados dela; a divisão em regiões é nossa.' : 'Toda posição é aproximada: os guias só dão um quadrado ou uma área. O desenho é nosso e não segue o mapa do jogo.'}</p></details>`;
+  // no celular a busca e os filtros ficam por cima do mapa: onde ele começa a aparecer
+  const fim = e => e.offsetTop + e.offsetHeight - $('mapa').offsetTop, topoLivre = () => Math.max(fim($('q').parentNode), fim($('filtros')));
   function iniciaMapa() {
     mapa = Mapa({
       margens(pino) {
@@ -429,17 +434,19 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
         if (!larga.matches) {
           const a = $('aviso'), baixa = innerHeight <= 640;
           if (!a.hidden && innerHeight <= 520) return { t: 8, r: a.offsetWidth + 20, b: 8, l: 170 };
-          if (!a.hidden) return { t: baixa ? 14 : 34, r: 10, b: a.offsetHeight + 18, l: 10 };
+          if (!a.hidden) return { t: Math.max(0, topoLivre()) + (baixa ? 10 : 24), r: 10, b: a.offsetHeight + 18, l: 10 };
           const k = $('cartao'); // pino: entre o fim dos filtros e o alto do cartão, contando a altura do desenho
-          if (pino && !k.hidden && innerHeight > 520) return { t: $('filtros').getBoundingClientRect().bottom - $('tela').getBoundingClientRect().top + 66, r: 56, b: $('tela').getBoundingClientRect().bottom - k.getBoundingClientRect().top, l: 4 };
-          return { t: $('filtros').offsetHeight + 2, r: innerHeight <= 520 ? 4 : baixa ? 100 : 56, b: baixa ? 48 : 76, l: 4 };
+          if (pino === true && !k.hidden && innerHeight <= 520 && innerWidth >= 600) return { t: topoLivre() + 58, r: 10, b: 24, l: k.offsetWidth + 20 }; // deitado: o cartão fica à esquerda
+          if (pino === true && !k.hidden && innerHeight > 520) return { t: topoLivre() + 66, r: 56, b: $('tela').getBoundingClientRect().bottom - k.getBoundingClientRect().top, l: 4 };
+          const h2 = $('seg').parentNode.offsetHeight; // a segunda fileira e o vão
+          return { t: (pino === 'zoom' ? fim($('filtros')) - (h2 && h2 + 4) : topoLivre()) + 2, r: innerHeight <= 520 ? 4 : 56, b: innerHeight <= 520 ? 10 : 48, l: 4 };
         }
         return { t: 14, r: folha.open ? folha.offsetWidth : 14, b: E.modo === 'oficial' ? 92 : 66, l: 14 };
       },
       imagem: estadoImagem,
       quadrosDe: rs => { const m = new Map(); for (const v of V) if (v.quad && rs.includes(v.reg)) m.set(v.quad.g, v.quad); return [...m.values()]; },
       mudouVista() { salvaLogo(); veFora(150); },
-      pino(p) { if (outra) return outra.pino(p); const v = POR.get(p.id), f = peguei.has(v.id); return FAV.pino({ cls: `cor-${v.categoria} b-${v.confianca}${f ? ' feito' : ''}`, html: f ? `<i>${ARTE.sinal('✓')}</i>` : `<i>${ARTE.icone(v.categoria)}</i>`, rot: rotulo(v), acao: () => { seleciona(v); abreFicha(v.id); } }, v.id); },
+      pino(p) { if (outra) return outra.pino(p); const v = POR.get(p.id), f = peguei.has(v.id); return FAV.pino({ cls: `cor-${v.categoria} b-${v.confianca}${f ? ' feito' : ''}`, html: f ? `<i>${ARTE.sinal('✓')}</i>` : `<i>${ARTE.icone(v.categoria)}</i>`, rot: rotulo(v), acao: () => { if (larga.matches) { seleciona(v); abreFicha(v.id); } else { if (innerHeight <= 640 && $('app').classList.contains('f-abre')) $('b-filtros').click(); /* tela baixa: a segunda fileira dá lugar ao pino */ tocado = v.id; seleciona(v); mapa.focaPino(ponto(v)); } } }, v.id); }, // no celular o toque mostra o cartão; no pino já escolhido, abre a ficha
       pinoSel(p) { if (outra) return outra.pinoSel(p); const v = POR.get(p.id); return FAV.pino({ cls: `sel cor-${v.categoria}`, html: `<i>${ARTE.icone(v.categoria)}</i>`, rot: 'Selecionado: ' + rotulo(v), acao: () => abreFicha(v.id) }, v.id); },
       grupo(ids) {
         if (outra) return outra.grupo(ids);
@@ -502,6 +509,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   $('legenda').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'leg-x') { legenda(false); $('z-legenda').focus(); }
+    if (b.dataset.leva) { const i = b.dataset.leva; legenda(false); $(i).click(); (i === 'z-marca' ? $('tela') : $('z-legenda')).focus({ preventScroll: true }); return; } // com o foco no mapa, Enter põe o marcador
     if (b.dataset.base) { E.base = b.dataset.base; falhou = false; trocaMapa(); $('legenda').querySelector(`[data-base="${b.dataset.base}"]`).focus(); }
     if (b.id === 'arq-abre') $('arq').click();
     if (b.id === 'arq-tira') {
@@ -535,7 +543,7 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   let noMapa = [], tFora = 0;
   function nenhumAVista() {
     if (outra || solo() || E.aba !== 'mapa' || !noMapa.length || !temFiltro()) return false;
-    const m = mapa.estado(), topo = larga.matches ? 0 : $('filtros').offsetHeight, x0 = m.x - m.W / 2 / m.k, x1 = m.x + m.W / 2 / m.k, y0 = m.y - (m.H / 2 - topo) / m.k, y1 = m.y + m.H / 2 / m.k;
+    const m = mapa.estado(), topo = larga.matches ? 0 : topoLivre(), x0 = m.x - m.W / 2 / m.k, x1 = m.x + m.W / 2 / m.k, y0 = m.y - (m.H / 2 - topo) / m.k, y1 = m.y + m.H / 2 / m.k;
     return m.W > 0 && !noMapa.map(ponto).some(p => p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1);
   }
   function veFora(ms) {
@@ -548,21 +556,26 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
   $('fora').onclick = () => { mostraAchados(); $('tela').focus({ preventScroll: true }); };
   function poeMarca(m) { mexi[E.modo] = true; E.marca = m; mapa.marca(m); desenhaPinos(); salva(); }
   function seleciona(v) { E.sel = v ? v.id : null; desenhaPinos(); }
+  let tocado = null; // cartão aberto por um toque no pino: o voltar do aparelho o fecha
+  const cartaoAberto = () => !!tocado && tocado === E.sel && !larga.matches;
   function cartao() {
+    acerta();
     if (outra) { outra.cartao($('cartao')); FOTOS.observa($('cartao')); return; }
     const v = E.sel && POR.get(E.sel), c = $('cartao'), t = topoFolha();
     c.hidden = !v || (larga.matches && folha.open && !!t && t.id === v.id);
     if (c.hidden) return;
     const p = peguei.has(v.id), fa = c.contains(document.activeElement) ? document.activeElement.dataset.acao : null;
     c.dataset.id = v.id;
-    c.innerHTML = `<button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${esc(v.nome)}">${foto(v)}</button><div class="tx"><strong>${esc(v.nome)}</strong><span>${local(v)}</span><small>${E.modo === 'oficial' && !v.oficial && v.quad ? `Só se sabe o quadrado ${v.quad.g}` : tem(v) ? (E.modo === 'oficial' && v.exato ? 'Local medido no mapa do jogo' : 'Posição aproximada') : 'Sem posição neste mapa'}</small></div><button type="button" class="xis" data-acao="dessel" aria-label="Fechar cartão">${ARTE.sinal('×')}</button>
+    c.innerHTML = `<button type="button" class="mini" data-acao="ficha" aria-label="Abrir ficha de ${esc(v.nome)}">${foto(v)}</button><div class="tx"><strong>${esc(v.nome)}</strong><span>${local(v)}</span><small>${E.modo === 'oficial' && !v.oficial && v.quad ? `Só se sabe o quadrado ${v.quad.g}` : tem(v) ? (E.modo === 'oficial' && v.exato ? '' : 'Posição aproximada') : 'Sem posição neste mapa'}</small></div><button type="button" class="xis" data-acao="dessel" aria-label="Fechar cartão">${ARTE.sinal('×')}</button>
 <div class="cb"><button type="button" class="bt${p ? '' : ' forte'}" data-acao="alterna">${p ? ARTE.sinal('✓ Peguei') : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button><button type="button" class="bt" data-acao="ficha">Abrir ficha</button></div>`;
     FOTOS.observa(c);
     if (fa) { const e = c.querySelector(`.cb [data-acao="${fa}"]`); if (e) e.focus({ preventScroll: true }); }
   }
   // "Ver no mapa" no celular: só o mapa, o veículo e um botão de fechar
+  function fechaCartao() { seleciona(null); $('tela').focus({ preventScroll: true }); }
   function solo() { return $('app').classList.contains('solo'); }
   function poeSolo(b) {
+    tocado = null;
     if (solo() === b) return;
     $('app').classList.toggle('solo', b); $('solo-x').hidden = !b; if (!b) origem = null; acerta();
     if (b) { endireita(); fechaPainel(); sugere(false); legenda(false); if ($('z-marca').getAttribute('aria-pressed') === 'true') $('z-marca').click(); }
@@ -602,12 +615,12 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     mapa.vaiPara(ponto(v), solo());
     if (solo()) $('solo-x').focus({ preventScroll: true }); else if (!folha.open) $('tela').focus({ preventScroll: true });
   }
-  function legenda(b) { $('legenda').hidden = !b; $('z-legenda').setAttribute('aria-expanded', b); cabeLegenda(); acerta(); }
+  function legenda(b) { $('legenda').hidden = !b; if (b) for (const e of $('legenda').querySelectorAll('[data-leva]')) e.setAttribute('aria-pressed', $(e.dataset.leva).getAttribute('aria-pressed')); $('z-legenda').setAttribute('aria-expanded', b); cabeLegenda(); acerta(); }
   // Camadas fica entre os filtros e os controles; se não couber direito, os filtros saem enquanto ela está aberta
   function cabeLegenda() {
     const l = $('legenda'), abre = !l.hidden; document.body.classList.toggle('com-legenda', abre);
     if (!abre) { document.body.classList.remove('sem-filtros'); return; }
-    const fundo = l.getBoundingClientRect().bottom, topo = $('tela').getBoundingClientRect().top, fil = larga.matches ? topo : $('filtros').getBoundingClientRect().bottom;
+    const fundo = l.getBoundingClientRect().bottom, tela = $('tela').getBoundingClientRect().top, topo = larga.matches ? tela : Math.max(tela, $('q').parentNode.getBoundingClientRect().bottom + 4), fil = larga.matches ? topo : $('filtros').getBoundingClientRect().bottom;
     const aperta = fundo - fil - 8 < 320 && !larga.matches; document.body.classList.toggle('sem-filtros', aperta);
     l.style.maxHeight = Math.max(90, Math.min(440, fundo - (aperta ? topo : fil) - 8)) + 'px';
   }
@@ -828,7 +841,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
     pilha = []; folha.close(); marcaAberto(); folha.style.transform = ''; acerta(); devolve(parada);
     mapa.medir(); cartao();
     if (!semFoco && era && era.passou && !outra && E.aba === 'cartas' && cartas.naTela(era.id)) cartas.foco(era.id).focus(); // depois das setas, para na última carta vista
-    else if (!semFoco) { const e = volta && volta.isConnected && volta !== document.body && volta.offsetParent ? volta : E.aba === 'mapa' || outra ? $('tela') : E.aba === 'cartas' ? cartas.foco(era && era.id) : E.aba === 'guia' ? roteiro.foco(era && era.id) : E.aba === 'segredos' ? segredos.foco(era && era.id) : E.aba === 'album' ? $('al-t') : $('n-lista'); e.focus({ preventScroll: true }); }
+    else if (!semFoco) { const e = volta && volta.isConnected && volta !== document.body && volta.offsetParent ? volta : E.aba === 'mapa' || outra ? !$('cartao').hidden && $('cartao').querySelector('.cb [data-acao=ficha]') || $('tela') : E.aba === 'cartas' ? cartas.foco(era && era.id) : E.aba === 'guia' ? roteiro.foco(era && era.id) : E.aba === 'segredos' ? segredos.foco(era && era.id) : E.aba === 'album' ? $('al-t') : $('n-lista'); e.focus({ preventScroll: true }); }
     volta = null;
   }
   const abreFicha = id => { if (POR.has(id)) abreFolha({ tipo: 'ficha', id }); };
@@ -862,7 +875,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
   addEventListener('camada', () => acerta()); // o álbum e o editor avisam quando abrem ou fecham
   function quantasCamadas() {
     if (!origem && abas[abas.length - 1] !== E.aba) abas = [...abas.filter(a => a !== E.aba), E.aba];
-    return abas.length - 1 + (abas.includes('cartas') && cartas.album() ? 1 : 0) + (solo() ? 1 : 0) + ($('app').classList.contains('cheia') ? 1 : 0)
+    return abas.length - 1 + (abas.includes('cartas') && cartas.album() ? 1 : 0) + (solo() ? 1 : 0) + (cartaoAberto() ? 1 : 0) + ($('app').classList.contains('cheia') ? 1 : 0)
       + ($('legenda').hidden ? 0 : 1) + (painel ? 1 : 0) + pilha.length + (visor() ? 1 : 0) + (Editor.volta ? 1 : 0) + ($('confirma').open ? 1 : 0);
   }
   function fechaCamada() {
@@ -871,6 +884,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
     else if (visor()) visor().close();
     else if (pilha.length > 1) voltaFolha(); else if (pilha.length) fechaFolha();
     else if (painel) fechaPainel(true); else if (!$('legenda').hidden) { legenda(false); $('z-legenda').focus({ preventScroll: true }); }
+    else if (cartaoAberto()) fechaCartao();
     else if ($('app').classList.contains('cheia')) alternaCheia();
     else if (solo()) saiSolo(); else if (E.aba === 'cartas' && cartas.album()) cartas.inicio();
     else if (abas.length > 1) { abas.pop(); const a = abas[abas.length - 1]; trocaAba(a); document.querySelector(`[data-aba=${a}]`).focus({ preventScroll: true }); }
@@ -976,7 +990,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
       fav: () => favorita(id),
       camera: () => escolheFoto(id, true), galeria: () => escolheFoto(id), tirafoto: () => tiraFoto(id, b),
       semfoto: () => { F.foto = F.foto === 'sem' ? 'todas' : 'sem'; mudou(); const x = document.querySelector('[data-acao=semfoto]'); if (x) x.focus({ preventScroll: true }); },
-      revela: () => { revelado = id; desenhaFolha(); }, dessel: () => { seleciona(null); $('tela').focus({ preventScroll: true }); },
+      revela: () => { revelado = id; desenhaFolha(); }, dessel: fechaCartao,
       limpar: () => { const r = F.regs.length > 0; Object.assign(F, PADRAO, { cats: [], regs: [], ordem: F.ordem }); fechaPainel(true); mudou(r); },
       compartilha: () => compartilha(b), copia: salvaCopia, recupera: () => $('arq-copia').click(), descopia: () => desfazCopia(),
       sobre: () => { msgCopia = ''; abreFolha({ tipo: 'sobre' }); }, conquistas: () => { escondeMedalha(); msgCopia = ''; abreFolha({ tipo: 'conquistas' }); },
@@ -1058,7 +1072,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
     if (e.key !== 'Escape' || $('confirma').open) return;
     if ($('z-marca').getAttribute('aria-pressed') === 'true') { $('z-marca').click(); return; }
     if (painel) fechaPainel(true); else if (!$('legenda').hidden) { legenda(false); $('z-legenda').focus(); }
-    else if (folha.open && larga.matches) fechaFolha(); else if (solo() && !folha.open) saiSolo(); else if ($('app').classList.contains('cheia')) cheia(false);
+    else if (folha.open && larga.matches) fechaFolha(); else if (cartaoAberto() && !folha.open) fechaCartao(); else if (solo() && !folha.open) saiSolo(); else if ($('app').classList.contains('cheia')) cheia(false);
   });
 
   /* ---- abas e laço geral ---- */

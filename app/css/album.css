@@ -1,6 +1,4 @@
 /* ---- segredos ---- */
-.pino.segredo i{background:#89f5e3;border-color:#fff;color:#0d0c1a}.pino.segredo.feito i{background:var(--ok);color:#07351f}.pino.segredo.vez{z-index:4}.pino.segredo.vez i{background:var(--accent);scale:1.2}
-.pino.sel.segredo i{background:var(--accent)}.pino.sel.segredo .sg-ic{rotate:45deg;width:24px;height:24px}.pino.junto.segredo i{color:var(--text);background:radial-gradient(circle,#141b22 0 15px,#0000 16px),var(--anel)}
 /* cinco abas em telas estreitas */
 @media (max-width:359px){.abas button{font-size:11px;letter-spacing:-.01em}.abas svg{padding-inline:12px!important}}
 @media (min-width:900px){.abas{grid-auto-columns:104px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album):has(~.folha[open]) .abas{grid-auto-columns:88px;translate:-24px}}

@@ -37,7 +37,7 @@
       if (!r.width || !r.height) return false;
       const mudou = r.width !== W || r.height !== H;
       W = r.width; H = r.height;
-      const m = margens(), ant = kMin;
+      const m = margens('zoom'), ant = kMin; // o limite do zoom não encolhe com a segunda fileira de filtros aberta
       kMin = Math.max(.12, Math.min((W - m.l - m.r) / (VIS[2] - VIS[0]), Math.max(120, H - m.t - m.b) / (VIS[3] - VIS[1])));
       if (suave === true && k && geral) { voa(visao(), 450); geral = true; return true; }
       if (!k || geral) { const v = visao(); x = v.x; y = v.y; k = v.k; }
@@ -160,7 +160,7 @@
       for (const g of gs) {
         if (ehSel(g)) continue;
         if (g.v.length === 1) no('p' + g.v[0].id, op.pino(g.v[0]), g.x, g.y, usados);
-        else { const ids = g.v.map(p => p.id); no('c' + ids.join(), { ...op.grupo(ids), acao: () => tocaGrupo(g.v) }, g.x, g.y, usados); }
+        else { const ids = g.v.map(p => p.id); const d = op.grupo(ids); d.cls += ids.length < 6 ? ' g1' : ids.length < 20 ? ' g2' : ' g3'; no('c' + ids.join(), { ...d, acao: () => tocaGrupo(g.v) }, g.x, g.y, usados); }
       }
       desenhaQuadros(gs.q); kG = k; assinG = assin; soltosG = gs.q;
       if (marca) no('marca', op.marca(), marca.x, marca.y, usados);
@@ -352,6 +352,12 @@
       },
       marca(p) { marca = p; },
       modoMarca(b) { modoMarca = b; tela.classList.toggle('mira', b); },
+      // o pino recém-escolhido recebe o foco, por último na ordem do teclado (depois dele vem o cartão), e só anda se algo o cobre
+      focaPino(p) {
+        const e = nos.get('sel'); if (e) { cam.append(e); e.focus({ preventScroll: true }); }
+        const m = margens(true), s = e || { _x: p.x, _y: p.y }, sx = W / 2 + (s._x - x) * k, sy = H / 2 + (s._y - y) * k, nx = lim(sx, m.l + 30, Math.max(m.l + 30, W - m.r - 30)), ny = lim(sy, m.t, Math.max(m.t, H - m.b - 32));
+        if (nx !== sx || ny !== sy) voa({ x: x + (sx - nx) / k, y: y + (sy - ny) / k, k }, 260);
+      },
       vaiPara(p, perto) {
         medir();
         if (perto) voa(centra(p.x, p.y, p.q ? Math.max(kMin * 4, Math.min(W, H) * .6 / (p.q.x1 - p.q.x0)) : kMin * (p.exato ? 16 : 7)));

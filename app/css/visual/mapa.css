@@ -1,1 +1,125 @@
 /* Mapa: pinos, busca flutuante, controles, cartão, Camadas */
+
+/* ---- pinos: miolo escuro e a cor no traço. O contorno tem dois fios, escuro e claro: um deles sempre aparece,
+   no mar turquesa e na terra escura ---- */
+.pino{position:absolute;left:-22px;top:-22px;width:44px;height:44px;display:grid;place-items:center;touch-action:none}
+.pino i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#100f1e;border:2.5px solid;font-style:normal;font-weight:800;box-shadow:0 0 0 1.5px #0d0c1a,0 0 0 2.5px #ffffff80,0 3px 9px #0007;transition:scale .12s}
+.pino .ic{width:20px;height:20px}.pino:hover{z-index:2}
+@media (hover:hover){.pino:hover i{scale:1.1}}
+.pino.b-provavel i{border-style:dashed}.pino.b-nao_verificado i{border-style:dotted}
+.pino.carta i{background:var(--k);border-color:#fff}
+.pino.segredo i{color:var(--focus)}
+/* o que já foi achado recua: menor e apagado; o que falta salta */
+.pino.feito i{width:27px;height:27px;background:#2b2a42;border:1.5px solid #aca8c6;color:var(--text)}.pino.feito .ii{width:15px;height:15px}
+/* grupos em três tamanhos (g1 até 5, g2 até 19, g3 dali em diante); o anel divide os tipos */
+.pino.junto i{width:42px;height:42px;border:0;color:var(--text);font-variant-numeric:tabular-nums;background:radial-gradient(circle closest-side,#100f1e calc(100% - 5px),#0000 calc(100% - 4.5px)),var(--anel)}
+.pino.g1 i{width:36px;height:36px;font-size:15px}.pino.g3 i{width:46px;height:46px;font-size:18px}.pino.tres i{font-size:14.5px;letter-spacing:0}
+.pino.junto.feito i{background:#2b2a42;border:1.5px solid #aca8c6}
+.pino.segredo.vez{z-index:4}.pino.segredo.vez i{background:var(--accent);color:var(--on-accent);scale:1.2}
+/* escolhido */
+.pino.sel{z-index:5;top:-51px;height:50px}.pino.sel i{width:40px;height:40px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:var(--accent);border-color:#fff;color:var(--on-accent);box-shadow:0 0 0 1.5px #0d0c1a,0 6px 16px #0009;animation:brota .26s cubic-bezier(.2,1.5,.4,1)}@keyframes brota{from{scale:.6}}
+.pino.sel i svg{rotate:45deg}.pino.sel :is(.ic,.sg-ic){width:23px;height:23px}
+.pino.bandeira{z-index:4}.pino.bandeira i,.lg.bandeira{background:#fff;color:#b3154b;border-color:#b3154b}
+/* estrela do favorito, no canto do desenho */
+.pf{position:absolute;right:-1px;top:-1px;width:19px;height:19px;border-radius:50%;background:#0d0c1a;display:grid;place-items:center;pointer-events:none}
+.pino.feito .pf{right:2px;top:2px}.pino:is(.g2,.g3) .pf{right:-4px;top:-4px}.pino.g1 .pf{right:-1px;top:-1px}.pino.sel .pf{right:-3px;top:0}
+
+/* ---- Camadas: título com ×, escolha do mapa, duas ações e duas gavetas ---- */
+#b-filtros,.leg-ac{display:none}
+.ctrl{box-shadow:0 4px 16px #0005}.ctrl .texto{display:flex;align-items:center;gap:8px}
+.legenda{padding:4px 16px 12px;animation:surge-mapa .2s}.legenda .seg.largo{margin-bottom:4px}@keyframes surge-mapa{from{opacity:0}}
+.legenda summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}.legenda summary::-webkit-details-marker{display:none}
+.legenda summary::after{content:"";width:8px;height:8px;margin-right:5px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.legenda [open]>summary::after{transform:rotate(225deg)}
+.legenda details+details{border-top:1px solid var(--fio)}.legenda [open]{padding-bottom:10px}
+/* "10 sem local": abre a Lista */
+.faixa:not(.fora){display:inline-flex;flex-direction:row-reverse;align-items:center;gap:7px}
+.faixa:not(.fora)::before{content:"";width:6px;height:6px;border:solid var(--muted);border-width:1.8px 1.8px 0 0;rotate:45deg}
+/* cartão: foto, nome e lugar; sobe ao abrir */
+.cartao{border-radius:24px;animation:sobe-mapa var(--m-medio) var(--entra)}@keyframes sobe-mapa{from{transform:translateY(18px);opacity:0}}
+.cartao .tx strong{font-size:var(--t-item);letter-spacing:-.01em}.cartao small:empty{display:none}
+.cartao .cb{grid-template-columns:1fr auto}.cartao .cb .bt{padding:0 12px;font-size:var(--t-ctrl)}
+
+@media (max-width:899px){
+ /* a busca flutua sobre o mapa, que sobe até ela */
+ .aba-mapa .mapa{grid-row:busca/corpo;grid-column:1}
+ .aba-mapa .busca{margin:var(--e2) var(--e3) 0;padding-right:52px}
+ .aba-mapa .busca input{background:var(--flutua);box-shadow:0 2px 12px #0005}
+ .aba-mapa .busca input:placeholder-shown{padding-right:12px;text-overflow:ellipsis}
+ .aba-mapa #q-limpar{right:54px}
+ .aba-mapa #b-filtros{display:grid;place-items:center;position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--flutua);box-shadow:0 2px 12px #0005}
+ #b-filtros svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+ .aba-mapa #b-filtros[aria-expanded=true]{background:var(--text);color:var(--bg)}
+ #b-filtros b{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--accent);color:var(--on-accent);font:700 12px/20px var(--font);text-align:center}#b-filtros b:empty{display:none}
+ /* uma fileira de tipos; a segunda abre pelo botão. 36px à vista, 44 de toque; o número só na escolhida */
+ .aba-mapa .filtros{gap:var(--e1);padding-top:var(--e1)}
+ .aba-mapa:not(.f-abre) .linha2{display:none}.aba-mapa .linha2{animation:desce var(--m-sai) var(--entra)}@keyframes desce{from{opacity:0;translate:0 -6px}}
+ .aba-mapa :is(.chips,.linha2){padding-inline:var(--e3)}.aba-mapa .chips{gap:6px;padding-block:0}
+ .aba-mapa .chip{position:relative;padding:0 10px;gap:6px;border:solid #0000;border-width:4px 0;border-radius:22px;background-clip:padding-box}
+ .aba-mapa :is(.chip:not([aria-pressed=true]),.linha2>.seg,.linha2>.bt:not(.on)){background-color:var(--flutua)}
+ .aba-mapa .chip .ic{width:18px;height:18px}
+ .aba-mapa .chip:not([aria-pressed=true],.chip-fav) b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .aba-mapa .linha2:has(#b-regiao.on) .seg button{padding:0 6px}
+ .legenda .bt{white-space:normal;line-height:1.25;text-align:left}
+ /* coluna de quatro; Tela cheia e Meu marcador moram em Camadas, com nome. Ligados, voltam à coluna para desligar */
+ .base{align-items:center;flex-flow:row wrap;gap:6px}.base>:is(.cartao,.legenda,.mapa-aviso){margin-inline:auto;width:min(440px,100%)}
+ .ctrl{position:absolute;right:0;bottom:0;flex-direction:column;padding:4px 0;border-radius:24px}
+ .ctrl button{min-width:44px;height:44px}
+ .ctrl>:is(#z-cheia,#z-marca)[aria-pressed=false]{display:none}
+ .ctrl .texto{padding:0;justify-content:center}.ctrl .texto span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .leg-ac{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--e2);margin:var(--e2) 0 var(--e1)}
+ .leg-ac button{display:flex;align-items:center;gap:var(--e2);min-height:48px;padding:0 12px;border-radius:var(--r-foto);background:var(--surface-2);font-size:var(--t-ctrl);font-weight:600;line-height:1.2;text-align:left}
+ .leg-ac svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .leg-ac [aria-pressed=true]{background:var(--text);color:var(--bg)}
+ /* rodapé em uma linha */
+ .base>#fora{order:-1}
+ .credito-mapa{position:relative;margin:0 56px 0 0;line-height:22px;padding:0 9px}.credito-mapa::after{content:"";position:absolute;inset:-11px 0}
+ .base:has(:is(.cartao,.legenda):not([hidden])) .credito-mapa{margin-right:0}
+ .base:has(:is(.cartao,.mapa-aviso):not([hidden])) .ctrl{bottom:calc(100% + 8px)}
+ .base:has(.cartao:not([hidden])) .faixa,.base:has(.legenda:not([hidden])) .ctrl{display:none}
+ /* tela cheia: dos controles de cima fica o botão de filtros, ao lado dos tipos */
+ .cheia .busca{grid-row:filtros;place-self:start end;width:44px;height:44px;padding:0}.cheia .busca>:not(#b-filtros){display:none}
+ .cheia .filtros{padding-top:var(--e2)}.cheia .chips{margin-right:60px}
+ /* recado curto: logo abaixo dos tipos */
+ .aba-mapa~.toast{top:calc(168px + env(safe-area-inset-top))}.f-abre.aba-mapa~.toast{top:calc(216px + env(safe-area-inset-top))}
+ .cheia.cheia~.toast{top:calc(108px + env(safe-area-inset-top))}
+ /* primeira visita: cartão de boas-vindas embaixo */
+ .aba-mapa #aviso{grid-area:corpo;align-self:end;justify-self:center;z-index:5;width:min(480px,100% - 20px);margin:0 10px 10px;padding:16px;border-radius:24px;flex-direction:column;align-items:stretch;gap:0;box-shadow:var(--sombra)}
+ .aba-mapa #aviso h2{display:block;font-size:21px;line-height:1.15;letter-spacing:-.02em}.aba-mapa #aviso h2 b{font:400 30px/1 Numeros,var(--font);color:var(--accent)}
+ .aba-mapa #aviso p{margin:6px 0 12px;flex:none}
+ .aba-mapa #aviso .bt{background:var(--sol);border:0;color:var(--on-accent);min-height:48px;font-size:16px;font-weight:700}
+ .aba-mapa #aviso:not([hidden])~.filtros,.aba-mapa #aviso:not([hidden])~.busca #b-filtros,.aba-mapa #aviso:not([hidden])~.mapa :is(.ctrl,.faixa){display:none}
+ .aba-mapa #aviso:not([hidden])~.busca{padding-right:0}
+ .aba-mapa #aviso:not([hidden])~.mapa .base{top:60px;bottom:auto}
+}
+.solo.solo~.toast{top:calc(72px + env(safe-area-inset-top))}
+@media (max-height:700px) and (max-width:899px){.base:has(.mapa-aviso:not([hidden])) .faixa{display:none}}
+/* tela baixa com o cartão aberto: zoom e centro em linha, abaixo dele */
+@media (max-height:640px) and (max-width:899px){
+ .aba-mapa:not(.solo) .cartao{margin-bottom:46px}
+ .aba-mapa:not(.solo) .base:has(.cartao:not([hidden])) .credito-mapa{position:absolute;left:0;bottom:11px}
+ .aba-mapa:not(.solo) .base:has(.cartao:not([hidden])) .ctrl{bottom:0;flex-direction:row;padding:0 4px}
+ .base:has(.cartao:not([hidden])) .ctrl #z-legenda{display:none}
+ .cartao .tx>*{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.cartao .tx>:is(strong,span){-webkit-line-clamp:2}
+ .aba-mapa #aviso{padding:12px 14px}.aba-mapa #aviso h2{font-size:18px}.aba-mapa #aviso h2 b{font-size:25px}.aba-mapa #aviso p{font-size:12px;margin:2px 0 8px}.aba-mapa #aviso .bt{min-height:44px;font-size:15px}
+}
+@media (max-width:359px){.base{gap:4px}.faixa{padding:0 10px}.credito-mapa{margin-right:48px;padding:0 5px;font-size:11px}.cartao .cb{gap:6px}.cartao .cb .bt{padding:0 9px;font-size:12.5px}}
+/* deitado: controles em linha; o aviso à direita e a ilha à esquerda */
+@media (max-height:520px) and (max-width:899px){
+ .ctrl{flex-direction:row;padding:0 4px}
+ .aba-mapa #aviso{justify-self:end;width:380px}
+}
+@media (max-height:520px) and (max-width:599px){.aba-mapa:has(.cartao:not([hidden])) .filtros{visibility:hidden}}
+@media (max-height:520px) and (min-width:600px) and (max-width:899px){
+ /* a busca entra na linha do título; o cartão vai para a esquerda, e o pino para o espaço à direita dele */
+ .aba-mapa .topo{min-height:52px}.aba-mapa .busca{grid-area:topo;align-self:center;margin:0 208px 0 128px}
+ .aba-mapa #aviso:not([hidden])~.mapa .base{top:8px}
+ .aba-mapa:not(.solo) .cartao{margin:0;width:min(360px,50%)}
+ .aba-mapa:not(.solo) .base:has(.cartao:not([hidden])) .credito-mapa{left:calc(min(360px,50%) + 12px);bottom:0}
+ .aba-mapa~.toast{top:112px}
+}
+/* página ampliada a 200% no celular (195 px): controles em 2 × 2 acima do crédito */
+@media (max-width:300px){
+ .aba-mapa .painel{top:4px;max-height:calc(100dvh - 210px)}
+ .base:not(:has(.cartao:not([hidden]))) .ctrl{flex-flow:row wrap;width:96px;padding:4px;bottom:28px}.aba-mapa .faixa{display:none}
+ .cartao .mini{width:56px;height:56px}.cartao .cb{grid-template-columns:minmax(0,1fr)}
+}

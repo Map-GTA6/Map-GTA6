@@ -505,5 +505,7 @@ window.TEXTOS = {
   'Nenhum resultado para “{}”.': ['No results for “{}”.', 'Aucun résultat pour « {} ».'], 'Venda: estado do veículo não informado pela fonte.': ['Sale: vehicle condition not stated by the source.', 'Vente : état du véhicule non précisé par la source.'],
   // guia, segredos e sobre
   'Toque em um pino para ver onde está.': ['Tap a pin to see where it is.', 'Touchez une épingle pour voir où il est.'], 'Marque o que você já pegou.': ['Tick the ones you already have.', 'Cochez ceux que vous avez déjà.'],
-  'Próxima:': ['Next:', 'Suivante :']
+  'Próxima:': ['Next:', 'Suivante :'],
+  // mapa
+  'Filtros, {} em uso': ['Filters, {} in use', 'Filtres, actifs : {}']
 };
