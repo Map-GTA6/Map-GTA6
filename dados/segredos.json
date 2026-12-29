@@ -1,6 +1,1503 @@
 {
  "segredos": [
   {
+   "id": "portal",
+   "tipo": "cultura",
+   "p": [
+    [
+     56.49,
+     82.54
+    ],
+    [
+     67.45,
+     57.02
+    ],
+    [
+     56.13,
+     49.3
+    ],
+    [
+     60.24,
+     80.6
+    ],
+    [
+     80.27,
+     43.15
+    ],
+    [
+     69.62,
+     46.6
+    ],
+    [
+     31.61,
+     37.24
+    ],
+    [
+     59.33,
+     69.97
+    ],
+    [
+     78.36,
+     60.31
+    ],
+    [
+     54.34,
+     68.88
+    ],
+    [
+     31.67,
+     40.91
+    ],
+    [
+     55.25,
+     70.73
+    ],
+    [
+     49.23,
+     62.01
+    ],
+    [
+     63.32,
+     70.96
+    ]
+   ],
+   "n": [
+    "Portal para a Vice City de 2002",
+    "Portal to the Vice City of 2002",
+    "Portail vers la Vice City de 2002"
+   ],
+   "l": [
+    "Torre de rádio de Key Lento, 12 subestações e o Reator 2",
+    "Key Lento radio tower, 12 substations and Reactor 2",
+    "Tour radio de Key Lento, 12 sous-stations et réacteur 2"
+   ],
+   "q": [
+    "A partir do Capítulo 3; o portal abre das 19h às 6h",
+    "From Chapter 3; the portal opens from 19:00 to 06:00",
+    "Dès le chapitre 3 ; le portail s’ouvre de 19 h à 6 h"
+   ],
+   "c": [
+    [
+     "Vá sem parceiro e salve antes. No alto da torre Badger, puxe a alavanca e aperte o botão até a TV mostrar o neon do Malibu Club.",
+     "Go without a partner and save first. At the top of the Badger tower, pull the lever and press the button until the TV shows the Malibu Club neon.",
+     "Allez-y sans partenaire et sauvegardez avant. En haut de la tour Badger, tirez le levier et appuyez sur le bouton jusqu’à voir le néon du Malibu Club à la télé."
+    ],
+    [
+     "Visite as 12 subestações LPL na ordem dos pinos 2 a 13 e use só um interruptor em cada: D, D, ponto, A, ponto, A, A, A, ponto, W, D, W.",
+     "Visit the 12 LPL substations in the order of pins 2 to 13 and use only one switch at each: D, D, dot, A, dot, A, A, A, dot, W, D, W.",
+     "Visitez les 12 sous-stations LPL dans l’ordre des repères 2 à 13 et utilisez un seul interrupteur à chacune : D, D, point, A, point, A, A, A, point, W, D, W."
+    ],
+    [
+     "Espere a mensagem no celular e vá ao Reator 2, a leste de Hamlet, entre 19h e 6h.",
+     "Wait for the text message and go to Reactor 2, east of Hamlet, between 19:00 and 06:00.",
+     "Attendez le SMS et allez au réacteur 2, à l’est de Hamlet, entre 19 h et 6 h."
+    ],
+    [
+     "Puxe a alavanca à esquerda da porta vermelha e entre no portal.",
+     "Pull the lever left of the red door and walk into the portal.",
+     "Tirez le levier à gauche de la porte rouge et entrez dans le portail."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/vice-city-portal/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://beebom.com/gta-6-easter-eggs/"
+   ],
+   "novo": 1,
+   "h": [
+    "Você tem 24 horas do jogo. Morrer, ser preso, viajar rápido ou trocar de personagem pode zerar tudo.",
+    "You have 24 in-game hours. Dying, getting arrested, fast travel or switching characters can reset it all.",
+    "Vous avez 24 heures de jeu. Mourir, être arrêté, voyager vite ou changer de personnage peut tout annuler."
+   ],
+   "r": [
+    "A camisa havaiana e a moto de Tommy Vercetti.",
+    "Tommy Vercetti’s Hawaiian shirt and motorcycle.",
+    "La chemise hawaïenne et la moto de Tommy Vercetti."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-vice-city-portal-player-reactor-31fe77f9.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/vice-city-portal/"
+  },
+  {
+   "id": "mario",
+   "tipo": "cultura",
+   "p": [
+    [
+     47.1,
+     18.77
+    ]
+   ],
+   "n": [
+    "Bloco do Mario",
+    "The Mario block",
+    "Le bloc de Mario"
+   ],
+   "l": [
+    "Ruínas da Lawton Co. Paper Mill, Moreau",
+    "Ruins of the Lawton Co. Paper Mill, Moreau",
+    "Ruines de la Lawton Co. Paper Mill, Moreau"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Nas ruínas, ache a lona roxa e fume o bong que está nela.",
+     "In the ruins, find the purple tarp and smoke the bong on it.",
+     "Dans les ruines, trouvez la bâche violette et fumez le bong posé dessus."
+    ],
+    [
+     "Quando a tela ficar verde, procure o bloco transparente no ar.",
+     "When the screen turns green, look for the see-through block in the air.",
+     "Quand l’écran devient vert, cherchez le bloc transparent en l’air."
+    ],
+    [
+     "Fique embaixo dele e pule até bater a cabeça. Atirar no bloco também funciona.",
+     "Stand under it and jump until your head hits it. Shooting the block works too.",
+     "Placez-vous dessous et sautez jusqu’à le toucher avec la tête. Tirer dessus marche aussi."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/mario-hats/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://beebom.com/gta-6-easter-eggs/"
+   ],
+   "novo": 1,
+   "r": [
+    "Os bonés J (Jason) e L (Lucia).",
+    "The J (Jason) and L (Lucia) caps.",
+    "Les casquettes J (Jason) et L (Lucia)."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-mario-hats-player-block-ace66991.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/mario-hats/"
+  },
+  {
+   "id": "passaros",
+   "tipo": "misterio",
+   "p": [
+    [
+     21.46,
+     86.1
+    ]
+   ],
+   "n": [
+    "Os pássaros são uma farsa",
+    "Birds are a hoax",
+    "Les oiseaux sont un canular"
+   ],
+   "l": [
+    "Prédio D-207, ao lado do radar, Riquezas Keys",
+    "Building D-207, by the radar dome, Riquezas Keys",
+    "Bâtiment D-207, près du radar, Riquezas Keys"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Vá de barco: chegar pelo ar dá nível de procurado.",
+     "Go by boat: flying in gives you a wanted level.",
+     "Allez-y en bateau : arriver par les airs vous rend recherché."
+    ],
+    [
+     "Ache o prédio com flamingos de plástico na frente e leia os avisos nas paredes.",
+     "Find the building with plastic flamingos in front and read the warnings on the walls.",
+     "Trouvez le bâtiment avec des flamants en plastique et lisez les avertissements sur les murs."
+    ],
+    [
+     "Entre: há velas, um crânio e o quadro com a frase.",
+     "Go in: there are candles, a skull and the board with the phrase.",
+     "Entrez : il y a des bougies, un crâne et le tableau avec la phrase."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/birds-are-a-hoax/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "r": [
+    "Um dos flamingos tem cocaína para vender.",
+    "One of the flamingos holds cocaine you can sell.",
+    "Un des flamants contient de la cocaïne à revendre."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-birds-are-a-hoax-player-hoax-8e00719d.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/birds-are-a-hoax/"
+  },
+  {
+   "id": "karen",
+   "tipo": "fantasma",
+   "p": [
+    [
+     74.37,
+     37.68
+    ],
+    [
+     74.18,
+     36.85
+    ],
+    [
+     73.61,
+     37.66
+    ],
+    [
+     72.77,
+     37.43
+    ],
+    [
+     73.01,
+     36.74
+    ]
+   ],
+   "n": [
+    "Karen, a vizinha assassina",
+    "Killer Karen",
+    "Karen, la voisine tueuse"
+   ],
+   "l": [
+    "Lake Bonner, Leonard County",
+    "Lake Bonner, Leonard County",
+    "Lake Bonner, Leonard County"
+   ],
+   "q": [
+    "Das 21h às 5h, a partir do Capítulo 3",
+    "21:00 to 05:00, from Chapter 3",
+    "De 21 h à 5 h, dès le chapitre 3"
+   ],
+   "c": [
+    [
+     "Ache as quatro vítimas e leia o bilhete de cada uma: quintal, garagem, piscina coberta e contêiner amarelo.",
+     "Find the four victims and read the note by each one: back yard, garage, covered pool and yellow container.",
+     "Trouvez les quatre victimes et lisez le mot de chacune : jardin, garage, piscine couverte et conteneur jaune."
+    ],
+    [
+     "Entre na garagem da casa a noroeste (último pino) e examine o bloco de multas na bancada.",
+     "Enter the garage of the north-west house (last pin) and examine the violation notepad on the workbench.",
+     "Entrez dans le garage de la maison nord-ouest (dernier repère) et examinez le carnet d’infractions sur l’établi."
+    ],
+    [
+     "Vire rápido: ela ataca por trás.",
+     "Turn around fast: she attacks from behind.",
+     "Retournez-vous vite : elle attaque par derrière."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/killer-karen/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "h": [
+    "O contêiner precisa da ferramenta de corte, que chega no Capítulo 3.",
+    "The container needs the Cut-Off Tool, which you get in Chapter 3.",
+    "Le conteneur demande l’outil de découpe, obtenu au chapitre 3."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-killer-karen-player-board-21b14829.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/killer-karen/"
+  },
+  {
+   "id": "palhaco",
+   "tipo": "fantasma",
+   "p": [
+    [
+     81.7,
+     51.29
+    ]
+   ],
+   "n": [
+    "Palhaço no elevador",
+    "The clown in the elevator",
+    "Le clown dans l’ascenseur"
+   ],
+   "l": [
+    "Prédio Haymarket, Portside Lane, Ocean Beach",
+    "Haymarket building, Portside Lane, Ocean Beach",
+    "Immeuble Haymarket, Portside Lane, Ocean Beach"
+   ],
+   "q": [
+    "De noite",
+    "At night",
+    "La nuit"
+   ],
+   "c": [
+    [
+     "No saguão, veja se há um balão vermelho no elevador quebrado, à esquerda.",
+     "In the lobby, check for a red balloon on the broken elevator on the left.",
+     "Dans le hall, vérifiez s’il y a un ballon rouge sur l’ascenseur en panne, à gauche."
+    ],
+    [
+     "Entre no outro elevador, cheio de balões, e escolha o telhado.",
+     "Take the other elevator, full of balloons, and choose the roof.",
+     "Prenez l’autre ascenseur, plein de ballons, et choisissez le toit."
+    ],
+    [
+     "Quando a luz apagar, ele aparece.",
+     "When the lights go out, he shows up.",
+     "Quand la lumière s’éteint, il apparaît."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/scary-easter-eggs/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+   ],
+   "novo": 1,
+   "r": [
+    "Um bilhete rosa no chão, deixado pelo palhaço.",
+    "A pink ticket on the floor, left by the clown.",
+    "Un ticket rose au sol, laissé par le clown."
+   ],
+   "dv": [
+    "As fontes dão horários diferentes: das 22h às 2h em uma, perto das 3h em outra.",
+    "Sources give different hours: 22:00 to 02:00 in one, around 03:00 in another.",
+    "Les sources donnent des heures différentes : de 22 h à 2 h pour l’une, vers 3 h pour l’autre."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-scary-easter-eggs-player-elevator-4940b2f5.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/scary-easter-eggs/"
+  },
+  {
+   "id": "ninho",
+   "tipo": "curioso",
+   "p": [
+    [
+     57.16,
+     64.85
+    ]
+   ],
+   "n": [
+    "Ninho de ovos de Páscoa",
+    "The easter egg nest",
+    "Le nid d’œufs de Pâques"
+   ],
+   "l": [
+    "Topo da torre de rádio vermelha e branca, ao norte de Hamlet",
+    "Top of the red and white radio mast, north of Hamlet",
+    "Sommet du pylône radio rouge et blanc, au nord de Hamlet"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Suba a escada por dentro da torre até o topo.",
+     "Climb the ladder inside the mast to the top.",
+     "Montez l’échelle à l’intérieur du pylône jusqu’en haut."
+    ],
+    [
+     "Pegue um ovo do ninho e jogue. Veja onde ele cai.",
+     "Take an egg from the nest and throw it. Watch where it lands.",
+     "Prenez un œuf du nid et lancez-le. Regardez où il tombe."
+    ]
+   ],
+   "f": [
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://beebom.com/gta-6-easter-eggs/",
+    "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+   ],
+   "novo": 1,
+   "h": [
+    "Leve um paraquedas para descer.",
+    "Bring a parachute to get down.",
+    "Prenez un parachute pour redescendre."
+   ],
+   "foto": "https://files.vgtimes.com/posts/2026-12/thumbs/1796830590_022.webp",
+   "pag": "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+  },
+  {
+   "id": "bandeira",
+   "tipo": "curioso",
+   "p": [
+    [
+     51.28,
+     23.04
+    ]
+   ],
+   "n": [
+    "Bandeira no Mount Kalaga",
+    "The flag on Mount Kalaga",
+    "Le drapeau du Mount Kalaga"
+   ],
+   "l": [
+    "Topo do Mount Kalaga",
+    "Top of Mount Kalaga",
+    "Sommet du Mount Kalaga"
+   ],
+   "q": [
+    "Melhor de noite",
+    "Best at night",
+    "De préférence la nuit"
+   ],
+   "c": [
+    [
+     "Pegue a bandeira grande do corredor que passa pela montanha.",
+     "Take the big flag from the jogger on the mountain.",
+     "Prenez le grand drapeau du joggeur de la montagne."
+    ],
+    [
+     "Leve até as pedras mais altas e finque a bandeira.",
+     "Carry it to the highest rocks and plant it.",
+     "Portez-le jusqu’aux rochers les plus hauts et plantez-le."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/fireworks/"
+   ],
+   "novo": 1,
+   "r": [
+    "Um show de fogos sobre Leonida.",
+    "A fireworks show over Leonida.",
+    "Un feu d’artifice au-dessus de Leonida."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-fireworks-player-flag-show-d201be6b.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/fireworks/"
+  },
+  {
+   "id": "boxeador",
+   "tipo": "curioso",
+   "p": [
+    [
+     68.52,
+     57.15
+    ]
+   ],
+   "n": [
+    "Boxeador debaixo da ponte",
+    "The boxer under the bridge",
+    "Le boxeur sous le pont"
+   ],
+   "l": [
+    "Calçadão do rio, ponte da South Vice Ave, Downtown Vice City",
+    "River walk, South Vice Ave bridge, Downtown Vice City",
+    "Promenade du fleuve, pont de South Vice Ave, Downtown Vice City"
+   ],
+   "q": [
+    "De dia; nem sempre ele está lá",
+    "By day; he is not always there",
+    "Le jour ; il n’est pas toujours là"
+   ],
+   "c": [
+    [
+     "Provoque com as mãos vazias: ele desvia de tudo e dá uma aula de boxe.",
+     "Pick a fight bare-handed: he dodges everything and gives you a boxing lesson.",
+     "Provoquez-le à mains nues : il esquive tout et vous donne une leçon de boxe."
+    ],
+    [
+     "Depois de “Time out”, desvie do soco assim que o botão aparecer e revide na hora.",
+     "After “Time out”, dodge his punch as soon as the prompt shows and hit back at once.",
+     "Après « Time out », esquivez son coup dès que la touche apparaît et ripostez aussitôt."
+    ],
+    [
+     "Repita até ele cair.",
+     "Repeat until he goes down.",
+     "Recommencez jusqu’à ce qu’il tombe."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/aggressive-npcs/"
+   ],
+   "novo": 1,
+   "h": [
+    "Um soco dele derruba você. Salve antes.",
+    "One punch from him knocks you out. Save first.",
+    "Un seul de ses coups vous met K.-O. Sauvegardez avant."
+   ],
+   "r": [
+    "$1.000.",
+    "$1,000.",
+    "1 000 $."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-aggressive-npcs-player-boxer-7439288b.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/aggressive-npcs/"
+  },
+  {
+   "id": "imortal",
+   "tipo": "misterio",
+   "p": [
+    [
+     56.36,
+     82.54
+    ]
+   ],
+   "n": [
+    "Homem imortal",
+    "The immortal man",
+    "L’homme immortel"
+   ],
+   "l": [
+    "Torre de rádio Badger, Key Lento",
+    "Badger radio tower, Key Lento",
+    "Tour radio Badger, Key Lento"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Salve o jogo. Suba na torre e mire, com um rifle de precisão, em um homem que anda sem companhia na rua.",
+     "Save the game. Climb the tower and aim a sniper rifle at a man walking alone on the street.",
+     "Sauvegardez. Montez sur la tour et visez, avec un fusil de précision, un homme qui marche seul dans la rue."
+    ],
+    [
+     "O certo para e passa a mão no pescoço. Desça até o meio da escada e espere cerca de 90 segundos.",
+     "The right one stops and draws his hand across his throat. Go halfway down the ladder and wait about 90 seconds.",
+     "Le bon s’arrête et passe la main sur sa gorge. Descendez à mi-échelle et attendez environ 90 secondes."
+    ],
+    [
+     "Passado esse tempo, lute e jogue ele lá de cima.",
+     "After that, fight him and throw him off the tower.",
+     "Ensuite, battez-vous et jetez-le de la tour."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/immortal-man/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "r": [
+    "$2.000.",
+    "$2,000.",
+    "2 000 $."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-immortal-man-player-gesture-59048b80.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/immortal-man/"
+  },
+  {
+   "id": "canavial",
+   "tipo": "fantasma",
+   "p": [
+    [
+     63.87,
+     35.3
+    ]
+   ],
+   "n": [
+    "Voz no canavial",
+    "The voice in the sugar cane",
+    "La voix dans les cannes à sucre"
+   ],
+   "l": [
+    "Canavial ao norte de Belville, Leonard County",
+    "Sugar cane north of Belville, Leonard County",
+    "Champ de cannes au nord de Belville, Leonard County"
+   ],
+   "q": [
+    "Das 23h às 4h",
+    "23:00 to 04:00",
+    "De 23 h à 4 h"
+   ],
+   "c": [
+    [
+     "Vá sem parceiro, estacione na estrada de terra e ligue as legendas.",
+     "Go without a partner, park on the dirt road and turn subtitles on.",
+     "Allez-y sans partenaire, garez-vous sur le chemin et activez les sous-titres."
+    ],
+    [
+     "Siga a voz da criança dentro da plantação. O Foco mostra de onde vem o som.",
+     "Follow the child’s voice into the cane. Focus shows where the sound comes from.",
+     "Suivez la voix de l’enfant dans les cannes. La concentration montre d’où vient le son."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/scary-easter-eggs/"
+   ],
+   "novo": 1,
+   "h": [
+    "Ninguém ataca você.",
+    "Nobody attacks you.",
+    "Personne ne vous attaque."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-scary-easter-eggs-player-cane-a0f048dd.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/scary-easter-eggs/"
+  },
+  {
+   "id": "bonecas",
+   "tipo": "fantasma",
+   "p": [
+    [
+     72.3,
+     44.17
+    ]
+   ],
+   "n": [
+    "Bonecas que seguem você",
+    "The dolls that follow you",
+    "Les poupées qui vous suivent"
+   ],
+   "l": [
+    "Armazém Vice Noveltease, Decor District",
+    "Vice Noveltease warehouse, Decor District",
+    "Entrepôt Vice Noveltease, Decor District"
+   ],
+   "q": [
+    "De noite",
+    "At night",
+    "La nuit"
+   ],
+   "c": [
+    [
+     "Com Jason, passe por baixo da porta de aço meio aberta.",
+     "As Jason, duck under the half-open shutter.",
+     "Avec Jason, passez sous le rideau métallique entrouvert."
+    ],
+    [
+     "Ande entre as caixas: as bonecas começam a se mexer e agarram você.",
+     "Walk between the crates: the dolls start to move and grab you.",
+     "Marchez entre les caisses : les poupées bougent et vous attrapent."
+    ],
+    [
+     "Empurre todas e pegue a carta na mesa, perto da saída.",
+     "Push them off and take the card on the desk near the exit.",
+     "Repoussez-les et prenez la carte sur le bureau près de la sortie."
+    ]
+   ],
+   "f": [
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://gtaplaybook.com/gta6/answers/easter-eggs/"
+   ],
+   "novo": 1,
+   "r": [
+    "Uma carta colecionável.",
+    "A collectible card.",
+    "Une carte à collectionner."
+   ],
+   "dv": [
+    "Uma fonte diz que só funciona à noite e com Jason; outra diz a qualquer hora.",
+    "One source says it only works at night and as Jason; another says any time.",
+    "Une source dit que ça ne marche que la nuit et avec Jason ; une autre, à toute heure."
+   ],
+   "foto": "https://files.vgtimes.com/posts/2026-12/thumbs/1796830649_017.webp",
+   "pag": "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+  },
+  {
+   "id": "kraken",
+   "tipo": "mito",
+   "p": [
+    [
+     80.17,
+     65.96
+    ]
+   ],
+   "n": [
+    "Kraken no fundo do mar",
+    "The kraken on the seabed",
+    "Le kraken au fond de la mer"
+   ],
+   "l": [
+    "Mar a sudeste de Gloriana Key",
+    "Open sea south-east of Gloriana Key",
+    "Au large, au sud-est de Gloriana Key"
+   ],
+   "q": [
+    "Com equipamento de mergulho",
+    "With scuba gear",
+    "Avec un équipement de plongée"
+   ],
+   "c": [
+    [
+     "Pegue um barco com equipamento de mergulho e pare em cima do pino.",
+     "Take a boat with scuba gear and stop above the pin.",
+     "Prenez un bateau avec équipement de plongée et arrêtez-vous au-dessus du repère."
+    ],
+    [
+     "Desça: um navio afundado está preso em tentáculos gigantes.",
+     "Dive down: a sunken ship is wrapped in giant tentacles.",
+     "Descendez : une épave est prise dans des tentacules géants."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/easter-eggs/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "h": [
+    "Ele não se mexe, mas há tubarões por perto.",
+    "It does not move, but there are sharks around.",
+    "Il ne bouge pas, mais des requins rôdent."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-easter-eggs-player-kraken-wreck-b3cee60d.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/easter-eggs/"
+  },
+  {
+   "id": "leviata",
+   "tipo": "mito",
+   "p": [
+    [
+     25.28,
+     67.28
+    ]
+   ],
+   "n": [
+    "Esqueleto do Leviatã",
+    "The Leviathan skeleton",
+    "Le squelette du Léviathan"
+   ],
+   "l": [
+    "Mar a oeste de Bobcat Key",
+    "Sea west of Bobcat Key",
+    "Mer à l’ouest de Bobcat Key"
+   ],
+   "q": [
+    "Com equipamento de mergulho",
+    "With scuba gear",
+    "Avec un équipement de plongée"
+   ],
+   "c": [
+    [
+     "Pare o barco em cima do pino e mergulhe.",
+     "Stop the boat above the pin and dive.",
+     "Arrêtez le bateau au-dessus du repère et plongez."
+    ],
+    [
+     "Nade para dentro pela boca e saia entre as costelas.",
+     "Swim in through the mouth and out between the ribs.",
+     "Entrez par la gueule et ressortez entre les côtes."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/sea-monster/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "h": [
+    "De noite, as plantas em volta brilham em laranja.",
+    "At night the plants around it glow orange.",
+    "La nuit, les plantes autour brillent en orange."
+   ],
+   "r": [
+    "Conta como descoberta submarina.",
+    "It counts as an underwater discovery.",
+    "Cela compte comme découverte sous-marine."
+   ],
+   "foto": "https://files.vgtimes.com/posts/2026-12/thumbs/1796830766_123.webp",
+   "pag": "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+  },
+  {
+   "id": "sereio",
+   "tipo": "curioso",
+   "p": [
+    [
+     48.1,
+     79.76
+    ]
+   ],
+   "n": [
+    "Tritão influencer",
+    "The merman influencer",
+    "L’influenceur homme-sirène"
+   ],
+   "l": [
+    "Ilhota de areia nas Shoeless Keys",
+    "Small sandy island in the Shoeless Keys",
+    "Îlot de sable des Shoeless Keys"
+   ],
+   "q": [
+    "De dia",
+    "By day",
+    "Le jour"
+   ],
+   "c": [
+    [
+     "Vá de barco até a ilhota onde ele grava um vídeo.",
+     "Take a boat to the little island where he films himself.",
+     "Allez en bateau sur l’îlot où il se filme."
+    ],
+    [
+     "Aceite ajudar, pegue o borrifador e molhe a cauda dele.",
+     "Agree to help, take the spray bottle and wet his tail.",
+     "Acceptez d’aider, prenez le vaporisateur et mouillez sa queue."
+    ]
+   ],
+   "f": [
+    "https://beebom.com/gta-6-easter-eggs/",
+    "https://gtaplaybook.com/gta6/answers/easter-eggs/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "r": [
+    "Foco +3% para sempre.",
+    "Focus +3% for good.",
+    "Concentration +3 % pour toujours."
+   ],
+   "foto": "https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Merman-easter-egg.jpg",
+   "pag": "https://beebom.com/gta-6-easter-eggs/"
+  },
+  {
+   "id": "caverna",
+   "tipo": "cultura",
+   "p": [
+    [
+     39.86,
+     28.66
+    ]
+   ],
+   "n": [
+    "Caverna de Stranger Things",
+    "The Stranger Things cave",
+    "La grotte de Stranger Things"
+   ],
+   "l": [
+    "Fenda na rocha em frente ao túnel do trem, Manifest Canyon",
+    "Crack in the rock opposite the railway tunnel, Manifest Canyon",
+    "Fissure dans la roche face au tunnel ferroviaire, Manifest Canyon"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Leve uma lanterna e entre pela fenda estreita.",
+     "Bring a flashlight and go in through the narrow crack.",
+     "Prenez une lampe et entrez par la fissure étroite."
+    ],
+    [
+     "Siga até o acampamento no fundo: riscos na parede, fogueira e uma bicicleta vermelha.",
+     "Go on to the camp at the back: tally marks on the wall, a fire and a red bike.",
+     "Avancez jusqu’au campement : des traits au mur, un feu et un vélo rouge."
+    ]
+   ],
+   "f": [
+    "https://www.gfinityesports.com/article/best-gta-6-easter-eggs-hidden-secrets",
+    "https://gtaplaybook.com/gta6/answers/easter-eggs/"
+   ],
+   "novo": 1,
+   "r": [
+    "Uma carta colecionável perto da caixa azul.",
+    "A collectible card by the blue crate.",
+    "Une carte à collectionner près de la caisse bleue."
+   ],
+   "foto": "https://gdm-universal-media.b-cdn.net/gfinityesports/6b31c8a8-852b6f5c-stranger-things-cave-gta-7.webp?width=1200",
+   "pag": "https://www.gfinityesports.com/article/best-gta-6-easter-eggs-hidden-secrets"
+  },
+  {
+   "id": "pintada",
+   "tipo": "cultura",
+   "p": [
+    [
+     71.27,
+     44.12
+    ]
+   ],
+   "n": [
+    "Rua pintada na parede",
+    "The painted road",
+    "La route peinte sur le mur"
+   ],
+   "l": [
+    "SW 4th St, embaixo da rodovia, Decor District",
+    "SW 4th St, under the freeway, Decor District",
+    "SW 4th St, sous l’autoroute, Decor District"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Siga a rua embaixo da rodovia e chegue devagar: o resto dela é só uma pintura no muro.",
+     "Follow the street under the freeway and slow down: the rest of it is just painted on a wall.",
+     "Suivez la rue sous l’autoroute et ralentissez : la suite n’est qu’une peinture sur un mur."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/easter-eggs/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "h": [
+    "É uma piada dos desenhos Looney Tunes.",
+    "It is a joke from the Looney Tunes cartoons.",
+    "C’est une blague des dessins animés Looney Tunes."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-easter-eggs-player-painted-road-4178ebec.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/easter-eggs/"
+  },
+  {
+   "id": "abacaxi",
+   "tipo": "cultura",
+   "p": [
+    [
+     58.02,
+     66.64
+    ]
+   ],
+   "n": [
+    "Abacaxi do Bob Esponja",
+    "SpongeBob’s pineapple",
+    "L’ananas de Bob l’éponge"
+   ],
+   "l": [
+    "Ponto de ônibus na Cicada Ave, ao norte de Hamlet",
+    "Bus stop on Cicada Ave, north of Hamlet",
+    "Arrêt de bus sur Cicada Ave, au nord de Hamlet"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Ache o ponto de ônibus em forma de abacaxi e sente lá dentro.",
+     "Find the pineapple-shaped bus stop and sit inside.",
+     "Trouvez l’arrêt de bus en forme d’ananas et asseyez-vous dedans."
+    ]
+   ],
+   "f": [
+    "https://beebom.com/gta-6-easter-eggs/",
+    "https://gtaplaybook.com/gta6/answers/easter-eggs/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "foto": "https://static.beebom.com/wp-content/uploads/2026/11/spongebob-house-gta6.jpg",
+   "pag": "https://beebom.com/gta-6-easter-eggs/"
+  },
+  {
+   "id": "domestobot",
+   "tipo": "cultura",
+   "p": [
+    [
+     62.22,
+     52.24
+    ]
+   ],
+   "n": [
+    "Domestobot, o robô mordomo",
+    "Domestobot, the robot butler",
+    "Domestobot, le robot majordome"
+   ],
+   "l": [
+    "Oficina Levelheaded Co., Balsero",
+    "Levelheaded Co. machine shop, Balsero",
+    "Atelier Levelheaded Co., Balsero"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Nos fundos do prédio, arrombe a porta cinza e atravesse a oficina.",
+     "At the back of the building, break open the grey door and cross the workshop.",
+     "À l’arrière du bâtiment, forcez la porte grise et traversez l’atelier."
+    ],
+    [
+     "Guarde a arma, olhe para o robô e mostre o dedo do meio: o peito dele abre.",
+     "Put your gun away, look at the robot and give him the finger: his chest opens.",
+     "Rangez votre arme, regardez le robot et faites-lui un doigt d’honneur : sa poitrine s’ouvre."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/domestobot/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "r": [
+    "Um relógio Crowex Submerge, dinheiro marcado e cocaína.",
+    "A Crowex Submerge watch, marked bills and cocaine.",
+    "Une montre Crowex Submerge, des billets marqués et de la cocaïne."
+   ],
+   "dv": [
+    "Uma fonte chama o bairro de Salton, não Balsero.",
+    "One source calls the district Salton, not Balsero.",
+    "Une source appelle le quartier Salton, pas Balsero."
+   ]
+  },
+  {
+   "id": "baleia",
+   "tipo": "curioso",
+   "p": [
+    [
+     26.78,
+     46.82
+    ]
+   ],
+   "n": [
+    "Baleia que explode",
+    "The exploding whale",
+    "La baleine qui explose"
+   ],
+   "l": [
+    "Praia a sudoeste do Gellhorn Raceway",
+    "Beach south-west of Gellhorn Raceway",
+    "Plage au sud-ouest du Gellhorn Raceway"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Chegue perto da barriga da baleia morta e ela estoura.",
+     "Walk up to the dead whale’s belly and it bursts.",
+     "Approchez-vous du ventre de la baleine morte et elle explose."
+    ],
+    [
+     "Procure na areia em volta.",
+     "Search the sand around it.",
+     "Fouillez le sable autour."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/easter-eggs/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "r": [
+    "Drogas para vender e, às vezes, um meteorito.",
+    "Drugs to sell and sometimes a meteorite.",
+    "De la drogue à vendre et parfois une météorite."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-easter-eggs-player-exploding-whale-ca70156c.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/easter-eggs/"
+  },
+  {
+   "id": "nave",
+   "tipo": "mito",
+   "p": [
+    [
+     52.85,
+     34.48
+    ]
+   ],
+   "n": [
+    "Casa da nave espacial",
+    "The Spaceship House",
+    "La maison à la navette spatiale"
+   ],
+   "l": [
+    "Cedar St, Ambrosia",
+    "Cedar St, Ambrosia",
+    "Cedar St, Ambrosia"
+   ],
+   "q": [
+    "De noite, depois das 2h",
+    "At night, after 02:00",
+    "La nuit, après 2 h"
+   ],
+   "c": [
+    [
+     "Suba no telhado pela escada dos fundos.",
+     "Climb to the roof by the ladder at the back.",
+     "Montez sur le toit par l’échelle de derrière."
+    ],
+    [
+     "Sente na cadeira e espere: a luz da rua apaga e um óvni passa.",
+     "Sit on the chair and wait: the street lights go out and a UFO flies by.",
+     "Asseyez-vous sur la chaise et attendez : la rue s’éteint et un ovni passe."
+    ]
+   ],
+   "f": [
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://gtaplaybook.com/gta6/answers/easter-eggs/"
+   ],
+   "novo": 1,
+   "h": [
+    "No quintal há um buldogue com roupa de astronauta.",
+    "There is a bulldog in a space suit in the yard.",
+    "Dans le jardin, un bouledogue porte une combinaison spatiale."
+   ],
+   "r": [
+    "Uma carta colecionável no telhado.",
+    "A collectible card on the roof.",
+    "Une carte à collectionner sur le toit."
+   ],
+   "foto": "https://files.vgtimes.com/posts/2026-12/thumbs/1796830612_004.webp",
+   "pag": "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+  },
+  {
+   "id": "hulk",
+   "tipo": "mito",
+   "p": [
+    [
+     47.75,
+     34.64
+    ],
+    [
+     39.03,
+     37.17
+    ]
+   ],
+   "n": [
+    "Hulk vermelho",
+    "The Red Hulk",
+    "Le Hulk rouge"
+   ],
+   "l": [
+    "McKittrick Farm, Kelly County",
+    "McKittrick Farm, Kelly County",
+    "McKittrick Farm, Kelly County"
+   ],
+   "q": [
+    "Começa no Capítulo 2 e termina no Capítulo 3",
+    "Starts in Chapter 2, ends in Chapter 3",
+    "Commence au chapitre 2, finit au chapitre 3"
+   ],
+   "c": [
+    [
+     "Leia o anúncio de piloto na parede do Starlet Motel (segundo pino) e pulverize a plantação de Kyle.",
+     "Read the pilot wanted flyer at the Starlet Motel (second pin) and dust Kyle’s crops.",
+     "Lisez l’annonce de pilote au Starlet Motel (deuxième repère) et traitez les champs de Kyle."
+    ],
+    [
+     "Busque os produtos químicos e coma o morango gigante.",
+     "Fetch the chemicals and eat the giant strawberry.",
+     "Rapportez les produits chimiques et mangez la fraise géante."
+    ],
+    [
+     "Atenda à mensagem estranha dele e escolha: enfrentar ou poupar o Kyle transformado.",
+     "Answer his strange text and choose: fight the mutated Kyle or spare him.",
+     "Répondez à son étrange message et choisissez : combattre Kyle transformé ou l’épargner."
+    ]
+   ],
+   "f": [
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://gtaplaybook.com/gta6/answers/kyle/",
+    "https://beebom.com/gta-6-easter-eggs/"
+   ],
+   "novo": 1,
+   "r": [
+    "Mais fôlego para sempre com o morango, e $5.000 se enfrentar Kyle.",
+    "More stamina for good from the strawberry, and $5,000 if you fight Kyle.",
+    "Plus d’endurance pour toujours avec la fraise, et 5 000 $ si vous combattez Kyle."
+   ],
+   "foto": "https://files.vgtimes.com/posts/2026-12/thumbs/1796830704_052.webp",
+   "pag": "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+  },
+  {
+   "id": "cachorro",
+   "tipo": "curioso",
+   "p": [
+    [
+     55.84,
+     79.5
+    ]
+   ],
+   "n": [
+    "Cachorro no jet ski",
+    "The dog on a jet ski",
+    "Le chien en jet-ski"
+   ],
+   "l": [
+    "Mar aberto, por exemplo Gambit Bay",
+    "Open water, for example Gambit Bay",
+    "En pleine mer, par exemple à Gambit Bay"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Pule do barco em mar aberto e nade até um cachorro de óculos aparecer de jet ski.",
+     "Jump off your boat in open water and swim until a dog in goggles shows up on a jet ski.",
+     "Sautez du bateau en pleine mer et nagez jusqu’à ce qu’un chien à lunettes arrive en jet-ski."
+    ],
+    [
+     "Cumprimente o cachorro e fique na garupa até ele parar.",
+     "Greet the dog and stay on until he stops.",
+     "Saluez le chien et restez derrière lui jusqu’à l’arrêt."
+    ],
+    [
+     "Na ilha dos cachorros, espere um deles trazer uma carteira.",
+     "On the dogs’ island, wait for one of them to bring you a wallet.",
+     "Sur l’île aux chiens, attendez que l’un d’eux vous apporte un portefeuille."
+    ]
+   ],
+   "f": [
+    "https://beebom.com/gta-6-easter-eggs/",
+    "https://gtaplaybook.com/gta6/guides/jet-skis-and-kayaks/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+   ],
+   "novo": 1,
+   "h": [
+    "O pino é só um exemplo: vale qualquer mar aberto.",
+    "The pin is only an example: any open water works.",
+    "Le repère n’est qu’un exemple : toute pleine mer convient."
+   ],
+   "r": [
+    "Cerca de $1.200.",
+    "About $1,200.",
+    "Environ 1 200 $."
+   ],
+   "foto": "https://static.beebom.com/wp-content/uploads/2026/11/Jet-Ski-Dog-in-GTA-6.jpg",
+   "pag": "https://beebom.com/gta-6-easter-eggs/"
+  },
+  {
+   "id": "frampton",
+   "tipo": "misterio",
+   "p": [
+    [
+     61.9,
+     13.21
+    ]
+   ],
+   "n": [
+    "Seu próprio corpo no bunker",
+    "Your own body in the bunker",
+    "Votre propre corps dans le bunker"
+   ],
+   "l": [
+    "Frampton Islands, Lummox County",
+    "Frampton Islands, Lummox County",
+    "Frampton Islands, Lummox County"
+   ],
+   "q": [
+    "Depois da missão The Final Flush",
+    "After the mission The Final Flush",
+    "Après la mission The Final Flush"
+   ],
+   "c": [
+    [
+     "Vá de barco ou avião à ilha maior e ache a porta verde num morro, no lado noroeste.",
+     "Go by boat or plane to the biggest island and find the green door in a hill on the north-west side.",
+     "Allez en bateau ou en avion sur la plus grande île et trouvez la porte verte dans une butte, côté nord-ouest."
+    ],
+    [
+     "Abra com o código 3612, ligue a lanterna e desça até o fim.",
+     "Open it with code 3612, turn on your flashlight and go down to the end.",
+     "Ouvrez avec le code 3612, allumez la lampe et descendez jusqu’au bout."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/frampton-islands/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+   ],
+   "novo": 1,
+   "h": [
+    "O código funciona antes da missão, mas só há um corpo lá.",
+    "The code works before the mission, but there is only one body.",
+    "Le code marche avant la mission, mais il n’y a qu’un seul corps."
+   ],
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-frampton-islands-player-door-f08e501e.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/frampton-islands/"
+  },
+  {
+   "id": "sanandreas",
+   "tipo": "cultura",
+   "p": [
+    [
+     63.75,
+     39.67
+    ]
+   ],
+   "n": [
+    "Casa de San Andreas",
+    "The San Andreas house",
+    "La maison de San Andreas"
+   ],
+   "l": [
+    "Grace Ave, Belville, Leonard County",
+    "Grace Ave, Belville, Leonard County",
+    "Grace Ave, Belville, Leonard County"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Ache a casa creme à venda e levante o portão da garagem.",
+     "Find the cream house for sale and lift the garage door.",
+     "Trouvez la maison crème à vendre et levez la porte du garage."
+    ],
+    [
+     "Leia o mural: alguém descobriu que vive dentro de um jogo.",
+     "Read the wall: someone found out they live inside a game.",
+     "Lisez le mur : quelqu’un a compris qu’il vit dans un jeu."
+    ]
+   ],
+   "f": [
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://gtaplaybook.com/gta6/answers/secret-houses/",
+    "https://beebom.com/gta-6-easter-eggs/"
+   ],
+   "novo": 1,
+   "r": [
+    "Uma carta colecionável.",
+    "A collectible card.",
+    "Une carte à collectionner."
+   ],
+   "foto": "https://files.vgtimes.com/posts/2026-12/thumbs/1796830661_036.webp",
+   "pag": "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html"
+  },
+  {
+   "id": "dexter",
+   "tipo": "cultura",
+   "p": [
+    [
+     82.76,
+     43.38
+    ],
+    [
+     82.27,
+     43.34
+    ],
+    [
+     55.63,
+     84.74
+    ],
+    [
+     63.32,
+     39.85
+    ]
+   ],
+   "n": [
+    "Os lugares de Dexter",
+    "The Dexter spots",
+    "Les lieux de Dexter"
+   ],
+   "l": [
+    "Washington Island, Key Lento e Belville",
+    "Washington Island, Key Lento and Belville",
+    "Washington Island, Key Lento et Belville"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Nos Trinity Apartments, suba ao telhado: o kit dele está num canto.",
+     "At the Trinity Apartments, climb to the roof: his kit is in a corner.",
+     "Aux Trinity Apartments, montez sur le toit : son matériel est dans un coin."
+    ],
+    [
+     "Atrás do prédio, veja o barco branco igual ao da série.",
+     "Behind the building, see the white boat just like the one in the show.",
+     "Derrière l’immeuble, voyez le bateau blanc identique à celui de la série."
+    ],
+    [
+     "Em Key Lento, force a garagem da casa na Surfside Drive: é a sala coberta de plástico.",
+     "In Key Lento, force the garage of the house on Surfside Drive: it is the room covered in plastic.",
+     "À Key Lento, forcez le garage de la maison sur Surfside Drive : c’est la pièce couverte de plastique."
+    ],
+    [
+     "Em Belville, entre pelos fundos na casa amarela cheia de partes de bonecos.",
+     "In Belville, go in the back door of the yellow house full of doll parts.",
+     "À Belville, entrez par l’arrière dans la maison jaune pleine de morceaux de mannequins."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/dexter/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://beebom.com/gta-6-easter-eggs/"
+   ],
+   "novo": 1,
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-dexter-player-kill-room-80aa8be3.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/dexter/"
+  },
+  {
+   "id": "zorb",
+   "tipo": "curioso",
+   "p": [
+    [
+     55.72,
+     23.11
+    ]
+   ],
+   "n": [
+    "Bola gigante no rio",
+    "The giant zorb ball",
+    "La boule géante de la rivière"
+   ],
+   "l": [
+    "Kalaga River, abaixo da represa",
+    "Kalaga River, below the dam",
+    "Kalaga River, en aval du barrage"
+   ],
+   "q": [
+    "A qualquer hora",
+    "Any time",
+    "À toute heure"
+   ],
+   "c": [
+    [
+     "Ache a bola transparente entre as pedras do rio.",
+     "Find the see-through ball between the rocks in the river.",
+     "Trouvez la boule transparente entre les rochers de la rivière."
+    ],
+    [
+     "Ande contra ela para empurrar e fazer rolar.",
+     "Walk into it to push it and make it roll.",
+     "Marchez contre elle pour la pousser et la faire rouler."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/easter-eggs/"
+   ],
+   "novo": 1,
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-easter-eggs-player-zorb-ball-9dc4716a.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/easter-eggs/"
+  },
+  {
+   "id": "scarface",
+   "tipo": "cultura",
+   "p": [
+    [
+     85.9,
+     51.86
+    ],
+    [
+     76.74,
+     53.07
+    ]
+   ],
+   "n": [
+    "Cena de Scarface",
+    "The Scarface scene",
+    "La scène de Scarface"
+   ],
+   "l": [
+    "Sunlite Hotel, Ocean Beach, e marina perto da ponte",
+    "Sunlite Hotel, Ocean Beach, and the marina by the causeway",
+    "Sunlite Hotel, Ocean Beach, et la marina près du pont"
+   ],
+   "q": [
+    "Por volta do meio-dia",
+    "Around midday",
+    "Vers midi"
+   ],
+   "c": [
+    [
+     "No Sunlite, tente abrir o quarto 3C, desça pela outra escada e volte: a porta abre.",
+     "At the Sunlite, try room 3C, go down the other stairs and come back: the door opens.",
+     "Au Sunlite, essayez la chambre 3C, descendez par l’autre escalier et revenez : la porte s’ouvre."
+    ],
+    [
+     "Pegue o saque e a arma Little Friend W-10.",
+     "Grab the loot and the Little Friend W-10.",
+     "Prenez le butin et l’arme Little Friend W-10."
+    ],
+    [
+     "Na marina, procure o carro vermelho com a camisa havaiana no porta-malas.",
+     "At the marina, look for the red car with the Hawaiian shirt in the trunk.",
+     "À la marina, cherchez la voiture rouge avec la chemise hawaïenne dans le coffre."
+    ]
+   ],
+   "f": [
+    "https://gtaplaybook.com/gta6/answers/movie-cars/",
+    "https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html",
+    "https://www.gfinityesports.com/article/best-gta-6-easter-eggs-hidden-secrets"
+   ],
+   "novo": 1,
+   "foto": "https://gtaplaybook.com/wp-content/uploads/2026/12/gtap-frame-beeld-movie-cars-player-albany-cereza-manana-scarface-1-dfdd2588.webp",
+   "pag": "https://gtaplaybook.com/gta6/answers/movie-cars/"
+  },
+  {
    "id": "ovni",
    "tipo": "mito",
    "p": [

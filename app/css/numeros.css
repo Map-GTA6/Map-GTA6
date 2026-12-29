@@ -134,8 +134,8 @@
  .aba-lista:has(~.folha[open]) .lista>.cq-bt{grid-column:1}.aba-lista:has(~.folha[open]) .lista>.doa{grid-column:2}
 }
 @media (min-width:1024px) and (max-width:1249px){
- :is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio):has(~.folha[open]) .topo>*{visibility:visible}
- :is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio):has(~.folha[open]) .abas{grid-auto-columns:80px;translate:-24px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio):has(~.folha[open]) .abas button{gap:6px}
+ :is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .topo>*{visibility:visible}
+ :is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .abas{grid-auto-columns:80px;translate:-24px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .abas button{gap:6px}
 }
 @media (min-width:900px) and (max-width:1023px){
  .aba-lista:has(~.folha[open]) .busca{width:calc(100% - 24px)}.aba-lista:has(~.folha[open]) .filtros{padding-top:52px}.aba-lista:has(~.folha[open]) .painel{top:104px}

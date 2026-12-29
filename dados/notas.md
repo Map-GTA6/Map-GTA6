@@ -51,3 +51,16 @@ App de fãs, não oficial. 299 veículos: 186 carros, 42 motos, 30 outros, 19 ba
 ## Divergências em aberto (25/12/2026)
 - Carta `americas-next-top-hooker--angel-gold`: a área diz Catalan Key, mas o pino do guia (75.1, 47.9) cai onde os veículos citam Catalan Island; as outras cartas de Catalan Key ficam perto de (74, 62). Falta conferir na página.
 - Andares: os guias usam a contagem americana ("third floor" = 2 andares acima da rua). Em francês as cartas dizem "3e niveau"; em português ficou "3º andar".
+
+## Armas lendárias (`armas.json`, 28/12/2026)
+
+- 130 armas. Lista, lugar e pino: GTA Playbook, conferidos com GTA Boss (104) e HeistAtlas (89); divergências em `dv`. Textos com redação nossa, em três idiomas.
+- `st` = dano, precisão, manuseio e alcance, de 0 a 10. Vem do GTA Boss; onde ele não tem a arma, do GTA6 Pocket (alguns valores são os do modelo comum); Monty’s 1922, da tela do jogo. Tacos e facas (9) não têm atributos em nenhuma fonte.
+- `perde`: ao menos um guia avisa que dá para perder.
+- Fotos: GTA6 Pocket, por endereço (`foto` + `-l.webp`), as 130 no mesmo estilo, conferidas uma a uma.
+- Sem pino: Mister Mangrove Laird 350, Furry DW-9, Duval Signature ES9 e Caminos Signature K17.
+
+## Segredos novos (28/12/2026)
+
+- 27 itens com `novo: 1`. Base: GTA Playbook; segunda fonte quando existe (VGTimes, Beebom, Gfinity, The Loadout). Só uma fonte: pássaros, bandeira, boxeador, canavial e zorb.
+- O pino do cachorro no jet ski é só um exemplo de mar aberto. Domestobot está sem foto.
