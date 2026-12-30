@@ -9,8 +9,6 @@
 :is(.precos b,.progresso em,.chip b){line-height:1}
 
 /* ---- ajustes apontados na avaliação visual ---- */
-.lista.filtrando :is(.progresso,.cq-bt,.doa){display:none}
-#progresso>ul{display:none}
 .pt{gap:10px}.pt strong{line-height:1.15}.pt .link{white-space:nowrap}
 .legenda .seg.largo,.aba-mapa .legenda .seg.largo{background:var(--bg)}
 
@@ -29,39 +27,36 @@
 
 .lista .grupo{padding:10px 2px 8px}
 
-.tp{position:absolute;left:6px;top:6px;width:26px;height:26px;border-radius:50%;background:#0d0c1ad9;display:grid;place-items:center}.mini .tp svg{width:16px;height:16px;filter:none;opacity:1}.mini:not(:has(img.ok)) .tp{display:none}
-.item .corpo input{position:absolute;right:-6px;top:-6px;margin:0;width:44px;height:44px;border:0;background:none}
-.item .corpo input::before{content:"";position:absolute;inset:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--linef);background:center/17px no-repeat}
-.item .corpo input:checked::before{box-shadow:none;background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23210a18' stroke-width='3'/%3E%3C/svg%3E")}
-.item .acoes [data-acao=ver]{display:inline-flex;align-items:center;gap:5px}
-.item .acoes [data-acao=ver]::before{content:"";flex:none;width:15px;height:15px;background:var(--accent);-webkit-mask:var(--pin) center/contain no-repeat;mask:var(--pin) center/contain no-repeat;--pin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.200a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400z'/%3E%3C/svg%3E")}
+.item .ck input{appearance:none;cursor:pointer;display:block;margin:0;width:44px;height:44px;border:0;background:none}
+.item .ck input::before{content:"";position:absolute;inset:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--linef);background:center/17px no-repeat}
+.item .ck input:checked::before{box-shadow:none;background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23210a18' stroke-width='3'/%3E%3C/svg%3E")}
 
 /* 3. retorno ao marcar (a regra geral de prefers-reduced-motion já desliga) */
 @keyframes marcou{0%{transform:scale(.6)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
-@keyframes onda-veiculo{from{box-shadow:0 0 0 0 #f976b0b0}to{box-shadow:0 0 0 16px #f976b000}}
-@keyframes brilho-linha{from{background-color:#5b2c50}}
+@keyframes onda-veiculo{from{box-shadow:0 0 0 0 #ff86b5b0}to{box-shadow:0 0 0 16px #ff86b500}}
+@keyframes brilho-linha{from{background-color:#452634}}
 .item.agora{animation:brilho-linha .7s ease-out}
 .item.agora .corpo input::before{animation:marcou .38s cubic-bezier(.2,1.4,.4,1),onda-veiculo .6s ease-out}
 
 /* 4. ficha: foto de ponta a ponta; a foto fica nos 85% de cima e o nome já cai na parte escura */
 .folha:has(.heroi) .folha-topo{position:absolute;left:0;right:0;top:0;z-index:3;min-height:60px;transition:background .18s}
-.folha:has(.heroi) :is(.xis,#folha-volta){background:#0d0c1acc;border:0;border-radius:999px;color:var(--text);margin-top:8px}
+.folha:has(.heroi) :is(.xis,#folha-volta){background:#0b0b0fcc;border:0;border-radius:999px;color:var(--text);margin-top:8px}
 .folha:has(.heroi) .xis{width:44px;height:44px;margin-right:6px}
-.folha:has(.heroi) .alca{background:#fff;box-shadow:0 0 0 1px #0d0c1a66}
+.folha:has(.heroi) .alca{background:#fff;box-shadow:0 0 0 1px #0b0b0f66}
 .folha:has(.heroi).rolada .folha-topo{background:var(--surface);box-shadow:0 1px 0 #ffffff12}
 .heroi{position:relative;margin:0 -16px}
 .heroi .foto{margin:0}.heroi .quadro{border-radius:0;aspect-ratio:4/3;max-height:42dvh;width:100%;background:none}
 .heroi .quadro img{height:85%}
-.heroi .quadro::after{content:"";position:absolute;inset:auto 0 0;height:48%;background:linear-gradient(#1a182b00,#1a182be0 52%,var(--surface) 70%)}
+.heroi .quadro::after{content:"";position:absolute;inset:auto 0 0;height:48%;background:linear-gradient(#17171d00,#17171de0 52%,var(--surface) 70%)}
 .heroi .semfoto{left:16px;right:auto;bottom:72px;z-index:1;border-radius:999px;padding:0 10px;font-size:12px;line-height:24px}
 .heroi .credito{position:absolute;left:16px;right:64px;top:12px;padding:0;z-index:4;pointer-events:none}.heroi .credito>*{pointer-events:auto}
-.heroi .credito :is(.verfoto,.refoto){display:inline-block;min-height:0;background:#0d0c1acc;color:var(--text);border-radius:999px;padding:4px 10px;margin:0 6px 6px 0;font-size:12px;font-weight:500;line-height:18px;text-decoration:none;position:relative}.heroi .credito .verfoto::after{content:"";position:absolute;inset:-9px 0}
-.heroi .credito .refoto{min-height:44px;background:none;padding:0 2px;margin:-9px 0 0;text-shadow:0 0 6px #0d0c1a;text-decoration:underline}
+.heroi .credito :is(.verfoto,.refoto){display:inline-block;min-height:0;background:#0b0b0fcc;color:var(--text);border-radius:999px;padding:4px 10px;margin:0 6px 6px 0;font-size:12px;font-weight:500;line-height:18px;text-decoration:none;position:relative}.heroi .credito .verfoto::after{content:"";position:absolute;inset:-9px 0}
+.heroi .credito .refoto{min-height:44px;background:none;padding:0 2px;margin:-9px 0 0;text-shadow:0 0 6px #0b0b0f;text-decoration:underline}
 .folha:has(#folha-volta:not([hidden])) .heroi .credito{left:116px;top:20px}
 .heroi-t{position:relative;z-index:1;margin-top:-60px;padding:0 16px}
-.heroi-t h2{font-size:30px;line-height:1.08;letter-spacing:-.035em;font-weight:800;color:var(--text);text-shadow:0 1px 12px #0d0c1acc;overflow-wrap:anywhere}
+.heroi-t h2{font-size:30px;line-height:1.08;letter-spacing:-.035em;font-weight:800;color:var(--text);text-shadow:0 1px 12px #0b0b0fcc;overflow-wrap:anywhere}
 .heroi-t .sub{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:6px 0 0;font-size:14px}.heroi-t .sub .ic{width:18px;height:18px}
-.bt.grande.feito{background:#f976b024;color:var(--accent)}
+.bt.grande.feito{background:#ff86b524;color:var(--accent)}
 .folha-c .heroi~h3{font-size:15px;margin-top:22px}.folha-c .heroi~.minhafoto{margin-top:22px}
 .folha-c .heroi~h3:has(+p.ni),.folha-c .heroi~h3:has(+p>.ni:only-child){float:left;clear:both;margin-top:18px}.folha-c .heroi~h3+p.ni,.folha-c .heroi~h3+p:has(>.ni:only-child){text-align:right;padding-top:18px;color:var(--muted)}
 @media (max-width:359px){.heroi-t h2{font-size:26px}}
@@ -101,13 +96,13 @@
  .chip>span:not(.cn){grid-area:i;justify-self:end}.chip>b{grid-area:n;justify-self:start;padding:0}.chip>.cn{grid-area:t;justify-self:center;font-size:12px;line-height:1.2;white-space:nowrap}
  .chip:first-child>b{grid-column:1/-1;justify-self:center}
  .chip progress{display:block;grid-area:p;height:3px;align-self:end}
- .chip[aria-pressed=true] progress{color:var(--bg);background:#0d0c1a33}.chip[aria-pressed=true] progress::-webkit-progress-bar{background:none}
+ .chip[aria-pressed=true] progress{color:var(--bg);background:#0b0b0f33}.chip[aria-pressed=true] progress::-webkit-progress-bar{background:none}
  /* 3. coluna do mapa: grade alinhada, e o primeiro veículo cabe na tela */
  .aba-mapa .chips{grid-template-columns:repeat(4,minmax(0,1fr))}.aba-mapa .chip:first-child{grid-column:span 2}
  /* versão instalada: baixar fotos fica em Sobre; aqui só aparece enquanto baixa */
  #progresso>[data-fotos-off]:not(:has(progress)){display:none}
  .aba-mapa #progresso>.link[aria-pressed=false]{display:none}.aba-mapa #progresso{padding-bottom:16px}
- /* 4. Lista: busca e filtros na mesma linha; progresso, conquistas e apoio lado a lado, na mesma ordem */
+ /* 4. Lista: busca e filtros na mesma linha */
  .aba-lista#app{grid-template:"topo" auto "aviso" auto "filtros" auto "corpo" minmax(0,1fr)/minmax(0,1fr)}
  .aba-lista .filtros{width:min(calc(var(--larg) + 24px),100%);reading-flow:grid-order}
  .aba-lista .linha2{order:-1;justify-content:flex-end}
@@ -117,8 +112,7 @@
  .aba-lista .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-content:start}
  .aba-lista .lista{grid-template-columns:repeat(3,minmax(0,1fr))}
  .aba-lista .lista>*{grid-column:1/-1;margin-inline:0;width:100%}
- .aba-lista #progresso{grid-column:1;padding-block:6px 8px}.aba-lista #progresso>ul{display:none}.aba-lista #progresso>.link{min-height:28px}
- .aba-lista .lista>.cq-bt{grid-column:2}.aba-lista .lista>.doa{grid-column:3}
+ .aba-lista #progresso>.link{min-height:28px}
  .aba-lista .lista .itens{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
  .pt strong,.cq-topo strong{font-size:26px}:is(.aba-mapa,.aba-lista) .pt strong{font-size:20px}
  /* 5. o item cuja ficha está aberta ao lado (app.js põe --aberto nele) */
@@ -130,8 +124,7 @@
 @media (min-width:1440px){#app{--larg:1400px}}
 /* com a ficha ao lado, em janelas médias */
 @media (min-width:900px) and (max-width:1349px){
- .aba-lista:has(~.folha[open]) .lista{grid-template-columns:repeat(2,minmax(0,1fr))}.aba-lista:has(~.folha[open]) #progresso{grid-column:1/-1}
- .aba-lista:has(~.folha[open]) .lista>.cq-bt{grid-column:1}.aba-lista:has(~.folha[open]) .lista>.doa{grid-column:2}
+ .aba-lista:has(~.folha[open]) .lista{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:1024px) and (max-width:1249px){
  :is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .topo>*{visibility:visible}
@@ -141,13 +134,12 @@
  .aba-lista:has(~.folha[open]) .busca{width:calc(100% - 24px)}.aba-lista:has(~.folha[open]) .filtros{padding-top:52px}.aba-lista:has(~.folha[open]) .painel{top:104px}
  .aba-lista:has(~.folha[open]) .linha2{justify-content:flex-start}
  .aba-lista:has(~.folha[open]) .chips{grid-template-columns:repeat(4,minmax(0,1fr))}.aba-lista:has(~.folha[open]) .chip:first-child{grid-column:span 2}
- .aba-lista:has(~.folha[open])>.lista>:is(.cq-bt,.doa){grid-column:1/-1}
 }
 /* 7. resposta ao mouse (nunca no toque) */
 @media (hover:hover){
  :is(.bt,.chip,.seg button,.abas button,.lingua,.prog-topo,.cq-bt,.faixa,select,.busca input){transition:background-color .15s,color .15s}
  .chip:not([aria-pressed=true],:disabled):hover,:is(.lingua,#b-sobre,.prog-topo,.cq-bt,select,.busca input):hover{background-color:var(--surface-2)}
- .bt:not(.on,.forte,.perigo,.feito,#b-sobre):hover{background-color:#3a3655}
+ .bt:not(.on,.forte,.perigo,.feito,#b-sobre):hover{background-color:#2c2c36}
  :is(.abas,.seg) button:not([aria-current],[aria-pressed=true]):hover{color:var(--text)}
  .bt.forte:hover,.doa:hover b{filter:brightness(1.08)}.link:not(:disabled):hover,.verfoto:hover{text-decoration:underline}
 }
@@ -176,7 +168,7 @@
 .envia svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.envia .nota{color:var(--ok)}
 /* lista: a linha que acaba de entrar só é calculada perto da tela, até o app marcá-la como real (app.js);
    quem não conhece a regra calcula todas. A tocada ou com foco sai antes: a regra cortaria a onda e o contorno */
-#linhas .item{content-visibility:auto;contain-intrinsic-height:auto 168px}
+#linhas .item{content-visibility:auto;contain-intrinsic-height:auto 134px}
 #linhas .item:is(.real,.agora,:focus-within){content-visibility:visible}
 /* Safari antigo: sem color-mix (antes do 16.2) os fundos das cartas sumiam; sem dvh (antes do 15.4) a ficha perdia a altura */
 @supports not (height:1dvh){
@@ -198,13 +190,7 @@
 #progresso .pg small{font:600 13px/1.2 var(--font);letter-spacing:0;color:var(--muted)}#progresso .pg span{line-height:1.1;white-space:nowrap}
 /* computador, aba Mapa: progresso e conquistas lado a lado, e a lista começa mais alto */
 @media (min-width:900px){
- .aba-mapa .lista:not(.filtrando){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;align-content:start}
  .aba-lista #progresso .pt{margin-bottom:5px}
- .aba-mapa .lista>*{grid-column:1/-1;min-width:0}
- .aba-mapa .lista:not(.filtrando)>#progresso{grid-column:1;display:grid;align-content:center;gap:7px;padding:10px 14px 10px 0}.aba-mapa #progresso .pt{min-height:0}.aba-mapa #progresso .pt .link{display:none}
- .aba-mapa .lista:not(.filtrando)>.cq-bt{grid-column:2;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 10px;align-content:center;padding:10px 12px}
- .aba-mapa .cq-bt .cq-m{grid-row:1/3;width:40px;height:40px}.aba-mapa .cq-bt .cq-tx b{font-size:13px;font-weight:600;color:var(--muted);line-height:1.2}.aba-mapa .cq-bt .cq-tx small{display:none}.aba-mapa .cq-bt .cq-n{grid-column:2;line-height:1.1}
- .aba-mapa .lista:not(.filtrando):has(>#progresso>[data-fotos-off]>progress,>#progresso>.link[aria-pressed=true])>:is(#progresso,.cq-bt){grid-column:1/-1}
 }
 /* painel de filtros: título e × sempre à vista ao rolar */
 .painel{padding-top:0;scroll-padding-top:56px}.painel .pcab{position:sticky;top:0;z-index:1;margin:0 -14px;padding:4px 4px 0 14px;background:var(--surface)}
@@ -230,8 +216,8 @@ img[data-foto]:not(.ja){transition:opacity .2s}
  :is([aria-pressed=true]:not(.ct-ok),.abas [aria-current],.op:has(input[type=radio]:checked)) :is(span,b,svg){background:none!important;color:HighlightText!important}
  .abas [aria-current] svg{stroke:currentColor}.seg button[aria-pressed=true]::before{display:none}
  .gcaps [aria-pressed=true]{outline-color:CanvasText}
- :is(.item .corpo,.gi) input::before{border:2px solid ButtonText}
- :is(.item .corpo,.gi) input:checked::before,.op input[type=checkbox]:checked,.ct-ok[aria-pressed=true] span{forced-color-adjust:none;border-color:ButtonText}
+ :is(.item .ck,.gi) input::before{border:2px solid ButtonText}
+ :is(.item .ck,.gi) input:checked::before,.op input[type=checkbox]:checked,.ct-ok[aria-pressed=true] span{forced-color-adjust:none;border-color:ButtonText}
  .toast,.medalha button,.ctrl,.folha,.aviso{border:1px solid ButtonText}
  /* desenhos com cor própria */
  .tela,.lg,.fig-q,.ct-cor,.gcaps i,progress{forced-color-adjust:none}
@@ -261,7 +247,7 @@ img[data-foto]:not(.ja){transition:opacity .2s}
 }
 /* ==== favoritos ==== */
 .fav{position:absolute;right:-4px;top:-4px;width:44px;height:44px;display:grid;place-items:center;z-index:1}
-.fav svg{width:28px;height:28px;padding:5px;border-radius:50%;background:#0d0c1ad9;fill:none;stroke:#fff;stroke-width:1.9;stroke-linejoin:round}
+.fav svg{width:28px;height:28px;padding:5px;border-radius:50%;background:#0b0b0fd9;fill:none;stroke:#fff;stroke-width:1.9;stroke-linejoin:round}
 .fav[aria-pressed=true] svg,.fav-f.on svg{fill:var(--maybe);stroke:var(--maybe)}
 .envia .fav-f{margin-right:14px}.envia .fav-f.on{color:var(--text)}.envia{flex-wrap:wrap}
 .chip-fav .est{display:grid}.chip-fav svg{width:18px;height:18px;fill:var(--maybe);stroke:var(--maybe);stroke-width:1.9;stroke-linejoin:round}
@@ -274,4 +260,4 @@ img[data-foto]:not(.ja){transition:opacity .2s}
 }
 @media (forced-colors:active){.fav svg,.chip-fav svg{forced-color-adjust:none}}
 .pf svg,.lg-fav svg{width:14px;height:14px;fill:var(--maybe);stroke:var(--maybe);stroke-width:1.5;stroke-linejoin:round}
-.lg-fav{border-color:transparent;background:#0d0c1a}
+.lg-fav{border-color:transparent;background:#0b0b0f}

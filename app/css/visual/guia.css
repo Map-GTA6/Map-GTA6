@@ -22,7 +22,7 @@
 .gaviso{width:100%;max-width:480px;padding:32px 12px 22px;text-align:center;text-wrap:balance;color:var(--muted);line-height:1.5}
 .gaviso>svg{width:52px;height:52px;color:var(--maybe)}#segredos .gaviso>svg{color:var(--focus)}
 .gaviso h2{margin:10px 0 var(--e3);color:var(--text);outline:0}.gaviso p+p{margin-top:var(--e2)}.gaviso p:first-of-type{color:var(--text);font-weight:600}
-.gaviso .bt{margin-top:var(--e5);background:var(--sol);border-color:transparent}
+.gaviso .bt{margin-top:var(--e5)}
 
 /* ---- Guia: escolha do capítulo ---- */
 .gtopo h2{margin-bottom:var(--e2);outline:0;font-size:var(--t-corpo);font-weight:600;color:var(--muted)}
@@ -31,7 +31,7 @@
 .gcaps b,.gg-n{font-family:Numeros,var(--font)}.gcaps b{font-size:21px;font-weight:700;line-height:1}
 .gcaps i{width:28px;height:4px;border-radius:9px;font-size:0;background:linear-gradient(90deg,var(--accent) var(--p,0),var(--trilho) 0)}
 .gcaps i:not([style]){width:16px;height:12px;margin:-4px 0;border-radius:0;background:var(--accent);-webkit-mask:var(--g-ok) center/16px no-repeat;mask:var(--g-ok) center/16px no-repeat}
-.gcaps [aria-pressed=true]{background:var(--sol);color:var(--on-accent)}.gcaps [aria-pressed=true] i{background:linear-gradient(90deg,var(--on-accent) var(--p,0),#210a1840 0)}.gcaps [aria-pressed=true] i:not([style]){background:var(--on-accent)}
+.gcaps [aria-pressed=true]{background:var(--acao);color:var(--on-acao)}.gcaps [aria-pressed=true] i{background:linear-gradient(90deg,var(--on-accent) var(--p,0),#20081240 0)}.gcaps [aria-pressed=true] i:not([style]){background:var(--on-accent)}
 .gspoiler{display:flex;gap:6px;margin-top:var(--e2);font-size:var(--t-mini);line-height:18px}
 .gspoiler::before{content:"";flex:none;width:18px;height:18px;background:var(--maybe);-webkit-mask:var(--g-alerta) center/18px no-repeat;mask:var(--g-alerta) center/18px no-repeat}
 /* ainda sem capítulo: a pergunta é a tela */
@@ -76,9 +76,9 @@
 .gi.vez{margin-inline:-8px;padding-inline:8px;border-color:transparent;border-radius:var(--r);background:var(--surface)}.vez+.gi{border-color:transparent}
 .vez .gi-ic{stroke:var(--accent)}.vez input:not(:checked)::before{box-shadow:inset 0 0 0 2px var(--accent)}
 /* feita: recua, para o olho cair no que falta */
-.gi.feita{padding-bottom:10px}.feita strong{font-weight:600;color:var(--muted);text-decoration:line-through #f976b0a0}.feita>:is(.gi-dv,.gi-pe),.gi.feita>p{display:none}
+.gi.feita{padding-bottom:10px}.feita strong{font-weight:600;color:var(--muted);text-decoration:line-through #ff86b5a0}.feita>:is(.gi-dv,.gi-pe),.gi.feita>p{display:none}
 .gi.agora{animation:brilho-linha .7s ease-out}.gi.agora input::before{animation:marcou .38s cubic-bezier(.2,1.4,.4,1),onda-veiculo .6s ease-out}
-.gprox{display:block;margin-top:var(--e5)}.guia:has(.pt.cheio) .gprox{background:var(--sol);border-color:transparent;color:var(--on-accent)}
+.gprox{display:block;margin-top:var(--e5)}.guia:has(.pt.cheio) .gprox{background:var(--acao);color:var(--on-acao)}
 
 /* ---- Segredos: o nome sobre a foto ---- */
 .sg-topo h2{outline:0}.sg-topo>p{margin:4px 0 6px;color:var(--muted);font-size:var(--t-corpo);text-wrap:balance}
@@ -88,15 +88,15 @@
 .sg-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}.sg-gr{margin-top:14px}
 .sg-i{position:relative;border-radius:var(--r);overflow:hidden}.sg-i:has(.sg-abre:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
 .sg-abre{position:relative;display:grid;align-items:end;width:100%;height:100%;text-align:left}.sg-abre::before{content:"";padding-top:62.5%}.sg-abre>.sg-tx,.sg-abre::before{grid-area:1/1}.sg-abre:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;border-radius:var(--r)}
-.sg-foto{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(110% 120% at 80% 0,#8f6bff4d,transparent 70%),var(--surface-2);color:#bdb1ff}
+.sg-foto{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(110% 120% at 80% 0,#3a3a464d,transparent 70%),var(--surface-2);color:#bdb1ff}
 .sg-foto.t-fantasma{color:#89f5e3}.sg-foto.t-mito{color:#a8ee7c}.sg-foto.t-cultura{color:#ffab84}.sg-foto.t-curioso{color:#ffd23f}
 .sg-fundo{width:26%;max-width:72px;opacity:.7}.sg-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s,scale var(--m-folha)}.sg-foto img.ok{opacity:1}
 .sg-abre>.sg-foto{position:absolute;inset:0;aspect-ratio:auto;align-items:start}.sg-abre .sg-fundo{margin-top:9%}
 /* o véu chega a 72% antes da primeira letra: branco sobre foto toda branca ainda passa de 4,5:1 */
-.sg-tx{position:relative;min-width:0;padding:48px 64px 14px 16px;background:linear-gradient(#0d0c1a00,#0d0c1ab8 44px,#0d0c1aeb)}
-.sg-tx strong{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}.sg-tx>span{display:block;margin-top:3px;color:#e4e0f2;font-size:var(--t-ctrl);line-height:1.35}
+.sg-tx{position:relative;min-width:0;padding:48px 64px 14px 16px;background:linear-gradient(#0b0b0f00,#0b0b0fb8 44px,#0b0b0feb)}
+.sg-tx strong{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}.sg-tx>span{display:block;margin-top:3px;color:#dcdce4;font-size:var(--t-ctrl);line-height:1.35}
 .sg-ok{position:absolute;right:8px;bottom:6px;cursor:pointer}.sg-ok input{appearance:none;display:block;position:relative;width:48px;height:48px;border-radius:50%;cursor:pointer}
-.sg-ok input::before{content:"";position:absolute;inset:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;background:#0d0c1a80 center/17px no-repeat}
+.sg-ok input::before{content:"";position:absolute;inset:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;background:#0b0b0f80 center/17px no-repeat}
 .achado .sg-foto{filter:grayscale(1) brightness(.6)}
 .sg-mini{display:grid;place-items:center;align-self:center;width:92px;border-radius:12px;overflow:hidden;color:var(--focus)}.sg-mini .sg-foto{width:100%}span.sg-mini{width:52px;height:52px;background:var(--surface-2)}
 /* ficha: rótulo pequeno, resposta grande */
@@ -123,7 +123,7 @@
  .aba-mapa #aviso>div{flex:none}
  .aba-mapa #aviso h2{display:block;font-size:21px;line-height:1.15;letter-spacing:-.02em}#aviso h2 b{font:400 30px/1 Numeros,var(--font);color:var(--accent)}
  .aba-mapa .av-dica{display:block;margin:6px 0 8px;font-size:16px;line-height:1.4}.av-dica+p{color:var(--muted);font-size:12.5px}
- .aba-mapa #aviso .bt{background:var(--sol);border:0;color:var(--on-accent);min-height:48px;font-size:16px;font-weight:700}
+ .aba-mapa #aviso .bt{background:var(--acao);color:var(--on-acao);min-height:48px;font-size:16px;font-weight:700}
 }
 @media (min-width:900px){.aba-mapa .av-dica{display:block;font-size:var(--t-corpo)}.aba-mapa .av-dica+p{color:var(--muted)}}
 @media (max-height:640px) and (max-width:899px){.aba-mapa #aviso{padding:12px 14px;gap:8px}.aba-mapa #aviso h2{font-size:18px}#aviso h2 b{font-size:25px}.aba-mapa .av-dica{margin:2px 0 4px;font-size:14px}.av-dica+p{font-size:12px}.aba-mapa #aviso .bt{min-height:44px;font-size:15px}}

@@ -85,7 +85,7 @@
   }, true);
   function fim(i, bem) {
     const u = i.dataset.src; if (!u) return;
-    if (bem) { prontas.add(u); falhas.delete(u); i.classList.add('ok'); if (window.FOTOS_OFF && i.naturalWidth) FOTOS_OFF.vista(u); } else if (navigator.onLine !== false) ruins.add(u);
+    if (bem) { prontas.add(u); falhas.delete(u); i.classList.add('ok'); if (window.FOTOS_OFF && i.naturalWidth && !/-render-1200\./.test(u)) FOTOS_OFF.vista(u); /* a grande da ficha não é guardada: sem internet vale a da lista */ } else if (navigator.onLine !== false) ruins.add(u);
     vem(i, false); ativas.delete(i); fila.delete(i); anda();
   }
   document.addEventListener('load', e => { if (e.target.matches && e.target.matches('img[data-foto]')) fim(e.target, true); }, true);

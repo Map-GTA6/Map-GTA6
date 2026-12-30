@@ -33,6 +33,7 @@ for (const v of dados.veiculos ?? []) {
   for (const u of [v.foto_url, v.foto_pagina, ...(v.fontes ?? []), ...(v.precos_fontes ?? []), ...(v.missao?.fontes ?? [])])
     if (u && !/^https?:\/\//i.test(u)) avisos.push(`${q}: endereço ignorado (não é http/https): ${u}`);
   if (v.foto_url && !v.foto_credito) avisos.push(`${q}: foto sem crédito`);
+  if (v.foto_lugar && !['url', 'pagina', 'credito'].every(c => v.foto_lugar[c] && (c === 'credito' || /^https?:\/\//i.test(v.foto_lugar[c])))) erros.push(`${q}: foto do lugar incompleta`);
 }
 // cartas colecionáveis: arquivo à parte, mostradas na aba Cartas
 dados.cartas = JSON.parse(readFileSync(join(raiz, 'dados/cartas.json'), 'utf8'));
@@ -104,7 +105,7 @@ dados.armas = JSON.parse(readFileSync(join(raiz, 'dados/armas.json'), 'utf8'));
 dados.inicio = JSON.parse(readFileSync(join(raiz, 'dados/inicio.json'), 'utf8'));
 {
   const tres = t => Array.isArray(t) && t.length === 3 && t.every(x => typeof x === 'string' && x.trim()), http = u => /^https:\/\//.test(u), sg = new Set(dados.segredos.segredos.map(s => s.id)), vistos = new Set(), I = dados.inicio;
-  if (![...Object.values(I.capa), ...Object.values(I.atalhos)].every(http)) erros.push('início: endereço inválido');
+  if (!Object.values(I.capa).every(http)) erros.push('início: endereço inválido');
   for (const t of I.temas) if (!/^[a-z0-9]+$/.test(t.id) || vistos.has(t.id) || !tres(t.t) || (t.d && !tres(t.d)) || (t.f && !ids.has(t.f)) || !!t.s === !!t.v || !(t.s || t.v).length || !(t.s ? t.s.every(i => sg.has(i)) : t.v.every(i => ids.has(i)))) erros.push(`início: assunto ${t.id} inválido`); else vistos.add(t.id);
 }
 avisos.forEach(a => console.warn('aviso:', a));

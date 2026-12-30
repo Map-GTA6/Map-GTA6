@@ -40,17 +40,16 @@
     function desenha(topo) {
       if (!E.visto) {
         if (raiz.querySelector('[data-s=visto]')) return;
-        raiz.innerHTML = `<section class="gaviso" aria-labelledby="sg-t">${ico('misterio', '')}<h2 id="sg-t" tabindex="-1">Segredos de Leonida</h2><p>Easter eggs que o mapa do jogo não marca. Os nomes e as fotos já são spoilers.</p><p>Como chegar em cada um só aparece quando você abre o segredo.</p><button type="button" class="bt grande forte" data-s="visto">Mostrar os segredos</button></section>`;
+        raiz.innerHTML = `<section class="gaviso" aria-labelledby="sg-t">${ico('misterio', '')}<h2 id="sg-t" tabindex="-1">Segredos de Leonida</h2><p>Easter eggs que o mapa do jogo não marca. Os nomes e as fotos já são spoilers.</p><p>O passo a passo só aparece ao abrir. Este aviso vale também para as armas.</p><button type="button" class="bt grande forte" data-s="visto">Mostrar os segredos</button></section>`;
         return;
       }
       const st = raiz.scrollTop, a = raiz.contains(document.activeElement) ? document.activeElement : null, li = a && a.closest('[data-sg]');
       const foco = !a ? null : li ? `[data-sg="${li.dataset.sg}"] ${a.matches('input') ? 'input' : a.matches('.fav') ? '.fav' : '.sg-abre'}` : a.dataset.s ? `[data-s="${a.dataset.s}"]${'v' in a.dataset ? `[data-v="${a.dataset.v}"]` : ''}` : '#sg-t';
       const nf = S.filter(fav).length, nv = S.filter(vai).length; if ((E.tipo === '*fav' && !nf) || (E.tipo === '*vai' && !nv)) E.tipo = ''; // o último saiu: volta a mostrar todos
       const l = filtrados(), n = quantos(S), meu = (v, q, i, t) => q ? `<button type="button" class="chip${v === '*fav' ? ' chip-fav' : ''}" data-s="tipo" data-v="${v}" aria-pressed="${E.tipo === v}">${i}<span>${t}</span> <b>${q}</b></button>` : '';
-      raiz.innerHTML = `<section class="sg-topo"><h2 id="sg-t" tabindex="-1">Segredos de Leonida</h2><p>Easter eggs que o mapa do jogo não marca.</p><div class="pt"><strong>${n === S.length ? 'Todos os segredos achados!' : `${n} de ${S.length} achados`}</strong><div class="seg gseg" role="group" aria-label="Mostrar segredos"><button type="button" data-s="falta" data-v="0" aria-pressed="${!E.falta}">Todos</button><button type="button" data-s="falta" data-v="1" aria-pressed="${E.falta}">Faltando</button></div></div><progress max="${S.length}" value="${n}" aria-label="Segredos achados"></progress>
-<button type="button" class="bt grande forte" data-s="todos"${l.length ? '' : ' disabled'}><span>Ver no mapa</span></button></section>
-<div class="sg-tipos" role="group" aria-label="Tipos de segredo"><button type="button" class="chip" data-s="tipo" data-v="" aria-pressed="${!E.tipo}">Todos os tipos</button>${meu('*vai', nv, VAI, 'Em progresso')}${meu('*fav', nf, `<span class="est">${FAV.ESTRELA}</span>`, 'Favoritos')}${Object.keys(TIPOS).map(t => `<button type="button" class="chip" data-s="tipo" data-v="${t}" aria-pressed="${E.tipo === t}">${ico(t)}<span>${TIPOS[t][0]}</span></button>`).join('')}</div>
-${l.length ? `<ul class="sg-l">${l.map(cartao).join('')}</ul>` : '<div class="gvazio"><p><b>Nada faltando aqui</b></p><p>Você já achou todos deste tipo.</p></div>'}
+      raiz.innerHTML = `<h2 id="sg-t" class="so-leitor" tabindex="-1">Segredos de Leonida</h2><section class="sg-topo"><div class="pt"><strong>${n === S.length ? 'Todos os segredos achados!' : `<span aria-hidden="true">${n} de ${S.length}</span><span class="so-leitor">${n} de ${S.length} achados</span>`}</strong><button type="button" class="chip" data-s="falta" aria-pressed="${E.falta}">Faltando</button><button type="button" class="bt no-mapa" data-s="todos" aria-label="Ver no mapa"${l.length ? '' : ' disabled'}>${o.PINO}<span>Mapa</span></button></div><progress max="${S.length}" value="${n}" aria-label="Segredos achados"></progress></section>
+<div class="sg-tipos" role="group" aria-label="Tipos de segredo"><button type="button" class="chip" data-s="tipo" data-v="" aria-pressed="${!E.tipo}">Todos</button>${meu('*vai', nv, VAI, 'Em progresso')}${meu('*fav', nf, `<span class="est">${FAV.ESTRELA}</span>`, 'Favoritos')}${Object.keys(TIPOS).map(t => `<button type="button" class="chip" data-s="tipo" data-v="${t}" aria-pressed="${E.tipo === t}">${ico(t)}<span>${TIPOS[t][0]}</span></button>`).join('')}</div>
+${l.length ? `<ul class="sg-l">${l.map(cartao).join('')}</ul>` : '<div class="gvazio"><p><b>Nada faltando aqui</b></p><p>Você já achou todos deste tipo.</p><button type="button" class="bt forte" data-s="tudo">Mostrar todos</button></div>'}
 ${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do PowerPyx, do GTA Boss, do VGTimes, do Beebom, do Gfinity e do The Loadout, lidas em 28/12/2026. Não conferimos dentro do jogo e pode haver erro. As fotos são desses sites, com imagens do jogo da Rockstar Games.</p>${n || passos.size ? '<button type="button" class="link gzera" data-s="zera">Zerar segredos</button>' : ''}`;
       raiz.scrollTop = topo ? 0 : st; const ch = raiz.querySelector('.sg-tipos [aria-pressed=true]'); if (ch && E.tipo) ch.parentNode.scrollLeft = ch.offsetLeft - 60;
       FOTOS.observa(raiz);
@@ -72,9 +71,9 @@ ${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do PowerPyx,
       const s = POR.get(k), p = s.pag && o.url(s.pag);
       return `<figure class="foto sg-g heroi">${foto(s)}${p ? `<figcaption class="credito"><a class="verfoto" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer">${esc(IDIOMA.pronto(o.sitio(p)))}<span class="so-leitor"> (abre em outra aba)</span></a></figcaption>` : ''}</figure>
 <h2 id="folha-t" tabindex="-1">${x(s.n)}</h2><p class="sub sg-sub">${ico(s.tipo)}<span>${TIPOS[s.tipo][0]}</span></p>
-<div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-s="alterna">${tem(s) ? ARTE.sinal('✓ Achei') : 'Já achei'}</button><button type="button" class="bt" data-s="mapa">Ver no mapa</button></div>
-<p class="envia sg-op">${tem(s) ? '' : `<button type="button" class="link${vai(s) ? ' on' : ''}" data-s="vai" aria-pressed="${vai(s)}">${VAI}<span>Em progresso</span></button>`}<button type="button" class="link fav-f${fav(s) ? ' on' : ''}" data-s="fav">${FAV.ESTRELA}<span>${fav(s) ? 'Nos favoritos' : 'Favoritar'}</span></button></p>
-<h3>Onde está</h3><p>${x(s.l)}</p><p class="nota">${s.pts.length > 1 ? `São ${s.pts.length} pinos no mapa. ` : ''}Posição aproximada: vem do mapa do guia, não de uma medida nossa.</p>
+<div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-s="alterna">${tem(s) ? ARTE.sinal('✓ Achei') : 'Já achei'}</button><button type="button" class="bt" data-s="mapa">${o.PINO}<span>Ver no mapa</span></button></div>
+<p class="envia sg-op">${tem(s) ? '' : `<button type="button" class="link${vai(s) ? ' on' : ''}" data-s="vai" aria-pressed="${vai(s)}">${VAI}<span>Em progresso</span></button>`}<button type="button" class="link fav-f${fav(s) ? ' on' : ''}" data-s="fav">${FAV.ESTRELA}<span>${fav(s) ? 'Nos favoritos' : 'Favoritar'}</span></button>${o.hManda()}</p>
+<h3>Onde fica</h3><p>${x(s.l)}</p><p class="nota">${s.pts.length > 1 ? `São ${s.pts.length} pinos no mapa. ` : ''}Posição aproximada: vem do mapa do guia, não de uma medida nossa.</p>
 <h3>Quando</h3><p>${x(s.q)}</p>${hPassos(s)}
 ${s.r ? `<h3>O que você ganha</h3><p>${x(s.r)}</p>` : ''}${s.dv ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> <span>${x(s.dv)}</span></p>` : ''}
 ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">Ver veículo</button>' : ''}<h3>Fontes</h3>${o.fontes(s.f, 'Sem fonte')}`;
@@ -90,7 +89,7 @@ ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">
         enquadra: m => v.sel && POR.get(v.sel).pts.length === 1 ? m.vaiPara(POR.get(v.sel).pts[0], true) : m.mostra(v.sel ? POR.get(v.sel).pts : pts),
         pino(p) { const s = dono(p.id), m = tem(s); return FAV.pino({ cls: `segredo${m ? ' feito' : ''}${v.sel === s.k ? ' vez' : ''}`, html: m ? `<i>${ARTE.sinal('✓')}</i>` : `<i>${ico(s.tipo)}</i>`, rot: rot(s), acao: () => { v.sel = s.k; o.pinos(); } }, s.k); },
         pinoSel(p) { const s = dono(p.id); return FAV.pino({ cls: 'sel segredo', html: `<i>${ico(s.tipo)}</i>`, rot: rot(s), acao: () => abre(s.k) }, s.k); },
-        grupo(ids) { const q = ids.length, n = ids.filter(i => tem(dono(i))).length; return FAV.pino({ cls: 'junto segredo' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,var(--focus) 0)`, rot: IDIOMA.pronto(o.T(`${q} segredos próximos`)) }, ...ids.map(i => dono(i).k)); },
+        grupo(ids) { const q = ids.length, n = ids.filter(i => tem(dono(i))).length; return FAV.pino({ cls: 'junto segredo' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,var(--pista) 0)`, rot: IDIOMA.pronto(o.T(`${q} segredos próximos`)) }, ...ids.map(i => dono(i).k)); },
         cartao(c) {
           const s = v.sel && POR.get(v.sel), f = o.topoFolha(), at = c.contains(document.activeElement) ? document.activeElement.dataset.s : null;
           c.hidden = !!s && o.larga() && o.folhaAberta() && !!f && f.id === s.k; if (c.hidden) return;
@@ -109,8 +108,8 @@ ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">
       const b = e.target.closest('button[data-s]'); if (!b) return;
       const li = b.closest('[data-sg]'), t = o.topoFolha(), k = li && li.dataset.sg ? PRE + li.dataset.sg : t && t.id, s = POR.get(k), v = b.dataset.v;
       ({
-        visto() { E.visto = true; salva(); desenha(true); titulo().focus({ preventScroll: true }); o.mudou(); },
-        falta() { E.falta = v === '1'; salva(); desenha(); }, tipo() { E.tipo = v; salva(); desenha(); },
+        visto() { E.visto = true; salva(); o.aceitou(); desenha(true); titulo().focus({ preventScroll: true }); o.mudou(); },
+        falta() { E.falta = !E.falta; salva(); desenha(); }, tudo() { E.falta = false; E.tipo = ''; salva(); desenha(); titulo().focus({ preventScroll: true }); }, tipo() { E.tipo = v; salva(); desenha(); },
         abre: () => o.abreFolha({ tipo: 'segredo', id: k }), alterna: () => marca(s.id, !tem(s)), veiculo: () => o.abreFolha({ tipo: 'ficha', id: s.v }),
         mapa: () => noMapa([s], k), todos: () => noMapa(filtrados(), null),
         fav() { FAV.poe(k, !fav(s)); depois(); }, vai() { salva((z, p) => p.has(s.id + ':vai') ? p.delete(s.id + ':vai') : p.add(s.id + ':vai')); depois(); },
@@ -128,6 +127,8 @@ ${s.v && o.temVeiculo(s.v) ? '<button type="button" class="bt" data-s="veiculo">
       tidas: () => S.filter(tem).map(s => s.id), fotos: () => S.map(s => s.foto && o.url(s.foto)).filter(u => u && !FOTOS.bloqueia(u)).map(u => u.href),
       junta(ids) { let n = []; salva(z => { n = [...new Set(ids)].filter(i => POR.has(PRE + i) && !z.has(i)); n.forEach(i => z.add(i)); }); if (n.length) desenha(); return n; },
       tira(ids) { salva(z => ids.forEach(i => z.delete(i))); desenha(); },
+      aceita() { if (!E.visto) { E.visto = true; salva(); } }, tudoNoMapa: () => noMapa(S.filter(s => s.pts.length), null),
+      busca: ps => S.filter(s => ps.every(p => (s.txt = s.txt || o.norm([...s.n, ...s.l].join(' '))).includes(p))).map(s => ({ n: s.n[L], l: s.l[L], ic: ico(s.tipo), abre: () => s.pts.length ? noMapa([s], s.k) : o.abreFolha({ tipo: 'segredo', id: s.k }) })),
       // para a tela de entrada
       chave: i => PRE + i, visto: () => E.visto, cartao: i => cartao(POR.get(PRE + i)), fotoDe: i => POR.get(PRE + i).foto, total: () => [quantos(S), S.length],
       andamento: () => S.filter(vai).map(s => ({ k: s.k, n: s.n[L], f: feitos(s), t: s.c.length })), favoritos: () => S.filter(fav).length, soFavoritos() { E.tipo = '*fav'; E.falta = false; salva(); },

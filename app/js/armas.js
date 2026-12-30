@@ -37,7 +37,7 @@
     function desenha(topo) {
       if (!E.visto) {
         if (raiz.querySelector('[data-a=visto]')) return;
-        raiz.innerHTML = `<section class="gaviso" aria-labelledby="ar-t">${ico('')}<h2 id="ar-t" tabindex="-1">Armas lendárias</h2><p>${plural(S.length, 'arma especial', 'armas especiais')}, com o lugar de cada uma. Algumas vêm de missões: os nomes são spoilers.</p><p>O passo a passo só aparece quando você abre a arma.</p><button type="button" class="bt grande forte" data-a="visto">Mostrar as armas</button></section>`;
+        raiz.innerHTML = `<section class="gaviso" aria-labelledby="ar-t">${ico('')}<h2 id="ar-t" tabindex="-1">Armas lendárias</h2><p>${plural(S.length, 'arma especial', 'armas especiais')}, com o lugar de cada uma. Algumas vêm de missões: os nomes são spoilers.</p><p>O passo a passo só aparece ao abrir. Este aviso vale também para os segredos.</p><button type="button" class="bt grande forte" data-a="visto">Mostrar as armas</button></section>`;
         return;
       }
       const st = raiz.scrollTop, a = raiz.contains(document.activeElement) ? document.activeElement : null, li = a && a.closest('[data-ar]');
@@ -45,11 +45,10 @@
       if (E.modo === '*fav' && !S.some(fav)) E.modo = ''; // a última saiu: volta a mostrar todas
       const l = filtradas(), n = quantas(S), noMapaL = l.filter(s => s.pts.length);
       const chip = (v, i, t) => `<button type="button" class="chip${v === '*fav' ? ' chip-fav' : ''}" data-a="modo" data-v="${v}" aria-pressed="${E.modo === v}">${i}<span>${t}</span>${v ? ` <b>${S.filter(s => doModo(s, v)).length}</b>` : ''}</button>`;
-      raiz.innerHTML = `<section class="sg-topo"><h2 id="ar-t" tabindex="-1">Armas lendárias</h2><p>Onde achar cada uma e quanto ela vale na briga.</p><div class="pt"><strong>${n === S.length ? 'Todas as armas pegas!' : `${n} de ${S.length} pegas`}</strong><div class="seg gseg" role="group" aria-label="Mostrar armas"><button type="button" data-a="falta" data-v="0" aria-pressed="${!E.falta}">Todas</button><button type="button" data-a="falta" data-v="1" aria-pressed="${E.falta}">Faltando</button></div></div><progress max="${S.length}" value="${n}" aria-label="Armas pegas"></progress>
-<button type="button" class="bt grande forte" data-a="todas"${noMapaL.length ? '' : ' disabled'}><span>Ver no mapa</span></button></section>
-<div class="sg-tipos" role="group" aria-label="Como conseguir">${chip('', '', 'Todas')}${S.some(fav) ? chip('*fav', `<span class="est">${FAV.ESTRELA}</span>`, 'Favoritos') : ''}${chip('*perde', ALERTA, 'Dá para perder')}${Object.keys(MODOS).map(m => chip(m, '', MODOS[m])).join('')}</div>
-<div class="ar-cl"><label for="ar-cl">Tipo de arma</label><select id="ar-cl"><option value="">Todos os tipos</option>${Object.keys(CLASSES).map(c => `<option value="${c}"${E.classe === c ? ' selected' : ''}>${CLASSES[c][1]}</option>`).join('')}</select><span class="ar-q" role="status">${plural(l.length, 'arma', 'armas')}</span></div>
-${l.length ? `<ul class="ar-l">${l.map(cartao).join('')}</ul>` : `<div class="gvazio"><p><b>Nenhuma arma aqui</b></p><p>${E.falta ? 'Você já pegou todas deste filtro, ou nenhuma combina com ele.' : 'Nenhuma arma combina com esses filtros.'}</p></div>`}
+      raiz.innerHTML = `<h2 id="ar-t" class="so-leitor" tabindex="-1">Armas lendárias</h2><section class="sg-topo"><div class="pt"><strong>${n === S.length ? 'Todas as armas pegas!' : `<span aria-hidden="true">${n} de ${S.length}</span><span class="so-leitor">${n} de ${S.length} pegas</span>`}</strong><button type="button" class="chip" data-a="falta" aria-pressed="${E.falta}">Faltando</button><button type="button" class="bt no-mapa" data-a="todas" aria-label="Ver no mapa"${noMapaL.length ? '' : ' disabled'}>${o.PINO}<span>Mapa</span></button></div><progress max="${S.length}" value="${n}" aria-label="Armas pegas"></progress></section>
+<div class="sg-tipos" role="group" aria-label="Filtrar armas"><button type="button" class="chip" data-a="modo" data-v="" aria-pressed="${!E.modo && !E.classe}">Todas</button><span class="chip-sel${E.classe ? ' on' : ''}"><label class="so-leitor" for="ar-cl">Tipo de arma</label><select id="ar-cl"><option value="">Tipo de arma</option>${Object.keys(CLASSES).map(c => `<option value="${c}"${E.classe === c ? ' selected' : ''}>${CLASSES[c][1]}</option>`).join('')}</select></span>${S.some(fav) ? chip('*fav', `<span class="est">${FAV.ESTRELA}</span>`, 'Favoritos') : ''}${chip('*perde', ALERTA, 'Dá para perder')}${Object.keys(MODOS).map(m => chip(m, '', MODOS[m])).join('')}</div>
+<p class="ar-q${E.modo || E.classe || E.falta ? '' : ' so-leitor'}" role="status">${plural(l.length, 'arma', 'armas')}</p>
+${l.length ? `<ul class="ar-l">${l.map(cartao).join('')}</ul>` : `<div class="gvazio"><p><b>Nenhuma arma aqui</b></p><p>${E.falta ? 'Você já pegou todas deste filtro, ou nenhuma combina com ele.' : 'Nenhuma arma combina com esses filtros.'}</p><button type="button" class="bt forte" data-a="tudo">Limpar filtros</button></div>`}
 ${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do GTA Boss, do HeistAtlas e do GTA6 Pocket, lidas em 28/12/2026. Não conferimos dentro do jogo e pode haver erro. As fotos são do GTA6 Pocket, com imagens do jogo da Rockstar Games.</p>${n ? '<button type="button" class="link gzera" data-a="zera">Zerar armas</button>' : ''}`;
       raiz.scrollTop = topo ? 0 : st; const ch = raiz.querySelector('.sg-tipos [aria-pressed=true]'); if (ch && E.modo) ch.parentNode.scrollLeft = ch.offsetLeft - 60;
       FOTOS.observa(raiz);
@@ -64,10 +63,10 @@ ${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do GTA Boss,
       const s = POR.get(k);
       return `<figure class="foto sg-g heroi ar-g">${foto(s)}<figcaption class="credito"><a class="verfoto" href="${esc(PAG.href)}" target="_blank" rel="noopener noreferrer">${esc(IDIOMA.pronto(o.sitio(PAG)))}<span class="so-leitor"> (abre em outra aba)</span></a></figcaption></figure>
 <h2 id="folha-t" tabindex="-1">${nome(s)}</h2><p class="sub sg-sub">${ico()}<span>${CLASSES[s.cl][0]}</span><span aria-hidden="true">·</span><span>${esc(IDIOMA.pronto(s.ba))}</span></p>
-<div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-a="alterna">${tem(s) ? ARTE.sinal('✓ Peguei') : 'Já peguei'}</button>${s.pts.length ? '<button type="button" class="bt" data-a="mapa">Ver no mapa</button>' : ''}</div>
-<p class="envia sg-op"><button type="button" class="link fav-f${fav(s) ? ' on' : ''}" data-a="fav">${FAV.ESTRELA}<span>${fav(s) ? 'Nos favoritos' : 'Favoritar'}</span></button></p>
+<div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-a="alterna">${tem(s) ? ARTE.sinal('✓ Peguei') : 'Já peguei'}</button>${s.pts.length ? '<button type="button" class="bt" data-a="mapa">${o.PINO}<span>Ver no mapa</span></button>' : ''}</div>
+<p class="envia sg-op"><button type="button" class="link fav-f${fav(s) ? ' on' : ''}" data-a="fav">${FAV.ESTRELA}<span>${fav(s) ? 'Nos favoritos' : 'Favoritar'}</span></button>${o.hManda()}</p>
 ${s.perde ? `<p class="alerta"><strong>Dá para perder:</strong> <span>pegue na hora, porque ela pode não voltar.</span></p>` : ''}${hAtrib(s)}
-<h3>Onde está</h3><p>${x(s.l)}</p><p class="nota">${s.pts.length > 1 ? `São ${s.pts.length} pinos no mapa. ` : ''}${s.pts.length ? 'Posição aproximada: vem do mapa do guia, não de uma medida nossa.' : 'Sem ponto fixo no mapa.'}</p>
+<h3>Onde fica</h3><p>${x(s.l)}</p><p class="nota">${s.pts.length > 1 ? `São ${s.pts.length} pinos no mapa. ` : ''}${s.pts.length ? 'Posição aproximada: vem do mapa do guia, não de uma medida nossa.' : 'Sem ponto fixo no mapa.'}</p>
 ${s.q ? `<h3>Quando</h3><p>${x(s.q)}</p>` : ''}<h3>Como pegar</h3>${s.c.length > 1 ? `<ol class="ar-ps">${s.c.map((c, i) => `<li><i aria-hidden="true">${i + 1}</i><span>${x(c)}</span></li>`).join('')}</ol>` : `<p>${x(s.c[0])}</p>`}
 ${s.dv ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> <span>${x(s.dv)}</span></p>` : ''}<h3>Fontes</h3>${o.fontes(s.f, 'Sem fonte')}`;
     }
@@ -83,7 +82,7 @@ ${s.dv ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> <span>${x(s
         enquadra: m => so() ? m.vaiPara(so().pts[0], true) : m.mostra(v.sel ? POR.get(v.sel).pts : pts),
         pino(p) { const s = dono(p.id), m = tem(s); return FAV.pino({ cls: `segredo arma${m ? ' feito' : ''}${v.sel === s.k ? ' vez' : ''}`, html: m ? `<i>${ARTE.sinal('✓')}</i>` : `<i>${ico()}</i>`, rot: rot(s), acao: () => { v.sel = s.k; o.pinos(); } }, s.k); },
         pinoSel(p) { const s = dono(p.id); return FAV.pino({ cls: 'sel segredo arma', html: `<i>${ico()}</i>`, rot: rot(s), acao: () => abre(s.k) }, s.k); },
-        grupo(ids) { const q = ids.length, n = ids.filter(i => tem(dono(i))).length; return FAV.pino({ cls: 'junto segredo arma' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,var(--focus) 0)`, rot: IDIOMA.pronto(o.T(`${q} armas próximas`)) }, ...ids.map(i => dono(i).k)); },
+        grupo(ids) { const q = ids.length, n = ids.filter(i => tem(dono(i))).length; return FAV.pino({ cls: 'junto segredo arma' + (n === q ? ' feito' : ''), html: `<i>${q}</i>`, anel: `conic-gradient(var(--ok) 0 ${n / q * 360}deg,var(--pista) 0)`, rot: IDIOMA.pronto(o.T(`${q} armas próximas`)) }, ...ids.map(i => dono(i).k)); },
         cartao(c) {
           const s = v.sel && POR.get(v.sel), f = o.topoFolha(), at = c.contains(document.activeElement) ? document.activeElement.dataset.a : null;
           c.hidden = !!s && o.larga() && o.folhaAberta() && !!f && f.id === s.k; if (c.hidden) return;
@@ -102,8 +101,8 @@ ${s.dv ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> <span>${x(s
       const b = e.target.closest('button[data-a]'); if (!b) return;
       const li = b.closest('[data-ar]'), t = o.topoFolha(), k = li && li.dataset.ar ? PRE + li.dataset.ar : t && t.id, s = POR.get(k), v = b.dataset.v;
       ({
-        visto() { E.visto = true; salva(); desenha(true); titulo().focus({ preventScroll: true }); o.mudou(); },
-        falta() { E.falta = v === '1'; salva(); desenha(); }, modo() { E.modo = v; salva(); desenha(); },
+        visto() { E.visto = true; salva(); o.aceitou(); desenha(true); titulo().focus({ preventScroll: true }); o.mudou(); },
+        falta() { E.falta = !E.falta; salva(); desenha(); }, modo() { E.modo = v; if (!v) E.classe = ''; salva(); desenha(); }, tudo() { E.falta = false; E.modo = E.classe = ''; salva(); desenha(); titulo().focus({ preventScroll: true }); },
         abre: () => o.abreFolha({ tipo: 'arma', id: k }), alterna: () => marca(s.id, !tem(s)),
         mapa: () => noMapa([s], k), todas: () => noMapa(filtradas().filter(z => z.pts.length), null),
         fav() { FAV.poe(k, !fav(s)); depois(); },
@@ -121,6 +120,8 @@ ${s.dv ? `<p class="alerta neutro"><strong>Fontes divergem:</strong> <span>${x(s
       tidas: () => S.filter(tem).map(s => s.id), fotos: () => S.map(s => s.u),
       junta(ids) { let n = []; salva(z => { n = [...new Set(ids)].filter(i => POR.has(PRE + i) && !z.has(i)); n.forEach(i => z.add(i)); }); if (n.length) desenha(); return n; },
       tira(ids) { salva(z => ids.forEach(i => z.delete(i))); desenha(); },
+      aceita() { if (!E.visto) { E.visto = true; salva(); } }, tudoNoMapa: () => noMapa(S.filter(s => s.pts.length), null),
+      busca: ps => S.filter(s => ps.every(p => (s.txt = s.txt || o.norm([s.n, ...s.l].join(' '))).includes(p))).map(s => ({ n: s.n, l: s.l[L], ic: ico(), abre: () => s.pts.length ? noMapa([s], s.k) : o.abreFolha({ tipo: 'arma', id: s.k }) })),
       // para a tela de entrada
       visto: () => E.visto, total: () => [quantas(S), S.length], favoritos: () => S.filter(fav).length, soFavoritos() { E.modo = '*fav'; E.falta = false; E.classe = ''; salva(); }, eh: k => POR.has(k)
     };

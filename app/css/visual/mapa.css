@@ -2,25 +2,25 @@
 /* ---- pinos: miolo escuro e a cor no traço. O contorno tem dois fios, escuro e claro: um deles sempre aparece,
    no mar turquesa e na terra escura ---- */
 .pino{position:absolute;left:-22px;top:-22px;width:44px;height:44px;display:grid;place-items:center;touch-action:none}
-.pino i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#100f1e;border:2.5px solid;font-style:normal;font-weight:800;box-shadow:0 0 0 1.5px #0d0c1a,0 0 0 2.5px #ffffff80,0 3px 9px #0007;transition:scale .12s}
+.pino i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#101015;border:2.5px solid;font-style:normal;font-weight:800;box-shadow:0 0 0 1.5px #0b0b0f,0 0 0 2.5px #ffffff80,0 3px 9px #0007;transition:scale .12s}
 .pino .ic{width:20px;height:20px}.pino:hover{z-index:2}
 @media (hover:hover){.pino:hover i{scale:1.1}}
 .pino.b-provavel i{border-style:dashed}.pino.b-nao_verificado i{border-style:dotted}
 .pino.carta i{background:var(--k);border-color:#fff}
-.pino.segredo i{color:var(--focus)}
+.pino.segredo i{color:var(--pista)}
 /* o que já foi achado recua: menor e apagado; o que falta salta */
-.pino.feito i{width:27px;height:27px;background:#2b2a42;border:1.5px solid #aca8c6;color:var(--text)}.pino.feito .ii{width:15px;height:15px}
+.pino.feito i{width:27px;height:27px;background:#2a2a33;border:1.5px solid #a5a5b2;color:var(--text)}.pino.feito .ii{width:15px;height:15px}
 /* grupos em três tamanhos (g1 até 5, g2 até 19, g3 dali em diante); o anel divide os tipos */
-.pino.junto i{width:42px;height:42px;border:0;color:var(--text);font-variant-numeric:tabular-nums;background:radial-gradient(circle closest-side,#100f1e calc(100% - 5px),#0000 calc(100% - 4.5px)),var(--anel)}
+.pino.junto i{width:42px;height:42px;border:0;color:var(--text);font-variant-numeric:tabular-nums;background:radial-gradient(circle closest-side,#101015 calc(100% - 5px),#0000 calc(100% - 4.5px)),var(--anel)}
 .pino.g1 i{width:36px;height:36px;font-size:15px}.pino.g3 i{width:46px;height:46px;font-size:18px}.pino.tres i{font-size:14.5px;letter-spacing:0}
-.pino.junto.feito i{background:#2b2a42;border:1.5px solid #aca8c6}
+.pino.junto.feito i{background:#2a2a33;border:1.5px solid #a5a5b2}
 .pino.segredo.vez{z-index:4}.pino.segredo.vez i{background:var(--accent);color:var(--on-accent);scale:1.2}
 /* escolhido */
-.pino.sel{z-index:5;top:-51px;height:50px}.pino.sel i{width:40px;height:40px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:var(--accent);border-color:#fff;color:var(--on-accent);box-shadow:0 0 0 1.5px #0d0c1a,0 6px 16px #0009;animation:brota .26s cubic-bezier(.2,1.5,.4,1)}@keyframes brota{from{scale:.6}}
+.pino.sel{z-index:5;top:-51px;height:50px}.pino.sel i{width:40px;height:40px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:var(--accent);border-color:#fff;color:var(--on-accent);box-shadow:0 0 0 1.5px #0b0b0f,0 6px 16px #0009;animation:brota .26s cubic-bezier(.2,1.5,.4,1)}@keyframes brota{from{scale:.6}}
 .pino.sel i svg{rotate:45deg}.pino.sel :is(.ic,.sg-ic){width:23px;height:23px}
 .pino.bandeira{z-index:4}.pino.bandeira i,.lg.bandeira{background:#fff;color:#b3154b;border-color:#b3154b}
 /* estrela do favorito, no canto do desenho */
-.pf{position:absolute;right:-1px;top:-1px;width:19px;height:19px;border-radius:50%;background:#0d0c1a;display:grid;place-items:center;pointer-events:none}
+.pf{position:absolute;right:-1px;top:-1px;width:19px;height:19px;border-radius:50%;background:#0b0b0f;display:grid;place-items:center;pointer-events:none}
 .pino.feito .pf{right:2px;top:2px}.pino:is(.g2,.g3) .pf{right:-4px;top:-4px}.pino.g1 .pf{right:-1px;top:-1px}.pino.sel .pf{right:-3px;top:0}
 /* ---- Camadas: título com ×, escolha do mapa, duas ações e duas gavetas ---- */
 #b-filtros,.leg-ac{display:none}
