@@ -533,6 +533,8 @@ window.TEXTOS = {
   // mapa
   'Filtros, {} em uso': ['Filters, {} in use', 'Filtres, actifs : {}'],
   // VISUAL LIMPO
+  'Tipo de carro': ['Car type', 'Type de voiture'], 'Esportivos': ['Sports', 'Sportives'], 'Esportivo': ['Sports car', 'Sportive'], 'Superesportivos': ['Supercars', 'Supercars'], 'Superesportivo': ['Supercar', 'Supercar'], 'Muscle': ['Muscle', 'Muscle'], '4x4': ['Off-road', '4x4'], 'SUVs': ['SUVs', 'SUV'], 'SUV': ['SUV', 'SUV'], 'Picapes': ['Pickups', 'Pick-up'], 'Picape': ['Pickup', 'Pick-up'], 'Cupês': ['Coupes', 'Coupés'], 'Cupê': ['Coupe', 'Coupé'], 'Sedãs': ['Sedans', 'Berlines'], 'Sedã': ['Sedan', 'Berline'], 'Vans': ['Vans', 'Vans'], 'Van': ['Van', 'Van'], 'Caminhões': ['Trucks', 'Camions'], 'Caminhão': ['Truck', 'Camion'],
+  'Filtro por tipo de carro: esportivo, 4x4, muscle e outros.': ['Filter by car type: sports, off-road, muscle and more.', 'Filtre par type de voiture : sportive, 4x4, muscle et plus.'],
   'Veículos': ['Vehicles', 'Véhicules'], 'Coleção': ['Collection', 'Collection'], 'Mostrar no mapa': ['Show on the map', 'Afficher sur la carte'],
   'Por região': ['By region', 'Par région'], 'Por nome (A–Z)': ['By name (A–Z)', 'Par nom (A–Z)'], 'Maior venda': ['Highest sale', 'Vente, décroissant'], 'Menor venda': ['Lowest sale', 'Vente, croissant'], 'Maior registro': ['Highest registration', 'Immat., décroissant'], 'Menor registro': ['Lowest registration', 'Immat., croissant'],
   'Buscar em Leonida': ['Search Leonida', 'Chercher à Leonida'], 'Buscar veículo ou lugar': ['Search vehicle or place', 'Véhicule ou lieu'], 'Nada em Leonida com esse nome.': ['Nothing in Leonida by that name.', 'Rien à Leonida sous ce nom.'],

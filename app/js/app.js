@@ -8,6 +8,8 @@
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
   const CATS = { carro: ['Carros', 'Carro'], moto: ['Motos', 'Moto'], barco: ['Barcos', 'Barco'], aviao: ['Aviões', 'Avião'], helicoptero: ['Helicópteros', 'Helicóptero'], outro: ['Outros', 'Outro'] };
+  // tipo do carro, segundo o GTA Boss e, em poucos, outras fontes; sem fonte fica em "Não informado"
+  const TIPOS_C = { esportivo: ['Esportivos', 'Esportivo'], super: ['Superesportivos', 'Superesportivo'], muscle: ['Muscle', 'Muscle'], '4x4': ['4x4', '4x4'], suv: ['SUVs', 'SUV'], picape: ['Picapes', 'Picape'], cupe: ['Cupês', 'Cupê'], seda: ['Sedãs', 'Sedã'], van: ['Vans', 'Van'], caminhao: ['Caminhões', 'Caminhão'], ni: ['Não informado', ''] };
   const CONF = { confirmado: [ARTE.sinal('✓'), 'Fontes concordam'], provavel: ['≈', 'Provável'], nao_verificado: ['?', 'Não verificado'] };
   // só define a ordem; a lista de regiões vem dos dados
   const ORDEM_REG = ['Vice City', 'Port Gellhorn', 'Ambrosia', 'Grassrivers', 'Leonida Keys', 'Mount Kalaga'];
@@ -47,15 +49,16 @@
   const RECENTE = 'garagem.busca';
   function buscaRecente() { try { const [t, ...q] = (sessionStorage.getItem(RECENTE) || '').split('|'); return Date.now() - t < 3e5 ? q.join('|').slice(0, 80) : ''; } catch { return ''; } }
   function guardaBusca() { try { if (F.q) sessionStorage.setItem(RECENTE, Date.now() + '|' + F.q); else sessionStorage.removeItem(RECENTE); } catch { /* sem acesso */ } }
-  const CHAVE = 'garagem.v1', PADRAO = { cats: [], regs: [], status: 'todos', missao: 'todas', acesso: 'todos', alarme: 'todos', rastreador: 'todos', pos: 'todas', foto: 'todas', fav: false, ordem: 'regiao', q: '' };
+  const CHAVE = 'garagem.v1', PADRAO = { cats: [], tipos: [], regs: [], status: 'todos', missao: 'todas', acesso: 'todos', alarme: 'todos', rastreador: 'todos', pos: 'todas', foto: 'todas', fav: false, ordem: 'regiao', q: '' };
   let salvo = null, semDisco = false;
   try { salvo = JSON.parse(localStorage.getItem(CHAVE)); } catch { /* sem acesso ou texto inválido */ }
   if (!salvo || typeof salvo !== 'object') salvo = {};
   const peguei = new Set(Array.isArray(salvo.peguei) ? salvo.peguei.filter(i => typeof i === 'string') : []);
-  const F = { ...PADRAO };
+  const F = { ...PADRAO }, soCarros = () => F.cats.length === 1 && F.cats[0] === 'carro'; // os tipos só valem com Carros escolhido
   {
     const s = salvo.filtros && typeof salvo.filtros === 'object' ? salvo.filtros : {}, um = (c, l) => { if (l.includes(s[c])) F[c] = s[c]; };
     if (Array.isArray(s.cats)) F.cats = s.cats.filter(c => Object.hasOwn(CATS, c));
+    if (soCarros() && Array.isArray(s.tipos)) F.tipos = s.tipos.filter(c => Object.hasOwn(TIPOS_C, c));
     if (Array.isArray(s.regs)) F.regs = s.regs.filter(r => REGS.includes(r));
     um('status', ['todos', 'faltando', 'pegos']); um('missao', ['todas', 'necessaria', 'nao_precisa', 'desconhecido']);
     um('acesso', ['todos', 'destrancado', 'trancado', 'clonador', 'ni']); um('alarme', ['todos', 'sim', 'nao', 'ni']); um('rastreador', ['todos', 'nenhum', 'padrao', 'avancado', 'ni']);
@@ -168,6 +171,7 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
   function filtrados(menos, semFav) {
     const achados = norm(F.q).trim() ? procura().tem : null;
     return V.filter(v => (menos === 'cats' || !F.cats.length || F.cats.includes(v.categoria))
+      && (menos === 'cats' || menos === 'tipos' || !F.tipos.length || (v.categoria === 'carro' && F.tipos.includes(v.tipo_carro || 'ni')))
       && (menos === 'regs' || !F.regs.length || F.regs.includes(v.reg))
       && (F.status === 'todos' || (F.status === 'pegos') === peguei.has(v.id))
       && (F.missao === 'todas' || (v.missao_status || 'desconhecido') === F.missao)
@@ -359,6 +363,13 @@ ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data
       const n = b.filter(v => v.categoria === c).length, on = F.cats.includes(c);
       return `<button type="button" class="chip" data-cat="${c}" aria-pressed="${on}" ${n || on ? '' : 'disabled'} ${dica(c)}><span class="cor-${c}">${ARTE.icone(c)}</span><span class="cn">${CATS[c][0]}</span> <b>${n}</b>${barra(c)}</button>`;
     }).join('');
+    { // tipos de carro: aparecem quando só Carros está escolhido
+      const e = $('tipos-c'), at = e.contains(document.activeElement) ? document.activeElement.dataset.tipo : null, m = soCarros() ? filtrados('tipos') : [], era = e.hidden, bt = (c, n, q, on) => `<button type="button" class="chip" data-tipo="${c}" aria-pressed="${on}"${q || on ? '' : ' disabled'}><span class="cn">${n}</span> <b>${q}</b></button>`;
+      e.hidden = !soCarros(); if (era !== e.hidden) e.scrollLeft = 0;
+      e.innerHTML = e.hidden ? '' : bt('', 'Todos', m.length, !F.tipos.length) + Object.keys(TIPOS_C).filter(c => V.some(v => v.categoria === 'carro' && (v.tipo_carro || 'ni') === c)).map(c => bt(c, TIPOS_C[c][0], m.filter(v => (v.tipo_carro || 'ni') === c).length, F.tipos.includes(c))).join('');
+      if (at != null) { const x = e.querySelector(`[data-tipo="${at}"]`); if (x) x.focus({ preventScroll: true }); }
+      if (era !== e.hidden) acerta();
+    }
     if (foco != null) { const e = $('chips').querySelector(`[data-cat="${foco}"]`); if (e) e.focus({ preventScroll: true }); }
     $('seg').querySelectorAll('button').forEach(e => e.setAttribute('aria-pressed', e.dataset.status === F.status));
     const r = F.regs.length;
@@ -767,7 +778,7 @@ ${mostra ? '<h4>Fontes da missão</h4>' + fontes(m.fontes, 'Sem fonte') : ''}`;
   function hFicha(v) {
     const p = peguei.has(v.id), mostra = E.spoiler || revelado === v.id, ni = '<span class="ni">não informado</span>';
     return `<div class="heroi cor-${v.categoria}"><figure class="foto"><div class="quadro${/-render/.test((fotoUtil(v, true) || {}).href) && !FOTOS.minhas.has(v.id) ? ' estudio' : ''}">${foto(v, true)}</div><figcaption class="credito">${credito(v, true)}</figcaption></figure>
-<div class="heroi-t"><h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub"><span class="cor-${v.categoria}">${ARTE.icone(v.categoria)}</span><span>${CATS[v.categoria][1]}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</span>${selo(v.confianca)}</p></div></div>
+<div class="heroi-t"><h2 id="folha-t" tabindex="-1">${esc(v.nome)}</h2><p class="sub"><span class="cor-${v.categoria}">${ARTE.icone(v.categoria)}</span><span>${CATS[v.categoria][1]}${v.tipo_carro ? ' · ' + TIPOS_C[v.tipo_carro][1] : ''}${v.colecao ? ' · Coleção ' + esc(v.colecao) : ''}</span>${selo(v.confianca)}</p></div></div>
 <dl class="valores"><div><dt>Registro</dt><dd>${pRegistro(v)}</dd></div><div><dt>${rVenda(v)}</dt><dd>${pVenda(v)}${nGuia(v) ? `<small>${nVenda(v)}</small>` : ''}</dd></div>${v.compra != null ? `<div><dt>Compra</dt><dd>${preco(v.compra)}</dd></div>` : ''}</dl>${nVenda(v) && !nGuia(v) ? '<p class="nota">Venda: estado do veículo não informado pela fonte.</p>' : ''}
 <div class="acao2"><button type="button" class="bt grande${p ? ' feito' : ' forte'}" data-acao="alterna"${p ? ' aria-label="Peguei (toque para desmarcar)"' : ''}>${p ? ARTE.sinal('✓ Peguei') : IDIOMA.id === 'pt' ? 'Já peguei' : 'Marcar como pego'}</button>${tem(v) ? `<button type="button" class="bt" data-acao="ver">${PINO}<span>Ver no mapa</span></button>` : ''}</div>
 ${hEnvia(v.id)}
@@ -830,7 +841,7 @@ ${dob('Fontes', fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg
   function hSobre() {
     const n = f => V.filter(f).length, d = /^(\d{4})-(\d\d)-(\d\d)/.exec(D.atualizado_em || '');
     return `<h2 id="folha-t" tabindex="-1">Sobre</h2><p class="nota sb-data"><span>Atualizado em</span> <span>${d ? esc(IDIOMA.pronto(new Date(d[0]).toLocaleDateString(IDIOMA.loc, { dateStyle: 'long', timeZone: 'UTC' }))) : 'não informado'}</span></p>
-<div class="sb-gr sb-novo">${dob('O que há de novo', '<ul class="pontos"><li>Visual novo, com quatro botões embaixo.</li><li>Fotos do mesmo estilo em quase todos os veículos. A foto do lugar fica na ficha.</li><li>130 armas lendárias, com o lugar de cada uma.</li><li>27 segredos novos.</li><li>Uma só busca no mapa: veículos, segredos, armas e cartas.</li></ul>')}</div>
+<div class="sb-gr sb-novo">${dob('O que há de novo', '<ul class="pontos"><li>Visual novo, com quatro botões embaixo.</li><li>Fotos do mesmo estilo em quase todos os veículos. A foto do lugar fica na ficha.</li><li>Filtro por tipo de carro: esportivo, 4x4, muscle e outros.</li><li>130 armas lendárias, com o lugar de cada uma.</li><li>27 segredos novos.</li><li>Uma só busca no mapa: veículos, segredos, armas e cartas.</li></ul>')}</div>
 <p class="nota sb-nof">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.</p>
 <section class="sb-cx sb-doa"><h3>Apoie o projeto</h3><p>O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.</p><p><a class="bt grande forte apoio" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><span>Apoiar no Ko-fi</span><span class="so-leitor"> (abre em outra aba)</span></a></p></section>
 <section class="sb-cx"><h3>Seu progresso</h3><p>Fica só neste aparelho e neste navegador. Limpar os dados do navegador apaga tudo, inclusive as suas fotos.</p>${window.PWA && PWA.limpaSozinho() ? '<p class="sb-7">No iPhone e no iPad, o Safari pode apagar tudo se você passar 7 dias sem abrir o site. Instale o app ou salve uma cópia.</p>' : ''}${hCopia()}</section>
@@ -1053,7 +1064,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
       camera: () => escolheFoto(id, true), galeria: () => escolheFoto(id), tirafoto: () => tiraFoto(id, b),
       semfoto: () => { F.foto = F.foto === 'sem' ? 'todas' : 'sem'; mudou(); const x = document.querySelector('[data-acao=semfoto]'); if (x) x.focus({ preventScroll: true }); },
       revela: () => { revelado = id; desenhaFolha(); }, dessel: fechaCartao,
-      limpar: () => { const r = F.regs.length > 0; Object.assign(F, PADRAO, { cats: [], regs: [], ordem: F.ordem }); fechaPainel(true); mudou(r); },
+      limpar: () => { const r = F.regs.length > 0; Object.assign(F, PADRAO, { cats: [], tipos: [], regs: [], ordem: F.ordem }); fechaPainel(true); mudou(r); },
       compartilha: () => compartilha(b), copia: salvaCopia, recupera: () => $('arq-copia').click(), descopia: () => desfazCopia(),
       sobre: () => { msgCopia = ''; abreFolha({ tipo: 'sobre' }); }, conquistas: () => { escondeMedalha(); msgCopia = ''; abreFolha({ tipo: 'conquistas' }); },
       zerar: () => confirma(`Você vai desmarcar ${plural(V.filter(x => peguei.has(x.id)).length, 'veículo', 'veículos')}.`, zera)
@@ -1070,8 +1081,9 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
   }
   $('chips').addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
-    const c = b.dataset.cat; if (c === '*') { F.fav = !F.fav; mudou(); return; } if (!c) F.fav = false; F.cats = !c ? [] : F.cats.includes(c) ? F.cats.filter(x => x !== c) : [...F.cats, c]; mudou();
+    const c = b.dataset.cat; if (c === '*') { F.fav = !F.fav; mudou(); return; } if (!c) F.fav = false; F.cats = !c ? [] : F.cats.includes(c) ? F.cats.filter(x => x !== c) : [...F.cats, c]; if (!soCarros()) F.tipos = []; mudou();
   });
+  $('tipos-c').addEventListener('click', e => { const b = e.target.closest('[data-tipo]'); if (!b) return; const c = b.dataset.tipo; F.tipos = !c ? [] : F.tipos.includes(c) ? F.tipos.filter(x => x !== c) : [...F.tipos, c]; mudou(); });
   $('seg').addEventListener('click', e => { const s = e.target.dataset.status; if (s) { F.status = s; mudou(); } });
   $('ordem').onchange = e => { F.ordem = e.target.value; mudou(); };
 
@@ -1211,7 +1223,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
   const inicio = window.Inicio && D.inicio && segredos ? Inicio({
     dados: D.inicio, raiz: $('inicio'), esc, url, V, naoBaixada, abreFolha, segredos, armas, guia: roteiro, foto, local, linhaV: i => linha(POR.get(i)), fotoV: i => POR.get(i).foto_url, tenho: i => peguei.has(i), apoio: document.querySelector('#lista .doa').outerHTML,
     ultima: () => ultima, usa: () => jaUsou || marcou(), vai: a => { trocaAba(a); if (a === 'lista') $('n-lista').focus({ preventScroll: true }); else focaAba(); },
-    favoritos: () => ({ v: nFav(), k: cartas ? FAV.lista().filter(i => cartas.eh(i)).length : 0, s: segredos.favoritos(), a: armas ? armas.favoritos() : 0 }), favVeiculos: () => { Object.assign(F, PADRAO, { cats: [], regs: [], ordem: F.ordem, fav: true }); trocaAba('lista'); mudou(); $('n-lista').focus({ preventScroll: true }); },
+    favoritos: () => ({ v: nFav(), k: cartas ? FAV.lista().filter(i => cartas.eh(i)).length : 0, s: segredos.favoritos(), a: armas ? armas.favoritos() : 0 }), favVeiculos: () => { Object.assign(F, PADRAO, { cats: [], tipos: [], regs: [], ordem: F.ordem, fav: true }); trocaAba('lista'); mudou(); $('n-lista').focus({ preventScroll: true }); },
     numeros: () => { const c = cartas && cartas.numeros(); return { v: [V.filter(v => peguei.has(v.id)).length, V.length], s: segredos.total(), a: armas && armas.total(), k: c && [c.n, c.t], g: roteiro && roteiro.total() }; }
   }) : null;
   if (inicio) $('inicio').hidden = false; else $('b-inicio').hidden = true;

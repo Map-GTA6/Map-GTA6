@@ -27,6 +27,7 @@ for (const v of dados.veiculos ?? []) {
   if (ids.has(v.id)) erros.push(`${q}: id repetido`);
   ids.add(v.id);
   if (!cats.includes(v.categoria)) avisos.push(`${q}: categoria "${v.categoria}" será tratada como "outro"`);
+  if (v.tipo_carro && !(v.categoria === 'carro' && ['esportivo', 'super', 'muscle', '4x4', 'suv', 'picape', 'cupe', 'seda', 'van', 'caminhao'].includes(v.tipo_carro))) erros.push(`${q}: tipo de carro inválido`);
   if (v.mapa && ![v.mapa.x, v.mapa.y].every(n => Number.isFinite(n) && n >= 0 && n <= 100)) avisos.push(`${q}: mapa inválido, será ignorado`);
   if (v.grade && !/^[A-M][1-9]$/.test(v.grade)) avisos.push(`${q}: grade "${v.grade}" inválida, será ignorada`);
   if (v.ponto_oficial && ![v.ponto_oficial.x, v.ponto_oficial.y].every(n => Number.isFinite(n) && n >= 0 && n <= 100)) avisos.push(`${q}: ponto_oficial inválido, será ignorado`);
