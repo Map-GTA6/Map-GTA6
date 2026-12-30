@@ -12,7 +12,7 @@
 .al-g{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,170px),1fr));gap:3px}
 .al-g button{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden;background:var(--surface)}:is(.al-g,.vz-fita) img{width:100%;height:100%;object-fit:cover;display:block}
 .al-g button:focus-visible{outline-offset:-3px}
-.al-ed{position:absolute;left:5px;bottom:5px;padding:1px 8px;border-radius:var(--r-pil);background:#0d0c1ae0;font-size:11.5px;font-weight:600}
+.al-ed{position:absolute;left:5px;bottom:5px;padding:1px 8px;border-radius:var(--r-pil);background:#0b0b0fe0;font-size:11.5px;font-weight:600}
 .al-notas{margin-top:20px;display:grid;gap:10px}.al-notas,.al-beta{color:var(--muted);font-size:var(--t-nota);line-height:1.5}
 /* vazio: três fotos em leque, uma frase, um botão; o Beta logo abaixo dele, à vista sem rolar */
 .al-vazio{display:grid;justify-items:center;text-align:center;padding-block:6vh var(--e5)}
@@ -28,7 +28,7 @@
 @media (max-height:480px){.al-leque{display:none}.al-vazio>p{max-width:560px}.al-vazio .bt{min-height:44px;margin:10px 0 8px}.al-cab{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}.al-cab .al-tit{flex:1}.al-cab h2{font-size:22px}.al-msg{flex-basis:100%}.al-msg:empty{margin:0 0 6px}}
 
 /* ---- 2. janela do editor e do visor: foto, painel e ferramentas na mesma noite, sem caixas ---- */
-.editor{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#07060d;color:var(--text);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+.editor{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#060608;color:var(--text);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
 .editor[open]{display:flex;flex-direction:column;animation:ed-entra var(--m-sai) var(--entra)}@keyframes ed-entra{from{opacity:0}}
 .editor>*{flex:none}
 .ed-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;min-height:56px}
@@ -36,7 +36,7 @@
 .ed-hist{display:flex}.ed-hist button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.ed-hist button:disabled{opacity:.3}
 :is(.ed-hist,.ed-ferr,.ed-dial) svg{width:23px;height:23px}
 .editor>.ed-palco{flex:1 1 0;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}.ed-palco canvas{touch-action:none;display:block;cursor:grab}
-.ed-dica{position:absolute;left:12px;right:12px;bottom:10px;width:fit-content;max-width:340px;margin:0 auto;padding:7px 16px;border-radius:var(--r);background:#0d0c1ae0;text-align:center;text-wrap:balance;font-size:var(--t-nota);font-weight:500;pointer-events:none}.ed-dica:empty{display:none}
+.ed-dica{position:absolute;left:12px;right:12px;bottom:10px;width:fit-content;max-width:340px;margin:0 auto;padding:7px 16px;border-radius:var(--r);background:#0b0b0fe0;text-align:center;text-wrap:balance;font-size:var(--t-nota);font-weight:500;pointer-events:none}.ed-dica:empty{display:none}
 .ed-ponta{position:absolute;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #0008;opacity:0;pointer-events:none;transition:opacity var(--m-sai)}
 .ed-painel{padding:10px 0 6px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 @media (min-height:700px){.ed-painel{min-height:216px}}
@@ -91,7 +91,7 @@
 .ed-txt{display:flex;gap:8px;padding:0 14px}.ed-txt textarea{flex:1;min-width:0;min-height:44px;max-height:88px;resize:none;border:0;border-radius:22px;padding:10px 16px;background:#ffffff14;color:inherit;font:16px/1.4 var(--font)}
 .ed-txt .bt{min-width:44px;border:0;background:#ffffff12}
 .ed-cores{display:flex;justify-content:space-between;padding:0 12px;max-width:460px}.ed-cores button{width:44px;min-width:40px;flex:0 1 auto;height:44px;display:grid;place-items:center}.ed-cores button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #ffffff59}
-.ed-cores [aria-pressed=true]::before{box-shadow:0 0 0 2.5px #07060d,0 0 0 4.5px #fff}
+.ed-cores [aria-pressed=true]::before{box-shadow:0 0 0 2.5px #060608,0 0 0 4.5px #fff}
 
 /* ---- 8. ferramentas ---- */
 .ed-ferr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:2px 4px 4px}
@@ -101,7 +101,7 @@
 /* ---- 9. visor: foto, setas discretas, fita de miniaturas e três ações; só Editar tem fundo ---- */
 .visor .ed-palco{grid-template:minmax(0,1fr)/minmax(0,1fr)}.visor .ed-palco img{max-width:100%;max-height:100%;grid-area:1/1}
 .vz-tx{display:grid;line-height:1.3}.vz-tx span{font-size:var(--t-nota);color:var(--muted)}
-.vz-s{position:absolute;z-index:1;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#0d0c1a99;font-size:20px}.vz-s:first-child{left:8px}.vz-s:last-child{right:8px}.vz-s:disabled{visibility:hidden}
+.vz-s{position:absolute;z-index:1;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#0b0b0f99;font-size:20px}.vz-s:first-child{left:8px}.vz-s:last-child{right:8px}.vz-s:disabled{visibility:hidden}
 .vz-fita{position:relative;display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;padding:6px calc(50% - 22px)}
 .vz-fita button{flex:none;width:44px;height:52px;border-radius:8px;overflow:hidden;opacity:.55;transition:opacity var(--m-toque)}.vz-fita img{border-radius:8px}
 .vz-fita [aria-current]{opacity:1;margin-inline:5px}.vz-fita [aria-current] img{border:2px solid #fff}.vz-fita button:focus-visible{opacity:1;outline-offset:-2px}

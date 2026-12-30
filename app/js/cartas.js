@@ -112,7 +112,7 @@
     const album = () => ALB.find(a => a.id === E.album);
     const resumo = () => {
       const n = quantas(C), cheios = ALB.filter(a => a.l.length && quantas(a.l) === a.l.length).length;
-      return `<div class="pt"><strong>${n === C.length ? 'Todas as cartas coladas!' : `${n} de ${C.length} cartas`}</strong></div>${barra(n, C.length, 'Progresso das cartas')}
+      return `<div class="pt"><strong>${n === C.length ? 'Todas as cartas coladas!' : `${n} de ${C.length} cartas`}</strong><button type="button" class="bt no-mapa" data-c="mapa-todas" aria-label="Ver no mapa">${o.PINO}<span>Mapa</span></button></div>${barra(n, C.length, 'Progresso das cartas')}
 <p class="ct-comp">${cheios} de ${ALB.length} coleções completas</p><small class="ct-meta">Meta dos guias: 15</small>`;
     };
     function achadas() {
@@ -129,17 +129,17 @@
     function miolo() {
       if (!norm(E.q).trim()) return `${favoritas()}<h2 class="ct-h">Álbuns</h2><ul class="ct-capas">${ALB.map(capa).join('')}</ul><p class="nota">Segundo os guias, os 100% do jogo pedem 15 coleções completas, e vender uma carta não tira ela da coleção.</p><button type="button" class="link ct-zera" data-c="zerar" ${quantas(C) ? '' : 'disabled'}>Zerar cartas</button>`;
       const l = achadas(), pinos = l.filter(k => k.p).length, perto = BUSCADOR.procura(norm(E.q)).perto;
-      return l.length ? `${perto ? `<p class="nota perto">Nada com “${esc(E.q.trim())}”. Você quis dizer:</p>` : ''}<h2 class="ct-h">${plural(l.length, 'carta encontrada', 'cartas encontradas')}</h2>${pinos > 1 ? `<button type="button" class="bt ct-ver" data-c="mapa-busca">Ver as ${pinos} no mapa</button>` : ''}<ul class="ct-lins">${l.slice(0, LIMITE).map(linha).join('')}</ul>${l.length > LIMITE ? `<p class="nota">Aparecem as primeiras ${LIMITE}. Escreva mais para achar as outras.</p>` : ''}` : '<p class="nada">Nenhuma carta com esse nome, cor ou lugar.</p>';
+      return l.length ? `${perto ? `<p class="nota perto">Nada com “${esc(E.q.trim())}”. Você quis dizer:</p>` : ''}<h2 class="ct-h">${plural(l.length, 'carta encontrada', 'cartas encontradas')}</h2>${pinos > 1 ? `<button type="button" class="bt ct-ver" data-c="mapa-busca">Ver as ${pinos} no mapa</button>` : ''}<ul class="ct-lins">${l.slice(0, LIMITE).map(linha).join('')}</ul>${l.length > LIMITE ? `<p class="nota">Aparecem as primeiras ${LIMITE}. Escreva mais para achar as outras.</p>` : ''}` : '<div class="nada"><p>Nenhuma carta com esse nome, cor ou lugar.</p><button type="button" class="bt forte" data-c="limpa2">Limpar busca</button></div>';
     }
-    const inicioH = () => `<section class="progresso" aria-label="Progresso das cartas"><div id="ct-res">${resumo()}</div></section><button type="button" class="cq-bt" data-acao="conquistas">${o.conquistas()}</button>${o.album()}<a class="doa" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9.5 1.8c0 3.4-2.5 6.9-9.5 11.9z"/></svg><span>Gostou do app?</span> <b>Apoiar no Ko-fi</b><span class="so-leitor"> (abre em outra aba)</span></a>
-<div class="busca ct-busca" role="search"><label class="so-leitor" for="ct-q">Buscar carta, cor ou lugar</label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="ct-q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar carta, cor ou lugar" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(E.q)}"><button type="button" class="ct-limpa" data-c="limpa" aria-label="Limpar busca" ${E.q ? '' : 'hidden'}>${ARTE.sinal('×')}</button></div>
-<div id="ct-miolo">${miolo()}</div><div data-cartas-off></div><footer class="rodape">Os lugares vêm de guias e podem ter erros. <button type="button" class="link" data-acao="sobre">Sobre os dados</button></footer>`;
+    const inicioH = () => `<div class="busca ct-busca" role="search"><label class="so-leitor" for="ct-q">Buscar carta, cor ou lugar</label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="ct-q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar carta, cor ou lugar" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(E.q)}"><button type="button" class="ct-limpa" data-c="limpa" aria-label="Limpar busca" ${E.q ? '' : 'hidden'}>${ARTE.sinal('×')}</button></div>
+<section class="progresso" aria-label="Progresso das cartas"><div id="ct-res">${resumo()}</div></section>
+<div id="ct-miolo">${miolo()}</div><button type="button" class="cq-bt" data-acao="conquistas">${o.conquistas()}</button>${o.album()}<a class="doa" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9.5 1.8c0 3.4-2.5 6.9-9.5 11.9z"/></svg><span>Gostou do app?</span> <b>Apoiar no Ko-fi</b><span class="so-leitor"> (abre em outra aba)</span></a><div data-cartas-off></div><footer class="rodape">Os lugares vêm de guias e podem ter erros. <button type="button" class="link" data-acao="sobre">Sobre os dados</button></footer>`;
     const doFiltro = a => a.l.filter(k => E.filtro === 'todas' || (E.filtro === 'tenho') === tem(k));
     const cabeca = a => { const n = quantas(a.l), t = a.l.length; return `<strong>${n === t ? 'Álbum completo!' : `${n} de ${t}`}</strong>${barra(n, t, 'Progresso do álbum')}`; };
     const pe = a => { const n = quantas(a.l); return `${n < a.l.length ? '<button type="button" class="bt" data-c="todas">Marcar todas</button>' : ''}${n ? '<button type="button" class="bt" data-c="nenhuma">Desmarcar todas</button>' : ''}`; };
     function pagina(a) {
       const l = doFiltro(a);
-      return l.length ? `<ul class="ct-grade">${l.map(celula).join('')}</ul>` : `<p class="nada">${E.filtro === 'tenho' ? 'Nenhuma figurinha colada ainda. Toque no círculo de uma carta quando pegar.' : 'Não falta nenhuma!'}</p>`;
+      return l.length ? `<ul class="ct-grade">${l.map(celula).join('')}</ul>` : `<div class="nada"><p>${E.filtro === 'tenho' ? 'Nenhuma figurinha colada ainda. Toque no círculo de uma carta quando pegar.' : 'Não falta nenhuma!'}</p><button type="button" class="bt forte" data-c="filtro" data-v="todas">Ver todas</button></div>`;
     }
     const albumH = a => `<div class="ct-album${quantas(a.l) === a.l.length ? ' cheio' : ''}" style="${tinta(a)}"><header class="ct-cab"><button type="button" class="bt" data-c="inicio">${ARTE.sinal('‹ Álbuns')}</button>${ico(a.tipo)}<h2 id="ct-t" tabindex="-1">${nome(a.nome)}</h2><div id="ct-pn" class="ct-pn">${cabeca(a)}</div></header>
 <div class="ct-bar"><div class="seg" role="group" aria-label="Mostrar">${[['todas', 'Todas'], ['faltando', 'Faltam'], ['tenho', 'Tenho']].map(([v, n]) => `<button type="button" data-c="filtro" data-v="${v}" aria-pressed="${E.filtro === v}">${n}</button>`).join('')}</div>${a.l.some(k => k.p) ? '<button type="button" class="bt ct-mapa" data-c="mapa-album" aria-label="Ver coleção no mapa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Ver no mapa</span></button>' : ''}</div>
@@ -225,7 +225,7 @@
       return `<div class="ct-palco" style="${tinta(k.a)}"><button type="button" class="ct-seta"${so} data-c="ant" aria-label="Carta anterior">${ARTE.sinal('‹')}</button>${figura(k, 'gr')}<button type="button" class="ct-seta"${so} data-c="prox" aria-label="Próxima carta">${ARTE.sinal('›')}</button></div>${creditoArte(k)}
 <h2 id="folha-t" tabindex="-1">${nome(k.nome)}</h2><p>${corH(k)}</p><p class="sub"><span>${nome(k.a.nome)}</span> ${k.n ? `· <span class="ct-pos">${numero(k)}</span>` : ''}</p>
 <button type="button" class="bt grande${m ? ' feito' : ' forte'}" data-c="alterna"${m ? ' aria-label="Tenho (toque para desmarcar)"' : ''}>${m ? ARTE.sinal('✓ Tenho') : 'Já tenho'}</button>${quantas(l) === l.length ? '<p class="ct-cheio" role="status">Álbum completo!</p>' : ''}${o.hEnvia(k.id)}
-<h3>Onde está</h3><p><strong>${nome(k.area)}</strong></p><p>${nome(k.onde)}</p>${k.outro ? `<p class="alerta neutro"><strong>Outro guia indica outro lugar:</strong> <span>${nome(k.outro)}</span></p>` : ''}
+<h3>Onde fica</h3><p><strong>${nome(k.area)}</strong></p><p>${nome(k.onde)}</p>${k.outro ? `<p class="alerta neutro"><strong>Outro guia indica outro lugar:</strong> <span>${nome(k.outro)}</span></p>` : ''}
 ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p class="nota">${k.exato ? 'Local medido em uma captura do mapa do jogo. Pode haver uma diferença de alguns metros.' : 'Posição aproximada: vem do mapa do guia, não de uma medida nossa.'}</p>` : '<p class="nota">Posição no mapa ainda desconhecida.</p>'}${fotoLugar(k)}
 <h3>Sua foto desta carta</h3>${o.hMinhaFoto(k)}
 <h3>Fontes</h3>${o.fontes([k.a.pagina && k.a.pagina.href, ...fontesGerais.filter(f => { const u = url(f); return u && (!k.a.pagina || u.hostname !== k.a.pagina.hostname); })], 'Sem fonte')}`;
@@ -267,6 +267,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
         volta() { ver = null; desenha(); foco(v.foco).focus({ preventScroll: true }); }
       });
     }
+    const tudoNoMapa = () => noMapa(C.filter(k => k.p).map(k => k.id), null, T('Cartas colecionáveis'));
     // onde deixar o foco ao fechar a ficha ou voltar do mapa
     function foco(id) { const e = id && acha(id); return (e && e.querySelector('[data-c="abre"]')) || titulo(); }
 
@@ -278,9 +279,10 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
         album: () => { ultimo = b.dataset.album; abre(ultimo); }, inicio: () => { ultimo = E.album; abre(null); },
         filtro: () => { E.filtro = b.dataset.v; salva(); desenha(); },
         todas: () => marca(a.l.map(k => k.id), true), nenhuma: () => marca(a.l.map(k => k.id), false),
-        mapa: () => o.noMapa() && ver && ver.ids.includes(id) ? noMapa(ver.ids, id, ver.busca) : noMapa([id], id), 'mapa-busca': () => noMapa(achadas().filter(k => k.p).map(k => k.id), null, E.q.trim()), 'mapa-album': () => noMapa(a.l.map(k => k.id), null),
+        mapa: () => o.noMapa() && ver && ver.ids.includes(id) ? noMapa(ver.ids, id, ver.busca) : noMapa([id], id), 'mapa-busca': () => noMapa(achadas().filter(k => k.p).map(k => k.id), null, E.q.trim()), 'mapa-todas': tudoNoMapa, 'mapa-album': () => noMapa(a.l.map(k => k.id), null),
         'fav-todas': () => { todasFav = !todasFav; desenha(); const x = raiz.querySelector('[data-c="fav-todas"]'); if (x) x.focus({ preventScroll: true }); }, 'mapa-fav': () => noMapa(estrelas().filter(k => k.p).map(k => k.id), null, T('Cartas favoritas')),
         ant: () => passa(-1), prox: () => passa(1),
+        limpa2: () => raiz.querySelector('.ct-limpa').click(),
         limpa: () => { poeBusca($('ct-q').value = ''); b.hidden = true; $('ct-q').focus(); desenha(); },
         zerar: () => o.confirma(`Você vai desmarcar ${plural(quantas(C), 'carta', 'cartas')}. Os veículos não mudam.`, () => { const antes = [...tenho]; salva(p => p.clear()); depois(); o.toast('Cartas zeradas', () => { salva(p => antes.forEach(i => p.add(i))); depois(); }, true); })
       })[b.dataset.c]();
@@ -298,6 +300,7 @@ ${k.p ? `<button type="button" class="bt" data-c="mapa">Ver no mapa</button><p c
      
       inicio() { if (E.album) { ultimo = E.album; abre(null); } else raiz.scrollTop = 0; },
       album: () => E.album, topo: () => { const n = quantas(C); return `<span aria-hidden="true">${ARTE.sinal('✓')} ${n}/${C.length}</span><span class="so-leitor">${n} de ${C.length} cartas</span>`; },
+      tudoNoMapa, busca: ps => { const { tem: n, perto } = BUSCADOR.procura(ps.join(' ')); return perto ? [] : [...n.keys()].sort((a, b) => n.get(a) - n.get(b)).map(k => ({ n: k.nome, l: k.area + ' · ' + k.onde, ic: `<span class="ct-ic">${ico(k.a.tipo)}</span>`, abre: () => k.p ? noMapa([k.id], k.id) : o.abreFolha({ tipo: 'carta', id: k.id }) })); },
       tidas: () => C.filter(tem).map(k => chave(k.id)),
       // da cópia do progresso: põe só as que faltam e diz quais foram; tira: desfaz
       junta(ids) { const l = [...new Set(ids)].filter(i => POR.has(PRE + i)); let novas = []; salva(s => { novas = l.filter(i => !s.has(i)); novas.forEach(i => s.add(i)); }); depois(); return novas; },

@@ -27,12 +27,14 @@ for (const v of dados.veiculos ?? []) {
   if (ids.has(v.id)) erros.push(`${q}: id repetido`);
   ids.add(v.id);
   if (!cats.includes(v.categoria)) avisos.push(`${q}: categoria "${v.categoria}" será tratada como "outro"`);
+  if (v.tipo_carro && !(v.categoria === 'carro' && ['esportivo', 'super', 'muscle', '4x4', 'suv', 'picape', 'cupe', 'seda', 'van', 'caminhao'].includes(v.tipo_carro))) erros.push(`${q}: tipo de carro inválido`);
   if (v.mapa && ![v.mapa.x, v.mapa.y].every(n => Number.isFinite(n) && n >= 0 && n <= 100)) avisos.push(`${q}: mapa inválido, será ignorado`);
   if (v.grade && !/^[A-M][1-9]$/.test(v.grade)) avisos.push(`${q}: grade "${v.grade}" inválida, será ignorada`);
   if (v.ponto_oficial && ![v.ponto_oficial.x, v.ponto_oficial.y].every(n => Number.isFinite(n) && n >= 0 && n <= 100)) avisos.push(`${q}: ponto_oficial inválido, será ignorado`);
   for (const u of [v.foto_url, v.foto_pagina, ...(v.fontes ?? []), ...(v.precos_fontes ?? []), ...(v.missao?.fontes ?? [])])
     if (u && !/^https?:\/\//i.test(u)) avisos.push(`${q}: endereço ignorado (não é http/https): ${u}`);
   if (v.foto_url && !v.foto_credito) avisos.push(`${q}: foto sem crédito`);
+  if (v.foto_lugar && !['url', 'pagina', 'credito'].every(c => v.foto_lugar[c] && (c === 'credito' || /^https?:\/\//i.test(v.foto_lugar[c])))) erros.push(`${q}: foto do lugar incompleta`);
 }
 // cartas colecionáveis: arquivo à parte, mostradas na aba Cartas
 dados.cartas = JSON.parse(readFileSync(join(raiz, 'dados/cartas.json'), 'utf8'));
@@ -100,11 +102,15 @@ dados.armas = JSON.parse(readFileSync(join(raiz, 'dados/armas.json'), 'utf8'));
     if (!s.foto || !s.f?.length || !s.f.every(http)) erros.push(`arma ${s.id}: sem foto ou fonte`);
   }
 }
+// versões do app, a mais nova primeiro: a cada publicação, uma entrada nova (1.1, 1.2…; mudança grande, 2.0)
+dados.versoes = JSON.parse(readFileSync(join(raiz, 'dados/versoes.json'), 'utf8'));
+dados.versoes.forEach((v, i, l) => { if (!/^\d+\.\d+$/.test(v.versao) || !/^\d{4}-\d\d-\d\d$/.test(v.data) || !v.itens?.length || v.itens.some(x => /[<&]/.test(x)) || (i && v.data > l[i - 1].data) || l.findIndex(x => x.versao === v.versao) !== i) erros.push(`versão ${v.versao} inválida`); });
+if (dados.versoes[0]?.data !== dados.atualizado_em) erros.push('a data da versão mais nova é diferente de "atualizado_em"');
 // tela de entrada: fotos por endereço, assuntos dos vídeos com itens que existem
 dados.inicio = JSON.parse(readFileSync(join(raiz, 'dados/inicio.json'), 'utf8'));
 {
   const tres = t => Array.isArray(t) && t.length === 3 && t.every(x => typeof x === 'string' && x.trim()), http = u => /^https:\/\//.test(u), sg = new Set(dados.segredos.segredos.map(s => s.id)), vistos = new Set(), I = dados.inicio;
-  if (![...Object.values(I.capa), ...Object.values(I.atalhos)].every(http)) erros.push('início: endereço inválido');
+  if (!Object.values(I.capa).every(http)) erros.push('início: endereço inválido');
   for (const t of I.temas) if (!/^[a-z0-9]+$/.test(t.id) || vistos.has(t.id) || !tres(t.t) || (t.d && !tres(t.d)) || (t.f && !ids.has(t.f)) || !!t.s === !!t.v || !(t.s || t.v).length || !(t.s ? t.s.every(i => sg.has(i)) : t.v.every(i => ids.has(i)))) erros.push(`início: assunto ${t.id} inválido`); else vistos.add(t.id);
 }
 avisos.forEach(a => console.warn('aviso:', a));

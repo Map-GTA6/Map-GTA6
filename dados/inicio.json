@@ -4,13 +4,6 @@
   "mini": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_27.0d2e~w_r93hmh.jpg?akim=1&imdensity=1&imwidth=828",
   "pag": "https://www.rockstargames.com/VI/media"
  },
- "atalhos": {
-  "lista": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_GROTTI_CHEETAH_02.0rkrlsu_dg~ww.jpg?akim=1&imdensity=1&imwidth=640",
-  "segredos": "https://img.gtaboss.gg/articles/gta-6-ufo-abduction-p1-beam.webp",
-  "armas": "https://gta6pocket.com/img/weapons/legendary/spangled-vatra-l.webp",
-  "cartas": "https://www.powerpyx.com/wp-content/uploads/gta-6-panic-3.jpg",
-  "guia": "https://www.rockstargames.com/VI/_next/static/media/mediaDesktop.11iioep6d3wsf.jpg?akim=1&imdensity=1&imwidth=640"
- },
  "temas": [
   {"id": "filmes", "t": ["3 carros de filmes", "3 movie cars", "3 voitures de films"], "d": ["Jurassic Park, Velozes e Furiosos e Caça-Fantasmas.", "Jurassic Park, Fast & Furious and Ghostbusters.", "Jurassic Park, Fast & Furious et Ghostbusters."], "v": ["montagne-xl-homenagem-jurassic-park", "maibatsu-97-penumbra-ff-homenagem-velozes-e-furiosos", "declasse-ghosts-exposed-parkland-homenagem-ecto-1"]},
   {"id": "dinheiro", "t": ["3 carros, $73.100", "3 cars, $73,100", "3 voitures, 73 100 $"], "d": ["Destrancados e sem rastreador. Há guardas ou gangue por perto.", "Unlocked, no tracker. Guards or gangs are close by.", "Déverrouillées, sans traceur. Gardes ou gang à proximité."], "f": "bourbon-windsor", "v": ["royal-ruby-emerus", "bourbon-windsor", "charred-toros"]},

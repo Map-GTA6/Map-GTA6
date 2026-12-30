@@ -1,0 +1,184 @@
+/* LIMPO: a última camada. Fundo neutro, um botão branco por tela, rosa só nos detalhes, barra de quatro botões que flutua.
+   O que é de uma área só continua no arquivo dela; aqui fica o que junta todas. */
+
+/* ---- fotos: um cinza liso no lugar enquanto carregam, e entram suaves ---- */
+:is(.mini,.quadro,.in-f):has(>img[data-foto]:not(.ok,.ja))>.ilustra{opacity:0}
+:is(.mini,.quadro,.in-f):has(>img[data-foto]:not(.ok,.ja)){background:var(--surface-2)}
+.vem:not(:has(>img:is(.ok,.ja)))::before{content:"";position:absolute;inset:0;background:var(--surface-3);animation:foto-cinza 1s ease-in-out infinite alternate}
+@keyframes foto-cinza{from{opacity:.15}to{opacity:.6}}
+img[data-foto]:not(.ja){transition:opacity .28s ease-out}
+.quadro.estudio img{object-position:50% 60%}
+
+/* ---- botões ---- */
+.bt.grande{min-height:54px;border-radius:var(--r);font-size:16px;font-weight:700}
+.bt svg:not(.ii){width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bt:has(>svg:not(.ii)+span){display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.bt.grande.feito{background:var(--rosa-suave);color:var(--accent)}
+.doa svg{width:20px;height:20px}.doa b{border-radius:12px}
+.chip,.chip-sel select{border-radius:12px;background:var(--surface);min-height:44px}
+.chip[aria-pressed=true]{background:var(--acao);color:var(--on-acao)}.chip[aria-pressed=true] .sg-ic{color:inherit}
+.seg,.seg button,.seg button[aria-pressed=true]::before{border-radius:12px}.seg button[aria-pressed=true]::before{background:var(--surface-3)}
+.sg-ic{stroke-width:1.8}.ii,#b-inicio>svg{stroke-width:1.8}.prog-topo .ii{stroke-width:2.6}
+/* os cartões cedem de leve ao toque */
+:is(.item,.sg-i,.ar-i,.ct-capa,.in-tema,.in-db){transition:scale var(--m-medio) var(--entra),background-color var(--m-toque)}
+.item:has(:is(.corpo,.mini):active),.sg-i:has(.sg-abre:active),.ar-i:has(.ar-abre:active),:is(.ct-capa,.in-tema,.in-db):active{scale:.98}
+:is(.corpo,.mini,.sg-abre,.ar-abre,.ct-capa,.in-tema,.in-db):active{opacity:1}
+
+/* ---- cabeçalho: o nome da página no lugar da marca, no celular ---- */
+.pag-t{display:none}
+@media (max-width:899px){.topo{z-index:26}}
+@media (min-width:600px) and (max-width:899px) and (max-height:520px){#inicio>.in-capa{margin-inline:auto}}
+@media (max-width:899px){
+ .com-pag .marca h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .com-pag .pag-t{display:block;font-size:24px;font-weight:750;letter-spacing:-.035em;line-height:1.1}
+ .com-pag .marca small{margin-top:1px}
+}
+@media (max-width:359px){.com-pag .pag-t{font-size:21px}}
+
+/* ---- barra de baixo ---- */
+.abas svg{width:23px;height:23px;stroke-width:1.8}
+@media (max-width:899px) and (min-height:521px){
+ #app{--sob:max(14px,calc(env(safe-area-inset-bottom) - 8px));--nav:calc(64px + var(--sob))}
+ #app .abas{grid-area:corpo;align-self:end;z-index:25;margin:0 var(--borda) var(--sob);padding:0;height:64px;border:0;border-radius:var(--r-folha);background:#1a1a21;box-shadow:0 0 0 1px #ffffff14,0 14px 34px #000000a6}
+ .abas button{min-height:64px;border-radius:var(--r-folha);font-size:11.5px;font-weight:600;letter-spacing:0;gap:4px}
+ .abas svg{padding:0!important;background:none!important}
+ .abas [aria-current]{color:#fff;font-weight:650}.abas [aria-current] svg{stroke:var(--accent)}.abas [aria-current]::before{display:none}
+ .abas button:active{opacity:1;scale:.94}
+ /* o conteúdo passa por baixo da barra e some antes da borda */
+ #app:not(.aba-mapa)::after{content:"";grid-area:corpo;align-self:end;z-index:24;height:calc(var(--nav) + 22px);pointer-events:none;background:linear-gradient(#0b0b0f00,#0b0b0fd9 46%,#0b0b0f 82%)}
+ #app :is(.lista,.cartas,.guia){padding-bottom:calc(var(--nav) + 26px);scroll-padding-bottom:calc(var(--nav) + 12px)}
+ .base{bottom:calc(var(--nav) + 10px)}#app.com-camada .base{bottom:calc(var(--nav) + 10px)}
+ .aba-mapa #aviso{margin-bottom:calc(var(--nav) + 10px)}
+ :is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio)~.toast,.aba-mapa:has(.sugestoes:not([hidden]))~.toast{bottom:calc(88px + max(14px,env(safe-area-inset-bottom) - 8px))}
+ .cheia .base{bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+@media (min-width:600px) and (max-width:899px) and (min-height:521px){#app .abas{justify-self:center;width:480px}}
+@media (min-width:900px){.abas button{gap:8px}.abas [aria-current] svg{stroke:var(--accent)}}
+
+/* ---- Coleção: Cartas, Segredos e Armas ---- */
+.colecao{display:none;grid-area:busca;align-self:start;margin:0 var(--borda) var(--e2);padding:3px;border-radius:14px;background:var(--surface);z-index:4}
+.na-colecao .colecao{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.colecao button{min-height:44px;border-radius:11px;color:var(--muted);font-size:var(--t-ctrl);font-weight:600}
+.colecao [aria-current]{background:var(--surface-3);color:var(--text)}
+.colecao [hidden]{display:none}
+@media (min-width:900px){.na-colecao .colecao{width:360px;margin:0 0 var(--e2) var(--lado)}.cartas{margin-top:0}}
+@media (max-height:520px) and (max-width:899px){.na-colecao .colecao{margin-bottom:4px}}
+
+/* contagem, Faltando e Mapa na mesma linha */
+.sg-topo{padding-top:var(--e1)}
+:is(.sg-topo,#ct-res) .pt{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;margin-bottom:8px}
+:is(.sg-topo,#ct-res) .pt strong{flex:1;font-size:var(--t-secao);white-space:nowrap}
+.sg-topo .pt strong:has(+.chip):not(:has(span)){white-space:normal;font-size:var(--t-item)}
+.sg-topo .bt,.no-mapa{margin:0;min-height:44px;padding:0 13px;font-size:var(--t-ctrl);border-radius:12px;background:var(--surface-2)}
+:is(.sg-topo,#ct-res) progress{height:4px;margin:0}
+.sg-tipos{margin-block:12px}.sg-tipos .chip b{font-size:13px}
+.chip-sel{position:relative;flex:none}.chip-sel select{appearance:none;margin:0;padding:0 32px 0 14px;border:0;font-size:var(--t-ctrl);font-weight:600;max-width:200px}
+.chip-sel::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--muted);border-width:0 1.8px 1.8px 0;rotate:45deg;pointer-events:none}
+.chip-sel.on select{background:var(--acao);color:var(--on-acao)}.chip-sel.on::after{border-color:var(--on-acao)}.chip-sel option{background:#fff;color:#111}
+.ar-q{margin:0 0 10px;font-size:var(--t-nota);color:var(--muted)}
+.novo{background:#0b0b0fd9;color:var(--accent);font-weight:700}
+.sg-foto{background:var(--surface-2)}
+.guia:is(#segredos,#armas){padding-top:0}
+.cartas{padding-top:0}.cartas .ct-busca{margin:0 0 var(--e2)}
+.cartas>.progresso,#app .cartas>.progresso{padding:0 0 6px}
+#ct-res .ct-comp,#ct-res .ct-meta{font-size:var(--t-nota)}
+.cartas>:is(.cq-bt,.al-bt){margin-top:20px}.cartas>.al-bt{margin-bottom:0}.cartas>.cq-bt{margin-bottom:0}.cartas>.doa{margin-top:12px!important;padding:0 14px;border-radius:var(--r-cx);background:var(--surface)}
+.al-pilha svg{border-radius:12px}
+
+/* ---- Veículos: busca com o botão de filtros ao lado; tipos em abas sublinhadas ---- */
+.busca input,.aba-mapa .busca input{height:48px;border-radius:14px}.busca>svg{top:14px}#q-limpar,.ct-limpa{top:2px}
+@media (max-width:899px){
+ .aba-lista .busca{padding-right:56px}.aba-lista #q-limpar{right:58px}
+ .aba-lista #b-filtros{display:grid;place-items:center;position:absolute;right:0;top:0}
+ #b-filtros,.aba-mapa #b-filtros{width:48px;height:48px;border-radius:14px;background:var(--surface)}
+ .aba-lista #b-filtros[aria-expanded=true]{background:var(--acao);color:var(--on-acao)}
+ .aba-mapa .busca{padding-right:56px}.aba-mapa #q-limpar{right:58px}
+ .aba-lista:not(.f-abre) .linha2{display:none}.aba-lista .linha2{animation:desce var(--m-sai) var(--entra)}
+ .aba-lista .filtros{gap:var(--e2);padding-bottom:0}
+ .aba-lista .chips{gap:22px;padding-block:0;box-shadow:inset 0 -1px var(--fio)}
+ .aba-lista .chip{position:relative;padding:0;border:0;border-radius:0;background:none;color:var(--muted);font-size:var(--t-corpo);min-width:0}
+ .aba-lista .chip .ic{display:none}.aba-lista .chip>span:not(.cn,.est){display:none}.aba-lista .chip b{font-size:13px;color:var(--muted)}
+ .aba-lista .chip[aria-pressed=true],.aba-lista .chip[aria-pressed=true] :is(span,b){color:var(--text)}
+ .aba-lista .chip[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 0;height:2px;border-radius:2px;background:var(--accent)}
+ .aba-lista .chip-fav[aria-pressed=true] svg{fill:var(--maybe);stroke:var(--maybe)}
+ .aba-lista .chip:disabled{color:var(--linef)}.aba-lista .chip-fav{min-width:44px}
+}
+/* painel: o botão principal diz quantos aparecem */
+.pcab .link{margin-left:auto;color:var(--text)}
+.ppe{position:sticky;bottom:0;margin:0 -14px -14px;padding:10px 14px 14px;background:linear-gradient(#17171d00,var(--surface) 12px)}.ppe .bt{margin:0}
+@media (max-width:899px) and (min-height:521px){.painel,.aba-mapa .painel{padding-bottom:0}.ppe{margin:0 -16px;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}}
+.op:has(input[type=radio]){border-radius:12px}
+
+/* ---- mapa: vai até o alto da tela; o cabeçalho e a barra ficam por cima ---- */
+.camadas-m{display:none}
+.sug-t{padding:12px 10px 4px;font-size:var(--t-nota);font-weight:700;color:var(--muted)}
+.sugestoes{border-radius:var(--r-cx)}.sugestoes :is(.sg-ic,.ct-ic){width:22px;height:22px;flex:none;color:var(--muted)}.sugestoes .ct-ic .ct-ico{width:22px;height:22px}
+@media (max-width:899px){
+ .camadas-m{gap:6px;padding-inline:var(--e3);overflow-x:auto;scrollbar-width:none}.camadas-m::-webkit-scrollbar{display:none}
+ .aba-mapa .camadas-m{display:flex;pointer-events:auto;width:max-content;max-width:100%}
+ .camadas-m button{flex:none;min-height:44px;padding:0 14px;border:solid #0000;border-width:3px 0;border-radius:15px;background:var(--flutua) padding-box;font-size:var(--t-ctrl);font-weight:600}
+ .camadas-m [aria-pressed=true]{background-color:var(--acao);color:var(--on-acao)}
+ .aba-mapa:not(.f-abre) .filtros>.chips{display:none}
+ .aba-mapa .chip{border-radius:16px}.aba-mapa .chip[aria-pressed=true]{background-color:var(--surface-3);color:var(--text)}.aba-mapa .chip[aria-pressed=true] :is(span,b){color:var(--text)}.aba-mapa .chip[aria-pressed=true] span[class^=cor-]{color:inherit}
+ .aba-mapa .linha2>.seg{border-radius:14px}
+ .ctrl{border-radius:16px}.ctrl button{border-radius:14px}
+ .cartao{border-radius:var(--r-cx)}
+ .credito-mapa{background:none;color:#ffffffd9;font-weight:500;font-size:11px;text-shadow:0 0 3px #000,0 1px 2px #000}
+ /* camada escolhida nos botões de cima: some só o que é dos veículos */
+ .solo.com-camada .filtros>:is(.chips,.linha2,.painel),.solo.com-camada #b-filtros,.solo.com-camada #solo-x{display:none!important}
+ .solo.com-camada .busca{padding-right:0}.solo.com-camada #q-limpar{right:2px}
+ .solo.com-camada .ctrl :is(#z-legenda,#z-cheia,#z-marca){display:none}
+}
+@media (max-width:899px) and (min-height:521px){
+ .aba-mapa .topo{background:var(--bg)}
+}
+
+/* ---- Início: os números em linhas ---- */
+.in-capa>.in-f{background:var(--surface)}
+.in-ct h2{font-weight:780}
+.in-ls.in-tudo{margin-top:20px;padding:2px 16px;border-radius:var(--r-cx);background:var(--surface)}
+.in-ls:not(.in-tudo){margin-top:14px}
+.in-l{min-height:54px}
+#inicio>.doa{padding:0 14px;border-radius:var(--r-cx);background:var(--surface)}
+.in-f{background:var(--surface-2)}
+
+/* ---- fichas: a mesma ordem para carro, segredo, arma e carta ---- */
+.acao2{flex-direction:column;gap:8px}.acao2 .bt{flex:none;width:100%;min-height:50px;font-size:var(--t-corpo)}.acao2 .bt.grande{min-height:54px;font-size:16px}
+.folha-c div.heroi~.valores,.folha-c .valores{padding:14px 16px;border-radius:var(--r);background:var(--surface-2)}
+.valores>div:first-child dd b,.valores dd b{font-size:24px}
+.folha-c>.envia .link{color:var(--text)}
+.foto-lugar{margin:12px 0 0}.foto-lugar .quadro{border-radius:var(--r)}
+.folha-c :is(.sg-g,.ct-palco)~h3,.folha-c div.heroi~h3{margin:24px 0 4px;font-size:var(--t-item);font-weight:700;letter-spacing:-.015em;color:var(--text)}
+.folha-c .sg-g~h3+p{font-size:var(--t-corpo);margin-top:0}
+.gvazio .bt,.nada .bt{margin-top:16px}
+.sb-doa{background:var(--surface-2)}.sb-doa .bt.forte{background:var(--surface-3);color:var(--text)}
+.sb-novo{margin-top:12px}
+.alca{background:var(--surface-3)}
+.folha{overscroll-behavior:contain}
+.lista-topo{padding-top:6px}
+@media (max-width:389px){.precos em{white-space:normal}}
+/* Favoritar, Compartilhar, Em progresso: iguais em todas as fichas */
+.folha-c>.envia,.folha-c .heroi~.envia{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:8px}
+.folha-c>.envia .link{flex:1 1 calc(50% - 4px);min-width:0;flex-direction:row;justify-content:center;gap:8px;min-height:50px;margin:0;padding:6px 8px;border-radius:var(--r);background:var(--surface-2);font-size:var(--t-ctrl);line-height:1.2;text-align:center}
+.folha-c>.envia svg{width:20px;height:20px;flex:none}
+.folha-c>.envia .nota{flex-basis:100%;margin:0;text-align:center}.folha-c>.envia .nota:empty{display:none}
+@media (max-width:899px){.f-abre.aba-mapa~.toast{top:calc(272px + env(safe-area-inset-top))}}
+.sg-topo .chip{display:inline-flex;flex:none;align-items:center;justify-content:center;width:auto;padding:0 14px}
+@media (min-width:900px){.sg-tipos .chip{border-radius:12px}}
+#linhas .itens{grid-auto-flow:row dense}.li-doa{grid-column:1/-1}
+@media (max-height:520px) and (min-width:480px) and (max-width:899px){.com-pag .pag-t{font-size:19px}.aba-mapa .busca{margin-left:166px}}
+
+/* ---- tipo de carro: só com Carros escolhido ---- */
+.tipos-c{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-inline:var(--borda);min-width:0}.tipos-c[hidden]{display:none!important}.tipos-c::-webkit-scrollbar{display:none}
+#app .tipos-c .chip{display:inline-flex;flex:none;align-items:center;gap:6px;width:auto;min-height:44px;padding:0 13px;border:0;border-radius:12px;background:var(--surface);color:var(--text);font-size:var(--t-ctrl);font-weight:600}
+#app .tipos-c .chip::after{display:none}#app .tipos-c .chip b{position:static;width:auto;height:auto;clip-path:none;font-size:12px;color:var(--muted)}
+#app .tipos-c .chip[aria-pressed=true]{background:var(--surface-3)}#app .tipos-c .chip[aria-pressed=true] b{color:var(--text)}
+#app .tipos-c .chip:disabled{color:var(--linef)}
+.aba-lista .tipos-c{padding-top:var(--e2)}
+@media (max-width:899px){.aba-mapa .tipos-c{padding-inline:var(--e3);pointer-events:auto}.aba-mapa:not(.f-abre) .tipos-c,.solo.com-camada .tipos-c{display:none}#app.aba-mapa .tipos-c .chip:not([aria-pressed=true]){background:var(--flutua)}}
+@media (min-width:900px){.tipos-c{flex-wrap:wrap;overflow:visible}.aba-lista .tipos-c{padding-inline:var(--lado)}.aba-mapa .tipos-c{padding-inline:20px 12px}#app .tipos-c .chip{min-height:36px;padding:0 11px}}
+#app .tipos-c .chip[aria-pressed=true] .cn{color:var(--text)}
+@media (max-width:259px){.progresso .pt{flex-wrap:wrap}.acao2 .bt.bt{white-space:normal;line-height:1.2}}
+.heroi .quadro{overflow:hidden}
+@media (max-height:600px){.al-vazio .al-leque{display:none}}
+@media (min-width:900px){#app .abas{grid-auto-columns:auto!important}#app .abas button{padding-inline:16px}#app .abas svg{flex:none}}

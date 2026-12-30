@@ -3,7 +3,7 @@
 export const SITIO = 'https://map-gta6.github.io/Map-GTA6/';
 const L = {
   fr: {
-    loc: 'fr_FR', titulo: 'Map GTA6 : carte et checklist des véhicules', alt: 'Icône de Map GTA6 et le texte : carte et checklist des véhicules',
+    loc: 'fr_FR', titulo: 'Map GTA6 : carte et checklist des véhicules', alt: 'Icône de Map GTA6 et la carte de l’application sur un téléphone',
     desc: (v, c) => `Projet de fan non officiel. ${v} véhicules, ${c} cartes à collectionner, hors ligne et gratuit.`,
     aviso: 'Projet de fan, non officiel et sans lien avec Rockstar Games ou Take-Two. Les données viennent de guides et peuvent contenir des erreurs.',
     intro: 'Où trouver les véhicules spéciaux de GTA 6, et de quoi suivre votre progression.',
@@ -11,7 +11,7 @@ const L = {
     abre: 'Ouvrir l’app', js: 'L’app a besoin de JavaScript. Cette page, non.', lista: 'Véhicules par région', toque: 'Touchez un nom pour ouvrir sa fiche dans l’app.', linguas: 'Langues'
   },
   en: {
-    loc: 'en_US', titulo: 'Map GTA6: vehicle map and checklist', alt: 'Map GTA6 icon and the text: vehicle map and checklist, in French',
+    loc: 'en_US', titulo: 'Map GTA6: vehicle map and checklist', alt: 'Map GTA6 icon and the app map on a phone',
     desc: (v, c) => `Unofficial fan project. ${v} vehicles, ${c} collectible cards, offline and free.`,
     aviso: 'Unofficial fan project, not affiliated with Rockstar Games or Take-Two. The data comes from guides and may contain mistakes.',
     intro: 'Where to find the special vehicles in GTA 6, and a way to track your progress.',
@@ -33,7 +33,7 @@ export function paginas(dados, textos) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0c1a">
+<meta name="theme-color" content="#0b0b0f">
 <title>${esc(x.titulo)}</title>
 <meta name="description" content="${esc(x.desc(nv, nc))}">
 <link rel="canonical" href="${SITIO}${l}/">
@@ -54,10 +54,10 @@ export function paginas(dados, textos) {
 <meta property="og:locale" content="${x.loc}">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d0c1a;color:#f8f4fc;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:#0b0b0f;color:#f5f5f7;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;color-scheme:dark}
 main{max-width:860px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
 header{display:flex;align-items:center;gap:14px}header img{border-radius:14px}h1{font-size:24px;line-height:1.15;letter-spacing:-.03em;margin:0}h2{font-size:21px;margin:32px 0 4px}h3{font-size:17px;margin:24px 0 6px}
-a{color:#89f5e3}small,.nota{color:#aca8c6;font-size:14px;font-weight:400}.abre{display:inline-block;margin:8px 0;padding:14px 24px;border-radius:999px;background:linear-gradient(100deg,#f976b0,#ffab84);color:#210a18;font-weight:700;text-decoration:none}
+a{color:#89f5e3}small,.nota{color:#a5a5b2;font-size:14px;font-weight:400}.abre{display:inline-block;margin:8px 0;padding:14px 24px;border-radius:999px;background:linear-gradient(100deg,#ff86b5,#ffab84);color:#200812;font-weight:700;text-decoration:none}
 a:focus-visible{outline:2px solid #89f5e3;outline-offset:2px}main>ul:first-of-type{padding-left:20px}h3+ul{list-style:none;padding:0;margin:0;columns:2 260px;column-gap:24px}h3+ul li{break-inside:avoid;overflow-wrap:anywhere}h3+ul a{display:inline-block;padding:9px 0;text-decoration:none;font-weight:600}
 </style>
 </head>

@@ -58,7 +58,7 @@
 .painel>[data-f=l]{position:sticky;bottom:0;width:100%;box-shadow:0 0 0 10px var(--surface),0 40px 0 16px var(--surface)}
 @media (max-width:899px) and (min-height:521px){
  .filtros:has(>.painel:not([hidden])){z-index:60}
- .filtros:has(>.painel:not([hidden]))::before{content:"";position:fixed;inset:0;background:#05040cb8;pointer-events:auto}
+ .filtros:has(>.painel:not([hidden]))::before{content:"";position:fixed;inset:0;background:#000000b8;pointer-events:auto}
  .painel,.aba-mapa .painel{position:fixed;inset:auto 0 0;max-height:78dvh;padding:0 16px calc(16px + env(safe-area-inset-bottom));border-radius:var(--r-folha) var(--r-folha) 0 0;box-shadow:none;overscroll-behavior:contain;animation:sobe-painel var(--m-medio) var(--entra)}
  .painel .pcab{margin:0 -16px;padding:8px 8px 4px 16px}
 }
@@ -86,7 +86,7 @@ progress,progress::-webkit-progress-bar{background:var(--trilho)}
 .ct-cab,.ct-bar{margin-inline:calc(var(--borda)*-1);padding-inline:var(--borda)}
 
 /* ---- folha: entra e sai deslizando; o dedo na alça a leva junto ---- */
-dialog::backdrop{background:#05040cb8}
+dialog::backdrop{background:#000000b8}
 .folha{border-radius:var(--r-folha) var(--r-folha) 0 0}
 @supports (transition-behavior:allow-discrete){
  .folha{z-index:50;transform:translateY(100%);transition:transform var(--m-sai) var(--sai),display var(--m-sai) allow-discrete,overlay var(--m-sai) allow-discrete}
@@ -94,9 +94,9 @@ dialog::backdrop{background:#05040cb8}
  .folha[open]{animation:none;transform:none;transition:transform var(--m-folha) var(--entra),display var(--m-folha) allow-discrete,overlay var(--m-folha) allow-discrete}
  @starting-style{.folha[open]{transform:translateY(100%)}}
  .folha[open][style*=translateY]{transition:none}
- .folha::backdrop{background:#05040c00;transition:background-color var(--m-sai),display var(--m-sai) allow-discrete,overlay var(--m-sai) allow-discrete}
- .folha[open]::backdrop{background:#05040cb8}
- @starting-style{.folha[open]::backdrop{background:#05040c00}}
+ .folha::backdrop{background:#00000000;transition:background-color var(--m-sai),display var(--m-sai) allow-discrete,overlay var(--m-sai) allow-discrete}
+ .folha[open]::backdrop{background:#000000b8}
+ @starting-style{.folha[open]::backdrop{background:#00000000}}
 }
 
 /* ---- confirmação, aviso curto, medalha ---- */
