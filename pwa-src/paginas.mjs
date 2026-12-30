@@ -3,7 +3,7 @@
 export const SITIO = 'https://map-gta6.github.io/Map-GTA6/';
 const L = {
   fr: {
-    loc: 'fr_FR', titulo: 'Map GTA6 : carte et checklist des véhicules', alt: 'Icône de Map GTA6 et le texte : carte et checklist des véhicules',
+    loc: 'fr_FR', titulo: 'Map GTA6 : carte et checklist des véhicules', alt: 'Icône de Map GTA6 et la carte de l’application sur un téléphone',
     desc: (v, c) => `Projet de fan non officiel. ${v} véhicules, ${c} cartes à collectionner, hors ligne et gratuit.`,
     aviso: 'Projet de fan, non officiel et sans lien avec Rockstar Games ou Take-Two. Les données viennent de guides et peuvent contenir des erreurs.',
     intro: 'Où trouver les véhicules spéciaux de GTA 6, et de quoi suivre votre progression.',
@@ -11,7 +11,7 @@ const L = {
     abre: 'Ouvrir l’app', js: 'L’app a besoin de JavaScript. Cette page, non.', lista: 'Véhicules par région', toque: 'Touchez un nom pour ouvrir sa fiche dans l’app.', linguas: 'Langues'
   },
   en: {
-    loc: 'en_US', titulo: 'Map GTA6: vehicle map and checklist', alt: 'Map GTA6 icon and the text: vehicle map and checklist, in French',
+    loc: 'en_US', titulo: 'Map GTA6: vehicle map and checklist', alt: 'Map GTA6 icon and the app map on a phone',
     desc: (v, c) => `Unofficial fan project. ${v} vehicles, ${c} collectible cards, offline and free.`,
     aviso: 'Unofficial fan project, not affiliated with Rockstar Games or Take-Two. The data comes from guides and may contain mistakes.',
     intro: 'Where to find the special vehicles in GTA 6, and a way to track your progress.',

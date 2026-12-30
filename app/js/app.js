@@ -344,6 +344,12 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
       ((foco.isConnected && foco) || (it && it.querySelector('input')) || alvo.querySelector('.nada .bt') || $('n-lista')).focus({ preventScroll: true });
     }
   }
+  // no celular os filtros ficam atrás de um botão: ele diz quantos estão ligados ali; no mapa, também os tipos e os favoritos
+  let nFiltros = 0;
+  function contaFiltros(n = nFiltros) {
+    nFiltros = n; const t = n + (E.aba === 'mapa' ? F.fav + (F.cats.length > 0) + (F.tipos.length > 0) : 0), bf = $('b-filtros');
+    bf.setAttribute('aria-label', t ? `Filtros, ${t} em uso` : 'Filtros'); bf.lastElementChild.textContent = t || '';
+  }
   function desenhaProgresso() {
     const n = V.filter(v => peguei.has(v.id)).length;
     $('prog-topo').innerHTML = E.aba === 'cartas' ? cartas.topo() : E.aba === 'guia' ? roteiro.topo() : E.aba === 'segredos' ? segredos.topo() : E.aba === 'armas' ? armas.topo() : E.aba === 'album' ? cartas.topo() : `<span aria-hidden="true">${ARTE.sinal('✓')} ${n}/${V.length}</span><span class="so-leitor">${n} de ${V.length} veículos pegos</span>`;
@@ -379,9 +385,7 @@ ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data
     const m = (F.missao !== 'todas') + SEGS.filter(k => F[k] !== 'todos').length + (F.pos !== 'todas') + (F.foto !== 'todas');
     $('b-mais').textContent = m ? `Mais (${m})` : 'Mais'; $('b-mais').classList.toggle('on', m > 0);
     $('b-mais').setAttribute('aria-label', 'Mais filtros: missão, segurança, posição e foto' + (m ? `, ${m} em uso` : ''));
-    const t = (F.status !== 'todos') + (r > 0) + m, bf = $('b-filtros'); // no celular a segunda fileira fica atrás deste botão: ele diz quantos estão ligados ali
-    bf.setAttribute('aria-label', t ? `Filtros, ${t} em uso` : 'Filtros'); bf.lastElementChild.textContent = t || '';
-    $('ordem').value = F.ordem;
+    contaFiltros((F.status !== 'todos') + (r > 0) + m); $('ordem').value = F.ordem;
     if ($('q').value !== F.q) $('q').value = F.q;
     $('q-limpar').hidden = !F.q;
     if (painel) desenhaPainel();
@@ -840,8 +844,8 @@ ${dob('Fontes', fontes([...new Set([...(v.fontes || []), ...(seg(v).fonte ? [seg
   $('folha-c').addEventListener('scroll', e => folha.classList.toggle('rolou', e.target.scrollTop > 260), { passive: true }); // na carta, o topo ganha fundo quando o texto chega nele
   function hSobre() {
     const n = f => V.filter(f).length, d = /^(\d{4})-(\d\d)-(\d\d)/.exec(D.atualizado_em || '');
-    return `<h2 id="folha-t" tabindex="-1">Sobre</h2><p class="nota sb-data"><span>Atualizado em</span> <span>${d ? esc(IDIOMA.pronto(new Date(d[0]).toLocaleDateString(IDIOMA.loc, { dateStyle: 'long', timeZone: 'UTC' }))) : 'não informado'}</span></p>
-<div class="sb-gr sb-novo">${dob('O que há de novo', '<ul class="pontos"><li>Visual novo, com quatro botões embaixo.</li><li>Fotos do mesmo estilo em quase todos os veículos. A foto do lugar fica na ficha.</li><li>Filtro por tipo de carro: esportivo, 4x4, muscle e outros.</li><li>130 armas lendárias, com o lugar de cada uma.</li><li>27 segredos novos.</li><li>Uma só busca no mapa: veículos, segredos, armas e cartas.</li></ul>')}</div>
+    return `<h2 id="folha-t" tabindex="-1">Sobre</h2><p class="nota sb-data">${D.versoes ? `<span>Versão ${D.versoes[0].versao}</span> · ` : ''}<span>Atualizado em</span> <span>${d ? esc(IDIOMA.pronto(new Date(d[0]).toLocaleDateString(IDIOMA.loc, { dateStyle: 'long', timeZone: 'UTC' }))) : 'não informado'}</span></p>
+${(D.versoes || []).map((v, i) => `<div class="sb-gr sb-novo">${dob(i ? `Versão ${v.versao}` : 'O que há de novo', `<ul class="pontos">${v.itens.map(x => `<li>${x}</li>`).join('')}</ul>`)}</div>`).join('')}
 <p class="nota sb-nof">Projeto de fã, não oficial e sem ligação com a Rockstar Games ou a Take-Two. As posições no mapa foram medidas ou estimadas por nós e podem ter erros.</p>
 <section class="sb-cx sb-doa"><h3>Apoie o projeto</h3><p>O app é grátis para todos. Se ele te ajudou, você pode fazer uma doação. É opcional e não libera nada a mais.</p><p><a class="bt grande forte apoio" href="https://ko-fi.com/mapgta6" target="_blank" rel="noopener noreferrer"><span>Apoiar no Ko-fi</span><span class="so-leitor"> (abre em outra aba)</span></a></p></section>
 <section class="sb-cx"><h3>Seu progresso</h3><p>Fica só neste aparelho e neste navegador. Limpar os dados do navegador apaga tudo, inclusive as suas fotos.</p>${window.PWA && PWA.limpaSozinho() ? '<p class="sb-7">No iPhone e no iPad, o Safari pode apagar tudo se você passar 7 dias sem abrir o site. Instale o app ou salve uma cópia.</p>' : ''}${hCopia()}</section>
@@ -1167,6 +1171,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
     $('app').classList.toggle('na-colecao', naCol(a)); $('app').classList.toggle('com-pag', a in PAG); $('pag-t').textContent = PAG[a] || '';
     const geral = a === 'mapa' && !larga.matches; $('q').placeholder = geral ? 'Buscar em Leonida' : 'Buscar veículo ou lugar'; $('q-rot').textContent = $('q').placeholder;
     document.querySelectorAll('[data-aba]').forEach(b => [a === 'album' ? 'cartas' : a, naCol(a) ? 'colecao' : ''].includes(b.dataset.aba) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    contaFiltros();
   }
   function trocaAba(a) {
     const volta = a === 'mapa' && E.aba !== 'mapa' && F.pos === 'sem';

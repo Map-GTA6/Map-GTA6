@@ -166,7 +166,7 @@ img[data-foto]:not(.ja){transition:opacity .28s ease-out}
 .sg-topo .chip{display:inline-flex;flex:none;align-items:center;justify-content:center;width:auto;padding:0 14px}
 @media (min-width:900px){.sg-tipos .chip{border-radius:12px}}
 #linhas .itens{grid-auto-flow:row dense}.li-doa{grid-column:1/-1}
-@media (max-height:520px) and (max-width:899px){.com-pag .pag-t{font-size:19px}.aba-mapa .busca{margin-left:166px}}
+@media (max-height:520px) and (min-width:480px) and (max-width:899px){.com-pag .pag-t{font-size:19px}.aba-mapa .busca{margin-left:166px}}
 
 /* ---- tipo de carro: só com Carros escolhido ---- */
 .tipos-c{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-inline:var(--borda);min-width:0}.tipos-c[hidden]{display:none!important}.tipos-c::-webkit-scrollbar{display:none}
@@ -178,3 +178,7 @@ img[data-foto]:not(.ja){transition:opacity .28s ease-out}
 @media (max-width:899px){.aba-mapa .tipos-c{padding-inline:var(--e3);pointer-events:auto}.aba-mapa:not(.f-abre) .tipos-c,.solo.com-camada .tipos-c{display:none}#app.aba-mapa .tipos-c .chip:not([aria-pressed=true]){background:var(--flutua)}}
 @media (min-width:900px){.tipos-c{flex-wrap:wrap;overflow:visible}.aba-lista .tipos-c{padding-inline:var(--lado)}.aba-mapa .tipos-c{padding-inline:20px 12px}#app .tipos-c .chip{min-height:36px;padding:0 11px}}
 #app .tipos-c .chip[aria-pressed=true] .cn{color:var(--text)}
+@media (max-width:259px){.progresso .pt{flex-wrap:wrap}.acao2 .bt.bt{white-space:normal;line-height:1.2}}
+.heroi .quadro{overflow:hidden}
+@media (max-height:600px){.al-vazio .al-leque{display:none}}
+@media (min-width:900px){#app .abas{grid-auto-columns:auto!important}#app .abas button{padding-inline:16px}#app .abas svg{flex:none}}

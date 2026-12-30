@@ -102,6 +102,10 @@ dados.armas = JSON.parse(readFileSync(join(raiz, 'dados/armas.json'), 'utf8'));
     if (!s.foto || !s.f?.length || !s.f.every(http)) erros.push(`arma ${s.id}: sem foto ou fonte`);
   }
 }
+// versões do app, a mais nova primeiro: a cada publicação, uma entrada nova (1.1, 1.2…; mudança grande, 2.0)
+dados.versoes = JSON.parse(readFileSync(join(raiz, 'dados/versoes.json'), 'utf8'));
+dados.versoes.forEach((v, i, l) => { if (!/^\d+\.\d+$/.test(v.versao) || !/^\d{4}-\d\d-\d\d$/.test(v.data) || !v.itens?.length || v.itens.some(x => /[<&]/.test(x)) || (i && v.data > l[i - 1].data) || l.findIndex(x => x.versao === v.versao) !== i) erros.push(`versão ${v.versao} inválida`); });
+if (dados.versoes[0]?.data !== dados.atualizado_em) erros.push('a data da versão mais nova é diferente de "atualizado_em"');
 // tela de entrada: fotos por endereço, assuntos dos vídeos com itens que existem
 dados.inicio = JSON.parse(readFileSync(join(raiz, 'dados/inicio.json'), 'utf8'));
 {
