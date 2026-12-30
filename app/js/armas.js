@@ -63,7 +63,7 @@ ${o.apoio}<p class="nota gfim">Reunido de páginas do GTA Playbook, do GTA Boss,
       const s = POR.get(k);
       return `<figure class="foto sg-g heroi ar-g">${foto(s)}<figcaption class="credito"><a class="verfoto" href="${esc(PAG.href)}" target="_blank" rel="noopener noreferrer">${esc(IDIOMA.pronto(o.sitio(PAG)))}<span class="so-leitor"> (abre em outra aba)</span></a></figcaption></figure>
 <h2 id="folha-t" tabindex="-1">${nome(s)}</h2><p class="sub sg-sub">${ico()}<span>${CLASSES[s.cl][0]}</span><span aria-hidden="true">·</span><span>${esc(IDIOMA.pronto(s.ba))}</span></p>
-<div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-a="alterna">${tem(s) ? ARTE.sinal('✓ Peguei') : 'Já peguei'}</button>${s.pts.length ? '<button type="button" class="bt" data-a="mapa">${o.PINO}<span>Ver no mapa</span></button>' : ''}</div>
+<div class="acao2"><button type="button" class="bt grande${tem(s) ? ' feito' : ' forte'}" data-a="alterna">${tem(s) ? ARTE.sinal('✓ Peguei') : 'Já peguei'}</button>${s.pts.length ? `<button type="button" class="bt" data-a="mapa">${o.PINO}<span>Ver no mapa</span></button>` : ''}</div>
 <p class="envia sg-op"><button type="button" class="link fav-f${fav(s) ? ' on' : ''}" data-a="fav">${FAV.ESTRELA}<span>${fav(s) ? 'Nos favoritos' : 'Favoritar'}</span></button>${o.hManda()}</p>
 ${s.perde ? `<p class="alerta"><strong>Dá para perder:</strong> <span>pegue na hora, porque ela pode não voltar.</span></p>` : ''}${hAtrib(s)}
 <h3>Onde fica</h3><p>${x(s.l)}</p><p class="nota">${s.pts.length > 1 ? `São ${s.pts.length} pinos no mapa. ` : ''}${s.pts.length ? 'Posição aproximada: vem do mapa do guia, não de uma medida nossa.' : 'Sem ponto fixo no mapa.'}</p>

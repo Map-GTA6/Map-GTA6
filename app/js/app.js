@@ -117,7 +117,7 @@
     const marcou = d && releMarcas();
     if (!d || (d.length === peguei.size && d.every(i => peguei.has(i)) && !marcou)) return;
     peguei.clear(); d.forEach(i => peguei.add(i));
-    tudo(); if (folha.open && topoFolha().tipo !== 'sobre') desenhaFolha();
+    tudo(); if (folha.open && topoFolha() && topoFolha().tipo !== 'sobre') desenhaFolha();
   });
   const salvaLogo = () => { clearTimeout(tSalva); tSalva = setTimeout(salva, 250); };
   addEventListener('pagehide', () => { if (tSalva) salva(); guardaBusca(); });
@@ -160,7 +160,7 @@ ${l.length ? `<ul class="pontos">${l.map(x => `<li>${x}</li>`).join('')}</ul>` :
     document.querySelectorAll('.fav').forEach(b => { const i = b.closest('[data-id]'); if (i && i.dataset.id === id) b.setAttribute('aria-pressed', on); });
     desenhaFiltros(); if (F.fav) desenhaLista(); desenhaPinos(); // a estrelinha do pino acompanha
     if (cartas && cartas.eh(id)) cartas.desenha();
-    if (folha.open && ['ficha', 'carta'].includes(topoFolha().tipo)) desenhaFolha();
+    if (folha.open && topoFolha() && ['ficha', 'carta'].includes(topoFolha().tipo)) desenhaFolha();
     if (!on && F.fav && !naFolha && POR.has(id)) toast('Saiu dos favoritos', () => favorita(id), true);
   }
 
@@ -385,7 +385,7 @@ ${V.some(semFoto) || F.foto === 'sem' ? `<button type="button" class="link" data
       p.innerHTML = `<div class="pcab"><h2>Região</h2>${limpa}<button type="button" class="xis" data-f="x" aria-label="Fechar painel">${ARTE.sinal('×')}</button></div>
 <label class="op"><input type="checkbox" data-reg="" data-f="r" ${F.regs.length ? '' : 'checked'}> <span>Todas</span><b>${b.length}</b></label>
 ${REGS.map((r, i) => `<label class="op"><input type="checkbox" data-reg="${esc(r)}" data-f="r${i}" ${F.regs.includes(r) ? 'checked' : ''}> <span>${esc(nomeReg(r))}</span><b>${b.filter(v => v.reg === r).length}</b></label>`).join('')}
-${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para saber a região pelas fontes. Alguns têm pino aproximado; os outros aparecem só na Lista.</p>' : ''}`;
+${REGS.includes(SEM) ? '<p class="nota">Região desconhecida: não deu para saber a região pelas fontes. Alguns têm pino aproximado; os outros aparecem só em Veículos.</p>' : ''}`;
     } else {
       const g = (t, c, o) => `<fieldset><legend>${t}</legend>${o.map(([v, n]) => `<label class="op"><input type="radio" name="${c}" value="${v}" data-f="${c + v}" ${F[c] === v ? 'checked' : ''}> <span>${n}</span></label>`).join('')}</fieldset>`;
       p.innerHTML = `<div class="pcab"><h2>Mais filtros</h2>${limpa}<button type="button" class="xis" data-f="x" aria-label="Fechar painel">${ARTE.sinal('×')}</button></div>`
@@ -624,8 +624,8 @@ ${E.base === 'oficial' ? `<details class="leg-mapa"${aberta('.leg-mapa')}><summa
     poeSolo(false); mostraAba(E.aba); o.volta(); if (E.aba === 'guia') roteiro.foco(deOnde).focus({ preventScroll: true }); if (E.aba === 'segredos') segredos.foco(deOnde).focus({ preventScroll: true }); if (E.aba === 'armas') armas.foco(deOnde).focus({ preventScroll: true }); if (E.aba === 'inicio') { inicio.desenha(); inicio.foco().focus({ preventScroll: true }); }
   }
   /* no celular, os botões de cima trocam o que o mapa mostra: veículos, segredos, armas ou cartas */
-  const emCamada = () => !!outra && $('app').classList.contains('camada') && !larga.matches;
-  const marcaCamada = k => { $('app').classList.toggle('camada', !!k); $('camadas-m').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.camada === k)); };
+  const emCamada = () => !!outra && $('app').classList.contains('com-camada') && !larga.matches;
+  const marcaCamada = k => { $('app').classList.toggle('com-camada', !!k); $('camadas-m').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.camada === k)); };
   function camadaMapa(k) {
     if (outra) saiOutra();
     if (k) {
@@ -923,6 +923,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
     }, { passive: false });
     c.addEventListener('touchend', solta); c.addEventListener('touchcancel', solta);
   }
+  larga.addEventListener('change', () => { if (larga.matches && outra) marcaCamada(''); });
   larga.addEventListener('change', () => { if (larga.matches && !outra) poeSolo(false); if (folha.open) { folha.close(); mostraFolha(); } sugere(false); mapa.medir(); cartao(); });
   /* ---- voltar do aparelho: cada camada aberta tem uma entrada no histórico, e só enquanto está aberta ----
      voltar fecha a de cima; fechar pelo × recua o histórico. O número da camada fica em history.state.gl */
@@ -994,7 +995,7 @@ ${dob('Fontes gerais', fontes(D.fontes_gerais, 'Sem fonte'))}</div>`;
     salva(p => on ? p.add(id) : p.delete(id)); desenhaProgresso(); desenhaFiltros();
     const it = F.status === 'todos' && acha($('linhas'), id);
     if (it) { it.classList.toggle('pego', on); it.classList.toggle('agora', on); setTimeout(() => it.classList.remove('agora'), 800); it.querySelector('[data-pego]').checked = on; } else if (F.status !== 'todos') desenhaLista();
-    desenhaPinos(); if (folha.open && topoFolha().tipo !== 'sobre') desenhaFolha();
+    desenhaPinos(); if (folha.open && topoFolha() && topoFolha().tipo !== 'sobre') desenhaFolha();
     if (!quieto && !(folha.open && !larga.matches)) toast(semDisco ? `${on ? 'Marcado' : 'Desmarcado'}, mas não será salvo neste navegador` : on ? 'Guardado na garagem' : 'Desmarcado', () => marca(id, !on, true));
     premia(antes);
   }

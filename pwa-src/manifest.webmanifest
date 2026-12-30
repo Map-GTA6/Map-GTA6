@@ -20,7 +20,7 @@
     { "src": "icones/icone-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Liste", "name_localized": { "en": "List", "pt": "Lista" }, "url": "./?aba=lista", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Véhicules", "name_localized": { "en": "Vehicles", "pt": "Veículos" }, "url": "./?aba=lista", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Cartes", "name_localized": { "en": "Cards", "pt": "Cartas" }, "url": "./?aba=cartas", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Guide", "name_localized": { "en": "Guide", "pt": "Guia" }, "url": "./?aba=guia", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] }
   ],

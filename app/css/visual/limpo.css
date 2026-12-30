@@ -44,9 +44,9 @@ img[data-foto]:not(.ja){transition:opacity .28s ease-out}
  .abas [aria-current]{color:#fff;font-weight:650}.abas [aria-current] svg{stroke:var(--accent)}.abas [aria-current]::before{display:none}
  .abas button:active{opacity:1;scale:.94}
  /* o conteúdo passa por baixo da barra e some antes da borda */
- #app:not(.aba-mapa)::after{content:"";grid-area:corpo;align-self:end;z-index:24;height:calc(var(--nav) + 22px);pointer-events:none;background:linear-gradient(#0b0b0f00,#0b0b0fe6 62%)}
+ #app:not(.aba-mapa)::after{content:"";grid-area:corpo;align-self:end;z-index:24;height:calc(var(--nav) + 22px);pointer-events:none;background:linear-gradient(#0b0b0f00,#0b0b0fd9 46%,#0b0b0f 82%)}
  #app :is(.lista,.cartas,.guia){padding-bottom:calc(var(--nav) + 26px);scroll-padding-bottom:calc(var(--nav) + 12px)}
- .base{bottom:calc(var(--nav) + 10px)}.solo:not(.camada) .base{bottom:calc(10px + env(safe-area-inset-bottom))}
+ .base{bottom:calc(var(--nav) + 10px)}#app.com-camada .base{bottom:calc(var(--nav) + 10px)}
  .aba-mapa #aviso{margin-bottom:calc(var(--nav) + 10px)}
  :is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio)~.toast,.aba-mapa:has(.sugestoes:not([hidden]))~.toast{bottom:calc(88px + max(14px,env(safe-area-inset-bottom) - 8px))}
  .cheia .base{bottom:calc(10px + env(safe-area-inset-bottom))}
@@ -124,11 +124,9 @@ img[data-foto]:not(.ja){transition:opacity .28s ease-out}
  .cartao{border-radius:var(--r-cx)}
  .credito-mapa{background:none;color:#ffffffd9;font-weight:500;font-size:11px;text-shadow:0 0 3px #000,0 1px 2px #000}
  /* camada escolhida nos botões de cima: some só o que é dos veículos */
- .solo.camada :is(.topo,.busca,.abas,.filtros){display:grid!important}.solo.camada .topo{display:flex!important}
- .solo.camada .filtros>:is(.chips,.linha2,.painel),.solo.camada #b-filtros,.solo.camada #solo-x{display:none!important}
- .solo.camada .ctrl:not(:has(~x)){display:flex!important}.solo.camada .base:has(.legenda:not([hidden])) .ctrl{display:none!important}.solo.camada .legenda:not([hidden]){display:block!important}
- .solo.camada .busca{padding-right:0}.solo.camada #q-limpar{right:2px}
- .solo.camada .ctrl :is(#z-legenda,#z-cheia,#z-marca){display:none}
+ .solo.com-camada .filtros>:is(.chips,.linha2,.painel),.solo.com-camada #b-filtros,.solo.com-camada #solo-x{display:none!important}
+ .solo.com-camada .busca{padding-right:0}.solo.com-camada #q-limpar{right:2px}
+ .solo.com-camada .ctrl :is(#z-legenda,#z-cheia,#z-marca){display:none}
 }
 @media (max-width:899px) and (min-height:521px){
  .aba-mapa .topo{background:var(--bg)}
@@ -156,3 +154,11 @@ img[data-foto]:not(.ja){transition:opacity .28s ease-out}
 .sb-novo{margin-top:12px}
 .alca{background:var(--surface-3)}
 .folha{overscroll-behavior:contain}
+.lista-topo{padding-top:6px}
+@media (max-width:389px){.precos em{white-space:normal}}
+/* Favoritar, Compartilhar, Em progresso: iguais em todas as fichas */
+.folha-c>.envia,.folha-c .heroi~.envia{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:8px}
+.folha-c>.envia .link{flex:1 1 calc(50% - 4px);min-width:0;flex-direction:row;justify-content:center;gap:8px;min-height:50px;margin:0;padding:6px 8px;border-radius:var(--r);background:var(--surface-2);font-size:var(--t-ctrl);line-height:1.2;text-align:center}
+.folha-c>.envia svg{width:20px;height:20px;flex:none}
+.folha-c>.envia .nota{flex-basis:100%;margin:0;text-align:center}.folha-c>.envia .nota:empty{display:none}
+@media (max-width:899px){.f-abre.aba-mapa~.toast{top:calc(272px + env(safe-area-inset-top))}}
