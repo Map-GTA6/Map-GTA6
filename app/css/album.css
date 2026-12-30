@@ -1,7 +1,7 @@
 /* ---- segredos ---- */
 /* cinco abas em telas estreitas */
 @media (max-width:359px){.abas button{font-size:11px;letter-spacing:-.01em}.abas svg{padding-inline:12px!important}}
-@media (min-width:900px){.abas{grid-auto-columns:104px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio):has(~.folha[open]) .abas{grid-auto-columns:88px;translate:-24px}}
+@media (min-width:900px){.abas{grid-auto-columns:104px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .abas{grid-auto-columns:88px;translate:-24px}}
 
 /* ---- minhas fotos ---- */
 .al-bt{display:flex;align-items:center;width:100%;margin:0 0 8px;padding:10px 16px 10px 14px;border-radius:var(--r);background:var(--surface);text-align:left}
@@ -13,8 +13,8 @@
 @media (min-width:900px){.sg-tipos .chip{display:flex;min-height:44px;padding:0 14px;gap:7px;border-radius:999px}}
 #cartao[data-sg] .tx small{white-space:normal;overflow:visible}
 /* 1 abas x marca com a ficha aberta, 1024–1199 */
-@media (min-width:1024px) and (max-width:1199px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio):has(~.folha[open]) .abas{justify-self:start;margin-left:164px;translate:none;grid-auto-columns:auto}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio):has(~.folha[open]) .abas button{padding-inline:9px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio):has(~.folha[open]) .abas svg{display:none}}
-@media (min-width:1024px) and (max-width:1099px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio):has(~.folha[open]) .prog-topo{visibility:hidden}}
+@media (min-width:1024px) and (max-width:1199px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .abas{justify-self:start;margin-left:164px;translate:none;grid-auto-columns:auto}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .abas button{padding-inline:9px}:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .abas svg{display:none}}
+@media (min-width:1024px) and (max-width:1099px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .prog-topo{visibility:hidden}}
 
 /* 5 tablet: filtros de segredos alinhados aos cartões */
 /* 6 mouse */

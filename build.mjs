@@ -85,6 +85,21 @@ dados.segredos = JSON.parse(readFileSync(join(raiz, 'dados/segredos.json'), 'utf
     if (s.v && !ids.has(s.v)) erros.push(`segredo ${s.id}: veículo inexistente`);
   }
 }
+// armas: textos prontos nos três idiomas; posição é opcional (algumas não têm ponto fixo)
+dados.armas = JSON.parse(readFileSync(join(raiz, 'dados/armas.json'), 'utf8'));
+{
+  const tres = t => Array.isArray(t) && t.length === 3 && t.every(x => typeof x === 'string' && x.trim()), http = u => /^https:\/\//.test(u), vistos = new Set();
+  if (!http(dados.armas.foto) || !http(dados.armas.pag)) erros.push('armas: endereço das fotos inválido');
+  for (const s of dados.armas.armas) {
+    if (!/^[a-z0-9-]+$/.test(s.id) || vistos.has(s.id) || !s.n || !s.ba) erros.push(`arma ${s.id}: sem id, repetida ou sem nome`); vistos.add(s.id);
+    if (!['achar', 'gangue', 'missao', 'loja', 'ultimate'].includes(s.m) || !['pistola', 'sub', 'fuzil', 'rifle', 'escopeta', 'metralhadora', 'branca'].includes(s.cl)) erros.push(`arma ${s.id}: tipo inválido`);
+    if (!s.c?.length || !s.c.every(tres) || !tres(s.l)) erros.push(`arma ${s.id}: lugar ou passos precisam de 3 textos`);
+    for (const k of ['q', 'dv']) if (s[k] && !tres(s[k])) erros.push(`arma ${s.id}: "${k}" precisa de 3 textos`);
+    if (s.p && !s.p.every(([x, y]) => x >= 0 && x <= 100 && y >= 0 && y <= 100)) erros.push(`arma ${s.id}: posição inválida`);
+    if (s.st && !(s.st.length === 4 && s.st.every(n => n > 0 && n <= 10))) erros.push(`arma ${s.id}: atributos inválidos`);
+    if (!s.foto || !s.f?.length || !s.f.every(http)) erros.push(`arma ${s.id}: sem foto ou fonte`);
+  }
+}
 // tela de entrada: fotos por endereço, assuntos dos vídeos com itens que existem
 dados.inicio = JSON.parse(readFileSync(join(raiz, 'dados/inicio.json'), 'utf8'));
 {

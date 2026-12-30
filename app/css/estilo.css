@@ -66,7 +66,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:22px;hei
 .abas button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;font-weight:600;color:var(--muted)}.abas button:focus-visible{outline-offset:-3px}
 .abas svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round}
 .aba-mapa .lista{display:none}.aba-lista .mapa{display:none}
-:is(.aba-cartas,.aba-guia,.aba-segredos,.aba-album,.aba-inicio)>:is(.busca,.filtros,.lista,.mapa),:is(.aba-mapa,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio)>.cartas,#app:not(.aba-guia)>#guia,#app:not(.aba-segredos)>#segredos,#app:not(.aba-album)>#album{display:none}
+:is(.aba-cartas,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio)>:is(.busca,.filtros,.lista,.mapa),:is(.aba-mapa,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio)>.cartas,#app:not(.aba-guia)>#guia,#app:not(.aba-segredos)>#segredos,#app:not(.aba-armas)>#armas,#app:not(.aba-album)>#album{display:none}
 
 /* lista */
 .lista{grid-area:corpo;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 16px;min-width:0;scrollbar-color:var(--line) transparent}
@@ -137,7 +137,7 @@ dialog{color:var(--text);border:0;background:var(--surface)}dialog::backdrop{bac
 .confirma{margin:auto;padding:20px;width:min(360px,calc(100% - 32px));border:1px solid var(--line)}.confirma h2{font-size:19px}.confirma p{margin:6px 0 18px;color:var(--muted)}.confirma div{display:flex;gap:8px;justify-content:flex-end}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:206px;z-index:60;background:var(--text);color:var(--bg);border-radius:12px;padding:0 6px 0 16px;display:flex;align-items:center;min-height:46px;font-size:14px;font-weight:600;width:max-content;max-width:calc(100% - 24px);box-shadow:0 6px 20px #0009;gap:4px}
 .toast button{min-height:44px;padding:0 10px;font-weight:800;text-decoration:underline}.toast span{padding:8px 10px 8px 0}
-:is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-album,.aba-inicio)~.toast{top:auto;bottom:calc(68px + env(safe-area-inset-bottom))}
+:is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio)~.toast{top:auto;bottom:calc(68px + env(safe-area-inset-bottom))}
 
 @media (max-width:899px){
  .aba-mapa .filtros{pointer-events:none}.aba-mapa :is(.chips,.seg,.linha2>.bt,.painel){pointer-events:auto}
@@ -153,13 +153,13 @@ dialog{color:var(--text);border:0;background:var(--surface)}dialog::backdrop{bac
  .aba-mapa .lista{display:block}.mapa{grid-area:mapa;margin-top:-12px}
  .chips{flex-wrap:wrap}
  .linha2>.bt{flex:1}
- :is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-album,.aba-inicio)#app{grid-template:"topo" auto "aviso" auto "busca" auto "filtros" auto "corpo" minmax(0,1fr)/minmax(0,1fr)}
+ :is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio)#app{grid-template:"topo" auto "aviso" auto "busca" auto "filtros" auto "corpo" minmax(0,1fr)/minmax(0,1fr)}
  .aba-lista .busca{margin-inline:auto}.aba-lista .filtros{margin-inline:auto}.aba-lista .linha2>.bt{flex:none}
  .aba-lista .painel{width:420px}
  .aba-lista .progresso ul{grid-template-columns:repeat(3,1fr)}
  .folha{inset:0 0 0 auto;margin:0;width:400px;height:100dvh;max-height:none;border-left:1px solid var(--line);z-index:40}.alca{display:none}
  @keyframes sobe{from{transform:translateX(40px);opacity:.4}}
- .base{align-items:flex-start;left:16px;bottom:16px}.toast,:is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-album,.aba-inicio)~.toast{top:auto;bottom:24px}
+ .base{align-items:flex-start;left:16px;bottom:16px}.toast,:is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio)~.toast{top:auto;bottom:24px}
  .cheia#app{grid-template-columns:0 minmax(0,1fr)}.cheia :is(.busca,.filtros,.lista,.topo,.abas,.aviso){display:none}.cheia .mapa{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -222,8 +222,8 @@ img[data-foto]:not(.ok){opacity:0}.mini img,.quadro img{background:var(--surface
 }
 .cartao .tx>.ct-sub{display:flex}
 .folha-c>.bt+.nota{margin-top:8px}
-@media (min-width:900px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio)#app:has(~.folha[open]){padding-right:400px}.item,.ct-cel,.ct-lin{scroll-margin:56px 0 12px}}
-@media (min-width:900px) and (max-width:1249px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-album,.aba-inicio):has(~.folha[open]) .topo>*{visibility:hidden}}
+@media (min-width:900px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio)#app:has(~.folha[open]){padding-right:400px}.item,.ct-cel,.ct-lin{scroll-margin:56px 0 12px}}
+@media (min-width:900px) and (max-width:1249px){:is(.aba-cartas,.aba-lista,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio):has(~.folha[open]) .topo>*{visibility:hidden}}
 .apoio{display:flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none}
 .doa{display:flex;align-items:center;gap:8px;margin:0 0 8px;border-radius:var(--r);color:var(--text);text-decoration:none;font-size:14px}.doa svg{width:20px;height:20px;fill:var(--accent);flex:none}.doa b{margin-left:auto;text-align:right}.cartas>.doa{margin-block:0 10px}
 .doa b{white-space:nowrap}@media (max-width:359px){.doa{font-size:12.5px;padding:0 10px;gap:6px}.progresso{padding-inline:10px}.progresso li>span{gap:4px}}
@@ -248,7 +248,7 @@ select{border-color:transparent;border-radius:999px;padding:0 12px;background:va
 @media (max-width:899px){
  .abas button{flex-direction:column;gap:3px;min-height:60px}.abas svg{box-sizing:content-box;padding:3px 17px;border-radius:999px;transition:background .2s}
  .abas [aria-current] svg{background:#f976b02e;stroke:var(--accent)}
- :is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-album,.aba-inicio)~.toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+ :is(.aba-lista,.aba-cartas,.aba-guia,.aba-segredos,.aba-armas,.aba-album,.aba-inicio)~.toast{bottom:calc(74px + env(safe-area-inset-bottom))}
 }
 /* progresso */
 .progresso{padding:8px 16px 16px}.pt strong{font-weight:700;letter-spacing:-.02em}.pt .link{color:var(--muted);font-weight:500}
