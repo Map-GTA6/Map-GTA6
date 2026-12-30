@@ -41,7 +41,7 @@
  #app:not(.aba-mapa):has(~.folha[open])>:is(.topo,.abas){margin-right:-404px}
  #app:not(.aba-mapa):has(~.folha[open])>.topo>*{visibility:visible}
  #app:not(.aba-mapa):has(~.folha[open])>.abas{justify-self:center;margin-left:0;translate:none;grid-auto-columns:104px}
- #app:not(.aba-mapa):has(~.folha[open])>.abas button{gap:8px;padding-inline:0}#app:not(.aba-mapa):has(~.folha[open])>.abas svg{display:block}
+ #app:not(.aba-mapa):has(~.folha[open])>.abas button{gap:8px;padding-inline:16px}#app:not(.aba-mapa):has(~.folha[open])>.abas svg{display:block}
 }
 @media (min-width:900px) and (max-width:1023px){.aba-lista:has(~.folha[open]) .busca{width:var(--larg)}}
 
